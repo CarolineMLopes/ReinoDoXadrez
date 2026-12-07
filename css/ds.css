@@ -368,3 +368,19 @@ body:not(.has-nav) #rodape:empty { display: none; }
   .btn-grid.five > *, .btn-grid.five > :nth-child(n+4) { grid-column: auto; }
   .btn-grid.five > :last-child { grid-column: 1 / -1; }
 }
+
+/* ---------- Visão geral da turma (Acompanhamento) ---------- */
+.aulas-faixa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+.aulas-faixa li { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--color-line-strong); border-radius: var(--radius-xs, 8px); color: var(--color-ink-soft); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; background: var(--color-surface); }
+.aulas-faixa li.dada { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-ink-inverse); }
+.aulas-faixa li.dada svg { width: 18px; height: 18px; }
+.aulas-faixa li.proxima { border-color: var(--color-highlight); background: var(--color-highlight-soft); color: var(--color-action-ink, var(--color-ink)); box-shadow: 0 0 0 2px var(--color-highlight); }
+.visao-legenda { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.visao-legenda > span { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--color-line-strong); margin-left: 6px; }
+.visao-legenda .chip-dada { background: var(--color-primary); border-color: var(--color-primary); }
+.visao-legenda .chip-proxima { background: var(--color-highlight-soft); border-color: var(--color-highlight); }
+.visao-sub { font-size: 1.05rem; margin: 0 0 var(--sp-2); }
+* + .visao-sub { margin-top: var(--sp-4); }
+.visao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.visao-lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-line); }
+.visao-lista li:first-child { border-top: 0; }

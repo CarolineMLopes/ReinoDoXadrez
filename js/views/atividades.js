@@ -10,6 +10,7 @@ import { setActivity } from './fazer.js';
 import { conta } from '../core/conta.js';
 import { serieSelect, serieName } from '../core/series.js';
 import { themePicker } from '../components/temas.js';
+import { provas as provasDb } from '../core/provas.js';
 
 const yearOf = t => levels.find(l => l.id === t.year);
 const ALGUNS = 'alguns';
@@ -225,6 +226,7 @@ export function acompanhamentoView({ turma: id }) {
     h('div', { class: 'page-header' },
       h('div', {}, h('h1', {}, 'Acompanhamento'), h('p', {}, `${t.name} · resultados ${quem}`)),
       t.students.length > 0 && h('label', { class: 'field field-inline' }, 'Ver resultados de', select)),
+    !person && visaoGeral(t, s, panel),
     h('div', { class: 'stats five' }, stat('Atividades', s.sets), stat('Acertos', s.ok), stat('Erros', s.wrong), stat('Aproveitamento', percent(s.pct)), stat('Nível alcançado', s.reached < 0 ? '—' : LEVELS[s.reached])),
     h('p', { class: 'muted small' }, 'Conta como acerto a resposta certa na primeira tentativa, sem dica. O nível alcançado exige 70% em ao menos duas respostas.'),
 
@@ -252,6 +254,61 @@ export function acompanhamentoView({ turma: id }) {
         }))
           : h('p', { class: 'muted' }, 'Nenhuma ainda.'))));
 }
+
+/** Visão geral da turma: aulas dadas e a próxima, conteúdos mais fracos e provas. */
+function visaoGeral(t, s, panel) {
+  const aulas = aulasDaTurma(t.year);
+  const dadas = aulas.filter(a => t.taught.includes(a.id)).length;
+  const proxima = aulas.find(a => !t.taught.includes(a.id));
+  const faixa = h('ol', { class: 'aulas-faixa', 'aria-label': 'Aulas da categoria' }, aulas.map(a => {
+    const dada = t.taught.includes(a.id);
+    return h('li', { class: `${dada ? 'dada' : ''} ${a === proxima ? 'proxima' : ''}`, title: `Aula ${aulaNumero(a.id)}: ${a.title}${dada ? ' (dada)' : ''}` },
+      dada ? icon('check') : String(aulaNumero(a.id)));
+  }));
+  const fracos = s.skills.filter(k => k.total >= 2 && k.pct !== null).sort((a, b) => a.pct - b.pct).slice(0, 3);
+
+  // provas: média de cada prova e, por tema, a média das provas que tiveram aquele tema
+  const provasBox = h('div', {}, h('p', { class: 'muted small', role: 'status' }, h('span', { class: 'spinner' }), ' Carregando provas…'));
+  Promise.all([provasDb.list(t.id), provasDb.notasDaTurma(t.id)]).then(([lista, notas]) => {
+    const media = xs => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+    const comNota = lista.map(p => ({ ...p, notas: notas.filter(n => n.prova_id === p.id).map(n => Number(n.nota)) })).filter(p => p.notas.length);
+    if (!comNota.length) return provasBox.replaceChildren(h('p', { class: 'muted small' }, lista.length ? 'Nenhuma nota lançada ainda. Lance as notas na tela de cada prova.' : 'Nenhuma prova ainda.'));
+    const temas = [...new Set(comNota.flatMap(p => p.temas))].map(tema => {
+      const ps = comNota.filter(p => p.temas.includes(tema));
+      return { tema, media: media(ps.flatMap(p => p.notas)), provas: ps.length };
+    }).sort((a, b) => a.media - b.media).slice(0, 3);
+    provasBox.replaceChildren(
+      table(['Prova', 'Alunos com nota', 'Média'], comNota.slice(0, 5).map(p => [
+        h('a', { href: `#/atividades/${t.id}/provas/${p.id}` }, p.titulo), p.notas.length, notaMeter(media(p.notas))])),
+      h('h3', { class: 'visao-sub' }, 'Temas com a menor média nas provas'),
+      h('ul', { class: 'visao-lista' }, temas.map(x => h('li', {}, h('span', {}, SKILLS[x.tema] ?? x.tema, h('small', { class: 'muted' }, ` · ${x.provas} prova${x.provas > 1 ? 's' : ''}`)), notaMeter(x.media)))),
+      h('p', { class: 'muted small' }, 'A nota é da prova inteira; a média do tema junta as provas que tiveram esse tema.'));
+  }, e => provasBox.replaceChildren(h('p', { class: 'muted small' }, `As provas não carregaram: ${e.message}`)));
+
+  return panel('Visão geral', `${dadas} de ${aulas.length} aulas dadas.`,
+    faixa,
+    h('div', { class: 'visao-legenda small muted' }, h('span', { class: 'chip-dada' }), 'dada', h('span', { class: 'chip-proxima' }), 'próxima', h('span', { class: 'chip-falta' }), 'falta dar'),
+    proxima
+      ? h('div', { class: 'callout plain' }, h('div', { class: 'cluster between' },
+        h('p', {}, h('strong', {}, `Próxima aula: Aula ${aulaNumero(proxima.id)}`), ` · ${proxima.title}`),
+        h('div', { class: 'cluster', style: '--gap: var(--sp-2)' },
+          h('a', { class: 'btn plain small', href: `#/aulas/${proxima.id}/apoio` }, icon('book'), 'Material'),
+          h('a', { class: 'btn small', href: `#/aulas/${proxima.id}/projetar` }, icon('screen'), 'Projetar'))))
+      : h('div', { class: 'callout ok' }, h('p', {}, 'Todas as aulas da categoria foram dadas.')),
+    h('div', { class: 'grid-auto fit', style: '--min: 320px; --gap: var(--sp-4)' },
+      h('div', {}, h('h3', { class: 'visao-sub' }, 'Conteúdos mais fracos nas atividades'),
+        fracos.length
+          ? h('ul', { class: 'visao-lista' }, fracos.map(k => h('li', {}, h('span', {}, k.name, h('small', { class: 'muted' }, ` · ${k.total} respostas`)), pctMeter(k.pct))))
+          : h('p', { class: 'muted small' }, 'Ainda não há respostas suficientes (pelo menos 2 por conteúdo).')),
+      h('div', {}, h('h3', { class: 'visao-sub' }, 'Provas'), provasBox)));
+}
+/** Nota de 0 a 10 com a mesma barra colorida do aproveitamento. */
+const notaMeter = n => {
+  if (n === null) return '—';
+  const el = pctMeter(n / 10);
+  el.querySelector('strong').textContent = n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  return el;
+};
 
 /** Aproveitamento com barra colorida: verde a partir de 70%, amarelo de 50% a 69%, vermelho abaixo. */
 export function pctMeter(p) {
