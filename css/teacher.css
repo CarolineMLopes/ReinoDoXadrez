@@ -222,7 +222,7 @@
 /* Impressão liberada só na folha de anotação e nas provas (body.pode-imprimir, ver app.js). */
 @media print {
   body:not(.pode-imprimir) * { visibility: hidden !important; }
-  body:not(.pode-imprimir)::after { content: "Esta página não pode ser impressa. Para imprimir, use os Planos de aula, os Materiais Didáticos, a folha de anotação ou as provas."; visibility: visible; position: fixed; inset: 40mm 10mm auto; text-align: center; font: 600 15pt sans-serif; }
+  body:not(.pode-imprimir)::after { content: "Esta página não pode ser impressa. Para imprimir, use os Planos de aula, os Materiais Didáticos, as Ferramentas do professor, a folha de anotação ou as provas."; visibility: visible; position: fixed; inset: 40mm 10mm auto; text-align: center; font: 600 15pt sans-serif; }
 }
 .ap-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
 .ap-figs figure { margin: 0; display: grid; gap: 8px; align-content: start; background: #fff; color: #111; padding: 12px; border: 2px solid var(--line); border-radius: var(--radius-sm); break-inside: avoid; }

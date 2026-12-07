@@ -15,6 +15,7 @@ import { apoioView } from './views/apoio.js';
 import { freeBoardView } from './views/freeboard.js';
 import { turmasView, turmaView, acompanhamentoView } from './views/atividades.js';
 import { fazerView } from './views/fazer.js';
+import { ferramentasView, organizadorView, geradorView, bancoView, sequenciaView, pdfView } from './views/ferramentas.js';
 import { alunosView } from './views/alunos.js';
 import { revisaoView } from './views/revisao.js';
 import { lancarView } from './views/lancar.js';
@@ -67,6 +68,13 @@ const routes = [
   // print: as únicas telas que podem ser impressas (Planos de aula, Materiais didáticos, folha de anotação e provas)
   ['atividades/anotacao', anotacaoView, { print: true }],
   ['atividades/:turma/anotacao', anotacaoView, { print: true }],
+  // Ferramentas do professor (antes de :turma, para não confundir com o id de uma turma)
+  ['atividades/ferramentas', ferramentasView],
+  ['atividades/ferramentas/turmas', organizadorView],
+  ['atividades/ferramentas/exercicios', geradorView, { print: true }],
+  ['atividades/ferramentas/banco', bancoView, { print: true }],
+  ['atividades/ferramentas/sequencia', sequenciaView, { print: true }],
+  ['atividades/ferramentas/pdf', pdfView],
   ['atividades/:turma', turmaView],
   ['atividades/:turma/acompanhamento', acompanhamentoView],
   ['atividades/:turma/alunos', alunosView],

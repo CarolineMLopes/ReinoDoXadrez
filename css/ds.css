@@ -719,3 +719,16 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .jogo-oculto .sq.ring, .jogo-oculto .sq.bad { background: var(--sq-light); }
 .jogo-oculto .sq.dark.ring, .jogo-oculto .sq.dark.bad { background: var(--sq-dark); }
 .jogo-oculto .sq.dark .co { color: #3c6a50; }
+
+/* ---------- Ferramentas do professor ---------- */
+.ferramentas-faixa { border-top: 5px solid var(--color-highlight); display: grid; gap: var(--sp-3); }
+.ferramentas-faixa h2, .ferramentas-faixa p { margin: 0; }
+.banco-lista { display: grid; gap: var(--sp-2); max-height: 70vh; overflow: auto; padding-right: 4px; }
+.banco-item { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); align-items: start; padding: var(--sp-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm, 12px); background: var(--color-surface); cursor: pointer; }
+.banco-item:has(input:checked) { border-color: var(--color-highlight); background: var(--color-highlight-soft); }
+.banco-item > input { width: 22px; height: 22px; margin-top: 4px; }
+.banco-q .mat-qs { margin: 0; padding-left: 0; list-style: none; }
+.banco-q .mat-q-body { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: var(--sp-3); align-items: start; }
+.banco-q p { margin: var(--sp-2) 0 0; }
+.seq-table td:first-child { width: 2.5em; text-align: center; }
+.seq-table td:nth-child(2) { white-space: nowrap; }

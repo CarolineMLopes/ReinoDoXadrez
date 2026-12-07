@@ -37,6 +37,17 @@ A aba **Área do professor** (`#/professor`, `js/views/professor.js`) reúne qua
 ## Pratique Xadrez
 A aba **Pratique** (`#/pratique`, `js/views/pratique.js`) tomou o lugar de Xeque-mate no menu, e o Xeque-mate fica dentro dela (as rotas `#/xeque-mate/...` continuam, com a aba Pratique acesa). Ela tem o **Desafio do dia** (5 exercícios iguais para todos no mesmo dia, com a sequência de dias), sete blocos de exercícios (movimentação, melhor lance, xeque-mate, captura, ameaças, regras e conhecimentos gerais) e os **Jogos educativos** (`js/views/jogos.js`: Caça às casas, Claro ou escuro, jogar contra o computador e treino de aberturas). O que entra em cada bloco está em `js/pratique/secoes.js`: os exercícios saem dos geradores das Atividades (`js/gerador`) e das perguntas das lições de Aprenda a Jogar. O que é complementar só entra se o professor marcar a opção na página (o Quiz de conhecimentos gerais é todo complementar). Os resultados (melhor resultado, sequência e recordes) ficam só no aparelho, na chave `reino-xadrez-pratique`, e não vão para as turmas.
 
+## Ferramentas do professor
+Na aba **Atividades** há a faixa **Ferramentas do professor** (`#/atividades/ferramentas`, `js/views/ferramentas.js`). Tudo o que já existia continua igual; as ferramentas reúnem o que já havia e acrescentam:
+- **Organizador de turmas** (`/turmas`): tabela com aulas dadas, próxima aula, aproveitamento e atalhos (gerar atividade, provas, acompanhamento, sequência).
+- **Gerador de exercícios** (`/exercicios`): folha A4 com os temas, o nível e a quantidade escolhidos, com gabarito calculado pelas regras (lances em notação, com chess.js).
+- **Banco de questões** (`/banco`): questões por tema e nível (sempre as mesmas, sorteadas com semente fixa) e as perguntas de Aprenda a Jogar; as marcadas formam um caderno com gabarito. A seleção fica no aparelho (`reino-xadrez-ferramentas`).
+- **Sequência didática** (`/sequencia`): distribui as aulas da turma (ou da categoria) pelas datas, com dias da semana, datas puladas e revisões a cada N aulas.
+- **Exportação em PDF** (`/pdf`): explica como salvar em PDF pelo navegador e lista o que pode ser salvo.
+- Planejador de aulas, Gerador de atividades, Modelos de avaliações e Gerador de certificados abrem o que já existia (Planos de aula, a página da turma, Materiais e Provas, e o certificado). O certificado agora pode puxar os nomes cadastrados de uma turma.
+
+As folhas novas usam `js/materiais/papel.js` e podem ser impressas (rotas com `{ print: true }`).
+
 ## Onde mexer
 | Quero mudar | Arquivo |
 |---|---|

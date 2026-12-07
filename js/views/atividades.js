@@ -72,6 +72,15 @@ export function turmasView() {
       h('div', {}, h('h1', {}, 'Atividades'),
         h('p', {}, 'Crie uma turma e marque as aulas dadas. As atividades usam só o que a turma já estudou.')),
       h('a', { class: 'btn plain small', href: '#/atividades/anotacao' }, icon('print'), 'Folha de anotação de partidas')),
+    // ferramentas do professor: planejar, gerar, organizar e imprimir (js/views/ferramentas.js)
+    h('section', { class: 'panel ferramentas-faixa' },
+      h('div', { class: 'cluster between' },
+        h('div', { class: 'stack sm' }, h('h2', {}, 'Ferramentas do professor'),
+          h('p', { class: 'muted' }, 'Planejador, geradores de atividades e de exercícios, organizador de turmas, banco de questões, avaliações, certificados, sequência didática e PDF.')),
+        h('a', { class: 'btn', href: '#/atividades/ferramentas' }, icon('gear'), 'Abrir as ferramentas')),
+      h('div', { class: 'cluster', style: '--gap: var(--sp-2)' },
+        [['Gerador de exercícios', 'plus', 'exercicios'], ['Banco de questões', 'book', 'banco'], ['Sequência didática', 'map', 'sequencia'], ['Organizador de turmas', 'users', 'turmas']].map(([t, ic, r]) =>
+          h('a', { class: 'tool', href: `#/atividades/ferramentas/${r}` }, icon(ic), t)))),
     local.length > 0 && !localStorage.getItem(importedKey()) && h('div', { class: 'callout' }, h('div', { class: 'cluster between' },
       h('p', {}, `Este navegador tem ${local.length} turma(s) da versão sem login. Quer copiá-las para a sua conta? (Os nomes dos alunos viram números.)`), importBtn)),
 

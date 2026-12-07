@@ -2,6 +2,7 @@
 // como vão sair no papel, com as opções (gabarito, nomes) e o botão de imprimir.
 // Só estas páginas (e a folha de anotação e as provas) podem ser impressas.
 import { h, icon } from '../core/dom.js';
+import { turmas, hasNames } from '../core/turmas.js';
 import { pieceEl } from '../components/pieces.js';
 import { CATEGORIAS, MATERIAIS, materialPorId } from '../materiais/index.js';
 
@@ -69,6 +70,10 @@ export function materialView({ id }) {
       h('div', { class: 'mat-opcoes-in' },
         gab && h('div', { class: 'check-card' }, h('label', {}, gab, h('span', {}, h('strong', {}, 'Incluir o gabarito'), h('small', {}, 'Sai numa folha separada, no fim.')))),
         nomes && h('label', { class: 'field' }, 'Nomes dos alunos', nomes),
+        // certificado: preencher com os nomes cadastrados de uma turma
+        nomes && turmas.all().some(hasNames) && h('label', { class: 'field' }, 'Usar os nomes da turma',
+          h('select', { onchange: e => { const tt = turmas.get(e.target.value); if (!tt) return; nomes.value = tt.nomes.map(n => (n ?? '').trim()).filter(Boolean).join('\n'); desenhar(); } },
+            h('option', { value: '' }, 'Escolha a turma…'), turmas.all().filter(hasNames).map(tt => h('option', { value: tt.id }, tt.name)))),
         h('div', { class: 'mat-opcoes-acao' }, contagem,
           h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, icon('print'), 'Imprimir')))),
     doc);
