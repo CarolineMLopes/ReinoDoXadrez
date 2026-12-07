@@ -59,7 +59,7 @@ As folhas novas usam `js/materiais/papel.js` e podem ser impressas (rotas com `{
 | Tabuleiro | `js/components/board.js` |
 
 ## Impressão
-Só duas telas podem ser impressas: a **folha de anotação** e as **provas**. Elas são marcadas com `{ print: true }` nas rotas de `js/app.js`, que põe a classe `pode-imprimir` no `body`. Nas outras telas, o CSS (`css/teacher.css`) troca a página impressa por um aviso. Não há ficha de aula, PDF do material de apoio, impressão do plano nem atividade impressa.
+Podem ser impressas (ou salvas em PDF pelo navegador) as telas marcadas com `{ print: true }` nas rotas de `js/app.js`: **folha de anotação**, **provas**, **planos de aula**, **materiais didáticos** e as folhas das **Ferramentas do professor** (gerador de exercícios, banco de questões e sequência didática). A rota põe a classe `pode-imprimir` no `body`; nas outras telas, o CSS (`css/teacher.css`) troca a página impressa por um aviso. A apostila oficial e o material de apoio continuam só para leitura na tela.
 
 ## Apostila
 A aba **Apostila** (`js/views/apostila.js`) mostra o texto completo da apostila oficial, por assunto e com a página de cada trecho. Na lista de aulas, cada aula tem só **Projetar** e **Material** (não há mais página de plano). Material (e o título) abre a aba Apostila já no assunto da aula (`#/apostila/<assunto>`, mapa em `SECAO_DA_AULA`). Depois do texto oficial, a aba tem a parte **Complementar** (`js/content/complementar-texto.js`), com o texto das aulas complementares montado a partir da base de estudo (`avancado.js` e `novos.js`); as aulas complementares abrem ali, sem aviso de "fora da apostila". O texto fica em `js/content/oficial/apostila-texto.js`, e as correções e os complementos do site aparecem em caixas amarelas. É só para leitura: não há PDF, e a tela bloqueia impressão, cópia e Ctrl+S. Esse bloqueio dificulta, mas não impede, quem quiser copiar o texto (por exemplo, com uma captura de tela).
@@ -102,7 +102,7 @@ Cada tentativa fica registrada em `mate_tentativas`. Para importar de novo os ex
 ## Tabuleiro
 - **Tabuleiro livre**: partida a dois e posições da apostila (Guerra dos Peões em cada etapa, sem reis até a etapa do rei, e os três mates básicos).
 - **Jogar contra o computador** (complementar, `js/views/computador.js`): escolha da cor e de 5 níveis, lista de lances, reiniciar e encerrar. Cada partida terminada fica guardada em `partidas` (com PGN).
-- **Aberturas** (complementar, `js/content/aberturas.js`, `js/views/aberturas.js`): Ruy López, Inglesa, Italiana e Siciliana, com a linha principal, a explicação de cada lance e o objetivo estratégico. Avance e volte com os botões ou com as setas do teclado.
+- **Aberturas** (complementar, `js/content/aberturas.js`, `js/views/aberturas.js`): Ruy Lopes (nome usado na apostila), Inglesa, Italiana e Siciliana, com a linha principal, a explicação de cada lance e o objetivo estratégico. Avance e volte com os botões ou com as setas do teclado.
 O motor é o Stockfish 19 (versão leve, em `vendor/stockfish/`), que roda no navegador; `js/core/motor.js` conversa com ele.
 
 ## Ordem da projeção

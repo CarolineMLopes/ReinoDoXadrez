@@ -508,7 +508,7 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .mat-opcoes .check-card span { display: grid; }
 .mat-opcoes .check-card small { color: var(--color-ink-soft); }
 .mat-opcoes .field { flex: 1 1 320px; }
-.mat-opcoes-acao { display: flex; align-items: center; gap: var(--sp-3); margin-left: auto; }
+.mat-opcoes-acao { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-left: auto; }
 .mat-contagem { color: var(--color-ink-soft); font-weight: var(--fw-semibold); }
 
 /* a folha, na tela, parece papel A4 */

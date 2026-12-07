@@ -280,6 +280,8 @@
 .ab-move:hover { border-color: var(--petrol-500); }
 .ab-move[aria-current="true"] { background: var(--petrol-700); color: #fff; }
 .free .ab-board .board-wrap { width: min(700px, 58vw, max(320px, calc(100vh - 230px))); }
+/* celular e tablet: o tabuleiro ocupa a largura toda, como no tabuleiro livre */
+@media (max-width: 900px) { .free .ab-board .board-wrap { width: min(560px, 100%); } }
 
 /* ---------- Ajustes da projeção (components/projecao.js) ---------- */
 /* letra maior: só o texto da explicação, as opções e o rodapé */
