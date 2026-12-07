@@ -116,7 +116,8 @@ export function fazerView({ turma: id }) {
 const base = ex => ({ fen: ex.fen, coords: ex.coords, orientation: ex.orientation });
 const decorate = (b, ex) => { b.marks(ex.marks); b.arrows(ex.arrows); b.labels(ex.labels); return b; };
 
-const BUILD = {
+/** Monta cada tipo de exercício (usado também pelo Pratique Xadrez). */
+export const BUILD = {
   quiz(ex, api) {
     const board = ex.fen ? decorate(new Board({ ...base(ex), interact: 'none' }), ex).el : null;
     const els = ex.options.map((o, i) => h('button', { type: 'button', class: 'option', onclick() {

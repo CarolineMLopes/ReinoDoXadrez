@@ -34,6 +34,9 @@ Dê dois cliques em `gerar-netlify.bat`. Ele atualiza a pasta `D:\Claude\xadrez-
 ## Área do professor
 A aba **Área do professor** (`#/professor`, `js/views/professor.js`) reúne quatro partes, que não aparecem mais sozinhas no menu: **Planos de aula** (`#/planos`, `js/views/planos.js` e `js/planos/`), **Materiais didáticos** (`#/materiais`, `js/views/materiais.js` e `js/materiais/`), **Aprenda a Ensinar** (`#/ensinar`) e **Aprenda a Jogar** (`#/aprenda`), as duas montadas por `js/views/biblioteca.js` com o conteúdo em `js/content/ensinar/` e `js/content/aprenda/`. Dentro delas, a aba Área do professor fica acesa no menu. Os planos e os materiais podem ser impressos.
 
+## Pratique Xadrez
+A aba **Pratique** (`#/pratique`, `js/views/pratique.js`) tomou o lugar de Xeque-mate no menu, e o Xeque-mate fica dentro dela (as rotas `#/xeque-mate/...` continuam, com a aba Pratique acesa). Ela tem o **Desafio do dia** (5 exercícios iguais para todos no mesmo dia, com a sequência de dias), sete blocos de exercícios (movimentação, melhor lance, xeque-mate, captura, ameaças, regras e conhecimentos gerais) e os **Jogos educativos** (`js/views/jogos.js`: Caça às casas, Claro ou escuro, jogar contra o computador e treino de aberturas). O que entra em cada bloco está em `js/pratique/secoes.js`: os exercícios saem dos geradores das Atividades (`js/gerador`) e das perguntas das lições de Aprenda a Jogar. O que é complementar só entra se o professor marcar a opção na página (o Quiz de conhecimentos gerais é todo complementar). Os resultados (melhor resultado, sequência e recordes) ficam só no aparelho, na chave `reino-xadrez-pratique`, e não vão para as turmas.
+
 ## Onde mexer
 | Quero mudar | Arquivo |
 |---|---|

@@ -22,6 +22,8 @@ import { provasView, novaProvaView, provaEditView } from './views/provas.js';
 import { adminView } from './views/admin.js';
 import { anotacaoView } from './views/anotacao.js';
 import { xequeMateView } from './views/xequemate.js';
+import { pratiqueView, praticaView } from './views/pratique.js';
+import { jogosView, jogoView } from './views/jogos.js';
 import { computadorView } from './views/computador.js';
 import { aberturasView } from './views/aberturas.js';
 import { designView } from './views/design.js';
@@ -54,6 +56,11 @@ const routes = [
   ['tabuleiro/computador', computadorView],
   ['tabuleiro/aberturas', aberturasView],
   ['tabuleiro/aberturas/:abertura', aberturasView],
+  // Pratique Xadrez (o Xeque-mate fica dentro dele)
+  ['pratique', pratiqueView],
+  ['pratique/jogos', jogosView],
+  ['pratique/jogos/:jogo', jogoView],
+  ['pratique/:secao', praticaView, { bare: true }],
   ['xeque-mate', xequeMateView],
   ['xeque-mate/:cat', xequeMateView],
   ['atividades', turmasView],

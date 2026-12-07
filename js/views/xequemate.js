@@ -9,7 +9,7 @@ import { motor, uci } from '../core/motor.js';
 import { forcaMate, gerarMate, linha, uciOf } from '../gerador/mates.js';
 
 // Posições fixas pedidas pela coordenação. Não alterar as casas.
-const CATS = [
+export const CATS = [
   { id: 'mate1', nome: 'Mate em 1 (complementar)', n: 1 },
   { id: 'mate2', nome: 'Mate em 2 (complementar)', n: 2 },
   { id: 'escadinha', nome: 'Escadinha', fen: '8/8/8/8/4k3/8/4K3/RR6 w - - 0 1', casas: 'Apostila, p.4–5. Rei preto em e4. Brancas: rei em e2 e torres em a1 e b1.', dica: 'Ta3 bloqueia a 3ª fileira; Tb4+ empurra o rei. Alterne os degraus (Ta5+, Tb6+, Ta7+) até Tb8#. Torre ameaçada: afaste-a ao máximo na mesma fileira.' },
@@ -220,6 +220,7 @@ export function xequeMateView({ cat = 'mate1' }) {
   const el = h('div', { class: 'wrap free-page enter' },
     h('div', { class: 'free' }, board.el,
       h('div', { class: 'free-side stack' },
+        h('a', { class: 'back', href: '#/pratique' }, icon('back'), 'Pratique Xadrez'),
         h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos. Os lances são conferidos na hora.'))),
         h('nav', { class: 'panel', 'aria-label': 'Categorias' },
           grupo('Mates básicos (apostila)', ['escadinha', 'dama', 'torre']),

@@ -698,3 +698,24 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .area-card .card-go { margin-top: auto; padding-top: var(--sp-2); }
 .area-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-sm, 12px); background: var(--color-primary); color: var(--color-highlight); }
 .area-ic svg { width: 26px; height: 26px; }
+
+/* ---------- Pratique Xadrez ---------- */
+.area-card h2 .tag { margin-left: var(--sp-2); vertical-align: middle; font-family: var(--font-text, Inter, sans-serif); }
+.area-card .card-go-row { width: 100%; margin-top: auto; padding-top: var(--sp-2); align-items: center; }
+.area-card .card-go-row .card-go { margin-top: 0; padding-top: 0; }
+.pratique-dia { border-top: 5px solid var(--color-highlight); }
+.pratique-dia h2 { margin: 0; }
+.pratique-dia p { margin: 0; }
+.pratique-dia .stat { min-width: 120px; padding: var(--sp-2) var(--sp-3); }
+.xm-card { display: flex; flex-direction: column; gap: var(--sp-1, 4px); }
+.xm-card .card-go { margin-top: auto; padding-top: var(--sp-2); }
+/* jogos educativos */
+.jogo-alvo { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-family: var(--font-title); }
+.jogo-alvo strong { color: var(--color-primary); font-size: 1.3em; }
+.jogo-placar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.jogo-placar .stat strong { font-size: 1.6rem; }
+/* Claro ou escuro: o tabuleiro fica sem cores; a casa respondida aparece com a cor de verdade */
+.jogo-oculto .sq, .jogo-oculto .sq.dark { background: #d9ded9; }
+.jogo-oculto .sq.ring, .jogo-oculto .sq.bad { background: var(--sq-light); }
+.jogo-oculto .sq.dark.ring, .jogo-oculto .sq.dark.bad { background: var(--sq-dark); }
+.jogo-oculto .sq.dark .co { color: #3c6a50; }
