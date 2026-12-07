@@ -54,6 +54,13 @@ export const turmas = {
     this.loaded = true;
   },
   clear() { data = { turmas: [] }; this.loaded = false; },
+  /** Cópia simples das turmas, para guardar no aparelho e abrir sem internet. */
+  copia: () => data.turmas,
+  restaurar(list) {
+    for (const t of list) Object.defineProperty(t, 'students', { get: () => numbered(t.alunos, t.nomes), enumerable: false });
+    data = { turmas: list };
+    this.loaded = true;
+  },
   all: () => data.turmas.filter(live),
   get: id => data.turmas.find(t => t.id === id && live(t)) ?? null,
 

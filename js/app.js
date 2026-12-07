@@ -25,6 +25,7 @@ import { landingView } from './views/inicio.js';
 import { siteFooter } from './views/rodape.js';
 import { openFeedback } from './views/feedback.js';
 import { auth } from './core/supa.js';
+import { guardarSite } from './core/offline.js';
 import { conta } from './core/conta.js';
 import { toast } from './components/ui.js';
 import { h, icon } from './core/dom.js';
@@ -87,7 +88,8 @@ async function enter(message) {
     return showLogin({ notice: e.message });
   }
   if (!conta.logged) return auth.expirou ? showLogin({ notice: EXPIROU }) : showLanding();
-  if (message) toast(message);
+  if (conta.offline) toast('Sem internet: abrindo as turmas guardadas neste aparelho. O que você mudar agora não será gravado.');
+  else if (message) toast(message);
   if (routing) return setRouting(true);
   routing = true;
   setRouting(true);
@@ -126,6 +128,7 @@ window.addEventListener('scroll', paintTop, { passive: true });
 window.addEventListener('hashchange', () => setTimeout(paintTop, 50));
 
 async function boot() {
+  guardarSite();
   if (!conta.configured) return outside(setupView());
   outside(loadingView());
   let link = null;
