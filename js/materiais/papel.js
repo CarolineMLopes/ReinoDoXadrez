@@ -26,7 +26,7 @@ export function folha(o, ...corpo) {
     titulo && h('h2', { class: 'mat-title' }, titulo),
     sub && h('p', { class: 'mat-sub' }, inline(sub)),
     h('div', { class: 'mat-body' }, corpo),
-    h('footer', { class: 'mat-foot' }, 'Reino do Xadrez · © 2026 CML Produções'));
+    h('footer', { class: 'mat-foot' }, `Reino do Xadrez · © ${new Date().getFullYear()} CML Produções`));
 }
 
 /** Folha de gabarito (só sai quando o professor marca "Incluir gabarito"). */

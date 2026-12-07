@@ -30,6 +30,6 @@ export function siteFooter({ links = LOGADO, onFeedback, onLogin } = {}) {
       h('div', { class: 'footer-col' }, h('h2', {}, 'Recursos'), h('ul', {}, RECURSOS.map(r => h('li', {}, r)))),
       h('div', { class: 'footer-col footer-contact' }, h('h2', {}, 'Contato'), ...contato)),
     h('div', { class: 'footer-base' },
-      h('span', {}, `© ${new Date().getFullYear()} Reino do Xadrez`),
+      h('span', {}, `© ${new Date().getFullYear()} CML Produções · Reino do Xadrez`),
       h('span', {}, 'Feito para quem ensina xadrez nas escolas.')));
 }
