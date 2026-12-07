@@ -4,6 +4,11 @@
 Dê dois cliques em `iniciar.bat`. O site abre em http://localhost:8123/ e só este computador tem acesso.
 O site é só para professores, com login (veja "Banco de dados e login").
 
+## Versões (histórico)
+O projeto tem histórico de versões (Git, pasta oculta `.git`). Ao terminar uma etapa, dê dois cliques em `salvar-versao.bat`, escreva o que mudou e pronto: aquela versão fica guardada e dá para voltar a ela quando quiser.
+- Ramo `main`: o site de verdade.
+- Ramo `conteudos-removidos`: Aprenda a Jogar, Aprenda a Ensinar, Materiais Didáticos e Planos de Aula, como estavam antes da reversão de 07/12/2026. Não é publicado; serve para trazer essas partes de volta, uma de cada vez.
+
 ## Banco de dados e login (Supabase)
 O site exige login. Cada professor só vê as próprias turmas, aulas dadas, atividades e provas: isso é garantido pelas regras do banco (RLS), não só pela tela. O código conversa direto com o Supabase, sem biblioteca extra (`js/core/supa.js`).
 
