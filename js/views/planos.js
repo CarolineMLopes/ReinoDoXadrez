@@ -6,6 +6,7 @@ import { store } from '../core/store.js';
 import { rerender, go } from '../router.js';
 import { findAula, aulaNumero } from '../content/levels.js';
 import { DURACOES, FAIXAS_PLANO, NIVEIS, faixaPorId, nivelDe, aulasDaFaixa, montarPlano } from '../planos/montar.js';
+import { rodapeFolha } from '../materiais/papel.js';
 
 const filtro = () => ({
   min: DURACOES.includes(store.settings.planoMin) ? store.settings.planoMin : 50,
@@ -137,5 +138,6 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
     secao('Sugestões para continuidade', 'next',
       h('ul', { class: 't-bullets' }, p.continuidade.map(c => h('li', {}, h('span', {}, c.href ? h('a', { href: c.href }, c.texto) : c.texto))))),
 
-    p.frases.length > 0 && h('p', { class: 'callout ok plano-frases' }, h('strong', {}, 'Frases para a turma repetir: '), p.frases.map(x => `“${x}”`).join(' ')));
+    p.frases.length > 0 && h('p', { class: 'callout ok plano-frases' }, h('strong', {}, 'Frases para a turma repetir: '), p.frases.map(x => `“${x}”`).join(' ')),
+    rodapeFolha('plano-marca'));
 }

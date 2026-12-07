@@ -9,6 +9,7 @@ import { diagram } from '../components/diagram.js';
 import { openDialog, toast } from '../components/ui.js';
 import { go } from '../router.js';
 import { notasPanel } from './alunos.js';
+import { rodapeFolha } from '../materiais/papel.js';
 
 const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 const date = d => new Date(d).toLocaleDateString('pt-BR');
@@ -100,11 +101,13 @@ function studentSheet(p, t) {
       drawing(q),
       q.tipo === 'multipla'
         ? h('div', { class: 's-opts' }, q.alternativas.opcoes.map((o, i) => h('span', {}, h('b', {}, `(${LETRAS[i]})`), o)))
-        : h('div', { class: 'pv-lines' }, Array.from({ length: 4 }, () => h('div', { class: 's-line' })))))));
+        : h('div', { class: 'pv-lines' }, Array.from({ length: 4 }, () => h('div', { class: 's-line' })))))),
+    rodapeFolha());
 }
 const answerKey = p => h('section', { class: 'paper', 'data-part': 'gabarito' },
   h('h2', {}, `Gabarito. ${p.titulo}`),
-  h('ol', { class: 's-keys' }, p.questoes.map(q => h('li', {}, h('b', {}, `${q.ordem}. `), `${q.tipo === 'multipla' ? 'Múltipla escolha' : 'Dissertativa'} · ${SKILLS[q.tema] ?? q.tema}.`, h('strong', { class: 's-key' }, q.resposta)))));
+  h('ol', { class: 's-keys' }, p.questoes.map(q => h('li', {}, h('b', {}, `${q.ordem}. `), `${q.tipo === 'multipla' ? 'Múltipla escolha' : 'Dissertativa'} · ${SKILLS[q.tema] ?? q.tema}.`, h('strong', { class: 's-key' }, q.resposta)))),
+  rodapeFolha());
 
 export function provaEditView({ turma: id, prova: pid }) {
   const t = turmas.get(id);

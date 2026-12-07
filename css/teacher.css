@@ -91,12 +91,12 @@
   /* folha de anotação: duas folhas A5 numa A4 deitada, com linha de corte no meio */
   .an-a4 { page: anotacao; display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 297mm; height: 210mm; margin: 0; break-after: page; overflow: hidden; }
   .an-a4:last-child { break-after: auto; }
-  .an-a4 .an-paper { box-sizing: border-box; height: 210mm; padding: 7mm 9mm; gap: 2.5mm; font-size: 8.5pt; border-radius: 0; }
+  .an-a4 .an-paper { box-sizing: border-box; height: 210mm; padding: 7mm 9mm; gap: 2mm; font-size: 8.5pt; border-radius: 0; }
   .an-a4 .an-paper + .an-paper { break-before: auto; border-left: 0.4mm dashed #888; }
   .an-a4 .an-title { font-size: 12pt; }
   .an-a4 .an-head { gap: 2mm 6mm; }
   .an-a4 .an-grid { gap: 3mm; }
-  .an-a4 .an-table th, .an-a4 .an-table td { height: 4.6mm; font-size: 7.5pt; padding: 0 1mm; }
+  .an-a4 .an-table th, .an-a4 .an-table td { height: 4.45mm; font-size: 7.5pt; padding: 0 1mm; }
   .an-a4 .an-foot { gap: 1.5mm 4mm; }
   .an-a4 .an-res i { width: 3mm; height: 3mm; }
   .an-a4 .an-signs { gap: 6mm; margin-top: 1mm; }
@@ -120,6 +120,8 @@
 .an-table th, .an-table td { border: 1px solid #555; padding: 0 3px; height: 22px; font-size: .8rem; }
 .an-table th { background: #eee; }
 .an-table th:first-child, .an-table td:first-child { width: 2.2em; text-align: center; color: #333; }
+.an-marca { padding-top: 1mm; font-size: 7pt; }
+.plano-marca { margin-top: 8px; }
 .an-foot { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
 .an-res-label { font-weight: 700; }
 .an-res { display: inline-flex; gap: 6px; align-items: center; }

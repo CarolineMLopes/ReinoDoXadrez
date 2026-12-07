@@ -26,8 +26,11 @@ export function folha(o, ...corpo) {
     titulo && h('h2', { class: 'mat-title' }, titulo),
     sub && h('p', { class: 'mat-sub' }, inline(sub)),
     h('div', { class: 'mat-body' }, corpo),
-    h('footer', { class: 'mat-foot' }, `Reino do Xadrez · © ${new Date().getFullYear()} CML Produções`));
+    rodapeFolha());
 }
+
+/** Rodapé de toda folha impressa (materiais, provas, planos, anotação). */
+export const rodapeFolha = (cls = '') => h('footer', { class: `mat-foot ${cls}`.trim() }, `Reino do Xadrez · © ${new Date().getFullYear()} CML Produções`);
 
 /** Folha de gabarito (só sai quando o professor marca "Incluir gabarito"). */
 export const gabarito = (titulo, ...corpo) => folha({ titulo: `Gabarito: ${titulo}`, aluno: false, tipo: 'gabarito' }, ...corpo);

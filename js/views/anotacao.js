@@ -3,6 +3,7 @@
 import { h, icon } from '../core/dom.js';
 import { turmas } from '../core/turmas.js';
 import { serieName } from '../core/series.js';
+import { rodapeFolha } from '../materiais/papel.js';
 
 const LANCES = 60;
 const COLS = 2; // dois blocos de 30 lances lado a lado
@@ -25,7 +26,8 @@ function sheet({ turma, escola }) {
     h('div', { class: 'an-foot' },
       h('span', { class: 'an-res-label' }, 'Resultado da partida:'),
       ['Vitória das brancas (1-0)', 'Empate (½-½)', 'Vitória das pretas (0-1)'].map(r => h('span', { class: 'an-res' }, h('i'), r)),
-      h('div', { class: 'an-signs' }, line('Assinatura das brancas:'), line('Assinatura das pretas:'))));
+      h('div', { class: 'an-signs' }, line('Assinatura das brancas:'), line('Assinatura das pretas:'))),
+    rodapeFolha('an-marca'));
 }
 
 export function anotacaoView({ turma } = {}) {
