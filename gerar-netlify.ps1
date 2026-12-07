@@ -1,0 +1,44 @@
+﻿# Monta a pasta que vai para a Netlify a partir do site atual (esta pasta) e gera o zip.
+# Copia só o que o site publicado usa: index.html, _headers, assets, css, js (sem js/dev) e vendor.
+param(
+  [string]$Destino = 'D:\Claude\xadrez-netlify',
+  [string]$Zip = 'D:\Claude\xadrez-netlify.zip'
+)
+$ErrorActionPreference = 'Stop'
+$site = $PSScriptRoot
+
+# confere que o site está inteiro antes de publicar
+foreach ($item in 'index.html', '_headers', 'assets', 'css', 'js', 'vendor', 'js\app.js', 'js\config.js') {
+  if (-not (Test-Path (Join-Path $site $item))) { throw "Falta $item no site: nada foi publicado." }
+}
+
+New-Item -ItemType Directory -Force $Destino | Out-Null
+foreach ($pasta in 'assets', 'css', 'js', 'vendor') {
+  $extra = @()
+  if ($pasta -eq 'js') { $extra = @('/XD', (Join-Path $site 'js\dev')) }
+  robocopy (Join-Path $site $pasta) (Join-Path $Destino $pasta) /MIR /NFL /NDL /NJH /NJS /NP @extra | Out-Null
+  if ($LASTEXITCODE -ge 8) { throw "Erro ao copiar $pasta (robocopy $LASTEXITCODE)." }
+}
+Copy-Item (Join-Path $site 'index.html'), (Join-Path $site '_headers') $Destino -Force
+# o que não faz parte do site publicado sai da pasta
+Get-ChildItem $Destino -Force | Where-Object { $_.Name -notin 'assets', 'css', 'js', 'vendor', 'index.html', '_headers' } | Remove-Item -Recurse -Force
+$global:LASTEXITCODE = 0
+
+# confere: todo arquivo da pasta é igual ao do site
+$dif = Get-ChildItem $Destino -Recurse -File | Where-Object {
+  $orig = Join-Path $site $_.FullName.Substring($Destino.Length + 1)
+  -not (Test-Path $orig) -or (Get-FileHash $orig).Hash -ne (Get-FileHash $_.FullName).Hash
+}
+if ($dif) { throw "A pasta ficou diferente do site: $($dif.Name -join ', ')" }
+
+# zip com a pasta dentro, como os enviados antes
+if (Test-Path $Zip) { Remove-Item $Zip -Force }
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::CreateFromDirectory($Destino, $Zip, [IO.Compression.CompressionLevel]::Optimal, $true)
+
+$n = (Get-ChildItem $Destino -Recurse -File).Count
+Write-Host ''
+Write-Host " Pronto: $n arquivos, iguais ao site atual."
+Write-Host " Pasta: $Destino"
+Write-Host " Zip:   $Zip ($([math]::Round((Get-Item $Zip).Length / 1MB, 2)) MB)"
+Write-Host ' Envie o zip (ou arraste a pasta) na área Deploys do site na Netlify.'

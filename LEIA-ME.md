@@ -27,7 +27,7 @@ Para muitos cadastros, configure um serviço de e-mail próprio em **Authenticat
 Turmas da versão sem login, guardadas no navegador, podem ser copiadas para a conta pelo botão **Importar** da aba Atividades.
 
 ## Publicar na Netlify
-Arraste a pasta `D:\Claude\xadrez-netlify` para a Netlify. Ela é uma cópia: depois de mudar o site, copie de novo `index.html`, `assets`, `css`, `js` (sem `js/dev`) e `vendor`, e arraste na área Deploys do mesmo site. O arquivo `_headers` pede aos buscadores que não mostrem o site.
+Dê dois cliques em `gerar-netlify.bat`. Ele atualiza a pasta `D:\Claude\xadrez-netlify` a partir do site atual (só `index.html`, `_headers`, `assets`, `css`, `js` sem `js/dev` e `vendor`), confere que todos os arquivos ficaram iguais aos do site e gera `D:\Claude\xadrez-netlify.zip`. Envie o zip (ou arraste a pasta) na área Deploys do mesmo site na Netlify. Não edite a pasta `xadrez-netlify` à mão: ela é refeita a cada vez. O arquivo `_headers` pede aos buscadores que não mostrem o site.
 
 ## Onde mexer
 | Quero mudar | Arquivo |
