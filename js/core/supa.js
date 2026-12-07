@@ -59,12 +59,20 @@ async function call(path, { method = 'GET', body, headers = {}, auth = true } = 
 }
 
 // ---------- sessão ----------
+// Sessão recusada pelo Supabase (venceu ou foi encerrada): apaga, marca e avisa o app,
+// que abre a tela de entrar com o aviso "Sua sessão expirou".
+let expirou = false;
+function perdeu() {
+  const tinha = Boolean(session);
+  keep(null);
+  if (tinha) { expirou = true; window.dispatchEvent(new Event('sessao-expirou')); }
+}
 let refreshing = null;
 async function refresh() {
   if (!session?.refresh_token) return null;
   refreshing ??= call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: session.refresh_token }, auth: false })
     .then(d => { keep(fromToken(d)); return session; })
-    .catch(e => { if (e.status && e.status < 500) keep(null); throw e; })
+    .catch(e => { if (e.status && e.status < 500) perdeu(); throw e; })
     .finally(() => { refreshing = null; });
   return refreshing;
 }
@@ -76,6 +84,8 @@ async function fresh() {
 export const auth = {
   get session() { return session; },
   get user() { return session?.user ?? null; },
+  /** true quando a última sessão foi recusada pelo Supabase (venceu ou foi encerrada). */
+  get expirou() { return expirou; },
   async signUp(email, password, username) {
     const redirect = encodeURIComponent(location.origin + location.pathname);
     const d = await call(`/auth/v1/signup?redirect_to=${redirect}`, { method: 'POST', body: { email, password, data: { username } }, auth: false });
@@ -90,6 +100,7 @@ export const auth = {
       if (!email) throw new SupaError('Usuário ou senha incorretos.', 400);
     }
     keep(fromToken(await call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password }, auth: false })));
+    expirou = false;
   },
   async signOut() {
     try { if (session) await call('/auth/v1/logout', { method: 'POST' }); } catch { /* sai mesmo assim */ }
@@ -115,7 +126,14 @@ export const auth = {
   /** Confere se a sessão guardada ainda vale. */
   async check() {
     if (!session) return false;
-    try { await fresh(); session.user = await call('/auth/v1/user'); keep(session); return true; } catch (e) { if (e.status === 401 || e.status === 403) keep(null); return Boolean(session); }
+    const usuario = async () => { session.user = await call('/auth/v1/user'); keep(session); return true; };
+    try { await fresh(); return await usuario(); } catch (e) {
+      if (e.status !== 401 && e.status !== 403) return Boolean(session); // sem internet: segue com a sessão guardada
+      // token recusado: tenta renovar uma vez antes de desistir
+      try { if (await refresh()) return await usuario(); } catch { /* refresh() já marcou a sessão como perdida */ }
+      perdeu();
+      return false;
+    }
   },
 };
 

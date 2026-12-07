@@ -86,7 +86,7 @@ async function enter(message) {
   } catch (e) {
     return showLogin({ notice: e.message });
   }
-  if (!conta.logged) return showLanding();
+  if (!conta.logged) return auth.expirou ? showLogin({ notice: EXPIROU }) : showLanding();
   if (message) toast(message);
   if (routing) return setRouting(true);
   routing = true;
@@ -102,6 +102,15 @@ async function enter(message) {
     foot.replaceChildren(...(bare ? [] : [siteFooter({ onFeedback: openFeedback })]));
   });
 }
+
+// Sessão recusada no meio do uso: abre a tela de entrar com o aviso. Depois de entrar,
+// o professor volta para a mesma página (o endereço é mantido).
+const EXPIROU = 'Sua sessão expirou. Entre de novo para continuar.';
+window.addEventListener('sessao-expirou', async () => {
+  if (!conta.logged) return; // ao abrir o site, quem decide é enter()
+  await conta.signOut();
+  showLogin({ notice: EXPIROU });
+});
 
 export async function signOut() {
   await conta.signOut();
