@@ -1,6 +1,7 @@
 // Projeção para a sala: explicação visual e depois perguntas para a turma.
 // O professor coloca na tela as respostas que os alunos dizem.
 // Avança com os botões, as setas do teclado ou um passador de slides (PageUp/PageDown).
+// Atalhos, tela preta, sala escura e letra maior ficam em components/projecao.js.
 import { h, icon, rich, pick } from '../core/dom.js';
 import { findAula, findLesson } from '../content/levels.js';
 import { lessonSlides } from '../core/lesson.js';
@@ -10,6 +11,7 @@ import { mascot } from '../components/mascot.js';
 import { bar, listenBtn } from '../components/ui.js';
 import { play, hush } from '../core/audio.js';
 import { makeDeck } from '../components/deck.js';
+import { ajustesProjecao } from '../components/projecao.js';
 import { go } from '../router.js';
 
 const CUES = {
@@ -155,24 +157,23 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function onKey(e) {
-    if (document.querySelector('dialog[open]') || e.target.closest?.('select')) return;
-    const inBoard = e.target.closest?.('.board');
-    const d = { PageDown: 1, PageUp: -1, ...(inBoard ? {} : { ArrowRight: 1, ArrowLeft: -1 }) }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    move(d);
+  function goTo(i) {
+    index = i < 0 ? slides.length - 1 : i;
+    show();
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  document.addEventListener('keydown', onKey);
-  window.addEventListener('hashchange', () => document.removeEventListener('keydown', onKey), { once: true });
 
   const player = h('div', { class: 'player presenting' });
   const { deck, button: full } = makeDeck(player);
+  // teclado e passador de slides, tela preta, sala escura e letra maior
+  const { botao: ajustes, camadas } = ajustesProjecao(player, {
+    move, ir: goTo, revelar: () => built.get(index)?.reveal(), telaCheia: () => full.click(),
+  });
   show();
   player.append(
     h('div', { class: 'player-top' },
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Sair da projeção', onclick: leave }, icon('close')),
-      progress, count, lessonIds.length > 1 ? jump : '', full),
-    stage, foot);
+      progress, count, lessonIds.length > 1 ? jump : '', ajustes, full),
+    stage, foot, ...camadas);
   return deck;
 }

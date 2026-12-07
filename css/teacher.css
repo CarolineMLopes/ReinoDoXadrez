@@ -280,3 +280,47 @@
 .ab-move:hover { border-color: var(--petrol-500); }
 .ab-move[aria-current="true"] { background: var(--petrol-700); color: #fff; }
 .free .ab-board .board-wrap { width: min(700px, 58vw, max(320px, calc(100vh - 230px))); }
+
+/* ---------- Ajustes da projeção (components/projecao.js) ---------- */
+/* letra maior: só o texto da explicação, as opções e o rodapé */
+.presenting .teach-text, .presenting .frame-text, .presenting .options, .presenting .feedback { zoom: var(--proj-letra, 1); }
+/* sala escura: fundo escuro e letra clara, para projetor fraco ou sala com luz apagada */
+.presenting.escura {
+  --color-bg: #071b12; --color-surface: #0d2a1d; --color-surface-alt: #123524;
+  --color-ink: #f6f2e4; --color-ink-soft: #cfd8d1; --color-line: #2a4a3a; --color-line-strong: #3b6150;
+  --bg: var(--color-bg); --surface: var(--color-surface); --ink: var(--color-ink); --ink-soft: var(--color-ink-soft); --line: var(--color-line);
+  background: var(--color-bg); color: var(--color-ink);
+}
+.presenting.escura .bubble { background: var(--color-surface); border-color: var(--color-line-strong); color: var(--color-ink); }
+.presenting.escura .bubble::before, .presenting.escura .bubble::after { border-right-color: var(--color-surface); }
+.presenting.escura .teach-text h2 { color: var(--gold-300, #F5D477); }
+.presenting.escura .phase { color: var(--color-ink-soft); }
+.presenting.escura .option, .presenting.escura .player-top select { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
+.presenting.escura .option.good { background: #134d33; border-color: #5fd39a; }
+.presenting.escura .option.bad { background: #4a3a12; border-color: #e0a54a; }
+.presenting.escura .option.sel { background: #17465f; border-color: #7cc4e8; }
+.presenting.escura .option.hint { border-color: var(--coral); }
+.presenting.escura .player-foot { background: var(--color-surface); border-top-color: var(--color-line); color: var(--color-ink); }
+.presenting.escura .player-foot.good { background: #134d33; color: #e6f7ec; }
+.presenting.escura .player-foot.warm { background: #4a3a12; color: #fdf1cf; }
+.presenting.escura .btn.plain, .presenting.escura .tool, .presenting.escura .icon-btn { --c: var(--color-surface); --t: var(--color-ink); background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
+.presenting.escura .listen { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
+/* tela preta (B ou .): esconde tudo sem sair da projeção */
+.proj-preta { position: fixed; inset: 0; z-index: 90; background: #000; cursor: pointer; }
+.slide .proj-preta { position: absolute; }
+/* painel de atalhos e ajustes */
+.proj-painel { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgb(0 0 0 / .45); padding: var(--sp-4, 16px); }
+.slide .proj-painel { position: absolute; }
+.proj-painel[hidden], .proj-preta[hidden] { display: none; }
+.proj-painel-in { width: min(620px, 100%); max-height: 100%; overflow: auto; background: var(--color-surface); color: var(--color-ink); border-radius: var(--radius-md); border-top: 5px solid var(--color-highlight); box-shadow: var(--shadow-md); padding: 20px 24px; display: grid; gap: 14px; }
+.proj-painel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.proj-painel-top h2 { margin: 0; font-family: var(--font-title, Lora, serif); font-size: 1.4rem; }
+.proj-ajustes { display: grid; gap: 10px; }
+.proj-ajuste { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.proj-ajuste > span:first-child { flex: 1; font-weight: var(--fw-semibold); }
+.proj-letra { min-width: 3.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.proj-atalhos { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.proj-atalhos td { padding: 6px 4px; border-top: 1px solid var(--color-line); vertical-align: top; }
+.proj-atalhos td:first-child { width: 52%; }
+.proj-atalhos kbd { font-family: inherit; font-weight: var(--fw-semibold); white-space: pre; }
+.proj-dica { margin: 0; color: var(--color-ink-soft); font-size: .92rem; }
