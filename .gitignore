@@ -1,0 +1,5 @@
+# Arquivos que não entram no histórico de versões
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store

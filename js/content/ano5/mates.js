@@ -1,0 +1,90 @@
+// 5º ano, módulo 5 — Mates elementares
+import { theory, demo, ask, yesNo, solve, mate, classify } from '../ano2/passos.js';
+
+export const mates = {
+  id: 'mates',
+  title: 'Mates elementares',
+  piece: 'wR',
+  color: '#0f6b5c',
+  story: 'Técnica e economia de lances.',
+  goal: 'Converter vantagem em vitória com técnica e precisão.',
+  lessons: [
+    {
+      id: 'escadinha', title: 'Mate escadinha', kind: 'aula', piece: 'wR',
+      steps: [
+        theory('Princípio', 'Duas peças pesadas alternam **corte** e **xeque**. Não é preciso o rei: basta **coordenação**.', '7K/8/1R6/R7/4k3/8/8/8 w - - 0 1', { marks: { danger: ['b5', 'c5', 'd5', 'e5', 'f5', 'g5', 'h5'] } }),
+        demo('Em qualquer direção', 'Aqui o rei é levado para **baixo**.', '7K/8/1R6/R7/4k3/8/8/8 w - - 0 1', [
+          { text: 'A torre de a5 corta a fileira 5.' },
+          { move: 'b6b4', text: 'Xeque na 4.' },
+          { move: 'e4e3', text: 'Desce.' },
+          { move: 'a5a3', text: 'Xeque na 3.' },
+          { move: 'e3e2', text: 'Desce.' },
+          { move: 'b4b2', text: 'Xeque na 2.' },
+          { move: 'e2e1', text: 'Borda.' },
+          { move: 'a3a1', text: '**Xeque-mate.**' },
+        ]),
+        theory('Quando o rei ataca', 'Afaste a torre **na mesma linha**, para o lado oposto. Evite deixar as duas torres na **mesma coluna**: uma atrapalha a outra.', '2k5/1R6/R7/8/8/8/8/7K w - - 0 1', { arrows: [['c8', 'b7'], ['b7', 'h7']] }),
+        ask('O que faz a escadinha funcionar sem o rei?', ['Uma peça corta enquanto a outra dá xeque', 'As torres se protegem', 'O rei preto está preso por peões'], 0, 'Coordenação.'),
+        solve('play', '7K/8/1R6/R7/4k3/8/8/8 w - - 0 1', 'Primeiro degrau', 'Qual lance começa a escadinha?', 'A torre que não está cortando.', { accept: ['b6b4'] }),
+        solve('play', '2k5/1R6/R7/8/8/8/8/7K w - - 0 1', 'Torre atacada', 'Mantenham o corte em segurança.', 'Fileira 7, longe do rei.', { accept: ['b7h7', 'b7g7', 'b7f7'] }),
+        mate('7K/8/8/8/8/1R6/R7/4k3 w - - 0 1', 'A última fileira agora é a 1.', 'Para baixo'),
+        mate('8/8/8/k7/8/8/2R5/1R5K w - - 0 1', 'Use a coluna a.', 'Para o lado'),
+        mate('7K/8/8/8/8/1Q6/R7/4k3 w - - 0 1', 'A dama faz o papel de torre.', 'Dama e torre'),
+        yesNo('Vale a pena gastar um lance para afastar a torre antes que seja atacada?', true, 'Evita perder tempo depois.'),
+      ],
+    },
+    {
+      id: 'dama', title: 'Mate de dama', kind: 'aula', piece: 'wQ',
+      steps: [
+        theory('Três fases', '**Restringir** (salto de cavalo), **aproximar** o rei, **finalizar** com apoio. Em geral, bastam dez lances ou menos.', '8/8/8/3k4/1Q6/8/8/K7 b - - 0 1', { marks: { ring: ['b4', 'd5'] } }),
+        demo('Restringir', 'A dama copia cada passo do rei.', '8/8/8/4k3/8/3Q4/8/K7 b - - 0 1', [
+          { text: 'Salto de cavalo.', marks: { ring: ['d3', 'e5'] } },
+          { move: 'e5e6', text: 'O rei sobe.' },
+          { move: 'd3d4', text: 'A dama sobe.' },
+          { move: 'e6e7', text: 'O rei sobe.' },
+          { move: 'd4d5', text: 'A dama sobe.' },
+          { move: 'e7e8', text: 'Borda: **pare de copiar**.' },
+          { move: 'd5b7', text: 'Corte e traga o rei.' },
+        ]),
+        demo('Finalizar', 'O rei chega e apoia.', '4k3/Q7/4K3/8/8/8/8/8 b - - 0 1', [
+          { text: 'O rei branco chegou à fileira 6. Vez das pretas.' },
+          { move: 'e8f8', text: 'Só resta andar na borda.' },
+          { move: 'a7f7', text: '**Xeque-mate** com apoio.' },
+        ]),
+        theory('O erro clássico', 'No canto, copiar o rei **afoga**. Regra prática: antes de jogar, veja se sobra **ao menos um lance** ao adversário.', '8/8/8/8/8/2K5/2Q5/k7 b - - 0 1', { marks: { danger: ['a2', 'b1', 'b2'] } }),
+        solve('play', '8/8/8/8/3k4/8/8/KQ6 w - - 0 1', 'Restrinjam', 'Coloquem a dama a um salto de cavalo do rei.', 'Há quatro casas possíveis.', { accept: ['b1b3', 'b1b5', 'b1c2', 'b1f5'] }),
+        classify('8/8/8/8/8/2K5/2Q5/k7 b - - 0 1', ['mate', 'stalemate'], 'O rei está em xeque?', 'Mate ou afogamento?'),
+        mate('8/8/8/8/8/2K5/7Q/k7 w - - 0 1', 'Cuidado com Dc2!', 'Sem afogar'),
+        mate('8/8/8/8/8/4K3/7Q/4k3 w - - 0 1', 'Há mais de um.', 'Na primeira fileira'),
+        mate('8/8/8/8/8/1K6/7Q/k7 w - - 0 1', 'O rei já controla o canto.', 'No canto'),
+        ask('Por que dar muitos xeques costuma atrapalhar?', ['O rei escapa para o centro', 'É proibido repetir', 'Gasta as peças'], 0, 'Cortar é melhor que perseguir.'),
+        ask('Qual pergunta evita o afogamento?', ['O adversário ainda tem um lance?', 'Quantos xeques já dei?', 'Meu rei está seguro?'], 0, 'Antes de cada lance.'),
+      ],
+    },
+    {
+      id: 'torre', title: 'Mate de torre', kind: 'aula', piece: 'bR',
+      steps: [
+        theory('Caixa, oposição e espera', 'A torre forma a **caixa**; o rei busca a **oposição**; a torre **espera** quando falta um tempo.', '8/8/8/8/8/4K3/7R/3k4 w - - 0 1', { marks: { danger: ['a2', 'b2', 'c2', 'd2', 'e2'] } }),
+        demo('Empurrar', 'Na oposição, o xeque tira uma linha do rei.', '8/8/8/8/3k4/8/3K4/7R w - - 0 1', [
+          { text: 'Oposição vertical.' },
+          { move: 'h1h4', text: 'Xeque: o rei perde a fileira 4.' },
+          { move: 'd4e5', text: 'A caixa ficou menor.' },
+        ]),
+        demo('O lance de espera', 'Sem oposição, passe a vez.', '8/8/8/8/8/4K3/7R/3k4 w - - 0 1', [
+          { text: 'Os reis não estão frente a frente.' },
+          { move: 'h2g2', text: '**Espera**: mantém o corte.' },
+          { move: 'd1e1', text: 'O rei entra na oposição.' },
+          { move: 'g2g1', text: '**Xeque-mate.**' },
+        ]),
+        ask('O que a torre faz quando não há oposição?', ['Espera, mantendo o corte', 'Dá xeque assim mesmo', 'Vai para o centro'], 0, 'Passar a vez é útil.'),
+        solve('play', '8/8/8/8/3k4/8/3K4/7R w - - 0 1', 'Empurrem', 'Os reis estão em oposição. Qual é o lance?', 'Xeque na fileira do rei.', { accept: ['h1h4'] }),
+        solve('play', '8/8/8/8/8/4K3/7R/3k4 w - - 0 1', 'Esperem', 'Passem a vez sem soltar o rei nem perder a torre.', 'Fileira 2.', { accept: ['h2g2', 'h2f2', 'h2b2', 'h2a2'] }),
+        mate('8/8/8/8/8/4K3/7R/4k3 w - - 0 1', 'Oposição na borda.'),
+        mate('7R/8/8/8/8/k1K5/8/8 w - - 0 1', 'Oposição na lateral.', 'Na coluna a'),
+        mate('k7/8/1K6/8/8/8/8/5R2 w - - 0 1', 'No canto.', 'Canto'),
+        yesNo('A torre deve ficar perto do rei inimigo?', false, 'Ele pode atacá-la.'),
+        ask('Desafio: por que o lance de espera não funciona se a torre sair da linha de corte?', ['O rei escapa da caixa', 'A torre é capturada sempre', 'Vira empate na hora'], 0, 'Pensem na parede.'),
+      ],
+    },
+  ],
+};

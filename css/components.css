@@ -1,0 +1,54 @@
+/* Design System: componentes de base (botões, campos, janela, aviso rápido). Só tokens. */
+
+/* ---------- Botões ----------
+   .btn          principal: dourado com texto verde-escuro (uma por tela)
+   .btn.petrol   secundário: verde-escuro com texto branco
+   .btn.plain    alternativo: branco, borda e texto verdes
+   .btn.small    versão compacta (barras de ferramentas)
+   .btn.green / .sun / .danger  variações de cor
+   [aria-busy="true"] mostra o carregando; :disabled fica cinza
+   .link-btn     ação discreta, em forma de link */
+.btn { --c: var(--color-action); --d: var(--color-action-strong); --t: var(--color-action-ink); display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border: 1.5px solid var(--c); border-radius: var(--radius-sm); background: var(--c); color: var(--t); font: var(--fw-semibold) 1.05rem var(--font-ui); letter-spacing: .005em; text-decoration: none; box-shadow: var(--shadow-sm); transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast); }
+.btn:not(.plain) { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c)); }
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--d); }
+.btn:active:not(:disabled) { transform: none; box-shadow: var(--shadow-sm); }
+.btn.btn:disabled { --c: var(--gray-200); --t: #8d958f; background: var(--gray-200); box-shadow: none; }
+.btn[aria-busy="true"] { pointer-events: none; opacity: .85; }
+.btn[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+.btn.petrol { --c: var(--color-primary); --d: var(--color-primary-strong); --t: var(--color-ink-inverse); }
+.btn.green { --c: var(--color-success); --d: var(--color-success-ink); --t: var(--color-ink-inverse); }
+.btn.sun { --c: var(--color-highlight); --d: var(--color-action-strong); --t: var(--color-action-ink); }
+.btn.danger { --c: var(--coral); --d: var(--coral-dark); --t: #fff; }
+.btn.plain { --c: var(--color-surface); --d: var(--color-accent); --t: var(--color-primary); border-color: var(--color-accent); box-shadow: none; }
+.btn.plain:hover:not(:disabled) { background: var(--color-accent-soft); }
+.btn.small { min-height: var(--tap); padding: 6px 16px; font-size: .98rem; }
+.link-btn { background: none; border: 0; padding: 8px 10px; color: var(--color-ink-soft); text-decoration: underline; font-size: var(--fs-sm); border-radius: var(--radius-xs); }
+.listen { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 6px 14px 6px 10px; border: var(--border); border-radius: var(--radius-pill); background: var(--color-surface); font-weight: var(--fw-semibold); font-size: .98rem; }
+.listen:hover { border-color: var(--color-accent); }
+
+/* ---------- Barra de progresso ---------- */
+.bar { height: 14px; border-radius: var(--radius-pill); background: var(--gray-200); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; border-radius: var(--radius-pill); background: var(--color-highlight); transition: width .6s var(--ease); }
+
+/* ---------- Mascote e balão ---------- */
+.mascot { width: var(--mascot); flex: none; }
+.bubble { position: relative; background: var(--color-surface); border-radius: var(--radius-md); padding: 16px 20px; border: var(--border); }
+.bubble::after { content: ""; position: absolute; left: -10px; bottom: 22px; width: 16px; height: 16px; background: inherit; border: solid var(--color-line); border-width: 0 0 var(--bw) var(--bw); transform: rotate(45deg); }
+
+/* ---------- Janela, campos e aviso rápido ---------- */
+dialog { border: 0; border-top: 6px solid var(--color-primary); border-radius: var(--radius-lg); padding: 28px; width: min(480px, calc(100% - 32px)); color: var(--color-ink); background: var(--color-surface); box-shadow: 0 24px 60px rgb(6 61 40 / .3); }
+dialog::backdrop { background: var(--color-overlay); backdrop-filter: blur(2px); }
+.dialog-body { display: grid; gap: var(--sp-4); }
+.dialog-body > h2:first-child { color: var(--color-primary); font-size: 1.5rem; padding-bottom: var(--sp-3); border-bottom: 2px solid var(--color-highlight-soft); }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: flex-end; padding-top: var(--sp-2); }
+.field { display: grid; gap: 6px; font: var(--fw-semibold) .98rem var(--font-ui); color: var(--color-ink); width: 100%; }
+.field input, .field select, .field textarea { min-height: var(--control-h); padding: 8px 14px; border: 1.5px solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-surface); width: 100%; font: var(--fw-regular) 1rem var(--font-text); color: var(--color-ink); transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--color-accent); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 4px rgb(18 99 65 / .16); }
+.field input:user-invalid { border-color: var(--coral); }
+.field input::placeholder, .field textarea::placeholder { color: #9aa39d; }
+.field select { appearance: none; padding-right: 40px; background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23126341' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 8px 0; }
+.switch input { width: 28px; height: 28px; accent-color: var(--color-accent); flex: none; }
+.switch small { display: block; color: var(--color-ink-soft); }
+.toast { position: fixed; left: 50%; top: 20px; transform: translateX(-50%); z-index: var(--z-toast); background: var(--color-primary); color: var(--color-ink-inverse); padding: 14px 22px; border-left: 5px solid var(--color-highlight); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); font-weight: var(--fw-semibold); animation: drop .35s var(--ease); max-width: calc(100% - 32px); }

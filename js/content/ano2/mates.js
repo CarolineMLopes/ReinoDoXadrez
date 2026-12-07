@@ -1,0 +1,95 @@
+// 2º ano, módulo 3 — Mates elementares
+import { theory, demo, ask, yesNo, solve, mate, classify } from './passos.js';
+
+export const mates = {
+  id: 'mates',
+  title: 'Mates elementares',
+  piece: 'wR',
+  color: '#0b5560',
+  story: 'Três mates que todo enxadrista precisa saber.',
+  goal: 'Dominar o mate escadinha, o mate de dama e o mate de torre.',
+  lessons: [
+    {
+      id: 'escadinha', title: 'Mate escadinha', kind: 'aula', piece: 'wR',
+      steps: [
+        theory('A ideia da escadinha', 'Uma peça **corta** uma fileira e a outra dá **xeque** na seguinte. O rei sobe, degrau por degrau. Vale com **duas torres** ou com **dama e torre**.', '8/8/4k3/1R6/R7/8/8/7K w - - 0 1', { marks: { danger: ['a5', 'c5', 'd5', 'e5', 'f5', 'g5', 'h5'] } }),
+        demo('Como fazer', 'As torres se revezam até a última fileira.', '8/8/4k3/1R6/R7/8/8/7K w - - 0 1', [
+          { text: 'A torre de b5 **corta** a fileira 5: o rei não desce.' },
+          { move: 'a4a6', text: '**Xeque** na fileira 6. O rei só pode subir.' },
+          { move: 'e6e7', text: 'O rei sobe um degrau.' },
+          { move: 'b5b7', text: '**Xeque** na fileira 7. A outra torre corta a 6.' },
+          { move: 'e7e8', text: 'O rei chega à última fileira.' },
+          { move: 'a6a8', text: '**Xeque-mate!**' },
+        ]),
+        demo('Se o rei atacar a torre', 'A torre foge para o **outro lado**, sem sair da fileira.', '2k5/1R6/R7/8/8/8/8/7K w - - 0 1', [
+          { text: 'O rei preto ataca a torre de b7.', arrows: [['c8', 'b7']] },
+          { move: 'b7h7', text: 'Ela vai para longe e **continua cortando** a fileira 7.' },
+          { move: 'c8b8', text: 'O rei tenta chegar perto da outra.' },
+          { move: 'a6g6', text: 'A outra torre também vai para longe.' },
+          { move: 'b8c8', text: 'O rei não alcança mais ninguém.' },
+          { move: 'g6g8', text: '**Xeque-mate!**' },
+        ]),
+        ask('Na escadinha, o que faz cada peça?', ['Uma corta e a outra dá xeque', 'As duas dão xeque', 'As duas protegem o rei'], 0, 'Elas se revezam.'),
+        ask('Quais peças podem fazer a escadinha?', ['Duas torres, ou dama e torre', 'Dois cavalos', 'Bispo e peão'], 0, 'Peças que andam reto.'),
+        ask('O rei atacou a torre. O que fazer?', ['Levá-la para o outro lado', 'Deixá-la ali', 'Trocá-la por um peão'], 0, 'Longe do rei, ela corta do mesmo jeito.'),
+        mate('4k3/1R6/R7/8/8/8/8/7K w - - 0 1', 'A fileira 7 já está cortada.'),
+        mate('3k4/7R/6R1/8/8/8/8/K7 w - - 0 1', 'Qual torre ataca a fileira 8?'),
+        mate('8/8/8/7k/8/8/5R2/K5R1 w - - 0 1', 'A escadinha também funciona nas colunas.', 'Escadinha de lado!'),
+        mate('4k3/R7/1Q6/8/8/8/8/7K w - - 0 1', 'A torre corta a fileira 7.', 'Com dama e torre'),
+      ],
+    },
+    {
+      id: 'dama', title: 'Mate de dama', kind: 'aula', piece: 'wQ',
+      steps: [
+        theory('A ideia', 'A dama **prende** o rei na borda. O **rei branco** chega perto para **protegê-la**. Sozinha, ela não dá mate.', '4k3/Q7/8/4K3/8/8/8/8 w - - 0 1', { marks: { danger: ['d7', 'e7', 'f7'] } }),
+        demo('Passo 1: diminuir a caixa', 'A dama fica a um **salto de cavalo** do rei e copia os passos dele.', '8/8/8/4k3/8/3Q4/8/K7 b - - 0 1', [
+          { text: 'A dama está a um salto de cavalo do rei.', marks: { ring: ['d3', 'e5'] } },
+          { move: 'e5e6', text: 'O rei sobe…' },
+          { move: 'd3d4', text: '…e a dama sobe também.', marks: { ring: ['d4', 'e6'] } },
+          { move: 'e6e7', text: 'O rei sobe de novo.' },
+          { move: 'd4d5', text: 'A dama copia.' },
+          { move: 'e7e8', text: 'O rei chegou à borda!' },
+          { move: 'd5b7', text: 'A dama **corta a fileira 7**. O rei está preso.', marks: { danger: ['d7', 'e7', 'f7'] } },
+        ]),
+        demo('Passo 2: trazer o rei e dar mate', 'Com o rei preso, o rei branco se aproxima.', '4k3/Q7/8/4K3/8/8/8/8 w - - 0 1', [
+          { text: 'A dama segura a fileira 7.' },
+          { move: 'e5e6', text: 'O rei branco chega perto.' },
+          { move: 'e8f8', text: 'O rei preto só anda na borda.' },
+          { move: 'a7f7', text: '**Xeque-mate!** O rei protege a dama.', arrows: [['e6', 'f7']] },
+        ]),
+        theory('Cuidado com o afogamento!', 'Aqui o rei preto **não está em xeque** e não tem lance: **empate**. Deixe sempre uma casa para ele.', '7k/5Q2/8/8/8/8/8/K7 b - - 0 1', { marks: { danger: ['g8', 'g7', 'h7'] } }),
+        ask('Quem ajuda a dama a dar o mate?', ['O rei', 'O peão', 'Ninguém'], 0, 'Ele protege a dama.'),
+        ask('A que distância a dama deve ficar do rei?', ['Um salto de cavalo', 'Encostada nele', 'Sempre no canto'], 0, 'Ela copia os passos dele.'),
+        classify('7k/5Q2/8/8/8/8/8/K7 b - - 0 1', ['mate', 'stalemate'], 'O rei está em xeque?', 'Xeque-mate ou afogamento?'),
+        classify('5k2/5Q2/4K3/8/8/8/8/8 b - - 0 1', ['mate', 'stalemate'], 'O rei está em xeque?', 'E agora?'),
+        mate('4k3/Q7/4K3/8/8/8/8/8 w - - 0 1', 'O rei branco protege e7.'),
+        mate('5k2/1Q6/5K2/8/8/8/8/8 w - - 0 1', 'O rei branco cuida das casas de baixo.'),
+        mate('7k/8/6K1/8/8/8/8/1Q6 w - - 0 1', 'O rei branco já tira g7 e h7.'),
+      ],
+    },
+    {
+      id: 'torre', title: 'Mate de torre', kind: 'aula', piece: 'bR',
+      steps: [
+        theory('A torre corta', 'A torre faz uma **parede**: o rei preto não passa pela fileira.', '8/8/8/4k3/7R/8/8/4K3 b - - 0 1', { marks: { danger: ['a4', 'b4', 'c4', 'd4', 'e4', 'f4', 'g4'] } }),
+        theory('A oposição', 'Reis **frente a frente**, com uma casa no meio. O rei branco tira as três casas da frente do rei preto.', '4k3/8/4K3/8/8/8/8/7R w - - 0 1', { marks: { danger: ['d7', 'e7', 'f7'] } }),
+        demo('O mate', 'Com os reis em oposição e o rei preto na borda, a torre dá **xeque**.', '4k3/8/4K3/8/8/8/8/7R w - - 0 1', [
+          { text: 'Reis frente a frente, rei preto na borda.' },
+          { move: 'h1h8', text: '**Xeque-mate!**', arrows: [['h8', 'e8']] },
+        ]),
+        demo('O lance de espera', 'Se os reis **não** estão frente a frente, a torre **espera**.', '3k4/7R/4K3/8/8/8/8/8 w - - 0 1', [
+          { text: 'Os reis não estão frente a frente.' },
+          { move: 'h7g7', text: '**Espera**: a torre continua cortando a fileira 7 e passa a vez.' },
+          { move: 'd8e8', text: 'O rei preto entrou na oposição.' },
+          { move: 'g7g8', text: '**Xeque-mate!**' },
+        ]),
+        ask('O que é a oposição?', ['Reis frente a frente, com uma casa no meio', 'Torre ao lado do rei', 'Rei no canto'], 0, 'Pensem nos dois reis.'),
+        ask('Para que serve o lance de espera?', ['Passar a vez ao adversário', 'Capturar um peão', 'Dar xeque'], 0, 'Ele obriga o rei preto a andar.'),
+        yesNo('A torre sozinha, sem o rei, consegue dar mate?', false, 'O rei branco precisa ajudar.'),
+        mate('4k3/8/4K3/8/8/8/8/7R w - - 0 1', 'Os reis estão em oposição.'),
+        mate('8/8/8/8/8/5K1k/8/R7 w - - 0 1', 'O rei preto está na coluna h.', 'Mate na lateral'),
+        mate('k7/8/1K6/8/8/8/8/5R2 w - - 0 1', 'A última fileira.', 'Mate no canto'),
+        solve('play', '3k4/7R/4K3/8/8/8/8/8 w - - 0 1', 'Façam um lance de espera', 'A torre deve continuar na fileira 7, sem dar xeque e sem ser capturada.', 'Andem com a torre pela fileira 7.', { accept: ['h7g7', 'h7f7', 'h7b7', 'h7a7'] }),
+      ],
+    },
+  ],
+};

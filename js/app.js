@@ -1,0 +1,128 @@
+// Ponto de entrada: acesso (login), rotas e cabeçalho.
+import { startRouter, setRouting } from './router.js';
+import { renderHeader } from './views/header.js';
+import { hush } from './core/audio.js';
+import { teacherView } from './views/teacher.js';
+import { exercisesView } from './views/exercises.js';
+import { apostilaView } from './views/apostila.js';
+import { presentView } from './views/present.js';
+import { apoioView } from './views/apoio.js';
+import { freeBoardView } from './views/freeboard.js';
+import { turmasView, turmaView, acompanhamentoView } from './views/atividades.js';
+import { fazerView } from './views/fazer.js';
+import { alunosView } from './views/alunos.js';
+import { revisaoView } from './views/revisao.js';
+import { lancarView } from './views/lancar.js';
+import { provasView, novaProvaView, provaEditView } from './views/provas.js';
+import { adminView } from './views/admin.js';
+import { anotacaoView } from './views/anotacao.js';
+import { xequeMateView } from './views/xequemate.js';
+import { computadorView } from './views/computador.js';
+import { aberturasView } from './views/aberturas.js';
+import { designView } from './views/design.js';
+import { loginView, setupView, loadingView } from './views/entrar.js';
+import { landingView } from './views/inicio.js';
+import { siteFooter } from './views/rodape.js';
+import { openFeedback } from './views/feedback.js';
+import { auth } from './core/supa.js';
+import { conta } from './core/conta.js';
+import { toast } from './components/ui.js';
+import { h, icon } from './core/dom.js';
+
+const routes = [
+  ['', teacherView],
+  ['apostila', apostilaView],
+  ['apostila/:secao', apostilaView],
+  ['exercicios', exercisesView],
+  ['tabuleiro', freeBoardView],
+  ['tabuleiro/computador', computadorView],
+  ['tabuleiro/aberturas', aberturasView],
+  ['tabuleiro/aberturas/:abertura', aberturasView],
+  ['xeque-mate', xequeMateView],
+  ['xeque-mate/:cat', xequeMateView],
+  ['atividades', turmasView],
+  // print: as únicas telas que podem ser impressas (folha de anotação e provas)
+  ['atividades/anotacao', anotacaoView, { print: true }],
+  ['atividades/:turma/anotacao', anotacaoView, { print: true }],
+  ['atividades/:turma', turmaView],
+  ['atividades/:turma/acompanhamento', acompanhamentoView],
+  ['atividades/:turma/alunos', alunosView],
+  ['atividades/:turma/revisao', revisaoView],
+  ['atividades/:turma/lancar/:folha', lancarView],
+  ['atividades/:turma/fazer', fazerView, { bare: true }],
+  ['atividades/:turma/provas', provasView],
+  ['atividades/:turma/provas/nova', novaProvaView],
+  ['atividades/:turma/provas/:prova', provaEditView, { print: true }],
+  ['aulas/:aula/apoio', apoioView],
+  ['aulas/:aula/projetar', presentView, { bare: true }],
+  ['projetar/:year/:mod/:lesson', presentView, { bare: true }],
+  ['admin', adminView],
+  // catálogo do design system (fora do menu)
+  ['design', designView],
+];
+
+const top = document.getElementById('topo');
+const main = document.getElementById('conteudo');
+const foot = document.getElementById('rodape');
+let routing = false;
+
+/** Fora da conta: página inicial pública e telas de acesso, sem o menu do professor. */
+function outside(el) {
+  setRouting(false);
+  document.body.classList.remove('has-nav');
+  document.documentElement.dataset.band = 's';
+  top.replaceChildren();
+  foot.replaceChildren();
+  main.replaceChildren(el);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+const showLanding = () => outside(landingView({ onLogin: mode => showLogin({ mode }) }));
+const showLogin = ({ mode, notice } = {}) => outside(loginView({ mode, notice, onDone: () => enter(), onBack: showLanding }));
+
+async function enter(message) {
+  outside(loadingView('Abrindo a sua conta…'));
+  try {
+    await conta.start();
+  } catch (e) {
+    return showLogin({ notice: e.message });
+  }
+  if (!conta.logged) return showLanding();
+  if (message) toast(message);
+  if (routing) return setRouting(true);
+  routing = true;
+  setRouting(true);
+  startRouter(routes, main, ({ path, bare, print }) => {
+    hush();
+    // impressão só na folha de anotação e nas provas; nas outras telas o CSS bloqueia
+    document.body.classList.toggle('pode-imprimir', Boolean(print));
+    // visual sóbrio para o professor; a projeção escolhe o visual da idade da turma
+    if (!bare) document.documentElement.dataset.band = 's';
+    document.body.classList.toggle('has-nav', !bare);
+    top.replaceChildren(...(bare ? [] : [renderHeader(path)]));
+    foot.replaceChildren(...(bare ? [] : [siteFooter({ onFeedback: openFeedback })]));
+  });
+}
+
+export async function signOut() {
+  await conta.signOut();
+  history.replaceState(null, '', location.pathname);
+  showLogin({ notice: 'Você saiu da sua conta.' });
+}
+
+// Botão de voltar ao topo: aparece em todas as abas depois de rolar um pouco a página.
+const toTop = h('button', { class: 'to-top', type: 'button', 'aria-label': 'Voltar ao topo', title: 'Voltar ao topo', onclick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }, icon('next'));
+document.body.append(toTop);
+const paintTop = () => toTop.classList.toggle('on', document.body.classList.contains('has-nav') && window.scrollY > 300);
+window.addEventListener('scroll', paintTop, { passive: true });
+window.addEventListener('hashchange', () => setTimeout(paintTop, 50));
+
+async function boot() {
+  if (!conta.configured) return outside(setupView());
+  outside(loadingView());
+  let link = null;
+  try { link = await auth.fromLink(); } catch (e) { link = { error: e.message }; }
+  if (link?.error) return showLogin({ notice: link.error });
+  if (link?.type === 'recovery') return outside(loginView({ mode: 'nova-senha', onDone: msg => enter(msg) }));
+  enter(link?.type === 'signup' ? 'E-mail confirmado. Bem-vindo!' : undefined);
+}
+boot();

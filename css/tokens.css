@@ -1,0 +1,159 @@
+/* =====================================================================
+   Reino do Xadrez — Design System: TOKENS
+   Todos os valores visuais do site moram aqui. Mude um token e o site
+   inteiro acompanha. Guia de uso: DESIGN-SYSTEM.md e a página #/design.
+
+   Camadas:
+   1. Paleta (cores brutas)       → só para montar os tokens de função.
+   2. Tokens de função (--color-*) → use estes nas páginas.
+   3. Tipografia, espaço, raios, bordas, sombras, tamanhos, movimento.
+   4. Nomes antigos (aliases)      → mantidos para o CSS já existente.
+   ===================================================================== */
+:root {
+  /* ---------- 1. Paleta (identidade verde-escuro + dourado) ----------
+     Os nomes --petrol-* ficaram por compatibilidade: hoje guardam os verdes da marca. */
+  --green-900: #063D28;   /* verde escuro principal: menu, cabeçalhos de cartão */
+  --green-700: #0B5135;   /* verde secundário */
+  --green-500: #126341;   /* verde de destaque */
+  --green-300: #9cc3ae;
+  --green-100: #e2eee6;
+  --green-50: #f1f6f2;
+  --gold-500: #E5AD32;    /* dourado principal: botão principal, item ativo */
+  --gold-600: #c8921c;
+  --gold-300: #F5D477;    /* dourado claro */
+  --gold-100: #fbf0d2;
+  --petrol-900: var(--green-900);
+  --petrol-700: var(--green-700);
+  --petrol-500: var(--green-500);
+  --petrol-300: var(--green-300);
+  --petrol-100: var(--green-100);
+  --petrol-50: var(--green-50);
+  --sun: var(--gold-500);
+  --sun-dark: var(--gold-600);
+  --coral: #b23a26;
+  --coral-dark: #8e2a18;
+  --coral-100: #fbe6e1;
+  --mint: #1f7a4d;
+  --mint-dark: #0f5232;
+  --mint-100: #dcefe3;
+  --warm-100: var(--gold-100);
+  --warm-300: var(--gold-500);
+  --warm-ink: #5e4307;
+  --gray-0: #FFFFFF;
+  --gray-50: #F8F8F5;     /* fundo geral */
+  --gray-200: #EAEAE5;    /* cinza claro: bordas */
+  --gray-300: #d6d8d0;
+  --gray-600: #68736C;    /* texto secundário */
+  --gray-900: #17251E;    /* texto principal */
+
+  /* ---------- 2. Cores por função ---------- */
+  --color-bg: var(--gray-50);            /* fundo da página */
+  --color-surface: var(--gray-0);        /* cartões, painéis, campos */
+  --color-surface-alt: var(--petrol-50); /* área destacada dentro de um painel */
+  --color-ink: var(--gray-900);          /* texto principal */
+  --color-ink-soft: var(--gray-600);     /* texto de apoio */
+  --color-ink-inverse: #ffffff;          /* texto sobre fundo escuro */
+  --color-line: var(--gray-200);         /* bordas e divisórias */
+  --color-line-strong: var(--gray-300);
+
+  --color-primary: var(--green-900);     /* marca, menu, cabeçalhos de cartão, botão secundário */
+  --color-primary-strong: #042a1b;
+  --color-accent: var(--green-500);      /* seleção, foco de campo, links de destaque */
+  --color-accent-soft: var(--green-100);
+  --color-action: var(--gold-500);       /* botão principal (uma ação por tela) */
+  --color-action-strong: var(--gold-600);
+  --color-action-ink: var(--green-900);  /* texto sobre o dourado */
+  --color-highlight: var(--gold-500);    /* realce, item atual no menu */
+  --color-highlight-soft: var(--gold-300);
+  --color-focus: var(--gold-500);        /* contorno de foco do teclado */
+
+  --color-success: var(--mint);
+  --color-success-ink: var(--mint-dark);
+  --color-success-soft: var(--mint-100);
+  --color-warning: var(--warm-300);
+  --color-warning-ink: var(--warm-ink);
+  --color-warning-soft: var(--warm-100);
+  --color-danger: var(--coral-dark);
+  --color-danger-ink: #6d1c0f;
+  --color-danger-soft: var(--coral-100);
+  --color-info-ink: var(--petrol-900);
+  --color-info-soft: var(--petrol-100);
+  --color-overlay: rgb(6 61 40 / .55);
+
+  /* tabuleiro */
+  --sq-light: #f0e9d2;
+  --sq-dark: #5d8a6e;
+
+  /* ---------- 3. Tipografia ---------- */
+  --font-title: "Lora", Georgia, "Times New Roman", serif;
+  --font-text: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-ui: var(--font-text);   /* botões, menus, rótulos */
+
+  --fs-xs: .85rem;    /* etiquetas, contagens */
+  --fs-sm: .95rem;    /* notas, texto de apoio */
+  --fs-md: 1.05rem;   /* texto corrido */
+  --fs-lg: 1.15rem;   /* título de cartão (h3) */
+  --fs-xl: 1.4rem;    /* título de painel */
+  --fs-2xl: clamp(1.35rem, 2.6vw, 1.8rem);  /* h2 */
+  --fs-3xl: clamp(1.9rem, 4.6vw, 3.2rem);   /* h1 */
+  --fs-num: 1.6rem;   /* números de destaque */
+
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.15;
+  --lh-normal: 1.5;
+
+  /* ---------- Espaço (base 4px) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 56px;
+
+  /* ---------- Raios, bordas, sombras ---------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --bw: 1px;
+  --border: var(--bw) solid var(--color-line);
+  --shadow-sm: 0 1px 2px rgb(6 61 40 / .06), 0 2px 8px rgb(6 61 40 / .05);
+  --shadow-md: 0 8px 24px rgb(6 61 40 / .12);
+  --press: 0px;      /* botões planos, sem degrau */
+  --topbar-h: 84px;   /* altura da barra superior fixa */
+
+  /* ---------- Tamanhos ---------- */
+  --tap: 44px;        /* alvo mínimo de toque */
+  --control-h: 52px;  /* altura de campos e botões grandes */
+  --content-max: 1120px;
+  --mascot: 72px;
+
+  /* ---------- Movimento e camadas ---------- */
+  --ease: cubic-bezier(.2, .8, .3, 1);
+  --dur-fast: .15s;
+  --dur: .25s;
+  --z-nav: 30;
+  --z-float: 40;
+  --z-toast: 60;
+
+  /* ---------- 4. Nomes antigos (não use em CSS novo) ---------- */
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --line: var(--color-line);
+  --radius: var(--radius-md);
+  --text: var(--fs-md);
+}
+
+/* Visual lúdico (para os pequenos), se uma categoria pedir band 'e'. */
+[data-band="e"] {
+  --mascot: 108px;
+  --fs-md: 1.08rem;
+}

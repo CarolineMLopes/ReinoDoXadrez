@@ -1,0 +1,118 @@
+# Reino do Xadrez
+
+## Abrir
+Dê dois cliques em `iniciar.bat`. O site abre em http://localhost:8123/ e só este computador tem acesso.
+O site é só para professores, com login (veja "Banco de dados e login").
+
+## Banco de dados e login (Supabase)
+O site exige login. Cada professor só vê as próprias turmas, aulas dadas, atividades e provas: isso é garantido pelas regras do banco (RLS), não só pela tela. O código conversa direto com o Supabase, sem biblioteca extra (`js/core/supa.js`).
+
+Configuração, uma vez só:
+1. Em supabase.com, crie uma conta e um projeto (região *South America (São Paulo)*). Guarde a senha do banco.
+2. No projeto, abra **SQL Editor**, cole o conteúdo de `supabase/01-estrutura.sql` e clique em **Run**. Depois faça o mesmo com `supabase/02-aulas.sql`. Os dois podem ser rodados de novo sem apagar nada. Banco criado antes desta versão: rode também `supabase/03-atualizacao.sql`. Rode também `supabase/04-login-usuario.sql`: ele faz o login funcionar pelo **nome de usuário** (o site manda nome e senha; só com a senha certa a função devolve o e-mail da conta, e 10 erros seguidos travam aquele nome por 15 minutos). O e-mail continua sendo usado para confirmar a conta e recuperar a senha.
+3. Em **Authentication > URL Configuration**: em *Site URL*, o endereço do site na Netlify; em *Redirect URLs*, adicione `http://localhost:8123/` e o endereço da Netlify. Os links de confirmação e de nova senha voltam para esses endereços.
+4. Em **Project Settings > API Keys**, copie o *Project URL* e a chave pública (*anon* ou *publishable*) para `js/config.js`. Nunca use a chave secreta (*service_role* / *secret*) no site.
+5. Abra o site, crie a sua conta e confirme pelo e-mail.
+6. Para virar administradora, rode no SQL Editor (troque pelo seu nome de usuário):
+   `update public.profiles set role = 'admin' where username = 'seu-usuario';`
+   Saia e entre de novo: aparece o botão **Professores** no menu da conta (ícone de pessoa, no alto).
+
+O administrador vê as contas, ativa, desativa e exclui professores (funções `admin_*` no banco, que conferem a função de quem chama). Conta desativada não consegue entrar; excluir apaga a conta e todos os dados dela.
+Para muitos cadastros, configure um serviço de e-mail próprio em **Authentication > Emails > SMTP**: o envio gratuito do Supabase manda poucos e-mails por hora.
+Turmas da versão sem login, guardadas no navegador, podem ser copiadas para a conta pelo botão **Importar** da aba Atividades.
+
+## Publicar na Netlify
+Arraste a pasta `D:\Claude\xadrez-netlify` para a Netlify. Ela é uma cópia: depois de mudar o site, copie de novo `index.html`, `assets`, `css`, `js` (sem `js/dev`) e `vendor`, e arraste na área Deploys do mesmo site. O arquivo `_headers` pede aos buscadores que não mostrem o site.
+
+## Onde mexer
+| Quero mudar | Arquivo |
+|---|---|
+| Conteúdo oficial (apostila) | `js/content/oficial/`: `licoes.js` (lições e posições), `aulas.js` (planos), `temas.js` (material em 8 partes e perguntas) |
+| Conteúdo complementar | `js/content/em2/` (lições e planos reaproveitados), listados em `js/content/levels.js` |
+| Cores, fontes, tamanhos | `css/tokens.css` |
+| Mensagens | `js/core/messages.js` |
+| Tipos de atividade | `js/activities/` |
+| Tabuleiro | `js/components/board.js` |
+
+## Impressão
+Só duas telas podem ser impressas: a **folha de anotação** e as **provas**. Elas são marcadas com `{ print: true }` nas rotas de `js/app.js`, que põe a classe `pode-imprimir` no `body`. Nas outras telas, o CSS (`css/teacher.css`) troca a página impressa por um aviso. Não há ficha de aula, PDF do material de apoio, impressão do plano nem atividade impressa.
+
+## Apostila
+A aba **Apostila** (`js/views/apostila.js`) mostra o texto completo da apostila oficial, por assunto e com a página de cada trecho. Na lista de aulas, cada aula tem só **Projetar** e **Material** (não há mais página de plano). Material (e o título) abre a aba Apostila já no assunto da aula (`#/apostila/<assunto>`, mapa em `SECAO_DA_AULA`). Depois do texto oficial, a aba tem a parte **Complementar** (`js/content/complementar-texto.js`), com o texto das aulas complementares montado a partir da base de estudo (`avancado.js` e `novos.js`); as aulas complementares abrem ali, sem aviso de "fora da apostila". O texto fica em `js/content/oficial/apostila-texto.js`, e as correções e os complementos do site aparecem em caixas amarelas. É só para leitura: não há PDF, e a tela bloqueia impressão, cópia e Ctrl+S. Esse bloqueio dificulta, mas não impede, quem quiser copiar o texto (por exemplo, com uma captura de tela).
+
+## Categorias e aulas
+A fonte oficial é a apostila "Aprendendo a jogar Xadrez – Básico para professores" (10 páginas). O mapa página → aula está em `CORRESPONDENCIA-APOSTILA.md`.
+- **Iniciantes** (aulas 1 a 9, apostila p.2–4): tabuleiro e montagem (64 casas, casa branca à direita, vertical/horizontal/diagonal, nome da casa, montagem), peças na ordem Peão → Torre → Bispo → Dama → Cavalo → Rei (cada uma com sua etapa da Guerra dos Peões), xeque (fugir, cobrir, capturar) e promoção.
+- **Intermediários** (aulas 10 a 18, apostila p.4–10): mates escadinha, com dama e com torre, roque, en passant, empates, notação, vantagem no tabuleiro e ganho de material.
+- **Complementar** (10 aulas, fora da apostila): centro, mate em 1, mate em 2, garfo/espeto/cravada, aberturas Ruy Lopes, Inglesa, Italiana e Siciliana, final de peões e relógio de xadrez (`e2-relogio`, `js/content/em2/relogio.js`, desenho do relógio em `js/components/relogio.js` e `css/relogio.css`). Na aba Aulas ficam divididas em "Complementar para Iniciantes" e "Complementar para Intermediários" (`COMP_GRUPOS`). O material delas fica na parte Complementar da aba Apostila; nas turmas, são marcadas à parte em Atividades.
+A aba Aulas (`js/views/teacher.js`) mostra tudo numa página só, com um título separando Iniciantes, Intermediários e Complementar, e a numeração das aulas da apostila é contínua (`aulaNumero`). No topo, o professor escolhe a série e as aulas recomendadas ficam em destaque (`RECOMENDADO` em `js/content/levels.js`): 1º ano, do tabuleiro à promoção; 2º, 3º e 4º ano, todas as aulas da apostila menos a Notação, mais centro, mate em 1 e 2, Ruy Lopes e final de peões; 5º ano ao Ensino Médio, todas as aulas da apostila e todas as complementares.
+A revisão não é mais aula: fica em Atividades (veja abaixo).
+
+Cada aula oficial tem plano, projeção e questões com gabarito (usadas só na conferência) em `js/content/oficial/aulas.js` (campo `pag` = página da apostila). As complementares vêm de `js/content/em2/professor.js`. Algumas lições reaproveitam as de `em1`, `em2`, `ano2` e `ano5`; não apague essas pastas.
+Os minutos do roteiro devem somar 50; `validar()` confere isso e os gabaritos.
+A versão antiga, com a área dos alunos, está em `D:\Claude\xadrez-versao-alunos`; a versão por anos (1º ano ao Ensino Médio), em `D:\Claude\xadrez-versao-anos`. Turmas criadas na versão por anos ficam guardadas no navegador, mas não aparecem.
+
+## Material de apoio ao professor
+Cada aula tem um material de apoio, só para leitura na tela, montado por `js/apoio/montar.js` a partir do plano, da lição e da base de estudo em `js/content/apostila/` (`base.js` tabuleiro e peças, `jogo.js` regras e mates, `avancado.js` abertura, notação, táticas, finais e glossário, `situacoes.js` situações práticas, `novos.js` vantagem material, centro e mates em 1 e 2, `faixas.js` adaptação por idade).
+As aulas oficiais usam outro formato: `montarOficial` monta as 8 partes da diretriz (conteúdo teórico, o que o professor deve explicar, como explicar ao aluno, exemplos, demonstração, exercícios, pontos de atenção, revisão) a partir de `js/content/oficial/temas.js`, mais a condução da aula e a seção "Atenção" (dicas e pontos de atenção). As complementares mostram o aviso "Conteúdo complementar".
+Conteúdo novo em `SKILLS` precisa de texto na base (exceto conduta, montagem, guerra e ganho, que vêm de `temas.js`). Conferência, no console: `(await import('/js/dev/validar-apoio.js')).validarApoio()`.
+
+## Atividades
+O gerador fica em `js/gerador/` (exercícios das matérias novas da apostila em `oficiais.js`). O que cada aula ensina e os pré-requisitos: `conteudos.js`. Aula nova precisa entrar em `TEACHES`.
+Conferência em massa, no console: `await (await import('/js/dev/validar-atividades.js')).validarAtividades()`.
+A Revisão (`js/views/revisao.js`, botão **Revisão** na página da turma) deixa o professor escolher, entre as matérias das aulas marcadas, quais quer revisar com a turma (começa com todas marcadas), sempre com alternativas para o aluno responder falando (`js/gerador/oral.js` transforma cada exercício em A, B, C, D) e mostra quem sabe cada uma. Não há mais folha impressa; as folhas impressas antes disso continuam com o lançamento de acertos em `js/views/lancar.js`.
+Turmas de Intermediários marcam as aulas desde "Xeque e xeque-mate" (`aulasDaTurma` em `js/content/levels.js`): o professor escolhe por onde a turma começa, com o botão "Marcar até aqui". O professor escolhe os temas de cada atividade (`js/components/temas.js`); a lista começa com as matérias já dadas e tem **Selecionar todos**, **Desmarcar todos** e **Só o que precisa de revisão**.
+
+**Provas** (`js/gerador/provas.js`, `js/views/provas.js`): sempre 10 questões, 5 de múltipla escolha e 5 dissertativas, sem repetir, alternando entre os temas escolhidos. Só as questões de mate em 1 e mate em 2 levam diagrama; nos outros temas as questões são só de texto (múltipla escolha montada com as perguntas da base, `multiplaTexto`). Se os temas não tiverem questões suficientes, a tela diz quantas faltam. A prova fica no banco e pode ser vista, editada, impressa (com gabarito separado) e excluída.
+
+**Folha de anotação** (`js/views/anotacao.js`): folha A5 com cabeçalho (brancas, pretas, data, turma, escola, rodada), 60 lances e rodapé com o resultado. Na impressão saem 2 cópias iguais lado a lado numa A4 deitada (`@page anotacao`), com linha tracejada para cortar. Fica na aba Atividades e na página de cada turma.
+
+Turmas, aulas dadas, respostas e folhas ficam no banco, na conta do professor (`js/core/turmas.js`). Os alunos são contados, não nomeados: a turma guarda a quantidade, e eles aparecem como Aluno 1, Aluno 2…
+
+## Xeque-mate
+Aba própria (`js/views/xequemate.js`), com cinco categorias:
+- **Mate em 1** e **Mate em 2** (complementares): posições de partidas reais (tabela `mate_exercicios`, 1.200 de cada, tiradas da base pública de problemas do Lichess, licença CC0, com link para a partida) ou posições geradas na hora (`js/gerador/mates.js`). Toda posição gerada é conferida duas vezes: busca completa de lances com o chess.js e análise do Stockfish. O lance do aluno é conferido pela busca completa, então outra solução correta também vale.
+- **Escadinha**, **Mate com dama** e **Mate com torre**: posições fixas da apostila, p.4–6 (rei preto em e4, rei branco em e2; torres em a1 e b1, dama em a1 ou torre em a1; a casa e1 não é usada). As dicas seguem os passos da apostila. O computador defende com as pretas e comenta cada lance.
+Cada tentativa fica registrada em `mate_tentativas`. Para importar de novo os exercícios de partidas reais, veja as instruções no começo de `js/dev/importar-lichess.js`.
+
+## Tabuleiro
+- **Tabuleiro livre**: partida a dois e posições da apostila (Guerra dos Peões em cada etapa, sem reis até a etapa do rei, e os três mates básicos).
+- **Jogar contra o computador** (complementar, `js/views/computador.js`): escolha da cor e de 5 níveis, lista de lances, reiniciar e encerrar. Cada partida terminada fica guardada em `partidas` (com PGN).
+- **Aberturas** (complementar, `js/content/aberturas.js`, `js/views/aberturas.js`): Ruy López, Inglesa, Italiana e Siciliana, com a linha principal, a explicação de cada lance e o objetivo estratégico. Avance e volte com os botões ou com as setas do teclado.
+O motor é o Stockfish 19 (versão leve, em `vendor/stockfish/`), que roda no navegador; `js/core/motor.js` conversa com ele.
+
+## Ordem da projeção
+Cada lição mostra primeiro a explicação (`theory`, `demo`, `explore`, `lines`) e depois as perguntas para a turma, na ordem em que foram escritas. Toda lição precisa de pelo menos uma explicação.
+
+## Criar conteúdo
+Uma lição é `{ id, title, kind, steps }`. `kind`: `aula`, `exercicio`, `desafio` ou `revisao`.
+As aulas citam as lições pelo `id`; se mudar um, mude no outro.
+
+| `type` do passo | Campos principais |
+|---|---|
+| `theory` | `text`, `board: {fen, marks, arrows}` ou `roster` |
+| `demo` | `fen`, `frames: [{move, text, marks, arrows}]` |
+| `explore` | `fen`, `moves`, `only` |
+| `tap` | `answer` ou `movesOf` ou `group` + `target` ou `line`; `count` |
+| `lines` | `square` (casa inicial) |
+| `orient` | `start` (giros de 90°) |
+| `setup` | `fen` (final), `given` (inicial) |
+| `quiz` | `options`, `answer`, `board` |
+| `match` | `pieces` |
+| `classify` | `fen`, `options` (a resposta é calculada) ou `ask: 'moves'` |
+| `goal` | `fen`, `targets`, `only` |
+| `capture` | `fen`, `only` |
+| `solve` | `fen`, `goal`: `mate`, `stalemate`, `escape`, `flee`, `block`, `capture`, `promote`, `castleK`, `castleQ`, `enPassant`, `play` (com `accept`) |
+
+Todos aceitam `title`, `text`, `hint` e `explain`. Um texto pode ter duas versões: `{ e: 'lúdico', s: 'mais sóbrio' }`.
+
+Depois de editar, confira no console do navegador (F12):
+`(await import('/js/dev/validar.js')).validar()` — `problems` deve vir vazio.
+
+## Nova categoria
+Crie a pasta em `js/content/` e preencha `modules`, `aulas`, `ages`, `band` (`e` ou `s`) e `tips` em `js/content/levels.js`; inclua o id em `TONES` de `js/gerador/conteudos.js`.
+
+## Licença de terceiros
+- chess.js 1.4.0 (BSD-2): veja `vendor/chess.js.LICENSE.txt`.
+- Stockfish 19 (pacote npm `stockfish` 19.0.1), licença GPL-3: veja `vendor/stockfish/LICENSE-GPL3.txt`. Ao publicar o site, o código-fonte do motor fica disponível em https://github.com/official-stockfish/Stockfish e https://github.com/nmrugg/stockfish.js.
+- Exercícios de mate de partidas reais: base de problemas do Lichess (https://database.lichess.org/), licença CC0.

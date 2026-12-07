@@ -1,0 +1,142 @@
+# Design System — Reino do Xadrez
+
+Base visual única do site. **Toda página nova (ou restilizada) é montada com estas peças.**
+Catálogo vivo: abra `#/design` no site (não aparece no menu). Tem Marca, Paleta da identidade, Tipografia, Ícones, Padrões visuais e todos os componentes.
+
+## Identidade visual
+
+Plataforma para professores: verde-escuro + dourado + branco.
+
+| Cor | Valor | Uso |
+|---|---|---|
+| Verde escuro principal | `#063D28` (`--green-900`, `--color-primary`) | Menu lateral, faixa de título dos painéis, cabeçalho de tabela, botão secundário |
+| Verde secundário | `#0B5135` (`--green-700`) | Degradês, variações |
+| Verde de destaque | `#126341` (`--green-500`, `--color-accent`) | Foco de campo, seleção, links |
+| Dourado principal | `#E5AD32` (`--gold-500`, `--color-action`) | Botão principal, item ativo do menu, detalhes |
+| Dourado claro | `#F5D477` (`--gold-300`) | Degradê do item ativo, títulos sobre o verde |
+| Branco | `#FFFFFF` | Cartões, painéis, campos |
+| Fundo geral | `#F8F8F5` (`--color-bg`) | Fundo das páginas |
+| Cinza claro | `#EAEAE5` (`--color-line`) | Bordas e divisórias |
+| Texto principal | `#17251E` (`--color-ink`) | |
+| Texto secundário | `#68736C` (`--color-ink-soft`) | |
+
+Tipografia: **Lora** nos títulos (`--font-title`) e **Inter** no texto, botões, campos e menus (`--font-text` / `--font-ui`), carregadas do Google Fonts no `index.html`, com Georgia e Segoe UI como reserva.
+
+Estrutura: **barra superior verde fixa** (`--topbar-h` 84px, `js/views/header.js` + `css/layout.css`), igual em todas as páginas: marca à esquerda, itens do menu no meio (ícone em cima do texto; o atual em dourado com texto verde) e, à direita, Feedback (balão; no celular fica no menu da conta), Ajustes e a conta (avatar com a inicial, nome e função, abre o menu do perfil).
+- **Notebook (≤ 1280px)**: some o nome ao lado do avatar; itens um pouco mais estreitos.
+- **Tablet (≤ 1060px)**: menu compacto, marca só com o ícone.
+- **Celular (≤ 760px)**: botão “Menu” (três linhas) abre um painel suspenso abaixo da barra; fecha ao escolher um item, com Esc ou tocando fora. No fim do painel, `.nav-extra` repete “Feedback e problemas” e “Ajustes”.
+- O conteúdo ocupa a largura toda (`.wrap` até 1280px); as âncoras da Apostila param abaixo da barra (`scroll-margin-top`).
+- **Rodapé** (`js/views/rodape.js`, `#rodape`): marca e descrição, Navegação, Recursos e Contato (só o botão Feedback; sem e-mail ou telefone), e a linha final com o ano. Some na projeção e na impressão.
+- **Página inicial pública** (`js/views/inicio.js`): quem não entrou vê a apresentação (barra com Proposta, Para quem, Benefícios, Como funciona + Entrar/Criar conta; destaque; proposta; os dois públicos; benefícios; passos; chamada final; rodapé). Depois de entrar, a página inicial continua sendo Aulas. A tela de Entrar tem “Voltar ao início”.
+
+Marca: ícone `assets/icone.svg` (peão dourado sobre verde) + “Reino do Xadrez” em Lora dourado. Ícones: traço simples 24×24 de `js/core/dom.js` (`icon('nome')`; lista completa no catálogo). Padrões visuais: faixa verde com filete dourado, tabuleiro discreto ao fundo do destaque, ícones em círculo verde com borda dourada, cantos arredondados e sombras leves.
+
+## Arquivos
+
+| Arquivo | O que tem |
+|---|---|
+| `css/tokens.css` | Todos os valores: cores, tipografia, espaço, raios, bordas, sombras, tamanhos, movimento. |
+| `css/base.css` | Elementos HTML puros (corpo, títulos, foco do teclado, ícones). |
+| `css/components.css` | Botões, campos, janela, aviso rápido, barra de progresso. |
+| `css/ds.css` | Componentes de montagem de página (layout, painéis, números, cartões de marcar, avisos, tabela…). |
+| `css/layout.css`, `teacher.css`, … | Estilos próprios de cada tela. **Só o que não existe no design system.** |
+
+Ordem de carga (index.html): tokens → base → layout → components → ds → telas.
+
+## Regras
+
+1. **Só tokens.** Nada de cor, tamanho ou raio escrito à mão no CSS novo: use `var(--color-…)`, `var(--sp-…)`, `var(--radius-…)`, `var(--fs-…)`.
+2. **Cor por função, não por nome.** `--color-accent` (seleção), não `--petrol-500`. A paleta bruta (`--petrol-*`, `--coral-*`…) existe só para montar os tokens.
+3. **Botões**: principal `.btn` (dourado, texto verde; uma por tela) · secundário `.btn.petrol` (verde, texto branco) · alternativo `.btn.plain` (branco, borda e texto verdes) · sobre fundo verde `.btn.plain.on-dark`. Carregando: `aria-busy="true"`. Em barras: `.btn.plain.small` ou `.tool`.
+3b. **Painel com título**: um `.panel` que começa com `.section-head` ganha a faixa verde-escura com filete dourado — é o “cabeçalho de cartão” da identidade.
+4. **Espaços de 4 em 4 px**: `--sp-1` (4) … `--sp-9` (56).
+5. **Toque**: nada clicável abaixo de 44px (`--tap`).
+6. **Celular primeiro**: grades com `.grid-auto` (`--min`), `.btn-grid` e `.stats.five` já se ajustam sozinhas.
+7. **Textos de aviso da Apostila**: caixas amarelas só "Atenção:" ou "Dica:".
+8. Nomes antigos (`--bg`, `--surface`, `--ink`, `--line`, `--radius`, `--text`) continuam funcionando, mas **não use em CSS novo**.
+
+## Tokens
+
+- **Cores de função**: `--color-bg`, `--color-surface`, `--color-surface-alt`, `--color-ink`, `--color-ink-soft`, `--color-ink-inverse`, `--color-line`, `--color-line-strong`, `--color-primary`, `--color-primary-strong`, `--color-accent`, `--color-accent-soft`, `--color-action`, `--color-action-strong`, `--color-highlight`, `--color-focus`, `--color-success(-ink/-soft)`, `--color-warning(-ink/-soft)`, `--color-danger(-ink/-soft)`, `--color-info-ink`, `--color-info-soft`, `--color-overlay`.
+- **Tipografia**: `--font-title` (Lora, títulos), `--font-text` / `--font-ui` (Inter, texto e interface); tamanhos `--fs-xs` .85 · `--fs-sm` .95 · `--fs-md` 1.05 · `--fs-lg` 1.15 · `--fs-xl` 1.4 · `--fs-2xl` (h2) · `--fs-3xl` (h1) · `--fs-num` 1.6; pesos `--fw-regular/semibold/bold`.
+- **Espaço**: `--sp-1` a `--sp-9` (4, 8, 12, 16, 20, 24, 32, 40, 56 px).
+- **Raios**: `--radius-xs` 6 · `--radius-sm` 10 (campos, botões) · `--radius-md` 16 (painéis, cartões) · `--radius-lg` 22 (destaque, janelas) · `--radius-pill`.
+- **Bordas e sombras**: `--bw` 1px, `--border`, `--shadow-sm` (cartões), `--shadow-md` (ao passar o mouse); `--topbar-h` 84px (barra superior; 68px no celular).
+- **Tamanhos**: `--tap` 44px, `--control-h` 52px, `--content-max` 1120px.
+- **Movimento e camadas**: `--ease`, `--dur-fast`, `--dur`, `--z-nav`, `--z-float`, `--z-toast`.
+
+## Componentes
+
+| Classe | Uso |
+|---|---|
+| `.stack` (`.sm`, `.lg`) | Empilha blocos com espaço uniforme. Use no `.wrap` da página. |
+| `.cluster` (`.end`, `.between`) | Linha de itens que quebra no celular. |
+| `.grid-auto` + `--min` | Grade que se ajusta à largura. |
+| `.page-header` | Título da página + dados à esquerda, ação (ex.: Editar) à direita. |
+| `.section-head` | Título de painel + frase de apoio. |
+| `.panel` (`.accent`, `.alt`) / `.card` | Bloco branco com borda. Painel = seção da página; cartão = item. |
+| `.card.card-link` + `.card-foot` + `.card-go` | Cartão que abre outra tela (ex.: cada turma). |
+| `.meter` + `.bar` | Rótulo + barra de progresso (ex.: aulas dadas). |
+| `.meter.inline` + `.bar.ok/.warn/.danger` | Aproveitamento numa célula de tabela: verde ≥ 70%, amarelo 50–69%, vermelho < 50%. |
+| `.grid-auto.fit` | Como `.grid-auto`, mas os itens esticam para ocupar a linha. |
+| `.field.field-inline` | Campo compacto no cabeçalho da página (ex.: Ver resultados de). |
+| `.panel-foot` | Rodapé do painel: campos + botão principal à direita. |
+| `.stats` / `.stats.five` + `.stat` | Quadros de números. |
+| `.btn-grid` (`--cols`) | Botões do mesmo tamanho (4 por linha; 2 no celular). |
+| `.toolbar` + `.toolbar-count` | Botões pequenos + contagem. |
+| `.check-card` dentro de `.grid-auto.check-grid` | Cartão de marcar (aulas dadas). Fica verde-azulado quando marcado. |
+| `.choice` | Escolha compacta (temas, filtros). |
+| `.segmented` | Alternância entre 2–4 opções (`aria-pressed` / `aria-selected`). |
+| `.tag` (`.on`) / `.badge` (`.ok`, `.warn`, `.off`) | Etiquetas e situação. |
+| `.callout` (`.tip`, `.ok`, `.danger`, `.plain`) | Avisos dentro da página. |
+| `.table-scroll` + `.table` | Tabelas com rolagem lateral no celular. |
+| `.link-btn` (`.danger`) | Ação discreta; `.danger` para apagar. |
+| `.muted`, `.small`, `.num` | Texto de apoio, menor, números alinhados. |
+| `.spinner` | Carregando. |
+| `.pick-group` + `.pick` | Filtro em botões grandes (série/ano) com título e linha de apoio (`aria-pressed`). |
+| `.group-title` (`--accent`) | Título de grupo dentro de um painel (módulo, peça, seção do sumário). |
+| `.list` + `.list-row` (`.dim`) + `.list-main` + `.list-acts` | Lista em linhas: texto à esquerda, ações à direita (vira coluna abaixo de 900px). `.dim` apaga o que não é recomendado. |
+| `.hero` + `.hero-text` + `.hero-pieces` | Destaque de boas-vindas da página inicial (verde com tabuleiro discreto e peças douradas). Só dados reais. |
+| `.stat.stat-icon` + `.stat-ic` | Número com ícone redondo verde e peça (ex.: aulas por nível). |
+| Tabela `.table` | Cabeçalho verde-escuro com texto branco e filete dourado; linhas alternadas. |
+| `dialog` | Branco, cantos arredondados, título verde com linha dourada. |
+| `.card-row` + `.card-icon` | Cartão em linha com ícone à esquerda (ex.: aulas em Perguntas). |
+| `.btn-grid.five` | Cinco botões iguais (ferramentas da turma): 5 por linha; 3 + 2 abaixo de 1000px; 2 por linha no celular, o último na linha toda. |
+| `.names-grid` (`.notas-grid`) | Lista de campos numerados lado a lado (nomes dos alunos, notas da prova). |
+| `.participants` | Caixa cinza dentro de um painel para escolher participantes (cartões `.choice`) e adicionar um nome. |
+
+### Página inicial pública e rodapé
+
+| Classe | Uso |
+|---|---|
+| `.site-nav` | Barra da página pública (mesma `.topnav`), com links para as seções e Entrar/Criar conta; `.nav-cta` repete os botões no menu do celular. |
+| `.hero.hero-lg` + `.hero-facts` | Destaque maior com a linha de números reais (aulas, páginas da apostila, faixas de série). |
+| `.landing-section` + `.section-intro` | Seção da página pública: sobretítulo + título centralizado com filete dourado. |
+| `.stat-row` / `.flow` | Números da proposta e os 4 passos (Prepare, Ensine, Pratique, Avalie). |
+| `.audience` + `.audience-card` (`.alt`) + `.audience-ic` + `.check-list` | Os dois públicos lado a lado (empilham no celular), com lista de vantagens. |
+| `.feature-grid` + `.feature-card` + `.feature-ic` | Benefícios: 3 por linha, 2 no tablet, 1 no celular. |
+| `.steps` + `.step` + `.step-n` | Passos numerados (Como funciona). |
+| `.cta-band` | Faixa verde de chamada final com botões. |
+| `.site-footer` + `.site-footer-in` + `.footer-brand` / `.footer-col` / `.footer-base` | Rodapé: 4 colunas, 2 no tablet, 1 no celular. |
+
+## Exemplo (tela da turma, `js/views/atividades.js`)
+
+```js
+h('div', { class: 'wrap enter stack' },
+  h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, nome), h('p', {}, dados)), botaoEditar),
+  h('div', { class: 'stats five' }, …),
+  h('nav', { class: 'btn-grid' }, …),
+  h('section', { class: 'panel' },
+    h('div', { class: 'section-head' }, h('h2', {}, 'Aulas dadas'), h('p', {}, 'Marque…')),
+    h('div', { class: 'toolbar' }, …),
+    h('div', { class: 'grid-auto check-grid' }, …)));
+```
+
+## Situação
+
+- Já no design system: todas as páginas do menu — Aulas, Perguntas, Atividades (turmas, turma, Acompanhamento, Revisão, Provas, Lançar notas, Ficha de anotação), Xeque-mate, Tabuleiro (livre, contra o computador, aberturas), Apostila e Material de apoio.
+- Entrar (entrar, criar conta, esqueci a senha, nova senha) e Administrador também já estão no design system. As classes antigas (`.page-head`, `.a-note`, `.a-badge`, `.auth-msg`) foram removidas.
+- `.stack` e `.panel` usam `grid-template-columns: minmax(0, 1fr)`: uma tabela larga rola dentro de `.table-scroll` em vez de alargar a página.
+- Mensagens de estado (Xeque-mate, computador) usam `.callout` e trocam o tom: info → padrão, acerto → `.ok`, erro → `.danger`, espera → `.spinner`.
+- Caixas da apostila e do material de apoio: amarelo (`.callout.tip`) só para dicas e ajustes da aula; `.danger` para "Cuidados"/"Não ensine assim".

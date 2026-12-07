@@ -1,0 +1,16 @@
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -20px); } }
+@keyframes pulse-in { from { opacity: .6; } to { opacity: 1; } }
+@keyframes twinkle { to { transform: scale(1.12) rotate(8deg); } }
+@keyframes wobble { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes hop { 0%, 100% { transform: none; } 40% { transform: translateY(-12px); } }
+
+.enter { animation: rise .42s var(--ease) both; }
+.presenting .enter { animation-name: fade; } /* sem deslocar: o tabuleiro já ocupa toda a altura */
+.mascot.hop { animation: hop .6s var(--ease); }
+[data-band="s"] .mascot.hop { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
