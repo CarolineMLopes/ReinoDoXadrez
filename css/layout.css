@@ -32,7 +32,10 @@
 /* notebooks: tudo continua numa linha, mais compacto */
 @media (max-width: 1280px) {
   .user-name, .chev { display: none; }
-  .nav a { min-width: 84px; padding-inline: 10px; }
+  .nav a { min-width: 0; flex: 0 1 auto; padding-inline: 8px; }
+}
+@media (max-width: 1200px) {
+  .nav a { font-size: .88rem; padding-inline: 6px; }
 }
 /* tablets: menu compacto, marca só com o ícone */
 @media (max-width: 1060px) {
@@ -43,6 +46,11 @@
   .nav { gap: 2px; }
   .nav a { min-width: 0; flex: 1 1 0; max-width: 110px; padding: 8px 4px; font-size: .82rem; }
   .nav a .icon { width: 22px; height: 22px; }
+}
+@media (max-width: 900px) {
+  /* 8 itens: cada um com a largura do próprio rótulo, para "Xeque-mate" não ser cortado */
+  .nav a { flex: 1 1 auto; font-size: .74rem; padding-inline: 2px; }
+  .top-side { gap: 2px; }
 }
 /* celulares: botão de menu e painel suspenso */
 @media (max-width: 760px) {

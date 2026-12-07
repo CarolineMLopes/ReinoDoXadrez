@@ -21,6 +21,13 @@ export function pieceSvg(code) {
   }</g></svg>`;
 }
 
+/** Peça só com o contorno, para colorir (tipo: 'K', 'Q', 'R', 'B', 'N' ou 'P'). */
+export function pieceOutline(type) {
+  return `<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${
+    SHAPES[type].replaceAll('class="ln"', 'fill="none"').replaceAll('class="dt"', 'fill="#111" stroke="none"')
+  }</g></svg>`;
+}
+
 export function pieceEl(code) {
   const t = document.createElement('template');
   t.innerHTML = pieceSvg(code);

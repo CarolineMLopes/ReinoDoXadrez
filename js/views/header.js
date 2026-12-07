@@ -8,12 +8,15 @@ import { openFeedback } from './feedback.js';
 
 const LINKS = [
   ['', 'book', 'Aulas'],
+  ['professor', 'user', 'Área do professor'],
   ['exercicios', 'target', 'Perguntas'],
   ['atividades', 'users', 'Atividades'],
   ['xeque-mate', 'crown', 'Xeque-mate'],
   ['tabuleiro', 'board', 'Tabuleiro'],
   ['apostila', 'doc', 'Apostila'],
 ];
+
+const AREA = ['planos', 'aprenda', 'ensinar', 'materiais'];
 
 const marca = cls => h('a', { class: cls, href: '#/' }, h('img', { src: 'assets/icone.svg', alt: '' }),
   h('span', {}, h('strong', {}, 'Reino do Xadrez'), h('small', {}, 'para professores')));
@@ -23,7 +26,9 @@ const marca = cls => h('a', { class: cls, href: '#/' }, h('img', { src: 'assets/
  * No celular o menu vira um painel suspenso aberto pelo botão "Menu".
  */
 export function renderHeader(path) {
-  const here = path.startsWith('aulas') ? '' : path.split('/')[0];
+  const raiz = path.split('/')[0];
+  // as páginas de dentro da Área do professor acendem a aba dela
+  const here = path.startsWith('aulas') ? '' : AREA.includes(raiz) ? 'professor' : raiz;
   const nome = conta.profile?.username ?? '';
   const papel = conta.isAdmin ? 'Administrador' : 'Professor';
   const toggle = h('button', { class: 'menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'menu-principal', 'aria-label': 'Abrir o menu' }, icon('menu'));

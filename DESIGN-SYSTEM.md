@@ -106,6 +106,57 @@ Ordem de carga (index.html): tokens → base → layout → components → ds �
 | `.names-grid` (`.notas-grid`) | Lista de campos numerados lado a lado (nomes dos alunos, notas da prova). |
 | `.participants` | Caixa cinza dentro de um painel para escolher participantes (cartões `.choice`) e adicionar um nome. |
 
+### Bibliotecas de lições: Aprenda a Jogar e Aprenda a Ensinar
+
+As duas usam a mesma tela, `criarBiblioteca(cfg)` em `js/views/biblioteca.js` (índice + lição). Cada uma só passa a sua configuração: rota, nome, chave do progresso, hero, os 4 passos e o conteúdo.
+
+- **Aprenda a Jogar** (`#/aprenda`, `js/views/aprenda.js`, conteúdo em `js/content/aprenda/`): 15 lições para quem nunca jogou.
+- **Aprenda a Ensinar** (`#/ensinar`, `js/views/ensinar.js`, conteúdo em `js/content/ensinar/`): 15 lições para quem sabe jogar e vai ensinar. Os quizzes aparecem como “Situações de sala”, e as alternativas certas são espalhadas entre A–D em `index.js`.
+
+| Classe | Uso |
+|---|---|
+| `.learn-grid` (`--cols`) + `.learn-card` (`.done`) + `.learn-num` | Cartões das lições no índice: número (vira ✓ quando concluída), resumo e barra de progresso. 3 por linha (todas lado a lado quando a parte tem 2 ou 4), 2 no tablet, 1 no celular. |
+| `.learn-how` | Os 4 passos da biblioteca (ex.: Leia, Experimente, Pratique, Desafie-se) usando `.flow`. |
+| `.learn-say` (`.callout.ok` / `.callout.danger`) | “Diga assim” (frases prontas para a turma, verde) e “Evite” (vermelho): título com ícone e lista. |
+| `.wrap.learn` + `.learn-head` + `.learn-meter` | Página da lição (até 1088px): sobretítulo, título, resumo e progresso. |
+| `.learn-goals` + `.learn-toc` | Painel “Nesta lição”: objetivos (`.check-list`) e atalhos para as seções. |
+| `.learn-sec` + `.learn-body` | Cada seção é um `.panel` com faixa verde; texto limitado a 75 caracteres por linha. |
+| `.learn-fig` / `.learn-examples` + `.learn-example` | Diagrama com legenda ao lado / exemplos ilustrados lado a lado. |
+| `.practice` + `.practice-head` + `.practice-body` + `.practice-msg` + `.practice-acts` | Bloco de prática (borda dourada): tabuleiro à esquerda, instrução, aviso (`.callout` ok/danger/tip) e botões à direita. No celular: instrução, tabuleiro, aviso e botões, nessa ordem. |
+| `.quiz` + `.quiz-q` + `.quiz-op` (`.right`, `.wrong`) + `.quiz-msg` | Exercícios de fixação: alternativas A–D; errou, a opção fica vermelha e dá para tentar outra; acertou, aparece a explicação. |
+| `.learn-pager` | Lição anterior / próxima. |
+
+Tipos de bloco das lições (`js/content/aprenda/blocos.js`): leitura (`p`, `ul`, `ol`, `nota`, `tabela`, `dia`, `exemplos`, `fala`, `evite`) e prática (`experimente`, `casas`, `achar`, `rota`, `desafio`, `quiz`; o quiz aceita `tipo` para trocar o sobretítulo). O progresso fica no navegador (`localStorage`, uma chave por conta e por biblioteca: `aprenda-v1:` e `ensinar-v1:`).
+
+Menu com 9 itens (Aulas, Planos, Aprenda, Ensine, Materiais, Perguntas, Atividades, Xeque-mate, Tabuleiro; a página da Apostila saiu do site; o botão Material de cada aula abre o material de apoio): até 900px cada item tem a largura do próprio rótulo, para “Xeque-mate” não ser cortado. Conferido de 1366px a 762px.
+
+### Planos de aula (`#/planos`)
+
+Gerados por `js/planos/montar.js` a partir do plano de 50 minutos de cada aula (fiel à apostila): a duração (30, 40 ou 50 min) redistribui os minutos das etapas (na de 30, a ficha sai da aula e vai para a próxima ou para casa); a faixa etária (Educação Infantil, 1º ao 5º ano, 6º ao 9º ano, Ensino Médio) escolhe as aulas recomendadas, o texto de adaptação (`faixas.js`), os materiais e a avaliação (na Educação Infantil não há ficha: brincadeira e observação). Nível: Iniciante = aulas 1 a 9; Intermediário = aulas 10 a 18 e o Complementar para Iniciantes; Avançado = táticas, aberturas e relógio. Os filtros ficam salvos nos ajustes do navegador (`planoMin`, `planoFaixa`, `planoNivel`). O plano pode ser impresso.
+
+| Classe | Uso |
+|---|---|
+| `.plano-filtros` (com `.pick-group`/`.pick`) | Filtros de duração, faixa e nível na lista de planos. |
+| `.plano-opcoes` | Troca de faixa e duração no plano, com Projetar, Material de apoio e Imprimir. |
+| `.plano-info` | Quatro cartões: tema, faixa etária, duração e nível (2 por linha no tablet). |
+| `.plano-secao` + `.plano-h2` | Cada parte do plano: objetivos, materiais, desenvolvimento, atividade prática, avaliação e continuidade. |
+| `.plano-fases` + `.plano-min` + `.plano-diga` | Etapas da aula com o intervalo de minutos, o texto, a frase para dizer e a adaptação da faixa (`.callout.tip`). |
+
+### Materiais didáticos (`#/materiais`, folhas para imprimir)
+
+Os materiais são gerados por código em `js/materiais/`: `papel.js` (folha A4, cabeçalho com Nome/Turma/Data, questões, gabarito e os cálculos: casas, mates em 1, caminhos, material), `apostilas.js` (feitas a partir das lições do Aprenda a Jogar), `jogos.js` (colorir, caça-palavras, cruzadas), `exercicios.js`, `avaliacoes.js`, `impressao.js` e `index.js` (categorias). As respostas dos gabaritos são calculadas pelas regras do jogo, não digitadas.
+
+| Classe | Uso |
+|---|---|
+| `.mat-grid` + `.mat-card` | Cartões da biblioteca: 3 por linha, 2 no tablet, 1 no celular; selos de público e “Com gabarito”. |
+| `.mat-opcoes` | Painel acima das folhas: “Incluir o gabarito”, nomes (certificado), contagem de folhas e botão Imprimir. |
+| `.mat-doc` + `.mat-sheet` (`[data-tipo=aluno/gabarito/professor]`, `.paisagem`) | As folhas: na tela parecem papel A4; na impressão, uma folha por página. `.mat-doc.sem-gabarito` esconde o gabarito. |
+| `.mat-sheet-head`, `.mat-title`, `.mat-sub`, `.mat-body`, `.mat-foot` | Cabeçalho com a marca e os campos do aluno, título, instrução, corpo e rodapé “© 2026 CML Produções”. |
+| `.mat-qs` (`.cols-2`) + `.mat-q` + `.mat-op` + `.mat-box` + `.mat-linhas` | Questões numeradas, alternativas, caixinhas para marcar e linhas para escrever. |
+| `.mat-caca`, `.mat-banco`, `.mat-cruz`, `.mat-pistas`, `.mat-pecas`, `.mat-recorte`, `.mat-cartaz`, `.mat-cert`, `.mat-ficha` | Atividades específicas: caça-palavras, cruzadas, peças para colorir/recortar, cartazes, certificado, ficha de observação. |
+
+Impressão: só as rotas com `{ print: true }` (Planos de aula, Materiais, folha de anotação e provas) podem ser impressas; as outras telas continuam bloqueadas. No celular a folha encolhe para caber na tela, mas sai em A4 na impressão.
+
 ### Página inicial pública e rodapé
 
 | Classe | Uso |
@@ -135,7 +186,7 @@ h('div', { class: 'wrap enter stack' },
 
 ## Situação
 
-- Já no design system: todas as páginas do menu — Aulas, Perguntas, Atividades (turmas, turma, Acompanhamento, Revisão, Provas, Lançar notas, Ficha de anotação), Xeque-mate, Tabuleiro (livre, contra o computador, aberturas), Apostila e Material de apoio.
+- Já no design system: todas as páginas do menu — Aulas, Planos de aula, Aprenda a Jogar, Aprenda a Ensinar, Materiais didáticos, Perguntas, Atividades (turmas, turma, Acompanhamento, Revisão, Provas, Lançar notas, Ficha de anotação), Xeque-mate, Tabuleiro (livre, contra o computador, aberturas), Apostila e Material de apoio.
 - Entrar (entrar, criar conta, esqueci a senha, nova senha) e Administrador também já estão no design system. As classes antigas (`.page-head`, `.a-note`, `.a-badge`, `.auth-msg`) foram removidas.
 - `.stack` e `.panel` usam `grid-template-columns: minmax(0, 1fr)`: uma tabela larga rola dentro de `.table-scroll` em vez de alargar a página.
 - Mensagens de estado (Xeque-mate, computador) usam `.callout` e trocam o tom: info → padrão, acerto → `.ok`, erro → `.danger`, espera → `.spinner`.

@@ -1,0 +1,141 @@
+// Planos de Aula: escolha da duração, da faixa etária e do nível; cada plano traz tema, objetivos,
+// faixa, duração, materiais, desenvolvimento, atividade prática, avaliação e continuidade.
+import { h, icon, rich } from '../core/dom.js';
+import { pieceEl } from '../components/pieces.js';
+import { store } from '../core/store.js';
+import { rerender, go } from '../router.js';
+import { findAula, aulaNumero } from '../content/levels.js';
+import { DURACOES, FAIXAS_PLANO, NIVEIS, faixaPorId, nivelDe, aulasDaFaixa, montarPlano } from '../planos/montar.js';
+
+const filtro = () => ({
+  min: DURACOES.includes(store.settings.planoMin) ? store.settings.planoMin : 50,
+  faixa: faixaPorId(store.settings.planoFaixa) ? store.settings.planoFaixa : '1',
+  nivel: [...NIVEIS.map(n => n.id), 'todos'].includes(store.settings.planoNivel) ? store.settings.planoNivel : 'todos',
+});
+const escolher = (k, v) => { store.setSetting(k, v); rerender(); };
+
+const grupo = (titulo, itens, atual, chave) => h('div', { class: 'stack sm' },
+  h('h2', { class: 'group-title' }, titulo),
+  h('div', { class: 'pick-group', role: 'group', 'aria-label': titulo }, itens.map(([v, forte, fraco]) => h('button', {
+    type: 'button', class: 'pick', 'aria-pressed': String(atual === v), onclick: () => escolher(chave, v),
+  }, h('strong', {}, forte), fraco && h('small', {}, fraco)))));
+
+export function planosView() {
+  const f = filtro();
+  const faixa = faixaPorId(f.faixa);
+  const ids = aulasDaFaixa(f.faixa);
+  const porNivel = NIVEIS.filter(n => f.nivel === 'todos' || n.id === f.nivel)
+    .map(n => [n, ids.filter(id => nivelDe(id) === n.id)]);
+  const total = porNivel.reduce((s, [, l]) => s + l.length, 0);
+
+  const linha = id => {
+    const { aula } = findAula(id);
+    const n = aulaNumero(id);
+    return h('li', { class: 'list-row' },
+      h('a', { class: 'list-main', href: `#/planos/${id}/${f.faixa}/${f.min}` },
+        h('strong', {}, n ? `Aula ${n}: ${aula.title}` : aula.title),
+        h('small', {}, `${aula.goals.join('. ')}.`)),
+      h('span', { class: 'list-acts' },
+        h('a', { class: 'tool', href: `#/planos/${id}/${f.faixa}/${f.min}` }, icon('doc'), 'Ver plano')));
+  };
+
+  return h('div', { class: 'wrap enter stack' },
+    h('a', { class: 'back', href: '#/professor' }, icon('back'), 'Área do professor'),
+    h('section', { class: 'hero' },
+      h('div', { class: 'hero-text' },
+        h('p', { class: 'hero-eyebrow' }, 'Para usar em sala'),
+        h('h1', {}, 'Planos de ', h('span', {}, 'aula')),
+        h('p', {}, 'Escolha a duração, a faixa etária e o nível. Cada plano traz tema, objetivos, materiais, o passo a passo da aula com os minutos, a atividade prática, a avaliação e o que fazer depois.'),
+        h('ul', { class: 'hero-facts' },
+          h('li', {}, h('strong', {}, DURACOES.length), 'durações'),
+          h('li', {}, h('strong', {}, FAIXAS_PLANO.length), 'faixas etárias'),
+          h('li', {}, h('strong', {}, NIVEIS.length), 'níveis'))),
+      h('div', { class: 'hero-pieces', 'aria-hidden': 'true' }, ['wB', 'wK', 'wN', 'wQ', 'wP'].map(pieceEl))),
+    h('section', { class: 'panel stack plano-filtros' },
+      grupo('Duração', DURACOES.map(m => [m, `${m} minutos`]), f.min, 'planoMin'),
+      grupo('Faixa etária', FAIXAS_PLANO.map(x => [x.id, x.label, x.idade]), f.faixa, 'planoFaixa'),
+      grupo('Nível', [['todos', 'Todos'], ...NIVEIS.map(n => [n.id, n.label])], f.nivel, 'planoNivel')),
+    h('p', { class: 'callout plain' }, h('strong', {}, `${faixa.label} (${faixa.idade}): `), faixa.estilo),
+    h('section', { class: 'panel stack' },
+      h('div', { class: 'section-head' }, h('h2', {}, `${total} ${total === 1 ? 'plano' : 'planos'} de ${f.min} minutos`),
+        h('p', {}, `Aulas recomendadas para ${faixa.label}, na ordem em que devem ser dadas.`)),
+      porNivel.map(([n, lista]) => h('section', { class: 'stack sm' },
+        h('h3', { class: 'group-title' }, n.label, h('small', { class: 'plano-resumo' }, n.resumo)),
+        lista.length
+          ? h('ul', { class: 'list' }, lista.map(linha))
+          : h('p', { class: 'callout plain' }, `O nível ${n.label} não é recomendado para ${faixa.label}. Escolha outra faixa ou outro nível.`)))));
+}
+
+const secao = (titulo, ic, ...corpo) => h('section', { class: 'panel stack plano-secao' },
+  h('h2', { class: 'plano-h2' }, icon(ic), titulo), ...corpo);
+const lista = itens => h('ul', { class: 't-bullets' }, itens.map(x => h('li', {}, h('span', {}, rich(x)))));
+const tabela = (head, rows) => h('div', { class: 'table-scroll' }, h('table', { class: 'table' },
+  h('thead', {}, h('tr', {}, head.map(c => h('th', {}, c)))),
+  h('tbody', {}, rows.map(r => h('tr', {}, r.map(c => h('td', {}, rich(c))))))));
+
+export function planoView({ aula: id, faixa: faixaId, min }) {
+  const p = montarPlano(id, faixaId, min);
+  if (!p) return null;
+  const faixas = FAIXAS_PLANO.filter(x => x.aulas.includes(id));
+  const trocar = (fx, m) => go(`planos/${id}/${fx}/${m}`);
+  const selFaixa = h('select', { onchange: e => trocar(e.target.value, p.min) },
+    faixas.map(x => h('option', { value: x.id, selected: x.id === p.faixa.id }, `${x.label} (${x.idade})`)));
+  const selMin = h('select', { onchange: e => trocar(p.faixa.id, e.target.value) },
+    DURACOES.map(m => h('option', { value: m, selected: m === p.min }, `${m} minutos`)));
+
+  return h('article', { class: 'wrap enter stack plano' },
+    h('a', { class: 'back no-print', href: '#/planos' }, icon('back'), 'Planos de aula'),
+    h('header', { class: 'page-header' }, h('div', {},
+      h('p', { class: 'learn-eyebrow' }, `Plano de aula · ${p.nivel.label}`),
+      h('h1', {}, p.titulo),
+      h('p', {}, `${p.faixa.label}, ${p.min} minutos. Baseado na apostila “Aprendendo a jogar Xadrez – Básico para professores”.`))),
+    h('section', { class: 'panel no-print plano-opcoes' },
+      h('label', { class: 'field field-inline' }, 'Faixa etária', selFaixa),
+      h('label', { class: 'field field-inline' }, 'Duração', selMin),
+      h('div', { class: 'cluster plano-acoes' },
+        h('a', { class: 'btn plain small', href: `#/aulas/${id}/projetar` }, icon('screen'), 'Projetar a aula'),
+        h('a', { class: 'btn plain small', href: `#/aulas/${id}/apoio` }, icon('book'), 'Material de apoio'),
+        h('button', { class: 'btn small', type: 'button', onclick: () => window.print() }, icon('print'), 'Imprimir'))),
+
+    h('dl', { class: 'plano-info' },
+      h('div', {}, h('dt', {}, 'Tema'), h('dd', {}, p.tema), p.assunto && h('small', {}, p.assunto)),
+      h('div', {}, h('dt', {}, 'Faixa etária'), h('dd', {}, p.faixa.label), h('small', {}, p.faixa.idade)),
+      h('div', {}, h('dt', {}, 'Duração'), h('dd', {}, `${p.min} minutos`), h('small', {}, `${p.fases.length} etapas`)),
+      h('div', {}, h('dt', {}, 'Nível'), h('dd', {}, p.nivel.label), h('small', {}, p.nivel.resumo))),
+
+    secao('Objetivos de aprendizagem', 'target', h('p', {}, 'Ao final da aula, o aluno deve:'), lista(p.objetivos.map(o => `${o}.`))),
+    secao('Materiais necessários', 'board', lista(p.materiais.map(m => `${m}.`))),
+
+    secao('Desenvolvimento da aula', 'flag',
+      h('p', { class: 'callout plain' }, h('strong', {}, `Com ${p.faixa.label}: `), p.faixa.estilo),
+      h('ol', { class: 'plano-fases' }, p.fases.map(f => h('li', {},
+        h('span', { class: 'plano-min' }, `${f.de}–${f.ate} min`),
+        h('div', { class: 'stack sm' },
+          h('h3', {}, f.phase, h('small', {}, ` · ${f.min} min`)),
+          h('p', {}, rich(f.text ?? '')),
+          f.say && h('p', { class: 'plano-diga' }, icon('chat'), h('span', {}, 'Diga: ', h('strong', {}, `“${f.say}”`))),
+          f.ask?.length > 0 && f.phase !== 'Perguntas para a turma' && lista(f.ask.map(([q, a]) => (/^Recolha/.test(a) ? `Pergunte: “${q}” ${a}.` : `Pergunte: “${q}” (Resposta: ${a}.)`))),
+          f.adapta?.length > 0 && h('div', { class: 'callout tip' }, h('strong', {}, `Adaptação para ${p.faixa.label}`), ...f.adapta.map(t => h('p', {}, t))))))),
+      h('div', { class: 'callout danger' }, h('strong', {}, 'Dificuldades prováveis'),
+        h('ul', { class: 't-bullets' }, p.erros.map(([e, o]) => h('li', {}, h('span', {}, h('strong', {}, `${e}: `), o)))))),
+
+    secao('Atividade prática', 'users',
+      h('h3', {}, 'Em dupla, no tabuleiro'), h('p', {}, rich(p.pratica.texto)),
+      p.pratica.jogo && [h('h3', {}, `Brincadeira: ${p.pratica.jogo[0].replace(/[.]$/, '')}`), h('p', {}, rich(p.pratica.jogo[1]))],
+      p.pratica.ajustes.length > 0 && h('div', { class: 'callout ok' }, p.pratica.ajustes.map(([t, x]) => h('p', {}, h('strong', {}, `${t}: `), x)))),
+
+    secao('Avaliação', 'check',
+      h('h3', {}, 'Observe se o aluno consegue'),
+      h('ul', { class: 'check-list' }, p.avaliacao.criterios.map(c => h('li', {}, icon('check'), h('span', {}, c)))),
+      h('h3', {}, 'Perguntas para a turma'),
+      tabela(['Pergunta', 'Resposta esperada'], p.avaliacao.perguntas),
+      h('h3', {}, p.avaliacao.ficha.modo === 'observacao' ? 'Registro' : 'Ficha individual'),
+      h('p', {}, p.avaliacao.ficha.texto),
+      p.avaliacao.ficha.itens && tabela(['Questão da ficha', 'Gabarito'], p.avaliacao.ficha.itens.map(([q, k]) => [q, k || 'Confira no tabuleiro.'])),
+      p.avaliacao.ficha.modo === 'observacao' && h('p', {}, h('a', { href: '#/materiais/ficha-observacao' }, 'Abrir a ficha de observação para imprimir'))),
+
+    secao('Sugestões para continuidade', 'next',
+      h('ul', { class: 't-bullets' }, p.continuidade.map(c => h('li', {}, h('span', {}, c.href ? h('a', { href: c.href }, c.texto) : c.texto))))),
+
+    p.frases.length > 0 && h('p', { class: 'callout ok plano-frases' }, h('strong', {}, 'Frases para a turma repetir: '), p.frases.map(x => `“${x}”`).join(' ')));
+}

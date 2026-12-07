@@ -5,6 +5,11 @@ import { hush } from './core/audio.js';
 import { teacherView } from './views/teacher.js';
 import { exercisesView } from './views/exercises.js';
 import { apostilaView } from './views/apostila.js';
+import { professorView } from './views/professor.js';
+import { aprendaView, licaoView } from './views/aprenda.js';
+import { ensinarView, ensinarLicaoView } from './views/ensinar.js';
+import { materiaisView, materialView } from './views/materiais.js';
+import { planosView, planoView } from './views/planos.js';
 import { presentView } from './views/present.js';
 import { apoioView } from './views/apoio.js';
 import { freeBoardView } from './views/freeboard.js';
@@ -34,6 +39,16 @@ const routes = [
   ['', teacherView],
   ['apostila', apostilaView],
   ['apostila/:secao', apostilaView],
+  // Área do professor: Planos de aula, Aprenda a Jogar, Aprenda a Ensinar e Materiais didáticos
+  ['professor', professorView],
+  ['planos', planosView],
+  ['planos/:aula/:faixa/:min', planoView, { print: true }],
+  ['aprenda', aprendaView],
+  ['aprenda/:licao', licaoView],
+  ['ensinar', ensinarView],
+  ['ensinar/:licao', ensinarLicaoView],
+  ['materiais', materiaisView],
+  ['materiais/:id', materialView, { print: true }],
   ['exercicios', exercisesView],
   ['tabuleiro', freeBoardView],
   ['tabuleiro/computador', computadorView],
@@ -42,7 +57,7 @@ const routes = [
   ['xeque-mate', xequeMateView],
   ['xeque-mate/:cat', xequeMateView],
   ['atividades', turmasView],
-  // print: as únicas telas que podem ser impressas (folha de anotação e provas)
+  // print: as únicas telas que podem ser impressas (Planos de aula, Materiais didáticos, folha de anotação e provas)
   ['atividades/anotacao', anotacaoView, { print: true }],
   ['atividades/:turma/anotacao', anotacaoView, { print: true }],
   ['atividades/:turma', turmaView],
@@ -95,7 +110,7 @@ async function enter(message) {
   setRouting(true);
   startRouter(routes, main, ({ path, bare, print }) => {
     hush();
-    // impressão só na folha de anotação e nas provas; nas outras telas o CSS bloqueia
+    // impressão só nos Planos de aula, nos Materiais didáticos, na folha de anotação e nas provas; nas outras telas o CSS bloqueia
     document.body.classList.toggle('pode-imprimir', Boolean(print));
     // visual sóbrio para o professor; a projeção escolhe o visual da idade da turma
     if (!bare) document.documentElement.dataset.band = 's';

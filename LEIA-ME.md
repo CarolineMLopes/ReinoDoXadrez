@@ -31,6 +31,9 @@ Dê dois cliques em `gerar-netlify.bat`. Ele atualiza a pasta `D:\Claude\xadrez-
 
 **Internet fraca ou sem internet.** No site publicado, o `sw.js` guarda o site no aparelho na primeira visita: depois ele abre na hora, mesmo sem internet. O `gerar-netlify.bat` escreve no `sw.js` a lista dos arquivos da versão, e quem já abriu o site só baixa de novo o que mudou. Quando há versão nova, aparece o aviso "Há uma versão nova do site" com o botão Atualizar (na projeção o aviso espera). O perfil e as turmas também ficam guardados no aparelho: sem internet, o professor entra e vê as turmas como estavam, mas as mudanças só são gravadas com internet. No servidor local (`servidor.ps1`) nada é guardado, para as mudanças aparecerem na hora.
 
+## Área do professor
+A aba **Área do professor** (`#/professor`, `js/views/professor.js`) reúne quatro partes, que não aparecem mais sozinhas no menu: **Planos de aula** (`#/planos`, `js/views/planos.js` e `js/planos/`), **Materiais didáticos** (`#/materiais`, `js/views/materiais.js` e `js/materiais/`), **Aprenda a Ensinar** (`#/ensinar`) e **Aprenda a Jogar** (`#/aprenda`), as duas montadas por `js/views/biblioteca.js` com o conteúdo em `js/content/ensinar/` e `js/content/aprenda/`. Dentro delas, a aba Área do professor fica acesa no menu. Os planos e os materiais podem ser impressos.
+
 ## Onde mexer
 | Quero mudar | Arquivo |
 |---|---|
