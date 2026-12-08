@@ -181,14 +181,6 @@ export function turmaView({ turma: id }) {
       h('a', { class: 'btn plain', href: `#/atividades/${t.id}/anotacao` }, icon('print'), 'Folha de anotação'),
       h('a', { class: 'btn plain', href: `#/atividades/${t.id}/provas` }, icon('print'), 'Provas')),
 
-    panel('Gerar atividade', list.length ? 'Escolha os temas, quem responde e quantos exercícios.' : 'Marque abaixo as aulas que a turma já teve.',
-      list.length > 0 && picker.el,
-      list.length > 0 && h('div', { class: 'panel-foot' },
-        h('label', { class: 'field' }, 'Quem responde', who), h('label', { class: 'field' }, 'Tamanho', size),
-        h('button', { class: 'btn', type: 'button', onclick: make }, icon('target'), 'Fazer na tela')),
-      list.length > 0 && box,
-      waiting.length > 0 && h('p', { class: 'muted small' }, `Ainda não entram, porque dependem de aulas não marcadas: ${waiting.map(w => SKILLS[w]).join(', ')}.`)),
-
     // ferramentas do professor dentro da turma: planejar, gerar e imprimir (js/views/ferramentas.js)
     h('section', { class: 'panel ferramentas-faixa' },
       h('div', { class: 'cluster between' },
@@ -200,6 +192,14 @@ export function turmaView({ turma: id }) {
         h('a', { class: 'tool', href: '#/atividades/ferramentas/banco' }, icon('book'), 'Banco de questões'),
         h('a', { class: 'tool', href: '#/atividades/ferramentas/sequencia', onclick: () => sequenciaDaTurma(t.id) }, icon('map'), 'Sequência didática'),
         h('a', { class: 'tool', href: '#/atividades/ferramentas/turmas' }, icon('users'), 'Organizador de turmas'))),
+
+    panel('Gerar atividade', list.length ? 'Escolha os temas, quem responde e quantos exercícios.' : 'Marque abaixo as aulas que a turma já teve.',
+      list.length > 0 && picker.el,
+      list.length > 0 && h('div', { class: 'panel-foot' },
+        h('label', { class: 'field' }, 'Quem responde', who), h('label', { class: 'field' }, 'Tamanho', size),
+        h('button', { class: 'btn', type: 'button', onclick: make }, icon('target'), 'Fazer na tela')),
+      list.length > 0 && box,
+      waiting.length > 0 && h('p', { class: 'muted small' }, `Ainda não entram, porque dependem de aulas não marcadas: ${waiting.map(w => SKILLS[w]).join(', ')}.`)),
 
     panel('Aulas dadas',
       t.year === 'em2' ? 'Os Intermediários vão do xeque e xeque-mate até a notação algébrica. Escolha por onde a turma começa: “Marcar até aqui” marca a aula e todas as anteriores.' : 'Marque as aulas que a turma já teve. As atividades usam só o que foi marcado.',
