@@ -5,6 +5,10 @@ let started = false;
 export const setRouting = on => { enabled = on; if (on && started) refresh(); };
 export const go = path => { location.hash = `#/${path}`; };
 export const rerender = () => refresh();
+// página aberta antes da atual (para o "Voltar" levar de onde o professor veio)
+let atual = null;
+let anterior = null;
+export const rotaAnterior = () => anterior;
 
 function match(pattern, path) {
   const a = pattern.split('/');
@@ -23,6 +27,7 @@ export function startRouter(routes, outlet, beforeRender) {
   refresh = () => {
     if (!enabled) return;
     const path = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
+    if (path !== atual) { anterior = atual; atual = path; }
     for (const [pattern, view, opts = {}] of routes) {
       const params = match(pattern, path);
       if (!params) continue;

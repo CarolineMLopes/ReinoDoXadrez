@@ -12,6 +12,7 @@ import { LICOES } from '../content/aprenda/index.js';
 import { themePicker } from '../components/temas.js';
 import { serieName } from '../core/series.js';
 import { toast } from '../components/ui.js';
+import { rotaAnterior } from '../router.js';
 import { pctMeter } from './atividades.js';
 import { folha, gabarito, questoes, respostas, sanPt } from '../materiais/papel.js';
 import { Chess } from '../../vendor/chess.js';
@@ -26,7 +27,26 @@ const ler = () => { try { return { caderno: [], seq: {}, ...JSON.parse(localStor
 const gravar = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* modo privado */ } };
 /** Deixa a turma escolhida na Sequência didática (atalho da página da turma). */
 export function sequenciaDaTurma(id) { const p = ler(); p.seq = { ...p.seq, turma: id }; gravar(p); }
-const voltar = () => h('a', { class: 'back no-print', href: `#/${BASE}` }, icon('back'), 'Ferramentas do professor');
+// ---------- voltar para a turma de onde o professor veio ----------
+// As ferramentas são abertas pela página da turma: o "Voltar" leva de volta a ela.
+const ORIGEM = 'reino-xadrez-ferramentas-turma';
+const ehTurma = p => /^atividades\/[^/]+$/.test(p ?? '') && !['atividades/ferramentas', 'atividades/anotacao'].includes(p);
+/** Anota a turma de origem; devolve true se esta página foi aberta direto da turma. */
+function lembrarOrigem() {
+  const prev = rotaAnterior();
+  try {
+    if (ehTurma(prev)) { sessionStorage.setItem(ORIGEM, prev.split('/')[1]); return true; }
+    if (prev != null && !prev.startsWith(BASE)) sessionStorage.removeItem(ORIGEM); // veio de outra parte do site
+  } catch { /* modo privado */ }
+  return false;
+}
+const turmaDeOrigem = () => { try { const id = sessionStorage.getItem(ORIGEM); return id ? turmas.get(id) : null; } catch { return null; } };
+const voltarTurma = t => h('a', { class: 'back no-print', href: `#/atividades/${t.id}` }, icon('back'), t.name);
+const voltar = () => {
+  const direto = lembrarOrigem();
+  const t = direto ? turmaDeOrigem() : null;
+  return t ? voltarTurma(t) : h('a', { class: 'back no-print', href: `#/${BASE}` }, icon('back'), 'Ferramentas do professor');
+};
 const cabeca = (titulo, texto) => h('header', { class: 'page-header no-print' }, h('div', {}, h('h1', {}, titulo), h('p', {}, texto)));
 const imprimir = () => h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, icon('print'), 'Imprimir ou salvar em PDF');
 
@@ -43,8 +63,10 @@ const FERRAMENTAS = [
 ];
 
 export function ferramentasView() {
+  lembrarOrigem();
+  const t = turmaDeOrigem();
   return h('div', { class: 'wrap enter stack' },
-    h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Turmas'),
+    t ? voltarTurma(t) : h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Turmas'),
     h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Ferramentas do professor'),
       h('p', {}, 'Para planejar, montar exercícios e avaliações, organizar as turmas e imprimir ou salvar em PDF. O gerador de atividades fica dentro de cada turma, em “Gerar atividade”.'))),
     h('div', { class: 'grid-auto', style: '--min: 260px; --gap: var(--sp-3)' }, FERRAMENTAS.map(([t, ic, txt, href]) =>
