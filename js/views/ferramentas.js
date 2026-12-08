@@ -1,4 +1,4 @@
-// Ferramentas do professor (aba Atividades): reúne o que já existe no site e acrescenta
+// Ferramentas do professor (aba Turmas): reúne o que já existe no site e acrescenta
 // organizador de turmas, gerador de exercícios, banco de questões e sequência didática.
 // As folhas usam as mesmas peças dos Materiais didáticos (js/materiais/papel.js) e podem ser
 // impressas ou salvas em PDF pelo navegador.
@@ -24,6 +24,8 @@ const COMPL = [...COMPLEMENTARES].filter(s => s !== 'mate2');
 const KEY = 'reino-xadrez-ferramentas';
 const ler = () => { try { return { caderno: [], seq: {}, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { caderno: [], seq: {} }; } };
 const gravar = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* modo privado */ } };
+/** Deixa a turma escolhida na Sequência didática (atalho da página da turma). */
+export function sequenciaDaTurma(id) { const p = ler(); p.seq = { ...p.seq, turma: id }; gravar(p); }
 const voltar = () => h('a', { class: 'back no-print', href: `#/${BASE}` }, icon('back'), 'Ferramentas do professor');
 const cabeca = (titulo, texto) => h('header', { class: 'page-header no-print' }, h('div', {}, h('h1', {}, titulo), h('p', {}, texto)));
 const imprimir = () => h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, icon('print'), 'Imprimir ou salvar em PDF');
@@ -31,7 +33,6 @@ const imprimir = () => h('button', { class: 'btn', type: 'button', onclick: () =
 // ---------- painel das ferramentas ----------
 const FERRAMENTAS = [
   ['Planejador de aulas', 'doc', 'Planos prontos de 30, 40 ou 50 minutos, por faixa de série e nível.', '#/planos'],
-  ['Gerador de atividades', 'target', 'Exercícios na tela para a turma, só com o que ela já estudou. Escolha a turma no organizador.', `#/${BASE}/turmas`],
   ['Gerador de exercícios', 'plus', 'Monte uma folha de exercícios com os temas e o nível que quiser, com gabarito.', `#/${BASE}/exercicios`],
   ['Organizador de turmas', 'users', 'Todas as turmas numa tabela: aulas dadas, próxima aula, aproveitamento e atalhos.', `#/${BASE}/turmas`],
   ['Banco de questões', 'book', 'Procure questões por tema e nível, escolha as que quiser e imprima um caderno.', `#/${BASE}/banco`],
@@ -43,9 +44,9 @@ const FERRAMENTAS = [
 
 export function ferramentasView() {
   return h('div', { class: 'wrap enter stack' },
-    h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Atividades'),
+    h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Turmas'),
     h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Ferramentas do professor'),
-      h('p', {}, 'Para planejar, montar exercícios e avaliações, organizar as turmas e imprimir ou salvar em PDF.'))),
+      h('p', {}, 'Para planejar, montar exercícios e avaliações, organizar as turmas e imprimir ou salvar em PDF. O gerador de atividades fica dentro de cada turma, em “Gerar atividade”.'))),
     h('div', { class: 'grid-auto', style: '--min: 260px; --gap: var(--sp-3)' }, FERRAMENTAS.map(([t, ic, txt, href]) =>
       h('a', { class: 'card card-link area-card', href },
         h('span', { class: 'area-ic', 'aria-hidden': 'true' }, icon(ic)), h('h2', {}, t), h('p', { class: 'muted' }, txt),
@@ -76,10 +77,10 @@ export function organizadorView() {
   };
   return h('div', { class: 'wrap enter stack' },
     voltar(),
-    cabeca('Organizador de turmas', 'Todas as suas turmas numa tabela. Para criar ou apagar uma turma, use a página Atividades.'),
+    cabeca('Organizador de turmas', 'Todas as suas turmas numa tabela. Para criar ou apagar uma turma, use a página Turmas.'),
     lista.length
       ? h('section', { class: 'panel' }, table(['Turma', 'Categoria e série', 'Alunos', 'Aulas dadas', 'Próxima aula', 'Aproveitamento', 'Atalhos'], lista.map(linha)))
-      : h('div', { class: 'callout plain' }, h('p', {}, 'Você ainda não tem turmas. Crie a primeira na página Atividades.'), h('a', { class: 'btn small', href: '#/atividades' }, 'Ir para Atividades')));
+      : h('div', { class: 'callout plain' }, h('p', {}, 'Você ainda não tem turmas. Crie a primeira na página Turmas.'), h('a', { class: 'btn small', href: '#/atividades' }, 'Ir para Turmas')));
 }
 const table = (head, rows) => h('div', { class: 'table-scroll' }, h('table', { class: 'table' },
   h('thead', {}, h('tr', {}, head.map(x => h('th', {}, x)))), h('tbody', {}, rows.map(r => h('tr', {}, r.map(x => h('td', {}, x)))))));
@@ -297,7 +298,7 @@ export function sequenciaView() {
         h('tbody', {}, linhas.map((l, i) => h('tr', {},
           h('td', {}, String(i + 1)), h('td', {}, dataBr(l.data)),
           h('td', {}, l.revisao ? h('strong', {}, 'Revisão e atividade') : `Aula ${aulaNumero(l.aula.id) ?? ''}: ${l.aula.title}`),
-          h('td', {}, l.revisao ? 'Retomar as aulas anteriores com uma atividade (aba Atividades) ou uma folha do Gerador de exercícios.' : (findAula(l.aula.id)?.aula.goals ?? []).join('. '))))))));
+          h('td', {}, l.revisao ? 'Retomar as aulas anteriores com uma atividade (aba Turmas) ou uma folha do Gerador de exercícios.' : (findAula(l.aula.id)?.aula.goals ?? []).join('. '))))))));
     if (!linhas.length) doc.replaceChildren(h('div', { class: 'callout ok no-print' }, h('p', {}, 'Esta turma já teve todas as aulas. Marque “Incluir as aulas já dadas” para ver a sequência completa.')));
   }
   [turma, inicio, todas, revisao, ...dias].forEach(el => el.addEventListener('change', montar));

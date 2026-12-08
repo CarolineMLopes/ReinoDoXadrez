@@ -170,7 +170,7 @@ const turma = {
         '**Discussão sobre regra:** os alunos param o jogo, levantam a mão e chamam o professor. Ninguém resolve no grito.'),
       fala('Mesas prontas? Tabuleiro com a casa branca à direita?', 'Terminou? Analise a sua partida ou pegue um desafio.', 'Hora de guardar: vamos contar as peças.')),
     sec('A turma no site',
-      p('Em **Atividades**, crie a turma e **marque as aulas dadas**. A partir daí, as atividades e as provas usam só o que a turma já estudou, e você acompanha o desempenho de cada aluno.'),
+      p('Em **Turmas**, crie a turma e **marque as aulas dadas**. A partir daí, as atividades e as provas usam só o que a turma já estudou, e você acompanha o desempenho de cada aluno.'),
       p('Na página **Aulas**, escolha a série da turma para ver as aulas recomendadas, na ordem do curso.'),
       quiz(
         { q: 'A aula começa e metade das mesas ainda não está montada. Como evitar isso?', op: ['Começar a aula mesmo assim', 'Montar as mesas antes de a turma chegar, com o tabuleiro na posição certa', 'Pedir que montem enquanto você explica', 'Usar só o projetor'], a: 1,
@@ -310,7 +310,7 @@ const avaliar = {
         ['Revisão', 'A cada bloco de aulas', 'O que ficou depois de alguns dias. Você pergunta e o aluno responde A, B, C ou D.'],
         ['Prova', 'No fim de um bloco ou do bimestre', 'Questões de múltipla escolha e dissertativas, dos temas que você escolher.'],
       ]),
-      p('No site, tudo isso fica em **Atividades**: crie a turma, marque as aulas dadas e use a revisão e as provas. Os resultados aparecem no **Acompanhamento**, por turma e por aluno.')),
+      p('No site, tudo isso fica em **Turmas**: crie a turma, marque as aulas dadas e use a revisão e as provas. Os resultados aparecem no **Acompanhamento**, por turma e por aluno.')),
     sec('Os níveis de domínio',
       p('Para registrar a observação das partidas, uma escala simples basta:'),
       tabela(['Nível', 'O aluno…', 'Exemplo (o roque)'], [
@@ -331,8 +331,8 @@ const avaliar = {
           ex: 'Avalie a regra (as três defesas), a aplicação (ele se defende na partida) e o raciocínio (explica). O resultado da partida diz pouco.' },
         { q: 'Um aluno perdeu todas as partidas do mês, mas agora sempre confere se a casa está atacada antes de mover o rei. Como avaliar?', op: ['Ele não aprendeu nada', 'Ele avançou: passou a aplicar a regra sozinho. Reconheça o progresso', 'Avaliar só no fim do ano', 'Trocar o aluno de turma'], a: 1,
           ex: 'O progresso está nos hábitos e no raciocínio. Mostre a ele o que melhorou: isso motiva a continuar.' },
-        { q: 'Onde você aplica uma revisão em que o aluno responde A, B, C ou D?', op: ['No Tabuleiro', 'Em Atividades, com a turma criada e as aulas dadas marcadas', 'Na Apostila', 'Só no papel'], a: 1,
-          ex: 'Em Atividades: as revisões e as provas usam só o que a turma já estudou, e os resultados ficam no Acompanhamento.' })),
+        { q: 'Onde você aplica uma revisão em que o aluno responde A, B, C ou D?', op: ['No Tabuleiro', 'Em Turmas, com a turma criada e as aulas dadas marcadas', 'Na Apostila', 'Só no papel'], a: 1,
+          ex: 'Em Turmas: as revisões e as provas usam só o que a turma já estudou, e os resultados ficam no Acompanhamento.' })),
   ],
 };
 

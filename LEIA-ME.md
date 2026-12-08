@@ -24,7 +24,7 @@ Configuração, uma vez só:
 
 O administrador vê as contas, ativa, desativa e exclui professores (funções `admin_*` no banco, que conferem a função de quem chama). Conta desativada não consegue entrar; excluir apaga a conta e todos os dados dela.
 Para muitos cadastros, configure um serviço de e-mail próprio em **Authentication > Emails > SMTP**: o envio gratuito do Supabase manda poucos e-mails por hora.
-Turmas da versão sem login, guardadas no navegador, podem ser copiadas para a conta pelo botão **Importar** da aba Atividades.
+Turmas da versão sem login, guardadas no navegador, podem ser copiadas para a conta pelo botão **Importar** da aba Turmas.
 
 ## Publicar na Netlify
 Dê dois cliques em `gerar-netlify.bat`. Ele atualiza a pasta `D:\Claude\xadrez-netlify` a partir do site atual (só `index.html`, `_headers`, `assets`, `css`, `js` sem `js/dev` e `vendor`), confere que todos os arquivos ficaram iguais aos do site e gera `D:\Claude\xadrez-netlify.zip`. Envie o zip (ou arraste a pasta) na área Deploys do mesmo site na Netlify. Não edite a pasta `xadrez-netlify` à mão: ela é refeita a cada vez. O arquivo `_headers` pede aos buscadores que não mostrem o site.
@@ -38,7 +38,7 @@ A aba **Área do professor** (`#/professor`, `js/views/professor.js`) reúne qua
 A aba **Pratique** (`#/pratique`, `js/views/pratique.js`) tomou o lugar de Xeque-mate no menu, e o Xeque-mate fica dentro dela (as rotas `#/xeque-mate/...` continuam, com a aba Pratique acesa). Ela tem o **Desafio do dia** (5 exercícios iguais para todos no mesmo dia, com a sequência de dias), sete blocos de exercícios (movimentação, melhor lance, xeque-mate, captura, ameaças, regras e conhecimentos gerais) e os **Jogos educativos** (`js/views/jogos.js`: Caça às casas, Claro ou escuro, jogar contra o computador e treino de aberturas). O que entra em cada bloco está em `js/pratique/secoes.js`: os exercícios saem dos geradores das Atividades (`js/gerador`) e das perguntas das lições de Aprenda a Jogar. O que é complementar só entra se o professor marcar a opção na página (o Quiz de conhecimentos gerais é todo complementar). Os resultados (melhor resultado, sequência e recordes) ficam só no aparelho, na chave `reino-xadrez-pratique`, e não vão para as turmas.
 
 ## Ferramentas do professor
-Na aba **Atividades** há a faixa **Ferramentas do professor** (`#/atividades/ferramentas`, `js/views/ferramentas.js`). Tudo o que já existia continua igual; as ferramentas reúnem o que já havia e acrescentam:
+Na página de cada turma (aba **Turmas**) há a faixa **Ferramentas do professor** (`#/atividades/ferramentas`, `js/views/ferramentas.js`), logo abaixo de "Gerar atividade": o gerador de atividades fica na própria turma, e o atalho da Sequência didática já abre com a turma escolhida. Tudo o que já existia continua igual; as ferramentas reúnem o que já havia e acrescentam:
 - **Organizador de turmas** (`/turmas`): tabela com aulas dadas, próxima aula, aproveitamento e atalhos (gerar atividade, provas, acompanhamento, sequência).
 - **Gerador de exercícios** (`/exercicios`): folha A4 com os temas, o nível e a quantidade escolhidos, com gabarito calculado pelas regras (lances em notação, com chess.js).
 - **Banco de questões** (`/banco`): questões por tema e nível (sempre as mesmas, sorteadas com semente fixa) e as perguntas de Aprenda a Jogar; as marcadas formam um caderno com gabarito. A seleção fica no aparelho (`reino-xadrez-ferramentas`).
@@ -68,9 +68,9 @@ A aba **Apostila** (`js/views/apostila.js`) mostra o texto completo da apostila 
 A fonte oficial é a apostila "Aprendendo a jogar Xadrez – Básico para professores" (10 páginas). O mapa página → aula está em `CORRESPONDENCIA-APOSTILA.md`.
 - **Iniciantes** (aulas 1 a 9, apostila p.2–4): tabuleiro e montagem (64 casas, casa branca à direita, vertical/horizontal/diagonal, nome da casa, montagem), peças na ordem Peão → Torre → Bispo → Dama → Cavalo → Rei (cada uma com sua etapa da Guerra dos Peões), xeque (fugir, cobrir, capturar) e promoção.
 - **Intermediários** (aulas 10 a 18, apostila p.4–10): mates escadinha, com dama e com torre, roque, en passant, empates, notação, vantagem no tabuleiro e ganho de material.
-- **Complementar** (10 aulas, fora da apostila): centro, mate em 1, mate em 2, garfo/espeto/cravada, aberturas Ruy Lopes, Inglesa, Italiana e Siciliana, final de peões e relógio de xadrez (`e2-relogio`, `js/content/em2/relogio.js`, desenho do relógio em `js/components/relogio.js` e `css/relogio.css`). Na aba Aulas ficam divididas em "Complementar para Iniciantes" e "Complementar para Intermediários" (`COMP_GRUPOS`). O material delas fica na parte Complementar da aba Apostila; nas turmas, são marcadas à parte em Atividades.
+- **Complementar** (10 aulas, fora da apostila): centro, mate em 1, mate em 2, garfo/espeto/cravada, aberturas Ruy Lopes, Inglesa, Italiana e Siciliana, final de peões e relógio de xadrez (`e2-relogio`, `js/content/em2/relogio.js`, desenho do relógio em `js/components/relogio.js` e `css/relogio.css`). Na aba Aulas ficam divididas em "Complementar para Iniciantes" e "Complementar para Intermediários" (`COMP_GRUPOS`). O material delas fica na parte Complementar da aba Apostila; nas turmas, são marcadas à parte na página da turma (aba Turmas).
 A aba Aulas (`js/views/teacher.js`) mostra tudo numa página só, com um título separando Iniciantes, Intermediários e Complementar, e a numeração das aulas da apostila é contínua (`aulaNumero`). No topo, o professor escolhe a série e as aulas recomendadas ficam em destaque (`RECOMENDADO` em `js/content/levels.js`): 1º ano, do tabuleiro à promoção; 2º, 3º e 4º ano, todas as aulas da apostila menos a Notação, mais centro, mate em 1 e 2, Ruy Lopes e final de peões; 5º ano ao Ensino Médio, todas as aulas da apostila e todas as complementares.
-A revisão não é mais aula: fica em Atividades (veja abaixo).
+A revisão não é mais aula: fica na página da turma (aba Turmas) (veja abaixo).
 
 Cada aula oficial tem plano, projeção e questões com gabarito (usadas só na conferência) em `js/content/oficial/aulas.js` (campo `pag` = página da apostila). As complementares vêm de `js/content/em2/professor.js`. Algumas lições reaproveitam as de `em1`, `em2`, `ano2` e `ano5`; não apague essas pastas.
 Os minutos do roteiro devem somar 50; `validar()` confere isso e os gabaritos.
@@ -81,7 +81,8 @@ Cada aula tem um material de apoio, só para leitura na tela, montado por `js/ap
 As aulas oficiais usam outro formato: `montarOficial` monta as 8 partes da diretriz (conteúdo teórico, o que o professor deve explicar, como explicar ao aluno, exemplos, demonstração, exercícios, pontos de atenção, revisão) a partir de `js/content/oficial/temas.js`, mais a condução da aula e a seção "Atenção" (dicas e pontos de atenção). As complementares mostram o aviso "Conteúdo complementar".
 Conteúdo novo em `SKILLS` precisa de texto na base (exceto conduta, montagem, guerra e ganho, que vêm de `temas.js`). Conferência, no console: `(await import('/js/dev/validar-apoio.js')).validarApoio()`.
 
-## Atividades
+## Turmas (antiga aba Atividades)
+A aba se chama **Turmas** no menu; as rotas continuam `#/atividades/...` e o arquivo continua `js/views/atividades.js`.
 O gerador fica em `js/gerador/` (exercícios das matérias novas da apostila em `oficiais.js`). O que cada aula ensina e os pré-requisitos: `conteudos.js`. Aula nova precisa entrar em `TEACHES`.
 Conferência em massa, no console: `await (await import('/js/dev/validar-atividades.js')).validarAtividades()`.
 A Revisão (`js/views/revisao.js`, botão **Revisão** na página da turma) deixa o professor escolher, entre as matérias das aulas marcadas, quais quer revisar com a turma (começa com todas marcadas), sempre com alternativas para o aluno responder falando (`js/gerador/oral.js` transforma cada exercício em A, B, C, D) e mostra quem sabe cada uma. Não há mais folha impressa; as folhas impressas antes disso continuam com o lançamento de acertos em `js/views/lancar.js`.
@@ -89,7 +90,7 @@ Turmas de Intermediários marcam as aulas desde "Xeque e xeque-mate" (`aulasDaTu
 
 **Provas** (`js/gerador/provas.js`, `js/views/provas.js`): sempre 10 questões, 5 de múltipla escolha e 5 dissertativas, sem repetir, alternando entre os temas escolhidos. Só as questões de mate em 1 e mate em 2 levam diagrama; nos outros temas as questões são só de texto (múltipla escolha montada com as perguntas da base, `multiplaTexto`). Se os temas não tiverem questões suficientes, a tela diz quantas faltam. A prova fica no banco e pode ser vista, editada, impressa (com gabarito separado) e excluída.
 
-**Folha de anotação** (`js/views/anotacao.js`): folha A5 com cabeçalho (brancas, pretas, data, turma, escola, rodada), 60 lances e rodapé com o resultado. Na impressão saem 2 cópias iguais lado a lado numa A4 deitada (`@page anotacao`), com linha tracejada para cortar. Fica na aba Atividades e na página de cada turma.
+**Folha de anotação** (`js/views/anotacao.js`): folha A5 com cabeçalho (brancas, pretas, data, turma, escola, rodada), 60 lances e rodapé com o resultado. Na impressão saem 2 cópias iguais lado a lado numa A4 deitada (`@page anotacao`), com linha tracejada para cortar. Fica na aba Turmas e na página de cada turma.
 
 Turmas, aulas dadas, respostas e folhas ficam no banco, na conta do professor (`js/core/turmas.js`). Os alunos são contados, não nomeados: a turma guarda a quantidade, e eles aparecem como Aluno 1, Aluno 2…
 

@@ -50,7 +50,7 @@ export function anotacaoView({ turma } = {}) {
   draw();
   // montada com os componentes do design system (css/ds.css); na impressão só sai a folha
   return h('div', { class: 'wrap enter stack' },
-    h('a', { class: 'back no-print', href: from ? `#/atividades/${from.id}` : '#/atividades' }, icon('back'), from ? from.name : 'Atividades'),
+    h('a', { class: 'back no-print', href: from ? `#/atividades/${from.id}` : '#/atividades' }, icon('back'), from ? from.name : 'Turmas'),
     h('div', { class: 'page-header no-print' }, h('div', {}, h('h1', {}, 'Folha de anotação de partidas'),
       h('p', {}, 'Folha A5 com 60 lances, para os alunos anotarem as partidas. Cada folha A4 sai com 2 cópias lado a lado: é só cortar na linha tracejada. Escola e turma podem sair preenchidas ou em branco.'))),
     h('section', { class: 'panel no-print' },

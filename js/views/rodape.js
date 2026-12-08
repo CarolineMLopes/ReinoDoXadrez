@@ -2,7 +2,7 @@
 import { h, icon } from '../core/dom.js';
 
 const LOGADO = [
-  ['Aulas', '#/'], ['Área do professor', '#/professor'], ['Perguntas', '#/exercicios'], ['Atividades', '#/atividades'],
+  ['Aulas', '#/'], ['Área do professor', '#/professor'], ['Perguntas', '#/exercicios'], ['Turmas', '#/atividades'],
   ['Pratique Xadrez', '#/pratique'], ['Tabuleiro', '#/tabuleiro'], ['Apostila', '#/apostila'],
 ];
 const RECURSOS = ['Aulas para projetar em sala', 'Material de apoio ao professor', 'Apostila oficial de 10 páginas', 'Atividades, provas e acompanhamento'];

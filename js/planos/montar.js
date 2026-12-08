@@ -122,7 +122,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
   if (faixa.semFicha) materiais = materiais.filter(m => !/Ficha/.test(m)).concat('Fita crepe para marcar um tabuleiro no chão (opcional)', 'Peças grandes ou de brinquedo, se houver');
   else if (curta) materiais = materiais.map(m => (/Ficha/.test(m) ? 'Ficha impressa (para a próxima aula ou para casa)' : m));
   if (familias.includes('relogio')) materiais.push('Relógios de xadrez (um por dupla, ou os que houver)');
-  if (aula.plan.some(x => /súmula|anot/i.test(x.text ?? '')) || aulaId === 'e1-notacao') materiais.push('Folha de anotação (Atividades › Folha de anotação)');
+  if (aula.plan.some(x => /súmula|anot/i.test(x.text ?? '')) || aulaId === 'e1-notacao') materiais.push('Folha de anotação (Turmas › Folha de anotação)');
 
   // ---------- atividade prática ----------
   const ajustes = [];

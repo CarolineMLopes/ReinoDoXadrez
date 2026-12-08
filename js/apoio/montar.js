@@ -205,7 +205,7 @@ export function montarApostila(aulaId) {
   if (review) {
     add('Introdução ao conteúdo', [
       p(`Esta aula não traz matéria nova: retoma, em resumo, tudo o que foi apresentado nas aulas anteriores da categoria ${year.title}, para reforçar o que a turma ainda não domina.`),
-      p('Use o acompanhamento da turma (aba Atividades) para decidir em que matérias insistir.'),
+      p('Use o acompanhamento da turma (aba Turmas) para decidir em que matérias insistir.'),
     ]);
     add('Matérias revisadas', perSkill(k => [box('rule', 'Regras em resumo', k.rules), { k: 'h4', text: 'Erros comuns' }, ul(k.errors.slice(0, 2).map(([e, , fix]) => `**${e}.** ${fix}`))]));
   } else add('Introdução ao conteúdo', perSkill(k => [...k.intro.map(p), box('info', 'Por que é importante', [k.why])]));

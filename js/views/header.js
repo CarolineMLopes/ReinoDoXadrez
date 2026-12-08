@@ -10,7 +10,7 @@ const LINKS = [
   ['', 'book', 'Aulas'],
   ['professor', 'user', 'Área do professor'],
   ['exercicios', 'target', 'Perguntas'],
-  ['atividades', 'users', 'Atividades'],
+  ['atividades', 'users', 'Turmas'],
   ['pratique', 'crown', 'Pratique'],
   ['tabuleiro', 'board', 'Tabuleiro'],
   ['apostila', 'doc', 'Apostila'],

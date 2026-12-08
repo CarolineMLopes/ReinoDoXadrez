@@ -1,4 +1,4 @@
-// Aba Atividades: turmas, geração, acompanhamento e provas.
+// Aba Turmas: turmas, geração, acompanhamento e provas.
 import { h, icon } from '../core/dom.js';
 import { levels, complementares, aulaNumero, aulasDaTurma } from '../content/levels.js';
 import { turmas, summary } from '../core/turmas.js';
@@ -11,6 +11,7 @@ import { conta } from '../core/conta.js';
 import { serieSelect, serieName } from '../core/series.js';
 import { themePicker } from '../components/temas.js';
 import { provas as provasDb } from '../core/provas.js';
+import { sequenciaDaTurma } from './ferramentas.js';
 
 const yearOf = t => levels.find(l => l.id === t.year);
 const ALGUNS = 'alguns';
@@ -69,18 +70,9 @@ export function turmasView() {
 
   return h('div', { class: 'wrap enter stack' },
     h('div', { class: 'page-header' },
-      h('div', {}, h('h1', {}, 'Atividades'),
+      h('div', {}, h('h1', {}, 'Turmas'),
         h('p', {}, 'Crie uma turma e marque as aulas dadas. As atividades usam só o que a turma já estudou.')),
       h('a', { class: 'btn plain small', href: '#/atividades/anotacao' }, icon('print'), 'Folha de anotação de partidas')),
-    // ferramentas do professor: planejar, gerar, organizar e imprimir (js/views/ferramentas.js)
-    h('section', { class: 'panel ferramentas-faixa' },
-      h('div', { class: 'cluster between' },
-        h('div', { class: 'stack sm' }, h('h2', {}, 'Ferramentas do professor'),
-          h('p', { class: 'muted' }, 'Planejador, geradores de atividades e de exercícios, organizador de turmas, banco de questões, avaliações, certificados, sequência didática e PDF.')),
-        h('a', { class: 'btn', href: '#/atividades/ferramentas' }, icon('gear'), 'Abrir as ferramentas')),
-      h('div', { class: 'cluster', style: '--gap: var(--sp-2)' },
-        [['Gerador de exercícios', 'plus', 'exercicios'], ['Banco de questões', 'book', 'banco'], ['Sequência didática', 'map', 'sequencia'], ['Organizador de turmas', 'users', 'turmas']].map(([t, ic, r]) =>
-          h('a', { class: 'tool', href: `#/atividades/ferramentas/${r}` }, icon(ic), t)))),
     local.length > 0 && !localStorage.getItem(importedKey()) && h('div', { class: 'callout' }, h('div', { class: 'cluster between' },
       h('p', {}, `Este navegador tem ${local.length} turma(s) da versão sem login. Quer copiá-las para a sua conta? (Os nomes dos alunos viram números.)`), importBtn)),
 
@@ -196,6 +188,18 @@ export function turmaView({ turma: id }) {
         h('button', { class: 'btn', type: 'button', onclick: make }, icon('target'), 'Fazer na tela')),
       list.length > 0 && box,
       waiting.length > 0 && h('p', { class: 'muted small' }, `Ainda não entram, porque dependem de aulas não marcadas: ${waiting.map(w => SKILLS[w]).join(', ')}.`)),
+
+    // ferramentas do professor dentro da turma: planejar, gerar e imprimir (js/views/ferramentas.js)
+    h('section', { class: 'panel ferramentas-faixa' },
+      h('div', { class: 'cluster between' },
+        h('div', { class: 'stack sm' }, h('h2', {}, 'Ferramentas do professor'),
+          h('p', { class: 'muted' }, 'Folhas de exercícios, banco de questões, sequência didática desta turma, planos de aula, avaliações, certificados e PDF.')),
+        h('a', { class: 'btn', href: '#/atividades/ferramentas' }, icon('gear'), 'Abrir as ferramentas')),
+      h('div', { class: 'cluster', style: '--gap: var(--sp-2)' },
+        h('a', { class: 'tool', href: '#/atividades/ferramentas/exercicios' }, icon('plus'), 'Gerador de exercícios'),
+        h('a', { class: 'tool', href: '#/atividades/ferramentas/banco' }, icon('book'), 'Banco de questões'),
+        h('a', { class: 'tool', href: '#/atividades/ferramentas/sequencia', onclick: () => sequenciaDaTurma(t.id) }, icon('map'), 'Sequência didática'),
+        h('a', { class: 'tool', href: '#/atividades/ferramentas/turmas' }, icon('users'), 'Organizador de turmas'))),
 
     panel('Aulas dadas',
       t.year === 'em2' ? 'Os Intermediários vão do xeque e xeque-mate até a notação algébrica. Escolha por onde a turma começa: “Marcar até aqui” marca a aula e todas as anteriores.' : 'Marque as aulas que a turma já teve. As atividades usam só o que foi marcado.',
