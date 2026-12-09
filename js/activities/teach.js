@@ -3,6 +3,7 @@ import { h, icon, rich } from '../core/dom.js';
 import { Board } from '../components/board.js';
 import { pieceEl } from '../components/pieces.js';
 import { relogio } from '../components/relogio.js';
+import { figuraMedieval } from '../components/medieval.js';
 
 /** board: {fen, marks, arrows, mode} — ou roster: [[código, nome, quantidade]] */
 export function theory(step, ctx) {
@@ -23,6 +24,14 @@ export function theory(step, ctx) {
       }));
     return h('div', { class: 'video-box' }, frame,
       h('a', { class: step.embed === false ? 'btn petrol small' : 'tool', href: url, target: '_blank', rel: 'noopener' }, icon('screen'), 'Assistir no YouTube'));
+  }
+  // peça ao lado de quem ela representa: pair: [peça, nome, figura, rótulo]
+  if (step.pair) {
+    const [code, name, fig, label] = step.pair;
+    return h('div', { class: 'pair' },
+      h('div', { class: 'pair-card' }, pieceEl(code), h('strong', {}, name)),
+      h('span', { class: 'pair-eq', 'aria-hidden': 'true' }, '=' ),
+      h('div', { class: 'pair-card' }, figuraMedieval(fig, label), h('strong', {}, label)));
   }
   // cartões de palavras: [palavra, tradução ou explicação, pronúncia]
   if (step.words) {

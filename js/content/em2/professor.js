@@ -230,21 +230,21 @@ const ALL = [
 const NOVAS = [
   aula({
     id: 'e2-historia', mod: 'historia', title: 'História do xadrez', lesson: 'historia', times: [3, 18, 12, 9, 5, 3],
-    goals: ['Conhecer a origem do xadrez pelo vídeo', 'Saber o que cada peça representa', 'Conhecer variações do xadrez', 'Dizer o nome do jogo e das peças em inglês e em espanhol'],
+    goals: ['Conhecer a origem do xadrez pelo vídeo', 'Saber o que cada peça representa', 'Conhecer variações do xadrez'],
     warm: { text: 'Pergunte à turma de onde acham que o xadrez veio e quantos anos ele tem.', ask: [['De onde veio o xadrez?', 'Recolha os palpites e confira no vídeo']] },
-    explain: 'Na primeira tela, toque na imagem: o vídeo abre no YouTube, numa nova aba (confira a internet antes da aula). Depois siga as telas: resumo do vídeo, curiosidade sobre as peças, variações de xadrez, inglês e espanhol.',
+    explain: 'Na primeira tela, toque na imagem: o vídeo abre no YouTube, numa nova aba (confira a internet antes da aula). Logo depois do vídeo vêm as perguntas do resumo: a turma responde em voz alta. Depois, cada peça aparece ao lado de quem ela representa no reino medieval, e por fim as variações de xadrez.',
     say: 'Cada peça é alguém do reino!',
-    practice: 'Jogo da tradução: o professor mostra uma peça e a turma diz o nome em português, inglês e espanhol. Depois, em duplas, um mostra a peça e o outro diz quem ela representa no reino.',
-    asks: [['Em que país surgiu o xadrez?', 'Índia'], ['O que as peças representavam?', 'O exército indiano'], ['O que Lahur escolheu como recompensa?', 'Trigo'], ['O xadrez é um jogo de…?', 'Concentração, estratégia e criatividade'], ['Xadrez em inglês e em espanhol?', 'Chess e ajedrez']],
+    practice: 'Quem é quem: o professor mostra uma peça e a turma diz quem ela representa no reino. Depois, em duplas, um mostra a peça e o outro diz quem ela representa no reino.',
+    asks: [['Em que país surgiu o xadrez?', 'Índia'], ['O que as peças representavam?', 'O exército indiano'], ['O que Lahur escolheu como recompensa?', 'Trigo'], ['O xadrez é um jogo de…?', 'Concentração, estratégia e criatividade'], ['O que a torre representa?', 'Um castelo']],
     close: 'Cada aluno diz uma coisa nova que aprendeu sobre a história do xadrez.',
     game: ['Quem é quem no reino', 'O professor diz “soldado”, “castelo”, “cavaleiro”… e a turma levanta a peça certa.'],
-    errors: [['Responder sem ter visto o vídeo inteiro', 'Assista até o fim antes das perguntas.'], ['Confundir knight e king', 'Knight é o cavalo (cavaleiro); king é o rei.']],
-    young: 'Foque no vídeo e nas curiosidades das peças; o vocabulário pode ser só falado.', old: 'Pesquise com a turma a lenda dos grãos de trigo e quanto trigo seria no tabuleiro inteiro.',
+    errors: [['Responder sem ter visto o vídeo inteiro', 'Assista até o fim antes das perguntas.'], ['Achar que a dama é a esposa do peão', 'A dama é a rainha do reino, ao lado do rei.']],
+    young: 'Foque no vídeo e nas figuras: peça que imitem o soldado, o cavaleiro, a rainha e o rei.', old: 'Pesquise com a turma a lenda dos grãos de trigo e quanto trigo seria no tabuleiro inteiro.',
     sheet: [
       { ask: 'Em que país surgiu o xadrez?', options: ['Índia', 'Brasil', 'Japão'], key: 'Índia' },
       { ask: 'O que Lahur, o sacerdote, escolheu como recompensa?', options: ['Trigo', 'Ouro', 'Um castelo'], key: 'Trigo' },
       { ask: 'Ligue a peça ao que ela representa: peão, torre, cavalo, dama.', lines: 2, key: 'Peão: soldado; torre: castelo; cavalo: cavaleiro; dama: rainha' },
-      { ask: 'Escreva “xadrez” em inglês e em espanhol.', lines: 1, key: 'Chess e ajedrez' },
+      { ask: 'Desenhe o personagem que o rei representa.', lines: 3, key: 'Um rei medieval (com coroa)' },
     ],
   }),
   aula({

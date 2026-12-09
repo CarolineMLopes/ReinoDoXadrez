@@ -74,10 +74,10 @@ export const ADAPTA = {
     em: 'Trabalhe posições teóricas com contagem exata, jogando com as duas cores e registrando o resultado esperado.',
   },
   historia: {
-    ano1: 'Vídeo e curiosidades das peças: quem é quem no reino. O vocabulário em outras línguas só falado, como brincadeira.',
-    ano2: 'Vídeo, curiosidades e o nome das peças em inglês, repetido em voz alta.',
+    ano1: 'Vídeo e as figuras das peças: quem é quem no reino. Peça que imitem o soldado, o cavaleiro e o rei.',
+    ano2: 'Vídeo, perguntas do resumo em voz alta e as figuras das peças.',
     ano3: 'Peça que recontem a lenda do trigo e liguem cada peça ao que ela representa.',
-    ano5: 'Discuta a lenda do trigo (os grãos dobram a cada casa) e compare os nomes em português, inglês e espanhol.',
+    ano5: 'Discuta a lenda do trigo (os grãos dobram a cada casa) e por que cada peça representa alguém do reino.',
     em: 'Relacione a origem do xadrez com a história da Índia, da Pérsia e da Europa e pesquise as variações (xiangqi e shogi).',
   },
   relogio: {

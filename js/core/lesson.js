@@ -18,8 +18,20 @@ export function splitLesson(lesson) {
 
 /** Telas da projeção: explicação, aviso “agora é com a turma” e perguntas numeradas. */
 export function lessonSlides(lesson) {
-  const { explain, questions } = splitLesson(lesson);
-  const slides = explain.map(step => ({ step, lesson, label: 'Explicação' }));
+  const all = splitLesson(lesson);
+  // perguntas com "logo" (ex.: resumo do vídeo) aparecem na hora, depois da tela que vem antes delas
+  const logo = all.questions.filter(s => s.logo);
+  const questions = all.questions.filter(s => !s.logo);
+  const slides = [];
+  let k = 0;
+  for (const step of lesson.steps) {
+    if (isTeach(step)) slides.push({ step, lesson, label: 'Explicação' });
+    else if (step.logo) {
+      if (!k) slides.push({ step: { type: 'turma', total: logo.length, title: step.logo, text: 'Agora é com a turma: levantem a mão e respondam!' }, lesson, label: 'Perguntas' });
+      k++;
+      slides.push({ step, lesson, label: `${step.logo}: pergunta ${k} de ${logo.length}`, question: true });
+    }
+  }
   if (questions.length) {
     slides.push({ step: { type: 'turma', total: questions.length, title: 'Agora é com a turma!', text: 'Pensem com calma, levantem a mão e digam a resposta.' }, lesson, label: 'Perguntas' });
     questions.forEach((step, i) => slides.push({ step, lesson, label: `Pergunta ${i + 1} de ${questions.length} para a turma`, question: true }));

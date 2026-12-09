@@ -59,3 +59,9 @@
 .video-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .video-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 60px; display: grid; place-items: center; border-radius: 16px; background: rgb(220 30 30 / .92); color: #fff; font-size: 30px; padding-left: 4px; box-shadow: 0 4px 14px rgb(0 0 0 / .35); transition: transform .15s; }
 .video-capa:hover .video-play, .video-capa:focus-visible .video-play { transform: scale(1.08); }
+/* Peça ao lado da figura medieval (História do xadrez) */
+.pair { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3cqw, 32px); width: min(760px, 100%); }
+.pair-card { display: grid; justify-items: center; gap: 8px; flex: 1; padding: 16px 10px; background: var(--surface); border-radius: var(--radius-sm); font-size: clamp(1.1rem, 2cqw, 1.7rem); }
+.pair-card .piece-svg, .figura-medieval svg { width: clamp(120px, 20cqw, 260px); height: clamp(120px, 20cqw, 260px); }
+.pair-card .piece-svg { padding: 12%; }
+.pair-eq { font-family: var(--font-title); font-size: clamp(2rem, 5cqw, 4rem); color: var(--color-action-strong); }
