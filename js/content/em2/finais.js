@@ -22,6 +22,10 @@ const TAKE_OPP = '8/8/4k3/8/8/4K3/4P3/8 w - - 0 1';
 const STALE = '4k3/4P3/4K3/8/8/8/8/8 b - - 0 1';
 const BREAK = '8/ppp5/8/PPP5/8/7k/8/7K w - - 0 1';
 const BREAK2 = '8/1p6/8/P1P5/8/7k/8/7K w - - 0 1';
+// Exercício de Finais: só reis e peões; promove quem chegar ao fim e ganha quem der mate primeiro.
+const FINAIS = '4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3 w - - 0 1';
+// Muitas damas: o rei preto não está em xeque e não tem lance (afogamento = empate).
+const AFOGA = 'k7/2Q5/8/1Q6/8/8/8/4K3 b - - 0 1';
 const WIN_DEMO = ['e7d7', 'e5f6', 'd7e8', 'f6e6', 'e8d8', 'e6f7', 'd8d7', 'e4e5', 'd7d8', 'e5e6', 'd8c7', 'e6e7', 'c7d7', 'e7e8q'];
 const WIN_TEXT = ['As pretas cedem a oposição.', 'O rei **flanqueia**.', '…', 'Oposição de novo: casa-chave e6.', '…', 'Controla e8.', '…', 'Agora o peão anda.', '…', 'Protegido.', '…', 'Ninguém o alcança.', '…', '**Promoção!**'];
 
@@ -55,7 +59,11 @@ export const finalPeoes = {
           { move: 'c5c6', text: '**c6!** o segundo sacrifício.' }, { move: 'b7c6', text: '…bxc6' },
           { move: 'a5a6', text: '**a6**: ninguém alcança este peão.' },
         ]),
+        { type: 'explore', mode: 'match', moves: 0, fen: FINAIS, title: 'Exercício de Finais', text: 'Vamos fazer o exercício de **Finais**: no tabuleiro ficam **só os peões e o rei**. O peão que chegar à **última casa promove**, e **ganha quem der o xeque-mate primeiro**!', tip: 'Joguem aqui uma partida para mostrar à turma: brancas e pretas, um lance de cada vez.' },
+        theory('Cuidado com o afogamento!', 'Cuidado ao fazer **muitas promoções**: com várias damas, é fácil deixar o rei adversário **sem nenhum lance** e **sem estar em xeque**. Isso é **afogamento**, e a partida termina **empatada**! Aqui é a vez das pretas: o rei de a8 não pode ir para a7, b7 nem b8.', AFOGA, { marks: { ring: ['a8'], danger: ['a7', 'b7', 'b8'] } }),
         race('a4', 'f5', true, 'Ele entra no quadrado?'),
+        classify(AFOGA, ['mate', 'stalemate', 'check', 'none'], 'As brancas promoveram duas damas. É a vez das pretas.', 'Qual é o resultado?'),
+        ask('No exercício de Finais, quem ganha a partida?', ['Quem der o xeque-mate primeiro', 'Quem promover primeiro', 'Quem tiver mais peões'], 0, 'Promover ajuda, mas não acaba a partida.'),
         race('a4', 'f5', false, 'E se as brancas jogam primeiro?'),
         race('a4', 'g5', true, 'Contem as casas.'),
         race('c5', 'g6', true, 'O quadrado vai de c5 a f8.'),

@@ -149,6 +149,7 @@ export const AVANCADO = {
     intro: ['No final de peões restam reis e peões. Sem peças fortes, o rei sai do abrigo e luta. Um único lance pode decidir entre vitória e empate, por isso o cálculo é exato.'],
     why: 'Todo final pode se transformar em final de peões. Quem o conhece sabe quando trocar as peças.',
     concepts: [
+      ['Exercício de Finais', 'Só os reis e os peões ficam no tabuleiro, na posição inicial. O peão que chegar à última casa promove, e ganha quem der o xeque-mate primeiro. Cuidado ao fazer muitas promoções: com várias damas é fácil deixar o rei adversário sem lance e sem estar em xeque. É afogamento, e a partida empata.'],
       ['Rei ativo', 'O rei vai ao centro e apoia seus peões.'],
       ['Regra do quadrado', 'Desenhe um quadrado do peão até a última fileira. Se o rei adversário, na sua vez, entra nele, alcança o peão. Se o peão está na casa inicial, conte a partir da casa seguinte, pois pode andar duas.'],
       ['Oposição', 'Reis frente a frente com uma casa no meio. Quem não tem a vez tem a oposição: o outro precisa ceder.'],
@@ -157,7 +158,7 @@ export const AVANCADO = {
       ['Ruptura', 'Sacrificar peões para criar um peão passado.'],
     ],
     rules: ['Primeiro o rei, depois o peão.', 'Não ter a vez pode ser vantagem.'],
-    exceptions: ['O rei na sexta fileira, à frente do peão (que não seja de torre), vence mesmo sem a oposição.'],
+    exceptions: ['O rei na sexta fileira, à frente do peão (que não seja de torre), vence mesmo sem a oposição.', 'No exercício de Finais, muitas promoções podem levar ao afogamento: antes de cada lance, confira se o rei adversário ainda tem para onde ir.'],
     examples: [
       { t: 'O quadrado', fen: '8/8/8/5k2/P7/8/8/7K b - - 0 1', hl: ['a4', 'b4', 'c4', 'd4', 'e4', 'e5', 'e6', 'e7', 'e8', 'a8', 'b8', 'c8', 'd8'], p: 'Vez das pretas: o rei entra no quadrado (coluna e) e alcança o peão. Se a vez fosse das brancas, não alcançaria.' },
       { t: 'Tomar a oposição', fen: '8/8/4k3/8/8/4K3/4P3/8 w - - 0 1', ok: true, arrows: [['e3', 'e4']], p: 'Re4: reis frente a frente, com uma casa no meio e a vez das pretas.' },
