@@ -167,10 +167,11 @@ const dama = lesson('dama', 'Dama', 'wQ', [
 const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
   t('Conheça o cavalo', 'O cavalo tem a **cabeça de um cavalo**. Cada jogador tem **2 cavalos**, que começam ao lado das torres. O cavalo **vale 3 pontos**, igual ao bispo.', { fen: '1n4n1/8/8/8/8/8/8/1N4N1', marks: { ring: ['b1', 'g1', 'b8', 'g8'] } }),
   d('1. Movimento: o “L”', 'O cavalo anda em **“L”**: **duas casas** em uma direção e **uma** para o lado. Para lembrar, falem **Ca-Va-Lo**, uma sílaba por casa.', SO('N', 'd4'), [
-    { text: '**Ca**: a primeira casa.', marks: { hl: ['d5'] } },
-    { text: '**Va**: a segunda casa, na mesma direção.', marks: { hl: ['d5', 'd6'] } },
-    { text: '**Lo**: no “Lo”, o cavalo **vira** e escolhe o lado.', marks: { hl: ['d5', 'd6'], good: ['c6', 'e6'] } },
-    { text: 'O L pode ir para **qualquer lado**: são até **8 casas**!', marks: { hl: reach(SO('N', 'd4'), 'd4') } },
+    { text: 'O cavalo está aqui. Vamos falar juntos: **Ca-Va-Lo**!', marks: { ring: ['d4'] } },
+    { fen: '8/8/8/3N4/8/8/8/8', text: '**Ca**: anda a primeira casa, para frente.', marks: { hl: ['d4', 'd5'] } },
+    { fen: '8/8/3N4/8/8/8/8/8', text: '**Va**: anda a segunda casa, na mesma direção.', marks: { hl: ['d4', 'd5', 'd6'] } },
+    { fen: '8/8/2N5/8/8/8/8/8', text: '**Lo**: no “Lo”, o cavalo **vira** para a esquerda. Pronto, fez o **L**!', marks: { hl: ['d4', 'd5', 'd6', 'c6'] } },
+    { fen: SO('N', 'd4'), text: 'O L pode ir para **qualquer lado**: são até **8 casas**!', marks: { hl: reach(SO('N', 'd4'), 'd4') } },
   ]),
   d('O cavalo pula!', 'O cavalo é a **única peça que pula** outras peças. Mesmo cercado de peões, ele consegue sair!', '8/8/8/2PPP3/2PNP3/2PPP3/8/8', [
     { text: 'O cavalo está **cercado de peões**. As casas marcadas são onde ele pode cair.', marks: { hl: reach('8/8/8/2PPP3/2PNP3/2PPP3/8/8', 'd4') } },
