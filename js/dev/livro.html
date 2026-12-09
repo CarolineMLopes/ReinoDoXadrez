@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Aprendendo a jogar Xadrez – Livro do professor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@500;600;700&display=swap">
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm; @bottom-center { content: counter(page); font: 9pt Inter, sans-serif; color: #5d6b67; } }
+  @page :first { margin: 0; @bottom-center { content: none; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10.5pt/1.5 Inter, system-ui, sans-serif; color: #1d2a27; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { font-family: Lora, Georgia, serif; color: #0b4a3a; line-height: 1.2; }
+  h2 { font-size: 20pt; margin: 0 0 10pt; padding-bottom: 5pt; border-bottom: 2pt solid #e1b84a; }
+  h2 .num { color: #c99a2e; }
+  h3 { font-size: 13pt; margin: 14pt 0 5pt; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  strong { color: #0b3d30; }
+  .capa { height: 257mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10pt; break-after: page;
+    background: linear-gradient(160deg, #0b4a3a, #13654f); color: #fff; margin: 0; padding: 20mm; width: 210mm; height: 297mm; }
+  .capa h1 { color: #fff; font-size: 30pt; white-space: pre-line; margin: 0; }
+  .capa .selo { font: 700 11pt Inter; letter-spacing: .2em; text-transform: uppercase; color: #e1b84a; margin: 0; }
+  .capa .sub { font-size: 13pt; color: #e9f1ee; text-align: center; }
+  .capa .uso { font-size: 9pt; color: #bcd3cc; text-align: center; }
+  .capa-tab { width: 95mm; background: #fff; border-radius: 6pt; padding: 4mm; margin: 8mm 0; }
+  .capa-tab svg { width: 100%; height: auto; display: block; }
+  .sumario { break-after: page; }
+  .sumario ol { padding-left: 26pt; }
+  .sumario li { margin-bottom: 2pt; }
+  .sumario small { color: #6b7a76; }
+  .abre-parte { break-before: page; break-after: page; height: 240mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .abre-parte p { font: 700 12pt Inter; letter-spacing: .2em; text-transform: uppercase; color: #c99a2e; }
+  .abre-parte h2 { font-size: 34pt; border: 0; }
+  .capitulo { break-before: page; }
+  .abre-parte + .capitulo { break-before: auto; }
+  .nota { background: #fdf4d8; border-left: 3pt solid #e1b84a; border-radius: 3pt; padding: 6pt 9pt; margin: 7pt 0; break-inside: avoid; }
+  .nota p { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 9pt; font-size: 9.5pt; break-inside: avoid; }
+  th { background: #0b4a3a; color: #fff; text-align: left; padding: 4pt 6pt; }
+  td { border-bottom: .6pt solid #cfdad6; padding: 4pt 6pt; vertical-align: top; }
+  .figs { display: grid; gap: 8pt 12pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .figs.n1 { grid-template-columns: 70mm; justify-content: center; }
+  .figs.n2 { grid-template-columns: repeat(2, 66mm); justify-content: center; }
+  .figs.n3 { grid-template-columns: repeat(3, 1fr); }
+  .fig { margin: 0; break-inside: avoid; }
+  .fig svg { width: 100%; height: auto; display: block; border: .6pt solid #9fb3ad; }
+  .fig figcaption { font-size: 8.5pt; line-height: 1.35; color: #3c4a46; margin-top: 3pt; text-align: center; }
+  @media screen { body { max-width: 210mm; margin: 0 auto; background: #eee; } section { background: #fff; padding: 18mm 17mm; margin-bottom: 6mm; } .capa { margin: 0 0 6mm; } }
+</style>
+</head><body><main id="livro"></main>
+<script type="module">
+import { montarLivro } from './livro.js';
+window.LIVRO = montarLivro(document.getElementById('livro'));
+document.fonts.ready.then(() => { document.title += ' '; window.LIVRO_PRONTO = true; });
+</script></body></html>
