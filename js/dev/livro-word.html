@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Livro em Word</title></head>
+<body><p id="estado">Montando o .docx…</p><div id="saida" hidden></div>
+<script type="module">
+import { montarWord } from './livro-word.js';
+const r = await montarWord();
+// JSON em base64 (UTF-8), para atravessar o --dump-dom sem escapes
+const bytes = new TextEncoder().encode(JSON.stringify(r.files));
+let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+document.getElementById('saida').textContent = btoa(bin);
+document.getElementById('estado').textContent = `Pronto: ${r.diagramas} diagramas.`;
+window.WORD_PRONTO = r.diagramas;
+</script></body></html>

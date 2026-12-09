@@ -93,7 +93,7 @@ const EXTRAS = [
 ];
 
 /** Seção com os diagramas extras no fim de cada trecho (antes do próximo h4). */
-function comExtras(secao) {
+export function comExtras(secao) {
   const extras = EXTRAS.filter(([id]) => id === secao.id);
   if (!extras.length) return secao.blocos;
   const out = [];
