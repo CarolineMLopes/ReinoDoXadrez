@@ -168,14 +168,18 @@ export class Board {
   }
 
   arrows(list = []) {
-    this.arrowLayer.replaceChildren(...list.map(([a, b]) => {
-      const [x1, y1] = this.#xy(a).map(n => n + .5);
-      const [x2, y2] = this.#xy(b).map(n => n + .5);
-      const len = Math.hypot(x2 - x1, y2 - y1);
-      const [ux, uy] = [(x2 - x1) / len, (y2 - y1) / len];
+    // [de, para] ou com curva [de, canto, para]: a seta em “L” do cavalo
+    this.arrowLayer.replaceChildren(...list.map(pts => {
+      const ps = pts.map(s => this.#xy(s).map(n => n + .5));
+      const unit = ([ax, ay], [cx, cy]) => { const l = Math.hypot(cx - ax, cy - ay); return [(cx - ax) / l, (cy - ay) / l]; };
+      const [x1, y1] = ps[0];
+      const [x2, y2] = ps.at(-1);
+      const [sx, sy] = unit(ps[0], ps[1]);
+      const [ux, uy] = unit(ps.at(-2), ps.at(-1));
       const [bx, by] = [x2 - ux * .42, y2 - uy * .42];
+      const line = [[x1 + sx * .25, y1 + sy * .25], ...ps.slice(1, -1), [bx, by]].map(p => p.join(',')).join(' ');
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.innerHTML = `<line x1="${x1 + ux * .25}" y1="${y1 + uy * .25}" x2="${bx}" y2="${by}"/><polygon points="${x2 - ux * .05},${y2 - uy * .05} ${bx - uy * .27},${by + ux * .27} ${bx + uy * .27},${by - ux * .27}"/>`;
+      g.innerHTML = `<polyline points="${line}" fill="none" stroke-linejoin="round"/><polygon points="${x2 - ux * .05},${y2 - uy * .05} ${bx - uy * .27},${by + ux * .27} ${bx + uy * .27},${by - ux * .27}"/>`;
       return g;
     }));
   }

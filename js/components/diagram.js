@@ -12,7 +12,8 @@ export function diagram(fen, { star = [], plain = false, flip = false, ring = []
   }).join('');
   const box = (list, attrs) => list.map(sq => { const [x, y] = at(sq); return `<rect x="${x + 1.2}" y="${y + 1.2}" width="17.6" height="17.6" ${attrs}/>`; }).join('');
   const extras = box(shade, 'fill="#e8c35a" opacity="0.75"') + box(ring, 'fill="none" stroke="#c93b26" stroke-width="2"');
-  const lines = arrows.map(([a, b]) => { const [p, q] = [at(a), at(b)].map(([x, y]) => [x + 10, y + 10]); return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#c93b26" stroke-width="2.4"/><circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#c93b26"/>`; }).join('');
+  // seta [de, para] ou com curva [de, canto, para] (o “L” do cavalo)
+  const lines = arrows.map(pts => { const ps = pts.map(s => at(s)).map(([x, y]) => [x + 10, y + 10]); const q = ps.at(-1); return `<polyline points="${ps.map(p => p.join(',')).join(' ')}" fill="none" stroke="#c93b26" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#c93b26"/>`; }).join('');
   const pieces = Object.entries(map).map(([sq, c]) => {
     const [x, y] = at(sq);
     return pieceSvg(codeOf(c)).replace('<svg ', `<svg x="${x + 1}" y="${y + 1}" width="18" height="18" `);
