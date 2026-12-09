@@ -119,7 +119,7 @@ export const aulasEm1 = [
     asks: perguntasDoPlano('e1-promocao'),
     close: 'Cada aluno diz as quatro peças possíveis.',
     game: ['Troca limpa', 'Quem promover levanta a mão e chama o professor, que ajuda a trocar o peão pela peça escolhida (sempre assim com Iniciantes e no 1º ano). Os maiores tiram o peão e colocam a peça com uma mão, antes de apertar o relógio.'],
-    errors: [['Usar torre de cabeça para baixo', 'Ela vale torre, não dama.'], ['Esquecer de trocar a peça', 'A promoção é obrigatória.']],
+    errors: [['Usar torre de cabeça para baixo em torneio', 'Na sala ela pode valer dama; em torneio oficial vale só torre.'], ['Esquecer de trocar a peça', 'A promoção é obrigatória.']],
     young: 'Só a promoção a dama.', old: 'Mostre a subpromoção a cavalo com xeque.',
     sheet: [
       { ask: 'Promova o peão. Desenhe uma seta.', fen: '8/1P6/8/8/8/k7/8/4K3 w - - 0 1', solve: 'promote' },

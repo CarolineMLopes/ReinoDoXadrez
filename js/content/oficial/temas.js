@@ -179,7 +179,7 @@ export const OFICIAL = {
     exemplos: [['Promoção', '8/1P6/8/8/8/k7/8/4K3 w - - 0 1', 'b7 → b8: o peão vira a peça escolhida.', { arrows: [['b7', 'b8']] }], ['Duas damas', '3Q4/1P6/8/8/8/k7/8/4K3 w - - 0 1', 'A dama original continua; pode haver outra.'], ['Subpromoção a cavalo', '8/3P1k2/8/8/8/8/8/4K3 w - - 0 1', 'd8=C dá xeque no rei em f7.', { arrows: [['d7', 'd8']] }]],
     demonstracao: ['Promover a dama trocando a peça com uma mão.', 'Subpromoção a cavalo com xeque.'],
     exercicios: ['Promover o peão.', 'Guerra dos Peões com promoção.'],
-    atencao: ['Torre de cabeça para baixo.', 'Apertar o relógio antes de trocar a peça.', 'Esquecer a promoção.'],
+    atencao: ['Torre de cabeça para baixo: na sala pode valer dama; em torneio vale só torre.', 'Apertar o relógio antes de trocar a peça.', 'Esquecer a promoção.'],
     revisao: ['Última fileira: dama, torre, bispo ou cavalo.', 'Obrigatória, no mesmo lance, na mesma casa.', 'Pode ter duas damas.', 'Relógio: trocar antes; sem dama, pausar e chamar o árbitro.'],
     perguntas: [
       ['Em que peças o peão pode ser promovido?', 'Dama, torre, bispo ou cavalo; nunca rei nem continuar peão.'],

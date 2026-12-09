@@ -1,5 +1,5 @@
 // Parte "Complementar" da aba Apostila: o texto de estudo das aulas complementares
-// (centro, mates em 1 e 2, táticas, aberturas e final de peões), no mesmo formato da apostila.
+// (coordenadas, história do xadrez, centro, mates em 1 e 2, táticas, aberturas, final de peões e relógio), no mesmo formato da apostila.
 // O conteúdo vem da base de estudo do professor (js/content/apostila/avancado.js e novos.js).
 import { AVANCADO } from './apostila/avancado.js';
 import { NOVOS } from './apostila/novos.js';

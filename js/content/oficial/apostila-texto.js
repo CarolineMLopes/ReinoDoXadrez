@@ -135,6 +135,7 @@ export const SECOES = [
         '**Fileiras:** horizontais, numeradas de 1 a 8.',
         '**Diagonais:** linhas inclinadas formadas por casas da mesma cor, conectadas pelos cantos.',
       ] },
+      { k: 'p', text: 'Com as crianças, chame essas três partes do tabuleiro de **vertical** (as colunas), **horizontal** (as fileiras) e **diagonal**.' },
       { k: 'p', text: 'Cada casa recebe um nome único, formado pela letra da coluna e pelo número da fileira, como e4 ou a1. Essa identificação facilita o registro e a leitura dos lances.' },
       { k: 'h4', text: 'Montagem inicial' },
       { k: 'ul', items: [
@@ -151,11 +152,13 @@ export const SECOES = [
         '**Montagem:** monte peça por peça junto com a turma, das torres para o centro; a dama fica na casa da sua cor.',
       ] },
       { k: 'nota', text: '**Dica:** antes de cada partida, peça que as duplas confiram o tabuleiro uma da outra: casa branca à direita e dama na sua cor. É o erro mais comum.' },
+      { k: 'nota', text: '**Dica:** no 1º ano, o nome das casas pode ficar para depois: na projeção da aula, com a turma do 1º ano escolhida, a tela e a pergunta do nome da casa não aparecem. Para treinar bem as coordenadas, use a aula “Coordenadas do tabuleiro”.' },
     ],
   },
   {
     id: 'pecas', pag: 'p.2–3', titulo: 'Peças', blocos: [
       { k: 'p', text: '**Ordem para ensino:** Peão → Torre → Bispo → Dama → Cavalo → Rei' },
+      { k: 'p', text: '**Quanto vale cada peça (para contar pontos):** Peão 1, Torre 5, Bispo 3, Dama 10, Cavalo 3. O Rei não tem valor: ele vale o jogo inteiro, por isso dizemos que vale “infinito”. Cada jogador tem 8 peões, 2 torres, 2 bispos, 2 cavalos, 1 dama e 1 rei.' },
       { k: 'h4', text: 'Peão', id: 'peao' },
       { k: 'p', text: '**Movimento:** anda uma casa para frente. Na casa inicial, pode avançar duas casas. Não volta para trás nem pula outras peças.' },
       { k: 'p', text: '**Captura:** captura uma casa na diagonal.' },
@@ -174,6 +177,7 @@ export const SECOES = [
       { k: 'h4', text: 'Cavalo', id: 'cavalo' },
       { k: 'p', text: '**Movimento:** anda em formato de “L”: duas casas em uma direção e uma para o lado. Pode ir em qualquer direção e é a única peça que pula outras peças. Para ajudar a memorizar o movimento, use a palavra “Ca-Va-Lo”: no “Lo”, o cavalo escolhe o lado para virar.' },
       { k: 'p', text: '**Captura:** captura a peça que estiver na casa final do “L”; não captura as peças que pula.' },
+      { k: 'p', text: '**Quantas casas:** no meio do tabuleiro, o cavalo tem **8 casas** para onde pode pular. Perto das bordas e dos cantos, tem menos.' },
       { k: 'p', text: '**Observação:** a cada movimento, o cavalo sempre muda de cor de casa: se está em uma casa clara, vai para uma escura, e vice-versa.' },
       { k: 'h4', text: 'Rei', id: 'rei' },
       { k: 'p', text: '**Movimento:** anda uma casa por vez em qualquer direção: na vertical, na horizontal ou na diagonal. Pode ir para frente ou para trás, mas não pula outras peças.' },
@@ -186,6 +190,7 @@ export const SECOES = [
         '**Jogue logo em seguida:** a Guerra dos Peões com a peça nova fixa o movimento melhor do que qualquer explicação.',
       ] },
       { k: 'nota', text: '**Dica:** se tiver dúvida sobre um movimento durante a aula, monte a posição na aba Tabuleiro: o site só aceita lances permitidos.' },
+      { k: 'nota', text: '**Dica:** na projeção, as telas de movimento têm botões para mostrar cada caminho da peça (por exemplo Vertical, Horizontal e Diagonal; Anda e Captura no peão; Fugir, Cobrir e Capturar no xeque) e o botão **Reverter**, que volta a peça para o começo. O cavalo anda casa por casa, “Ca-Va-Lo”, com a seta em forma de L.' },
     ],
   },
   {
@@ -258,6 +263,7 @@ export const SECOES = [
       ] },
       { k: 'h4', text: 'Como aplicar em aula' },
       { k: 'p', text: '**Treine a troca limpa:** peça aos alunos para sempre deixarem as peças reservas (especialmente uma Dama extra) próximas ao tabuleiro antes do início da partida, treinando retirar o peão e colocar a peça promovida com uma única mão.' },
+      { k: 'nota', text: '**Dica:** na sala de aula, quando faltar uma dama extra, uma **torre de cabeça para baixo** pode valer como **dama**, se o professor combinar com a turma. Em torneio oficial ela vale só como torre.' },
       { k: 'nota', text: '**Atenção:** com Iniciantes, e sempre no 1º ano, o aluno **chama o professor** para ajudar a trocar o peão pela peça nova. Assim ninguém pega peça do jogo do colega, a escolha da peça fica clara e a troca é feita do jeito certo.' },
     ],
   },

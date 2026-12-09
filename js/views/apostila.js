@@ -45,7 +45,7 @@ export function apostilaView({ secao } = {}) {
   // cabeçalho e sumário com os componentes do design system (css/ds.css)
   const page = h('article', { class: 'wrap ap apo enter' },
     h('header', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Apostila'),
-      h('p', {}, `“${TITULO}”: a base de todo o conteúdo do site, escrita para o professor que vai aprender e ensinar xadrez. Em cada assunto, primeiro entenda como funciona no jogo; depois, veja como ensinar. No fim, a parte Complementar traz centro, táticas, aberturas, final de peões e relógio.`))),
+      h('p', {}, `“${TITULO}”: a base de todo o conteúdo do site, escrita para o professor que vai aprender e ensinar xadrez. Em cada assunto, primeiro entenda como funciona no jogo; depois, veja como ensinar. No fim, a parte Complementar traz coordenadas, história do xadrez, centro, táticas, aberturas, final de peões e relógio.`))),
     h('p', { class: 'callout plain' }, 'Material para leitura no site. Ele não pode ser baixado nem impresso. As caixas amarelas trazem dicas e pontos de atenção para a aula.'),
     h('div', { class: 'panel apo-sumario' },
       h('nav', { class: 'stack sm', 'aria-label': 'Assuntos da apostila' },
