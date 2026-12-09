@@ -4,6 +4,7 @@ import { Board } from '../components/board.js';
 import { pieceEl } from '../components/pieces.js';
 import { relogio } from '../components/relogio.js';
 import { figuraMedieval } from '../components/medieval.js';
+import { desenhoVariacao } from '../components/variacoes.js';
 
 /** board: {fen, marks, arrows, mode} — ou roster: [[código, nome, quantidade]] */
 export function theory(step, ctx) {
@@ -24,6 +25,11 @@ export function theory(step, ctx) {
       }));
     return h('div', { class: 'video-box' }, frame,
       h('a', { class: step.embed === false ? 'btn petrol small' : 'tool', href: url, target: '_blank', rel: 'noopener' }, icon('screen'), 'Assistir no YouTube'));
+  }
+  // desenho de uma variação do xadrez, com link opcional: link: [url, texto]
+  if (step.variacao) {
+    return h('div', { class: 'video-box' }, desenhoVariacao(step.variacao),
+      step.link && h('a', { class: 'btn petrol small', href: step.link[0], target: '_blank', rel: 'noopener' }, icon('screen'), step.link[1]));
   }
   // peça ao lado de quem ela representa: pair: [peça, nome, figura, rótulo]
   if (step.pair) {

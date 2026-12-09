@@ -65,3 +65,5 @@
 .pair-card .piece-svg, .figura-medieval svg { width: clamp(120px, 20cqw, 260px); height: clamp(120px, 20cqw, 260px); }
 .pair-card .piece-svg { padding: 12%; }
 .pair-eq { font-family: var(--font-title); font-size: clamp(2rem, 5cqw, 4rem); color: var(--color-action-strong); }
+.figura-variacao { display: grid; place-items: center; width: 100%; padding: 12px; background: var(--surface); border-radius: var(--radius-sm); }
+.figura-variacao svg { width: auto; height: clamp(220px, 44cqh, 460px); max-width: 100%; }
