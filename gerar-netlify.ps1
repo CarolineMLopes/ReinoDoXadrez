@@ -3,7 +3,9 @@
 # O sw.js recebe a lista de arquivos desta versão, para o site ficar guardado no aparelho de quem usa.
 param(
   [string]$Destino = 'D:\Claude\xadrez-netlify',
-  [string]$Zip = 'D:\Claude\xadrez-netlify.zip'
+  [string]$Zip = 'D:\Claude\xadrez-netlify.zip',
+  # só atualiza a pasta, sem gerar o zip (a professora faz o zip ou arrasta a pasta)
+  [switch]$SemZip
 )
 $ErrorActionPreference = 'Stop'
 $site = $PSScriptRoot
@@ -43,14 +45,15 @@ if (-not $sw.Contains('const ARQUIVOS = {};')) { throw 'O sw.js do site mudou: n
 $sw = $sw.Replace('const ARQUIVOS = {};', "const ARQUIVOS = {`n$($lista -join "`n")`n};")
 [IO.File]::WriteAllText((Join-Path $Destino 'sw.js'), $sw, (New-Object Text.UTF8Encoding $false))
 
-# zip com a pasta dentro, como os enviados antes
-if (Test-Path $Zip) { Remove-Item $Zip -Force }
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-[IO.Compression.ZipFile]::CreateFromDirectory($Destino, $Zip, [IO.Compression.CompressionLevel]::Optimal, $true)
-
 $n = (Get-ChildItem $Destino -Recurse -File).Count
 Write-Host ''
 Write-Host " Pronto: $n arquivos, iguais ao site atual."
 Write-Host " Pasta: $Destino"
-Write-Host " Zip:   $Zip ($([math]::Round((Get-Item $Zip).Length / 1MB, 2)) MB)"
+if (-not $SemZip) {
+  # zip com a pasta dentro, como os enviados antes
+  if (Test-Path $Zip) { Remove-Item $Zip -Force }
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  [IO.Compression.ZipFile]::CreateFromDirectory($Destino, $Zip, [IO.Compression.CompressionLevel]::Optimal, $true)
+  Write-Host " Zip:   $Zip ($([math]::Round((Get-Item $Zip).Length / 1MB, 2)) MB)"
+}
 Write-Host ' Envie o zip (ou arraste a pasta) na área Deploys do site na Netlify.'
