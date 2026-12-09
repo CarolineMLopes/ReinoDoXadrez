@@ -172,7 +172,12 @@ const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
     { text: '**Lo**: no “Lo”, o cavalo **vira** e escolhe o lado.', marks: { hl: ['d5', 'd6'], good: ['c6', 'e6'] } },
     { text: 'O L pode ir para **qualquer lado**: são até **8 casas**!', marks: { hl: reach(SO('N', 'd4'), 'd4') } },
   ]),
-  t('O cavalo pula!', 'O cavalo é a **única peça que pula** outras peças. Mesmo cercado de peões, ele consegue sair!', { fen: '8/8/8/2PPP3/2PNP3/2PPP3/8/8', marks: { hl: reach('8/8/8/2PPP3/2PNP3/2PPP3/8/8', 'd4') }, arrows: [['d4', 'e6']] }),
+  d('O cavalo pula!', 'O cavalo é a **única peça que pula** outras peças. Mesmo cercado de peões, ele consegue sair!', '8/8/8/2PPP3/2PNP3/2PPP3/8/8', [
+    { text: 'O cavalo está **cercado de peões**. As casas marcadas são onde ele pode cair.', marks: { hl: reach('8/8/8/2PPP3/2PNP3/2PPP3/8/8', 'd4') } },
+    { text: 'Ele vai fazer o **L** por cima dos peões…', arrows: [['d4', 'e6']], marks: { hl: ['e6'] } },
+    { move: 'd4e6', text: '**Pulou!** Passou por cima dos peões e caiu do outro lado.' },
+    { move: 'e6d4', text: 'E pula **de volta** para o meio, por cima dos peões outra vez!' },
+  ]),
   d('2. Captura: na casa onde o L termina', 'O cavalo captura a peça que está **na casa onde o L termina**. As peças que ele **pula não** são capturadas.', KNIGHT, [
     { text: 'O cavalo preto de f5 está no fim de um L.', arrows: [['d4', 'f5']] },
     { move: 'd4f5', text: 'Capturou! O cavalo pulou e caiu na casa do cavalo preto.' },
