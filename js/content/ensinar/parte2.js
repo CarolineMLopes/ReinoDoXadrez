@@ -148,7 +148,7 @@ const turma = {
   objetivos: ['Organizar a sala antes e depois da aula', 'Formar duplas e alternar as cores', 'Combinar regras de comportamento com a turma'],
   secoes: [
     sec('A sala',
-      ul('**Monte as mesas antes de a turma chegar**, com o tabuleiro na posição certa (casa branca no canto inferior direito).',
+      ul('**Deixe as mesas prontas para as duplas** antes de a turma chegar.', '**Os alunos arrumam o tabuleiro sozinhos:** distribua os tabuleiros e o saco com as peças e peça que peguem só as peças da aula (na aula de peão, só os peões; depois peões e torres, e assim por diante). Se o aluno não souber onde fica uma peça, relembre com ele e deixe que ele monte; só intervenha se for necessário.',
         '**Combine um sinal** para pedir silêncio e atenção (por exemplo, a mão levantada) e use-o sempre.',
         '**Separe um lugar** para as peças capturadas e para as damas extras (promoção), ao lado do tabuleiro.',
         '**Deixe o projetor visível** para todas as mesas. Se não houver projetor, use um tabuleiro grande na parede.',
@@ -173,8 +173,8 @@ const turma = {
       p('Em **Turmas**, crie a turma e **marque as aulas dadas**. A partir daí, as atividades e as provas usam só o que a turma já estudou, e você acompanha o desempenho de cada aluno.'),
       p('Na página **Aulas**, escolha a série da turma para ver as aulas recomendadas, na ordem do curso.'),
       quiz(
-        { q: 'A aula começa e metade das mesas ainda não está montada. Como evitar isso?', op: ['Começar a aula mesmo assim', 'Montar as mesas antes de a turma chegar, com o tabuleiro na posição certa', 'Pedir que montem enquanto você explica', 'Usar só o projetor'], a: 1,
-          ex: 'Mesas prontas antes da turma chegar economizam tempo e já mostram a posição correta do tabuleiro.' },
+        { q: 'Um aluno não sabe onde posicionar o bispo. O que fazer?', op: ['Arrumar o bispo por ele', 'Relembrar com ele onde o bispo fica e deixar que ele mesmo monte', 'Pedir para o colega arrumar', 'Deixar o bispo fora do jogo'], a: 1,
+          ex: 'Os alunos arrumam o tabuleiro sozinhos. O professor relembra onde a peça fica e só intervém se for realmente necessário.' },
         { q: 'Como distribuir as cores entre as partidas?', op: ['Sempre o mesmo aluno com as brancas', 'Alternar: quem jogou de brancas joga de pretas na próxima', 'O vencedor escolhe', 'Por sorteio a cada lance'], a: 1,
           ex: 'Alternar as cores é justo e faz todos treinarem com os dois lados.' },
         { q: 'No fim da aula, faltam peças em algumas caixas. O que fazer nas próximas aulas?', op: ['Comprar jogos novos', 'Reservar os últimos minutos para guardar e contar as peças de cada caixa com a turma', 'Deixar as peças nas mesas', 'Guardar tudo sozinho depois da aula'], a: 1,

@@ -73,7 +73,7 @@ const comecar = {
     sec('Antes de entrar na sala',
       ul('**Estude o assunto** pelas quatro etapas: entenda, experimente, veja como ensinar e ensaie (lição 1).',
         '**Abra a aula em Aulas → Projetar** e passe todas as telas. Veja onde estão as perguntas e as respostas.',
-        '**Monte as mesas antes de a turma chegar**, com o tabuleiro na posição certa (casa branca no canto inferior direito).',
+        '**Deixe as mesas prontas para as duplas** antes de a turma chegar.', '**Os alunos arrumam o tabuleiro sozinhos:** distribua os tabuleiros e o saco com as peças e peça que peguem só as peças da aula (na aula de peão, só os peões; depois peões e torres, e assim por diante). Se o aluno não souber onde fica uma peça, relembre com ele e deixe que ele monte; só intervenha se for necessário.',
         '**Separe as fichas** e confira se há lápis para todos.',
         '**Defina as duplas** e quem começa com as brancas.')),
     sec('A primeira aula',

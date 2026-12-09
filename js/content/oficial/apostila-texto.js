@@ -68,12 +68,15 @@ export const SECOES = [
       ] },
       { k: 'h4', text: 'Organização da sala' },
       { k: 'ul', items: [
-        'Monte as mesas antes de a turma chegar, com o tabuleiro na posição certa (casa branca no canto inferior direito).',
+        'Deixe as mesas prontas para as duplas antes de a turma chegar.',
+        '**Os alunos arrumam o tabuleiro sozinhos:** distribua os tabuleiros e o saco com as peças e peça que cada um pegue **só as peças da aula** e as posicione sozinho. Na aula de peão, só os peões; quando chegar a torre, peões e torres; e assim por diante, até montarem todas as peças.',
+        'Na hora de arrumar, peça que confiram a casa branca no canto inferior direito.',
         'Combine um sinal para pedir silêncio e atenção (por exemplo, a mão levantada) e use-o sempre.',
         'Defina como se forma as duplas e quem fica com as brancas; alterne as cores a cada partida.',
         'Separe um lugar para as peças capturadas e para as damas extras (promoção), ao lado do tabuleiro.',
         'Reserve os últimos minutos para guardar as peças: conte as peças de cada caixa junto com a turma.',
       ] },
+      { k: 'nota', text: '**Dica:** se o aluno não souber onde posicionar uma peça, não arrume por ele. Relembre com ele onde aquela peça fica e deixe que ele mesmo monte. Só intervenha se for realmente necessário.' },
       { k: 'h4', text: 'Comportamento dos alunos' },
       { k: 'ul', items: [
         '**Combine as regras no primeiro dia** (as frases da Conduta do jogador) e retome-as no começo de cada aula.',
