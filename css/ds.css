@@ -731,4 +731,9 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .banco-q .mat-q-body { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: var(--sp-3); align-items: start; }
 .banco-q p { margin: var(--sp-2) 0 0; }
 .seq-table td:first-child { width: 2.5em; text-align: center; }
-.seq-table td:nth-child(2) { white-space: nowrap; }
+.seq-table td:nth-child(2) { white-space: nowrap; }/* Aulas: atalhos para Iniciantes, Intermediários e Complementares (abaixo da recomendação por série) */
+.nivel-atalhos { align-items: center; gap: 8px; }
+.nivel-atalhos-rotulo { font-weight: 700; color: var(--color-ink-soft, var(--ink-soft)); font-size: .92rem; }
+.nivel-atalhos .btn.small { min-height: 40px; padding: 4px 12px; font-size: .9rem; gap: 6px; }
+.nivel-atalhos .piece-svg { width: 22px; height: 22px; }
+.panel.nivel { scroll-margin-top: 80px; }

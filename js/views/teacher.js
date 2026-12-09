@@ -22,6 +22,13 @@ export function teacherView() {
       type: 'button', class: 'pick', 'aria-pressed': (rec?.id ?? null) === r.id ? 'true' : 'false', onclick: () => choose(r.id),
     }, h('strong', {}, r.label), h('small', {}, r.aulas ? `${r.aulas.length} aulas recomendadas` : 'sem filtro'))));
 
+  // atalhos menores, abaixo da recomendação: pulam direto para Iniciantes, Intermediários e Complementar
+  const pular = id => document.getElementById(`nivel-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const atalhos = h('nav', { class: 'cluster nivel-atalhos', 'aria-label': 'Ir direto para as aulas' },
+    h('span', { class: 'nivel-atalhos-rotulo' }, 'Ir para:'),
+    levels.map(l => h('button', { type: 'button', class: 'btn plain small', onclick: () => pular(l.id) },
+      pieceEl(l.complementar ? 'wN' : l.id === 'em1' ? 'wP' : 'wR'), l.complementar ? 'Complementares' : l.title)));
+
   const row = (year, a) => {
     const n = aulaNumero(a.id);
     const tags = series(a.id);
@@ -40,7 +47,7 @@ export function teacherView() {
     h('h3', { class: 'group-title' }, ...titulo),
     h('ul', { class: 'list' }, aulas.map(a => row(year, a))));
 
-  const parte = year => h('section', { class: 'panel' },
+  const parte = year => h('section', { class: 'panel nivel', id: `nivel-${year.id}` },
     h('div', { class: 'section-head' }, h('h2', {}, year.title), h('p', {}, `${year.resumo} ${year.fonte}`)),
     year.grupos
       // Complementar: dividido em "para Iniciantes" e "para Intermediários"
@@ -66,6 +73,7 @@ export function teacherView() {
     hero,
     numeros,
     filtro,
+    atalhos,
     rec && h('div', { class: 'callout' }, h('p', {}, `Recomendado para o ${rec.label}: ${rec.aulas.length} aulas, destacadas abaixo. As outras ficam mais claras, mas continuam disponíveis.`)),
     levels.map(parte));
 }
