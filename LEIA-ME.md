@@ -73,6 +73,7 @@ A aba Aulas (`js/views/teacher.js`) mostra tudo numa página só, com um título
 A revisão não é mais aula: fica na página da turma (aba Turmas) (veja abaixo).
 
 Cada aula oficial tem plano, projeção e questões com gabarito (usadas só na conferência) em `js/content/oficial/aulas.js` (campo `pag` = página da apostila). As complementares vêm de `js/content/em2/professor.js`. Algumas lições reaproveitam as de `em1`, `em2`, `ano2` e `ano5`; não apague essas pastas.
+As **perguntas das aulas dos Iniciantes** (projeção e "Perguntas para a turma" do plano) foram escritas pela professora e ficam num arquivo só, `js/content/oficial/perguntas.js`: para mudar uma pergunta, mude lá. Pergunta ou tela marcada com `desde2` não aparece quando o 1º ano está escolhido na aba Aulas (o nome das casas é reforçado do 2º ano em diante; `paraSerie` em `js/core/lesson.js`). Na promoção, o combinado da sala é que a torre de cabeça para baixo é uma dama; em torneio oficial, ela vale torre (apostila).
 Os minutos do roteiro devem somar 50; `validar()` confere isso e os gabaritos.
 A versão antiga, com a área dos alunos, está em `D:\Claude\xadrez-versao-alunos`; a versão por anos (1º ano ao Ensino Médio), em `D:\Claude\xadrez-versao-anos`. Turmas criadas na versão por anos ficam guardadas no navegador, mas não aparecem.
 

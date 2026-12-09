@@ -4,6 +4,8 @@
 import { EMPTY, START, SQUARES, FILES, Game, isDark } from '../../core/game.js';
 // Na projeção, as perguntas para a turma são só de escolha e seguem a ordem das telas de explicação.
 import { theory, demo, ask, yesNo, classify } from '../ano2/passos.js';
+// Perguntas dos Iniciantes: escritas pela professora, em perguntas.js
+import { perguntasDaAula } from './perguntas.js';
 
 const file = f => [1, 2, 3, 4, 5, 6, 7, 8].map(r => f + r);
 const rank = r => FILES.map(f => f + r);
@@ -48,7 +50,7 @@ const tabuleiro = modulo('tabuleiro', 'O tabuleiro', 'wR', '#0b5560', 'Casas, ve
         { text: 'Coluna **e** + fileira **4** = **e4**.', marks: { hl: [...file('e'), ...rank(4)], good: ['e4'] } },
         { text: 'Coluna **d** + fileira **1** = **d1**.', marks: { hl: [...file('d'), ...rank(1)], good: ['d1'] } },
         { text: 'Coluna **h** + fileira **8** = **h8**.', marks: { hl: [...file('h'), ...rank(8)], good: ['h8'] } },
-      ]),
+      ], { desde2: true }), // 1º ano: o nome das casas fica para o 2º ano em diante
       t('Lado de cada exército', 'As **brancas** ficam nas fileiras **1 e 2**; as **pretas**, nas fileiras **7 e 8**.', { fen: START, marks: { hl: [...rank(1), ...rank(2), ...rank(7), ...rank(8)] } }),
       d('Montagem do tabuleiro', 'Peça por peça, dos dois lados ao mesmo tempo.', EMPTY, [
         { fen: '8/pppppppp/8/8/8/8/PPPPPPPP/8', text: '**Peões** nas fileiras **2** (brancas) e **7** (pretas). Atrás deles ficam as outras peças.' },
@@ -58,20 +60,7 @@ const tabuleiro = modulo('tabuleiro', 'O tabuleiro', 'wR', '#0b5560', 'Casas, ve
         { fen: 'rnbq1bnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQ1BNR', text: 'No meio, a **dama branca na casa branca** (d1) e a **dama preta na casa preta** (d8).', marks: { ring: ['d1', 'd8'] } },
         { fen: START, text: 'E o **rei** ao lado da dama (e1 e e8). Tabuleiro montado!', marks: { ring: ['e1', 'e8'] } },
       ]),
-      // Perguntas de escolha, na mesma ordem das telas de explicação.
-      ask('Quantas casas tem o tabuleiro?', ['64: 32 brancas e 32 pretas', '32', '100'], 0, 'Conte 8 × 8.'),
-      ask('A última casa à direita é…', ['Sempre branca, dos dois lados', 'Branca só do lado das brancas', 'Preta'], 0, 'Vale para brancas e pretas.'),
-      ask('A vertical vai…', ['Pra cima e pra baixo', 'Para a direita e para a esquerda', 'Em “X”'], 0, 'Vertical é a coluna.'),
-      ask('A horizontal vai…', ['Para a direita e para a esquerda', 'Pra cima e pra baixo', 'Em “X”'], 0, 'Horizontal é a fileira.'),
-      ask('A diagonal é…', ['O “X” do tabuleiro, com casas da mesma cor', 'A linha pra cima e pra baixo', 'A linha para os lados'], 0, 'Lembrem do X.'),
-      ask('Como se escreve o nome da casa?', ['Primeiro a letra, depois o número (e4)', 'Primeiro o número, depois a letra (4e)', 'Só o número'], 0, 'Vertical + horizontal.'),
-      ask('Qual é o nome da casa marcada?', ['e4', '4e', 'd4'], 0, 'Primeiro a letra, depois o número.', { board: { fen: EMPTY, marks: { ring: ['e4'] } } }),
-      ask('Em que fileiras ficam as brancas e as pretas?', ['Brancas na 1 e 2, pretas na 7 e 8', 'Brancas na 7 e 8, pretas na 1 e 2', 'Todas no meio'], 0, 'Cada exército do seu lado.'),
-      ask('Na montagem, onde ficam os peões?', ['Nas fileiras 2 e 7', 'Nas fileiras 1 e 8', 'Nas pontas'], 0, 'Na frente das outras peças.'),
-      ask('Qual peça fica nas pontas?', ['A torre', 'O cavalo', 'O rei'], 0, 'Parece um castelo.'),
-      ask('Da ponta para o meio, a ordem é…', ['Torre, cavalo, bispo', 'Torre, bispo, cavalo', 'Cavalo, torre, bispo'], 0, 'Depois da torre vem o cavalo.'),
-      ask('Em que casa fica a dama branca?', ['Na casa branca (d1)', 'Na casa preta (e1)', 'Na ponta (a1)'], 0, 'Dama na casa da sua cor.'),
-      ask('E o rei, onde fica?', ['Ao lado da dama', 'Na ponta', 'Na frente dos peões'], 0, 'É a última peça a entrar.'),
+      ...perguntasDaAula('e1-tabuleiro'),
     ]),
   ]);
 
@@ -103,22 +92,9 @@ const peao = lesson('peao', 'Peão e a Guerra dos Peões', 'wP', [
   ]),
   t('3. Observação: anda OU captura', 'Em cada jogada o peão **ou anda, ou captura**. Nunca faz as duas coisas juntas. Aqui ele pode andar para d5 **ou** capturar em c5: tem que escolher um!', { fen: '8/8/8/2n5/3P4/8/8/8', marks: { hl: ['d5'] }, arrows: [['d4', 'c5']] }),
   t('3. Observação: peões travados', 'Quando dois peões ficam **cara a cara**, um na frente do outro, eles ficam **travados**: nenhum dos dois anda. Só saem dali se puderem **capturar** alguma peça.', { fen: '8/8/8/3p4/3P4/8/8/8', marks: { danger: ['d4', 'd5'] } }),
-  ask('Quantos peões cada jogador tem?', ['8', '4', '16'], 0, 'Um em cada coluna.'),
-  ask('Quanto vale o peão?', ['1 ponto', '3 pontos', '5 pontos'], 0, 'É a peça que vale menos.'),
-  ask('Como o peão anda?', ['Para frente', 'Para trás', 'Para os lados'], 0, 'Como um soldado marchando.'),
-  ask('Na casa de saída, o peão de g2 pode andar…', ['Uma ou duas casas', 'Só uma casa', 'Quantas quiser'], 0, 'Só na primeira vez ele pode andar duas.', { board: { fen: '8/8/8/8/8/8/6P1/8', marks: { ring: ['g2'] } } }),
-  ask('Depois que saiu de casa, o peão anda…', ['Uma casa por vez', 'Duas casas por vez', 'Quantas quiser'], 0, 'As duas casas são só na saída.'),
-  yesNo('O peão pode andar para trás?', false, 'Ele nunca volta.'),
-  yesNo('Tem uma peça bem na frente do peão. Ele pode pular?', false, 'O peão não pula ninguém.', { board: { fen: '8/8/8/3n4/3P4/8/8/8' } }),
-  ask('Como o peão captura?', ['Uma casa na diagonal, para frente', 'Uma casa para frente', 'Para trás'], 0, 'Diferente de como anda.'),
-  ask('Qual cavalo o peão de d4 pode capturar?', ['O de c5', 'O de d5', 'Os dois'], 0, 'Na diagonal, para frente.', { board: { fen: '8/8/8/2nn4/3P4/8/8/8' } }),
-  yesNo('Na mesma jogada, o peão pode andar e capturar?', false, 'Ou anda, ou captura.'),
-  ask('Dois peões cara a cara…', ['Ficam travados: nenhum anda', 'Capturam um ao outro', 'Pulam um o outro'], 0, 'Só saem dali se puderem capturar.', { board: { fen: '8/8/8/3p4/3P4/8/8/8' } }),
-  ask('Na Guerra dos Peões, quem vence?', ['Quem capturar mais peões ou eliminar todos', 'Quem jogar primeiro', 'Quem tiver o peão mais bonito'], 0, 'Contem os peões.'),
   t('Guerra dos Peões', 'Agora vamos jogar! Cada lado começa com os **8 peões** nas casas de sempre. Vence quem **capturar mais peões** ou **eliminar todos** os do adversário. Se os dois ficarem com o mesmo número de peões, é **empate**.', { fen: GUERRA.peoes }),
   t('Pontos da Guerra', 'O peão que chega à **última fileira** do outro lado ganha **+1 ponto**. O peão é o **herói** dessa guerra: andar, capturar, bloquear e chegar do outro lado!', { fen: '8/1P6/8/8/8/8/8/8', marks: { hl: ['b8'] } }),
-  ask('Os dois terminam com o mesmo número de peões. Resultado?', ['Empate', 'Vitória das brancas', 'Vitória de quem jogou por último'], 0, 'Contem os peões.'),
-  ask('O peão que chega à última fileira ganha…', ['+1 ponto', '+5 pontos', 'Nada'], 0, 'Bônus da apostila.'),
+  ...perguntasDaAula('e1-peao'),
 ]);
 
 const torre = lesson('torre', 'Torre', 'wR', [
@@ -133,15 +109,8 @@ const torre = lesson('torre', 'Torre', 'wR', [
     { text: 'O peão preto de d5 está no caminho da torre.', arrows: [['d4', 'd5']] },
     { move: 'd4d5', text: 'Capturou! A torre agora está na casa do peão.' },
   ]),
-  ask('Onde as torres começam?', ['Nas pontas', 'No meio', 'Na frente dos peões'], 0, 'Parecem os castelos dos cantos.'),
-  ask('Quanto vale a torre?', ['5 pontos', '3 pontos', '1 ponto'], 0, 'Vale mais que o bispo e o cavalo.'),
-  ask('A torre anda…', ['Em linha reta: pra cima, pra baixo e para os lados', 'Na diagonal', 'Em L'], 0, 'Lembrem da cruz.'),
-  ask('Quantas casas a torre pode andar?', ['Quantas quiser, com o caminho livre', 'Só uma', 'Só duas'], 0, 'Até encontrar uma peça.'),
-  yesNo('A torre pode pular uma peça?', false, 'Só o cavalo pula.'),
-  ask('A torre captura…', ['Do mesmo jeito que anda', 'Na diagonal', 'Pulando a peça'], 0, 'Em linha reta.'),
-  ask('Qual peão preto a torre pode capturar?', ['O de d5', 'O de f2', 'Nenhum'], 0, 'Em linha reta: pra cima, pra baixo e para os lados.', { board: { fen: '8/8/8/3p4/3R4/8/5p2/8' } }),
   guerra('torres', GUERRA.torres, 'A torre pode ajudar o peão: **+1 ponto** (opcional) quando protege um peão avançado ou elimina uma peça que ameaçava um peão.'),
-  ask('Na Guerra “peões + torres”, quem decide o vencedor?', ['A contagem de peões', 'Quem capturar a torre', 'Quem der xeque'], 0, 'O peão é o herói.'),
+  ...perguntasDaAula('e1-ptorre'),
 ]);
 
 const bispo = lesson('bispo', 'Bispo', 'wB', [
@@ -157,15 +126,8 @@ const bispo = lesson('bispo', 'Bispo', 'wB', [
     { move: 'd4g7', text: 'Capturou! O bispo agora está na casa do peão.' },
   ]),
   t('3. Observação: cada bispo na sua cor', 'Um bispo anda **só nas casas brancas** e o outro **só nas casas pretas**. Eles **nunca trocam de cor**, por isso um nunca encontra o outro!', { fen: '8/8/8/8/8/8/8/2B2B2', marks: { hl: [...reach('8/8/8/8/8/8/8/2B2B2', 'c1'), ...reach('8/8/8/8/8/8/8/2B2B2', 'f1')], ring: ['c1', 'f1'] } }),
-  ask('Onde os bispos começam?', ['Ao lado dos cavalos', 'Nas pontas', 'Na frente dos peões'], 0, 'Torre, cavalo, bispo.'),
-  ask('Quanto vale o bispo?', ['3 pontos', '5 pontos', '1 ponto'], 0, 'O mesmo que o cavalo.'),
-  ask('O bispo anda…', ['Na diagonal', 'Em linha reta', 'Em L'], 0, 'Lembrem do X.'),
-  yesNo('O bispo pode pular uma peça?', false, 'Só o cavalo pula.'),
-  ask('O bispo captura…', ['Do mesmo jeito que anda: na diagonal', 'Em linha reta', 'Pulando a peça'], 0, 'Igual ao jeito de andar.'),
-  ask('Qual peão preto o bispo pode capturar?', ['O de g7', 'O de d1', 'Nenhum'], 0, 'Sigam o X.', { board: { fen: '8/6p1/8/8/3B4/8/8/3p4' } }),
-  yesNo('Um bispo pode chegar a uma casa de cor diferente da sua?', false, 'Ele nunca troca de cor.'),
   guerra('bispos', GUERRA.bispos, 'As torres saem: entram **só os bispos**.'),
-  ask('Na Guerra “peões + bispos”, quais peças entram?', ['Os peões e os bispos', 'Os peões, os bispos e as torres', 'Todas as peças'], 0, 'Só a peça nova.'),
+  ...perguntasDaAula('e1-bispo'),
 ]);
 
 const dama = lesson('dama', 'Dama', 'wQ', [
@@ -180,15 +142,8 @@ const dama = lesson('dama', 'Dama', 'wQ', [
     { text: 'O cavalo preto de f2 está na diagonal da dama.', arrows: [['d4', 'f2']] },
     { move: 'd4f2', text: 'Capturou! A dama agora está na casa do cavalo.' },
   ]),
-  ask('Onde a dama começa?', ['Na casa da sua cor: branca em d1, preta em d8', 'Na ponta', 'Ao lado do cavalo'], 0, 'Dama na casa da sua cor.'),
-  ask('Quanto vale a dama?', ['10 pontos', '5 pontos', '3 pontos'], 0, 'É a peça que vale mais.'),
-  ask('A dama anda…', ['Em qualquer direção, quantas casas quiser', 'Só na diagonal', 'Em L'], 0, 'Lembrem da estrela.'),
-  ask('A dama anda como quais peças juntas?', ['Torre e bispo', 'Cavalo e rei', 'Peão e torre'], 0, 'Linha reta e diagonal.'),
-  yesNo('A dama pode pular um peão?', false, 'Só o cavalo pula.'),
-  ask('A dama captura…', ['Do mesmo jeito que anda', 'Só em linha reta', 'Pulando a peça'], 0, 'Em qualquer direção.'),
-  ask('Qual peça preta a dama pode capturar?', ['O cavalo de f2', 'O peão de e6', 'Os dois'], 0, 'Confiram as oito direções.', { board: { fen: '8/8/4p3/8/3Q4/8/5n2/8' } }),
   guerra('dama', GUERRA.dama, 'Os bispos saem: entra **só a dama**.'),
-  ask('Na Guerra “peões + dama”, quais peças entram?', ['Os peões e a dama', 'Os peões, a dama e os bispos', 'Todas as peças'], 0, 'Só a peça nova.'),
+  ...perguntasDaAula('e1-pdama'),
 ]);
 
 const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
@@ -205,17 +160,8 @@ const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
     { move: 'd4f5', text: 'Capturou! O cavalo pulou e caiu na casa do cavalo preto.' },
   ]),
   t('3. Observação: o cavalo troca de cor', 'A cada pulo o cavalo **muda a cor da casa**: se está numa casa **preta**, vai para uma **branca**, e se está numa **branca**, vai para uma **preta**. Aqui ele está em d4 (preta): todas as casas marcadas são brancas!', { fen: SO('N', 'd4'), marks: { hl: reach(SO('N', 'd4'), 'd4'), ring: ['d4'] } }),
-  ask('Onde os cavalos começam?', ['Ao lado das torres', 'No meio', 'Nas pontas'], 0, 'Torre, cavalo, bispo.'),
-  ask('Quanto vale o cavalo?', ['3 pontos', '5 pontos', '10 pontos'], 0, 'O mesmo que o bispo.'),
-  ask('Como o cavalo anda?', ['Em “L”: duas casas e uma para o lado', 'Em linha reta', 'Na diagonal'], 0, 'Ca-Va-Lo!'),
-  ask('Do meio do tabuleiro, até quantas casas o cavalo pode ir?', ['8', '4', '2'], 0, 'O L vai para todos os lados.', { board: { fen: SO('N'), marks: { ring: ['d4'] } } }),
-  ask('Qual peça pode pular outras?', ['O cavalo', 'A torre', 'A dama'], 0, 'Ca-Va-Lo!'),
-  ask('O cavalo captura…', ['Na casa onde o L termina', 'Todas as peças que pula', 'Na diagonal'], 0, 'Só a casa final conta.'),
-  ask('O cavalo pulou um peão adversário. O peão…', ['Continua no tabuleiro', 'É capturado', 'Volta para trás'], 0, 'Só a casa final conta.'),
-  ask('Qual peça preta o cavalo pode capturar?', ['O cavalo de f5', 'O peão de d5', 'Os dois'], 0, 'Façam o L: Ca-Va-Lo.', { board: { fen: '8/8/8/3p1n2/3N4/8/8/8' } }),
-  yesNo('Um cavalo em casa branca pode, em um pulo, chegar a outra casa branca?', false, 'Ele sempre troca de cor.'),
   guerra('cavalos', GUERRA.cavalos, 'A dama sai: entram **só os cavalos**.'),
-  ask('Na Guerra “peões + cavalos”, quais peças entram?', ['Os peões e os cavalos', 'Os peões, os cavalos e a dama', 'Todas as peças'], 0, 'Só a peça nova.'),
+  ...perguntasDaAula('e1-cavalo'),
 ]);
 
 const rei = lesson('rei', 'Rei', 'wK', [
@@ -226,17 +172,8 @@ const rei = lesson('rei', 'Rei', 'wK', [
   t('3. Observação: o rei nunca é capturado', 'O rei **nunca pode ser capturado**: ele nunca sai do tabuleiro. Quando uma peça ataca o rei, ele precisa **sair do perigo na hora**. Se não tiver jeito de escapar, o jogo **acaba** (isso se chama **xeque-mate**, e vamos aprender mais adiante).', { fen: '4r2k/8/8/8/8/8/8/4K3 w - - 0 1', mode: 'match', marks: { danger: ['e1'] }, arrows: [['e8', 'e1']] }),
   t('3. Observação: nunca em casa ameaçada', 'O rei **nunca** pode ir para uma casa **ameaçada** (atacada) pelo adversário. Aqui a torre preta ataca a coluna **e**: o rei não pode ir para lá.', { fen: THREAT, mode: 'match', marks: { hl: reach(THREAT, 'd4', 'match'), danger: ['e3', 'e4', 'e5'] } }),
   t('3. Observação: rei com rei não encosta', 'Os dois reis **nunca** podem ficar encostados: sempre tem pelo menos **uma casa** entre eles. Lembrem da frase: **“Rei com rei não encosta!”**', { fen: KINGS, mode: 'match', marks: { danger: ['c4', 'd4', 'e4'] } }),
-  ask('Onde o rei começa?', ['Ao lado da dama (e1 e e8)', 'Na ponta', 'Na frente dos peões'], 0, 'Ele tem a cruz na coroa.'),
-  ask('Quanto vale o rei?', ['Infinito: sem ele não tem jogo', '10 pontos', '1 ponto'], 0, 'Não dá para trocar o rei.'),
-  ask('Quantas casas o rei anda por vez?', ['Uma', 'Duas', 'Quantas quiser'], 0, 'Devagar e sempre.'),
-  ask('Para que lado o rei pode andar?', ['Para qualquer lado, até na diagonal', 'Só para frente', 'Só na diagonal'], 0, 'Todas as casas em volta dele.'),
-  ask('O rei captura…', ['Do mesmo jeito que anda: uma casa', 'Quantas casas quiser', 'Pulando a peça'], 0, 'Igual ao jeito de andar.'),
-  ask('Qual é a peça mais importante do jogo?', ['O rei', 'A dama', 'A torre'], 0, 'Sem ele não tem partida.'),
-  yesNo('O rei pode ser capturado?', false, 'Ele nunca sai do tabuleiro: quando é atacado, precisa se salvar.'),
-  yesNo('O rei pode ir para uma casa ameaçada?', false, 'Nunca.', { board: { fen: THREAT, mode: 'match', marks: { danger: ['e3', 'e4', 'e5'] } } }),
-  ask('Qual frase lembra a regra dos dois reis?', ['Rei com rei não encosta', 'Rei com rei se captura', 'Rei anda duas casas'], 0, 'Apostila, p.3.'),
   guerra('rei', GUERRA.rei, 'Etapa final antes da partida completa.'),
-  ask('Na Guerra “peões + rei”, quais peças entram?', ['Os peões e o rei', 'Os peões, o rei e os cavalos', 'Todas as peças'], 0, 'Só a peça nova.'),
+  ...perguntasDaAula('e1-rei'),
 ]);
 
 const pecas = modulo('pecas', 'As peças', 'wN', '#a8480f', 'Peão, torre, bispo, dama, cavalo e rei, nessa ordem.',
@@ -258,19 +195,7 @@ const xeque = modulo('xeque', 'Xeque e xeque-mate', 'wQ', '#7a1f2b', 'O rei atac
       theory('Xeque-mate', 'O rei está em xeque e **não dá** para fugir, cobrir nem capturar. A partida **termina na hora**.', 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1', { marks: { danger: ['g8'] } }),
       theory('Regras que não podem faltar', 'O rei **nunca é capturado**. Ninguém pode **deixar o próprio rei em xeque** (nem mexendo uma peça cravada). **Todo mate é xeque**, mas nem todo xeque é mate.', 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1'),
       theory('Afogamento', 'O jogador da vez **não tem lance legal** e seu rei **não está em xeque**: é **empate**. Aqui, vez das pretas.', STALE, { marks: { hl: ['g8', 'g7', 'h7'] } }),
-      ask('O que é xeque?', ['O rei está sendo atacado', 'O rei foi capturado', 'Uma peça foi capturada'], 0, 'Ataque direto ao rei.'),
-      ask('Quais são as três respostas ao xeque?', ['Fugir, cobrir e capturar', 'Fugir, esperar e capturar', 'Cobrir, trocar e desistir'], 0, 'Apostila, p.3.'),
-      ask('Como o rei branco sai deste xeque?', ['Fugindo para a 2ª fileira', 'Cobrindo com uma peça', 'Capturando a torre'], 0, 'As brancas só têm o rei.', { board: { fen: FLEE, mode: 'match', arrows: [['a1', 'e1']] } }),
-      ask('Que resposta o bispo dá a este xeque?', ['Cobrir: entrar em d3, entre a torre e o rei', 'Capturar a torre', 'Nenhuma'], 0, 'O bispo alcança a coluna d.', { board: { fen: COVER, mode: 'match', arrows: [['d8', 'd1']] } }),
-      yesNo('O bispo pode capturar a torre que dá xeque?', true, 'Sigam a diagonal do bispo.', { board: { fen: TAKE, mode: 'match', arrows: [['d8', 'd1']] } }),
-      ask('Contra qual peça não adianta cobrir o xeque?', ['Cavalo', 'Torre', 'Bispo'], 0, 'Ela pula.'),
-      ask('O que é xeque-mate?', ['Xeque sem fugir, cobrir nem capturar', 'Qualquer xeque', 'Capturar o rei'], 0, 'A partida termina na hora.'),
-      classify('R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1', ['check', 'mate', 'stalemate'], 'O rei preto consegue fugir, cobrir ou capturar?', 'Xeque, xeque-mate ou afogamento?'),
-      ask('Qual lance das brancas dá xeque-mate?', ['A torre vai para a8', 'A torre vai para a7', 'O rei vai para f2'], 0, 'Os peões prendem o próprio rei.', { board: { fen: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1', mode: 'match' } }),
-      yesNo('O rei pode ser capturado?', false, 'O rei nunca é capturado.'),
-      yesNo('Posso fazer um lance que deixa o meu rei em xeque?', false, 'Nunca.'),
-      ask('O que é afogamento?', ['Sem lance e sem xeque: empate', 'Um tipo de xeque-mate', 'Vitória de quem afogou'], 0, 'O rei está “tranquilo”, mas preso.'),
-      classify(STALE, ['check', 'mate', 'stalemate'], 'O rei preto está em xeque?', 'Xeque, xeque-mate ou afogamento?'),
+      ...perguntasDaAula('e1-xeque'),
     ]),
   ]);
 
@@ -287,16 +212,8 @@ const promocao = modulo('promocao', 'Promoção', 'wP', '#5b6b1e', 'O peão que 
       ]),
       theory('Subpromoção', 'Quase sempre a dama é a melhor escolha. Às vezes escolhe-se **cavalo** (xeque imediato) ou **torre/bispo** (para **não afogar** o rei adversário).', '8/3P1k2/8/8/8/8/8/4K3 w - - 0 1'),
       theory('Com relógio', 'Troque o peão pela peça **antes** de apertar o relógio. Sem dama extra ao lado do tabuleiro: **pause o relógio** e chame o árbitro/professor. **Torre de cabeça para baixo vale torre**, não dama. Deixe peças reservas perto do tabuleiro e troque **com uma só mão**.', START),
-      theory('Na sala: chame o professor', 'Seu peão chegou à última fileira? **Levante a mão e chame o professor.** Ele ajuda a tirar o peão e colocar a peça que você escolheu, na mesma casa. Ninguém pega peça do jogo do colega.', '8/1P6/8/8/8/k7/8/4K3 w - - 0 1', { marks: { hl: ['b8'] } }),
-      ask('Quando o peão é promovido?', ['Quando chega à última fileira', 'Quando captura uma peça', 'Quando o jogador quiser'], 0, 'O peão de b7 está a um passo.', { board: { fen: '8/1P6/8/8/8/k7/8/4K3 w - - 0 1', mode: 'match', arrows: [['b7', 'b8']] } }),
-      ask('Em quais peças o peão pode se transformar?', ['Dama, torre, bispo ou cavalo', 'Qualquer peça, até rei', 'Só dama'], 0, 'Rei não.'),
-      yesNo('O peão pode continuar peão na última fileira?', false, 'A promoção é obrigatória.'),
-      yesNo('Posso ter duas damas ao mesmo tempo?', true, 'Não depende das peças capturadas.'),
-      yesNo('A peça nova já pode dar xeque no mesmo lance?', true, 'Efeito imediato.'),
-      ask('Por que alguém escolheria um cavalo?', ['Para dar um xeque imediato que a dama não daria', 'Porque vale mais', 'Por sorteio'], 0, 'Subpromoção.'),
-      ask('A dama extra não está na mesa e o relógio está correndo. O que fazer?', ['Pausar o relógio e chamar o árbitro/professor', 'Usar uma torre de cabeça para baixo', 'Deixar o peão na casa'], 0, 'Apostila, p.4.'),
-      ask('Uma torre de cabeça para baixo vale…', ['Torre', 'Dama'], 0, 'Apostila, p.4.', { keep: true }),
-      ask('Seu peão chegou à última fileira na aula. O que fazer?', ['Chamar o professor para ajudar a trocar a peça', 'Pegar uma peça do jogo do colega', 'Deixar o peão lá'], 0, 'Levante a mão.'),
+      theory('Na sala: chame o professor', 'Seu peão chegou à última fileira? **Levante a mão e chame o professor.** Ele ajuda a tirar o peão e colocar a peça que você escolheu, na mesma casa. Ninguém pega peça do jogo do colega. Combinado da sala: **torre de cabeça para baixo é uma dama** (em torneio oficial, ela vale torre).', '8/1P6/8/8/8/k7/8/4K3 w - - 0 1', { marks: { hl: ['b8'] } }),
+      ...perguntasDaAula('e1-promocao'),
     ]),
   ]);
 

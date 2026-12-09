@@ -2,6 +2,7 @@
 import { START } from '../../core/game.js';
 import { aula as base, mate as mateSheet } from '../ano2/professor.js';
 import { GUERRA, MATES } from './licoes.js';
+import { perguntasDoPlano } from './perguntas.js';
 
 const MATE = ['check', 'mate', 'stalemate'];
 const aula = ({ pag, ...x }) => ({ ...base(x), pag });
@@ -33,7 +34,7 @@ export const aulasEm1 = [
     explain: 'Projete a explicação na ordem: 64 casas, casa branca à direita (dos dois lados), vertical, horizontal e diagonal, nome da casa, lado de cada exército e montagem.',
     say: 'Casa branca à direita! Primeiro a letra, depois o número! Dama na sua cor!',
     practice: 'Um dita o nome de uma casa e o outro aponta; depois montam o tabuleiro na ordem: peões, torres, cavalos, bispos, dama e rei.',
-    asks: [['A vertical vai…?', 'Pra cima e pra baixo, letras de a até h'], ['A horizontal vai…?', 'Para a direita e a esquerda, números de 1 até 8'], ['E a diagonal?', 'É o “X” do tabuleiro, casas da mesma cor'], ['Onde fica a dama preta?', 'Na casa preta, d8']],
+    asks: perguntasDoPlano('e1-tabuleiro'),
     close: 'Cada dupla monta o tabuleiro e a dupla vizinha confere a casa branca à direita e as damas.',
     game: ['Batalha naval', 'Um esconde uma peça numa casa; o outro descobre dizendo o nome das casas (letra + número).'],
     errors: [['Tabuleiro virado', 'A última casa à direita tem de ser branca, dos dois lados.'], ['Nome da casa invertido (4e)', 'Primeiro a letra, depois o número: e4.'], ['Dama e rei trocados', 'Dama branca na casa branca, dama preta na casa preta.']],
@@ -50,42 +51,42 @@ export const aulasEm1 = [
     id: 'e1-peao', lesson: 'peao', title: 'Peão e a Guerra dos Peões', pag: 'p.2–3', nome: 'o peão', etapa: 'só peões',
     fen: '8/8/8/8/8/8/6P1/8', movesOf: 'g2', sheetFen: '8/8/8/3p4/3P4/8/8/8', ask: 'Os peões de d4 e d5 podem andar? Por quê?', key: 'Não: estão travados, frente a frente; só se libertam capturando',
     say: 'O peão anda para frente e captura na diagonal!',
-    asks: [['Como o peão captura?', 'Uma casa na diagonal, para frente'], ['Quantas casas no primeiro lance?', 'Uma ou duas'], ['Quem vence a Guerra?', 'Quem captura mais peões ou elimina todos']],
+    asks: perguntasDoPlano('e1-peao'),
     errors: [['Capturar para frente', 'Mostre: anda reto, captura na diagonal.'], ['Andar e capturar no mesmo lance', 'Ou anda, ou captura.']],
   }),
   peca({
     id: 'e1-ptorre', lesson: 'torre', title: 'Torre', pag: 'p.2–3', nome: 'a torre', etapa: 'peões + torres',
     fen: '8/8/8/3p4/3R2P1/8/8/8', movesOf: 'd4', sheetFen: '8/8/8/3p4/3R2P1/8/8/8', ask: 'A torre pode capturar o peão de d5? E pular o peão de g4?', key: 'Pode capturar d5; não pode pular g4',
     say: 'Torre: reta, para frente, para trás e para os lados!',
-    asks: [['Como a torre anda?', 'Vertical e horizontal'], ['Pode pular?', 'Não'], ['Como captura?', 'Como anda']],
+    asks: perguntasDoPlano('e1-ptorre'),
     errors: [['Andar na diagonal', 'Só linhas retas.'], ['Pular peças', 'Pare antes do obstáculo.']],
   }),
   peca({
     id: 'e1-bispo', lesson: 'bispo', title: 'Bispo', pag: 'p.2–3', nome: 'o bispo', etapa: 'peões + bispos',
     fen: '8/6p1/8/8/3B4/2P5/8/8', movesOf: 'd4', sheetFen: '8/8/8/8/8/8/8/2B2B2', ask: 'Os bispos de c1 e f1 andam em casas de que cor?', key: 'c1 em casas pretas e f1 em casas brancas; nunca mudam de cor',
     say: 'Bispo na diagonal, sempre na mesma cor!',
-    asks: [['Como o bispo anda?', 'Na diagonal'], ['O bispo muda de cor?', 'Nunca'], ['Quantos bispos cada lado tem?', 'Dois: um de casas brancas, um de casas pretas']],
+    asks: perguntasDoPlano('e1-bispo'),
     errors: [['Bispo mudando de cor', 'Siga a diagonal com o dedo.'], ['Pular peças', 'Pare antes do obstáculo.']],
   }),
   peca({
     id: 'e1-pdama', lesson: 'dama', title: 'Dama', pag: 'p.3', nome: 'a dama', etapa: 'peões + dama',
     fen: '8/8/8/3P4/1p1Q4/8/5n2/8', movesOf: 'd4', sheetFen: '8/8/8/3P4/1p1Q4/8/5n2/8', ask: 'Quais peças pretas a dama pode capturar?', key: 'O peão de b4 e o cavalo de f2',
     say: 'Dama: qualquer direção, sem pular!',
-    asks: [['Como a dama anda?', 'Em qualquer direção'], ['Pode pular?', 'Não'], ['Como captura?', 'Como anda']],
+    asks: perguntasDoPlano('e1-pdama'),
     errors: [['Andar em L', 'Só o cavalo anda em L.'], ['Pular peças', 'Pare antes do obstáculo.']],
   }),
   peca({
     id: 'e1-cavalo', lesson: 'cavalo', title: 'Cavalo', pag: 'p.3', nome: 'o cavalo', etapa: 'peões + cavalos',
     fen: '8/8/2P1p3/5n2/3N4/8/4P3/8', movesOf: 'd4', sheetFen: '8/8/8/8/3N4/8/8/8', ask: 'O cavalo está em casa preta. Depois de um salto, em que cor de casa ele estará?', key: 'Branca: o cavalo sempre troca a cor da casa',
     say: 'Ca-Va-Lo: no Lo vira!',
-    asks: [['Qual peça pula?', 'Só o cavalo'], ['Onde ele captura?', 'Só na casa onde termina o L'], ['Ele troca de cor?', 'Sempre']],
+    asks: perguntasDoPlano('e1-cavalo'),
     errors: [['L de três casas para o lado', 'Conte Ca-Va-Lo, uma sílaba por casa.'], ['Capturar a peça pulada', 'Só a casa final conta.']],
   }),
   peca({
     id: 'e1-rei', lesson: 'rei', title: 'Rei', pag: 'p.3', nome: 'o rei', etapa: 'peões + rei',
     fen: '4r2k/8/8/8/3K4/8/8/8 w - - 0 1', movesOf: 'd4', sheetFen: '8/8/8/3k4/8/3K4/8/8', ask: 'O rei branco pode ir para d4? Por quê?', key: 'Não: rei com rei não encosta',
     say: 'Rei com rei não encosta!',
-    asks: [['Quantas casas o rei anda?', 'Uma, em qualquer direção'], ['Pode ir para casa atacada?', 'Nunca'], ['Os reis podem ficar lado a lado?', 'Não']],
+    asks: perguntasDoPlano('e1-rei'),
     errors: [['Rei em casa atacada', 'Procure quem ataca a casa antes de soltar.'], ['Reis colados', 'Rei com rei não encosta.']],
   }),
   aula({
@@ -95,7 +96,7 @@ export const aulasEm1 = [
     explain: 'Projete a explicação. Pare em cada resposta e peça que a turma mostre no tabuleiro. Atenção: cobrir não funciona contra o cavalo nem contra peça colada ao rei (como o peão).',
     say: 'Xeque: fugir, cobrir ou capturar!',
     practice: 'Um dá xeque; o outro mostra as respostas possíveis. Antes de apertar o relógio (ou passar a vez), confiram se o lance é legal.',
-    asks: [['O rei pode ser capturado?', 'Nunca'], ['Posso deixar meu rei em xeque?', 'Não'], ['Todo xeque é mate?', 'Não; todo mate é xeque'], ['Sem xeque e sem lances?', 'Afogamento: empate']],
+    asks: perguntasDoPlano('e1-xeque'),
     close: 'A turma repete: fugir, cobrir, capturar.',
     game: ['Confirmação do mate', 'Diante de cada posição, a turma confere em voz alta: tem fuga? Tem cobertura? Tem captura?'],
     errors: [['Chamar todo xeque de mate', 'Teste as três respostas em voz alta.'], ['Tentar cobrir xeque de cavalo', 'O cavalo pula: só fugir ou capturar.']],
@@ -115,7 +116,7 @@ export const aulasEm1 = [
     explain: 'Projete a explicação. Mostre a troca: tirar o peão e colocar a peça na mesma casa, com uma só mão.',
     say: 'Chegou ao fim? Vira dama, torre, bispo ou cavalo!',
     practice: 'Guerra dos Peões com promoção: cada dupla tem uma dama extra ao lado do tabuleiro e treina a troca com uma mão.',
-    asks: [['Pode virar rei?', 'Não'], ['Pode ter duas damas?', 'Sim'], ['Sem dama extra no torneio?', 'Pausar o relógio e chamar o árbitro/professor']],
+    asks: perguntasDoPlano('e1-promocao'),
     close: 'Cada aluno diz as quatro peças possíveis.',
     game: ['Troca limpa', 'Quem promover levanta a mão e chama o professor, que ajuda a trocar o peão pela peça escolhida (sempre assim com Iniciantes e no 1º ano). Os maiores tiram o peão e colocam a peça com uma mão, antes de apertar o relógio.'],
     errors: [['Usar torre de cabeça para baixo', 'Ela vale torre, não dama.'], ['Esquecer de trocar a peça', 'A promoção é obrigatória.']],

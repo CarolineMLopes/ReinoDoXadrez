@@ -4,7 +4,8 @@
 // Atalhos, tela preta, sala escura e letra maior ficam em components/projecao.js.
 import { h, icon, rich, pick } from '../core/dom.js';
 import { findAula, findLesson } from '../content/levels.js';
-import { lessonSlides } from '../core/lesson.js';
+import { lessonSlides, paraSerie } from '../core/lesson.js';
+import { store } from '../core/store.js';
 import { PRAISE, SOFTEN } from '../core/messages.js';
 import { activities } from '../activities/index.js';
 import { mascot } from '../components/mascot.js';
@@ -33,7 +34,8 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
   const lessonIds = id ? found.aula.lessons : [lid];
   const exit = id ? '' : 'exercicios'; // projeção de aula volta para a lista de aulas
   // pela aba Perguntas, só as perguntas da aula (sem as telas de explicação)
-  const all = lessonIds.flatMap(x => lessonSlides(mod.lessons.find(l => l.id === x)));
+  // série escolhida na aba Aulas: no 1º ano, sai o que é do 2º ano em diante (nome das casas)
+  const all = lessonIds.flatMap(x => lessonSlides(paraSerie(mod.lessons.find(l => l.id === x), store.settings.rec)));
   const slides = id || !all.some(s => s.question) ? all : all.filter(s => s.question);
   const band = found.year.band; // linguagem e visual da idade do ano
   document.documentElement.dataset.band = band;
