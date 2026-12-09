@@ -1,4 +1,4 @@
-// Complementar — O relógio de xadrez (recomendado do 5º ano em diante).
+// Complementar — O relógio de xadrez (aulas curriculares do 3º ano em diante; aula extra, sem restrição).
 // Regras combinadas com a professora: 10 minutos para cada lado (o professor pode mudar),
 // tempo zerado perde, mate antes do tempo vale, mesma mão para jogar e apertar,
 // relógio à direita das pretas e as pretas iniciam depois do "bom jogo".

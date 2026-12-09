@@ -16,7 +16,8 @@ export const FAIXAS_PLANO = [
     estilo: 'O xadrez entra como brincadeira: aulas curtas, com o corpo, o chão da sala e histórias. Uma ideia por aula e muita repetição. Não há ficha escrita; a avaliação é feita observando as crianças.' },
   { id: '1', label: '1º ano', idade: '6 anos', adapta: 'ano1', aulas: rec('1'), pequenos: true,
     estilo: 'Frases curtas, uma regra por vez e respostas em voz alta. Na ficha, o professor lê cada pergunta e o aluno marca, pinta ou desenha.' },
-  { id: '2', label: '2º ano', idade: '7 anos', adapta: 'ano2', aulas: rec('2-4'), pequenos: true,
+  { id: '2', label: '2º ano', idade: '7 anos', adapta: 'ano2', aulas: rec('2-4').filter(id => id !== 'e2-relogio'), // relógio nas aulas curriculares: do 3º ano em diante
+    pequenos: true,
     estilo: 'Regra curta e jogo rápido em dupla. Peça que expliquem com uma frase o que fizeram.' },
   { id: '3', label: '3º ano', idade: '8 anos', adapta: 'ano3', aulas: rec('2-4'),
     estilo: 'Peça o porquê de cada lance e que comparem duas soluções para o mesmo problema.' },
