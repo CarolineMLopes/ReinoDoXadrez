@@ -1,5 +1,6 @@
+import { pieceSvg } from './pieces.js';
 // Desenhos das variações do xadrez (SVG próprio, sem imagens de terceiros):
-// tabuleiro de xiangqi (chinês), de shogi (japonês) e uma animação de "xadrez bruxo".
+// tabuleiro de xiangqi (chinês), de shogi (japonês) makruk (tailandês) e sittuyin (de Mianmar).
 const CJK = `font-family="'Microsoft YaHei','Yu Gothic','Noto Sans CJK SC','PingFang SC',sans-serif"`;
 
 function xiangqi() {
@@ -35,35 +36,44 @@ function shogi() {
   return `<svg viewBox="0 0 278 278" role="img" aria-label="Tabuleiro de shogi, o xadrez japonês" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 }
 
-// Xadrez bruxo: uma torre de pedra avança sozinha e a peça capturada se quebra (repete a cada 4 s).
-function bruxo() {
-  const anim = (values, keyTimes) => `<animateTransform attributeName="transform" type="translate" values="${values}" keyTimes="${keyTimes}" dur="4s" repeatCount="indefinite"/>`;
-  const sumir = '<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.75;.95;1" dur="4s" repeatCount="indefinite"/>';
-  const caco = (d, tx, ty) => `<path d="${d}" fill="#3b3f46" stroke="#1d1f23" stroke-width="2">${anim(`0 0;0 0;${tx} ${ty};${tx} ${ty};0 0`, '0;.45;.7;.95;1')}${sumir}</path>`;
-  let piso = '';
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) piso += `<rect x="${c * 40}" y="${r * 40}" width="40" height="40" fill="${(r + c) % 2 ? '#5b5f66' : '#d9d4c7'}"/>`;
-  return `<svg viewBox="0 0 300 240" role="img" aria-label="Xadrez bruxo: a peça anda sozinha e quebra a peça capturada" xmlns="http://www.w3.org/2000/svg">
-  <rect width="300" height="240" rx="10" fill="#1f2a44"/>
-  <circle cx="250" cy="40" r="18" fill="#f4e9b8" opacity=".9"/>
-  ${[[40, 30], [90, 55], [150, 25], [200, 70], [60, 80]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="#fff"><animate attributeName="opacity" values=".2;1;.2" dur="${2 + (a % 3)}s" repeatCount="indefinite"/></circle>`).join('')}
-  <g transform="translate(60 150) skewX(-25) scale(1 .55)">${piso}</g>
-  <g>${anim('0 0;0 0;112 0;112 0;0 0', '0;.15;.45;.85;1')}
-    <path d="M52 200 L108 200 L104 186 L98 186 L94 128 L102 128 L102 104 L92 104 L92 114 L84 114 L84 104 L76 104 L76 114 L68 114 L68 104 L58 104 L58 128 L66 128 L62 186 L56 186 Z" fill="#e9e4d6" stroke="#8d8676" stroke-width="2.5"/>
-    <path d="M68 140 L92 140 M66 160 L94 160" stroke="#b9b2a2" stroke-width="2"/>
-  </g>
-  <g>
-    ${caco('M196 200 L234 200 L230 188 L214 186 Z', -18, 14)}
-    ${caco('M200 186 L228 186 L222 160 L206 160 Z', 34, -20)}
-    ${caco('M206 160 L222 160 L226 150 L202 150 Z', -40, -46)}
-    ${caco('M201 150 Q201 128 214 128 Q227 128 227 150 Z', 30, -70)}
-  </g>
-  <g fill="#ffd34d">${[[200, 120], [236, 140], [190, 160], [244, 175]].map(([a, b]) => `<path d="M${a} ${b - 8} L${a + 2.5} ${b - 2.5} L${a + 8} ${b} L${a + 2.5} ${b + 2.5} L${a} ${b + 8} L${a - 2.5} ${b + 2.5} L${a - 8} ${b} L${a - 2.5} ${b - 2.5} Z" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.42;.5;.7;1" dur="4s" repeatCount="indefinite"/></path>`).join('')}</g>
-</svg>`;
+// Tabuleiro 8x8 de casas de uma cor só (makruk e sittuyin), com as peças desenhadas do site.
+const peca8 = (p, cx, cy, cor, t = 26) => pieceSvg((cor === '#fff' ? 'w' : 'b') + p).replace('<svg class="piece-svg"', `<svg x="${cx - t / 2}" y="${cy - t / 2}" width="${t}" height="${t}"`);
+function tabuleiro8({ fundo, linha, pecas, extra = '', topo = 0, alto = 0 }) {
+  const x = c => 14 + c * 30 + 15;
+  const y = r => topo + 14 + r * 30 + 15;
+  let s = `<rect x="4" y="${topo + 4}" width="260" height="260" rx="8" fill="${fundo}" stroke="#7a5326" stroke-width="3"/>`;
+  for (let i = 0; i <= 8; i++) s += `<line x1="14" y1="${topo + 14 + i * 30}" x2="254" y2="${topo + 14 + i * 30}" stroke="${linha}" stroke-width="1.5"/><line x1="${14 + i * 30}" y1="${topo + 14}" x2="${14 + i * 30}" y2="${topo + 254}" stroke="${linha}" stroke-width="1.5"/>`;
+  s += extra;
+  for (const [p, c, r, cor] of pecas) s += peca8(p, x(c), y(r), cor);
+  return { s, x, y, alto: alto || topo + 268 };
 }
 
-const DESENHOS = { xiangqi, shogi, bruxo };
+// Makruk (Tailândia; no Camboja, o parecido ouk chatrang): peões na 3ª fileira, rei e “dama” (met) lado a lado.
+function makruk() {
+  const pecas = [];
+  [...'RNBKQBNR'].forEach((p, c) => pecas.push([p, c, 7, '#fff']));
+  [...'RNBQKBNR'].forEach((p, c) => pecas.push([p, c, 0, '#222']));
+  for (let c = 0; c < 8; c++) pecas.push(['P', c, 5, '#fff'], ['P', c, 2, '#222']);
+  const { s } = tabuleiro8({ fundo: '#e7c48d', linha: '#6b4423', pecas });
+  return `<svg viewBox="0 0 268 272" role="img" aria-label="Tabuleiro de makruk, o xadrez tailandês, na posição inicial" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
 
-/** Desenho de uma variação do xadrez (xiangqi, shogi, bruxo). */
+// Sittuyin (Mianmar): duas diagonais no tabuleiro, peões em escadinha; as outras peças cada jogador arruma atrás dos peões.
+function sittuyin() {
+  const pecas = [];
+  for (let c = 0; c < 8; c++) pecas.push(['P', c, c < 4 ? 5 : 4, '#fff'], ['P', c, c < 4 ? 3 : 2, '#222']);
+  const topo = 40;
+  const diag = `<path d="M14 ${topo + 14} L254 ${topo + 254} M254 ${topo + 14} L14 ${topo + 254}" stroke="#6b4423" stroke-width="2"/>`;
+  const { s } = tabuleiro8({ fundo: '#efd19a', linha: '#6b4423', pecas, extra: diag, topo });
+  const fila = (cor, yy) => [...'KQRRBBNN'].map((p, i) => peca8(p, 30 + i * 30, yy, cor, 24)).join('');
+  return `<svg viewBox="0 0 268 348" role="img" aria-label="Tabuleiro de sittuyin, o xadrez de Mianmar, com os peões em escadinha e as outras peças esperando para serem arrumadas" xmlns="http://www.w3.org/2000/svg">
+  <rect x="14" y="4" width="240" height="32" rx="6" fill="#00000010"/>${fila('#222', 20)}${s}
+  <rect x="14" y="${topo + 272}" width="240" height="32" rx="6" fill="#00000010"/>${fila('#fff', topo + 288)}</svg>`;
+}
+
+const DESENHOS = { xiangqi, shogi, makruk, sittuyin };
+
+/** Desenho de uma variação do xadrez (xiangqi, shogi, makruk, sittuyin). */
 export function desenhoVariacao(nome) {
   const el = document.createElement('div');
   el.className = 'figura-variacao';

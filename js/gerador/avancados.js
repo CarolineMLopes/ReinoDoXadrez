@@ -576,8 +576,10 @@ export const ADVANCED = {
     ]),
     bank([
       ['O xadrez ficou conhecido como um jogo de…', 'Concentração, estratégia e criatividade', ['Sorte', 'Força'], 'O que usamos para pensar?', 'Concentração, estratégia e criatividade.'],
-      ['Qual destes é o xadrez chinês?', 'Xiangqi', ['Shogi', 'Xadrez bruxo'], 'O japonês é o shogi.', 'Xiangqi é o xadrez chinês.'],
-      ['Qual destes é o xadrez japonês?', 'Shogi', ['Xiangqi', 'Xadrez bruxo'], 'O chinês é o xiangqi.', 'Shogi é o xadrez japonês.'],
+      ['Qual destes é o xadrez chinês?', 'Xiangqi', ['Shogi', 'Makruk'], 'O japonês é o shogi.', 'Xiangqi é o xadrez chinês.'],
+      ['Qual destes é o xadrez japonês?', 'Shogi', ['Xiangqi', 'Sittuyin'], 'O chinês é o xiangqi.', 'Shogi é o xadrez japonês.'],
+      ['Em que país se joga o makruk?', 'Tailândia', ['Japão', 'China'], 'No Camboja tem um parecido.', 'O makruk é o xadrez tailandês.'],
+      ['O sittuyin é o xadrez de qual país?', 'Mianmar', ['China', 'Índia'], 'Fica perto da Tailândia.', 'O sittuyin é jogado em Mianmar.'],
     ]),
   ],
   // relógio: só perguntas de escolha, das regras mais simples às exceções
