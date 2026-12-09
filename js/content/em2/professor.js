@@ -229,6 +229,25 @@ const ALL = [
 
 const NOVAS = [
   aula({
+    id: 'e2-coordenadas', mod: 'coordenadas', title: 'Coordenadas do tabuleiro', lesson: 'coordenadas', times: [4, 14, 14, 9, 6, 3],
+    goals: ['Saber que a vertical são as colunas, com letras de a até h', 'Saber que a horizontal são as fileiras, com números de 1 até 8', 'Dizer o nome de qualquer casa: letra + número, a letra sempre antes'],
+    warm: { text: 'Mostre o tabuleiro vazio e aponte as letras embaixo e os números do lado.', ask: [['Para que servem essas letras e números?', 'Recolha as ideias: dão nome às casas']] },
+    explain: 'Projete na ordem: 1. vertical (colunas, letras), 2. horizontal (fileiras, números), 3. o nome da casa (letra + número). Depois use o tabuleiro livre: diga um nome, a turma acha a casa; toque numa casa, a turma diz o nome.',
+    say: 'Primeiro a letra, depois o número!',
+    practice: 'Em duplas, um diz o nome de uma casa e o outro coloca uma peça (ou tampinha) nela. Depois trocam. Comecem pelos cantos (a1, h1, a8, h8) e pelo centro (d4, e4, d5, e5).',
+    asks: [['A vertical são…?', 'As colunas, com letras de a até h'], ['A horizontal são…?', 'As fileiras, com números de 1 até 8'], ['O que vem primeiro no nome da casa?', 'A letra'], ['Coluna e com fileira 4?', 'e4'], ['“4e” está certo?', 'Não: e4']],
+    close: 'Cada aluno diz o nome de uma casa e um colega aponta no tabuleiro.',
+    game: ['Batalha naval', 'Um esconde uma peça numa casa; o outro descobre dizendo o nome das casas (letra + número).'],
+    errors: [['Número antes da letra (4e)', 'A letra SEMPRE vem antes: e4.'], ['Trocar vertical e horizontal', 'Vertical fica em pé (coluna); horizontal fica deitada (fileira).'], ['Ler pelo lado das pretas', 'O nome da casa não muda: e4 é e4 para os dois jogadores.']],
+    young: 'Só os cantos e o centro, com muita repetição em voz alta.', old: 'Ditado de casas sem olhar as letras e números do tabuleiro.',
+    sheet: [
+      { ask: 'As colunas (vertical) têm o nome de quê?', options: ['Letras, de a até h', 'Números, de 1 até 8', 'Cores'], key: 'Letras, de a até h' },
+      { ask: 'As fileiras (horizontal) têm o nome de quê?', options: ['Números, de 1 até 8', 'Letras, de a até h', 'Peças'], key: 'Números, de 1 até 8' },
+      { ask: 'Pinte a casa e4.', key: 'Coluna e, fileira 4' },
+      { ask: 'Escreva o nome da casa da coluna c com a fileira 6.', lines: 1, key: 'c6' },
+    ],
+  }),
+  aula({
     id: 'e2-material', mod: 'material', title: 'Vantagem material', lesson: 'material', times: [4, 15, 10, 12, 6, 3],
     goals: ['Contar o material dos dois lados', 'Decidir se uma troca ganha ou perde material', 'Lembrar que o mate vale mais que o material'],
     warm: { text: 'Mostre duas mãos de peças: dama de um lado, duas torres do outro.', ask: [['Qual mão vale mais?', 'Empate: 10 a 10']] },

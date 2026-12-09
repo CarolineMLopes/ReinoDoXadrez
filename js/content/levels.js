@@ -9,12 +9,12 @@ import { modules as extras } from './em2/index.js';
 import { aulas as aulasExtras } from './em2/professor.js';
 import { inglesa, italiana, siciliana } from './em2/aberturas.js';
 
-const COMP_MODS = ['centro', 'tatica', 'taticas', 'abertura', 'final-peoes', 'relogio'];
-const COMP_AULAS = ['e2-centro', 'e2-mate1', 'e2-mate2', 'e2-taticas', 'e1-abertura', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-final-peoes', 'e2-relogio'];
+const COMP_MODS = ['coordenadas', 'centro', 'tatica', 'taticas', 'abertura', 'final-peoes', 'relogio'];
+const COMP_AULAS = ['e2-coordenadas', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e2-taticas', 'e1-abertura', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-final-peoes', 'e2-relogio'];
 // Complementar dividido por nível: o professor vê o que combina com Iniciantes e com Intermediários.
 // O relógio serve aos dois (recomendado do 5º ano em diante).
 const COMP_GRUPOS = [
-  { title: 'Complementar para Iniciantes', aulas: ['e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes', 'e2-relogio'] },
+  { title: 'Complementar para Iniciantes', aulas: ['e2-coordenadas', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes', 'e2-relogio'] },
   { title: 'Complementar para Intermediários', aulas: ['e2-taticas', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-relogio'] },
 ];
 
@@ -47,7 +47,7 @@ export const levels = [
   {
     id: 'comp', title: 'Complementar', ages: 'todas as idades', band: 's', tone: 't', mascot: false, complementar: true,
     fonte: 'Material de cada aula na aba Apostila, parte Complementar.',
-    resumo: 'Centro, táticas, aberturas, final de peões e relógio.',
+    resumo: 'Coordenadas, centro, táticas, aberturas, final de peões e relógio.',
     grupos: COMP_GRUPOS,
     // as aberturas Inglesa, Italiana e Siciliana ficam logo depois da Abertura Ruy Lopes
     modules: extras.filter(m => COMP_MODS.includes(m.id)).flatMap(m => (m.id === 'abertura' ? [m, inglesa, italiana, siciliana] : [m])),
@@ -87,8 +87,8 @@ const ate = (de, fim) => oficiais.slice(oficiais.findIndex(a => a.id === de), of
 /** Aulas recomendadas para cada série. */
 export const RECOMENDADO = [
   { id: '1', label: '1º ano', aulas: ate('e1-tabuleiro', 'e1-promocao') },
-  { id: '2-4', label: '2º, 3º e 4º ano', aulas: [...ate('e1-tabuleiro', 'e2-ganho'), 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes'] },
-  { id: '5', label: '5º ano ao Ensino Médio', aulas: [...ate('e1-tabuleiro', 'e1-notacao'), 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes', 'e2-taticas', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-relogio'] },
+  { id: '2-4', label: '2º, 3º e 4º ano', aulas: [...ate('e1-tabuleiro', 'e2-ganho'), 'e2-coordenadas', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes'] },
+  { id: '5', label: '5º ano ao Ensino Médio', aulas: [...ate('e1-tabuleiro', 'e1-notacao'), 'e2-coordenadas', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes', 'e2-taticas', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-relogio'] },
 ];
 
 /** Lição avulsa, com o módulo a que pertence. */

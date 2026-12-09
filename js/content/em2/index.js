@@ -5,6 +5,7 @@ import { taticas as baseTaticas } from './taticas.js';
 import { finalPeoes } from './finais.js';
 import { material, centro, tatica } from './novos.js';
 import { relogio } from './relogio.js';
+import { coordenadas } from './coordenadas.js';
 
 const especiais = {
   id: 'especiais',
@@ -25,4 +26,4 @@ const taticas = {
   lessons: baseTaticas.lessons.map((l, i) => (i ? l : { ...l, title: 'Garfo, espeto e cravada', steps: [SOLTAS, ...l.steps] })),
 };
 
-export const modules = [especiais, empates, notacao, material, centro, tatica, taticas, abertura, finalPeoes, relogio];
+export const modules = [especiais, empates, notacao, material, centro, tatica, taticas, abertura, finalPeoes, relogio, coordenadas];

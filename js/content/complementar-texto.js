@@ -8,6 +8,7 @@ const BASE = { ...AVANCADO, ...NOVOS };
 
 // [id da seção, título, conteúdo na base, aula]
 const TEMAS = [
+  ['coordenadas', 'Coordenadas do tabuleiro', 'coordenadas', 'e2-coordenadas'],
   ['centro', 'A importância do centro', 'centro', 'e2-centro'],
   ['mate1', 'Tática: mate em 1', 'mate1', 'e2-mate1'],
   ['mate2', 'Tática: mate em 2', 'mate2', 'e2-mate2'],

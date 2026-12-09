@@ -29,7 +29,7 @@ const TEACHES = {
   // Complementar (fora da apostila)
   'e2-centro': ['centro'], 'e2-mate1': ['mate1'], 'e2-mate2': ['mate2'],
   'e2-taticas': ['taticas'], 'e1-abertura': ['abertura'], 'e2-final-peoes': ['fpeoes'],
-  'e2-inglesa': ['inglesa'], 'e2-italiana': ['italiana'], 'e2-siciliana': ['siciliana'], 'e2-relogio': ['relogio'],
+  'e2-inglesa': ['inglesa'], 'e2-italiana': ['italiana'], 'e2-siciliana': ['siciliana'], 'e2-relogio': ['relogio'], 'e2-coordenadas': ['enderecos'],
   // Aulas antigas, mantidas só para turmas que já as marcaram
   'e1-conduta': ['conduta'], 'e1-pecas': ['valor'], 'e1-pecas-1': ['torre', 'bispo', 'dama'], 'e1-pecas-2': ['cavalo', 'rei', 'peao'],
   // Antiga aula de Revisão (agora a revisão fica em Atividades): não ensina conteúdo novo

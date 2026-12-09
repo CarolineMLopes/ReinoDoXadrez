@@ -76,8 +76,25 @@ function choiceDemo(step, ctx, board, text, show) {
   return [board.el, text, h('div', { class: 'choice-bar' }, ...buttons, back)];
 }
 
+/** Tabuleiro livre de coordenadas: toque numa casa e aparece o nome dela (letra + número). */
+function nomesDasCasas(step, ctx) {
+  const say = h('p', { class: 'frame-text casa-nome', 'aria-live': 'polite' }, step.tip ?? 'Toque numa casa para ver o nome dela.');
+  const board = new Board({
+    fen: step.fen, interact: 'tap',
+    onTap: sq => {
+      board.marks({ hl: [...[1, 2, 3, 4, 5, 6, 7, 8].map(r => sq[0] + r), ...'abcdefgh'.split('').map(f => f + sq[1])].filter(s => s !== sq), ring: [sq] });
+      board.arrows();
+      board.labels({ [sq]: sq });
+      say.replaceChildren(...rich(`Casa **${sq}**: vertical **${sq[0]}** + horizontal **${sq[1]}**`));
+    },
+  });
+  ctx.ready();
+  return [board.el, say];
+}
+
 /** moves: quantos lances livres até liberar o Continuar */
 export function explore(step, ctx) {
+  if (step.names) return nomesDasCasas(step, ctx);
   const need = step.moves ?? 3;
   let n = 0;
   const counter = h('div', { class: 'counter', 'aria-live': 'polite' });
