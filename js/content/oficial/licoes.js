@@ -177,7 +177,7 @@ const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
     { text: 'O cavalo preto de f5 está no fim de um L.', arrows: [['d4', 'f5']] },
     { move: 'd4f5', text: 'Capturou! O cavalo pulou e caiu na casa do cavalo preto.' },
   ]),
-  t('3. Observação: o cavalo troca de cor', 'A cada pulo o cavalo **muda a cor da casa**: se está numa casa **preta**, vai para uma **branca**, e se está numa **branca**, vai para uma **preta**. Aqui ele está em d4 (preta): todas as casas marcadas são brancas!', { fen: SO('N', 'd4'), marks: { hl: reach(SO('N', 'd4'), 'd4'), ring: ['d4'] } }),
+  { type: 'explore', title: '3. Observação: o cavalo troca de cor', text: 'A cada pulo o cavalo **muda a cor da casa**: se está numa casa **preta**, vai para uma **branca**, e se está numa **branca**, vai para uma **preta**. Mexam o cavalo e confiram a cor da casa a cada pulo!', fen: SO('N', 'd4'), moves: 0, tip: 'Toque no cavalo e depois na casa para onde ele vai.' },
   guerra('cavalos', GUERRA.cavalos, 'A dama sai: entram **só os cavalos**.'),
   ...perguntasDaAula('e1-cavalo'),
 ]);
