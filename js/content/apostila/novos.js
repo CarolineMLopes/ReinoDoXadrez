@@ -176,7 +176,7 @@ export const NOVOS = {
     master: ['Saber quanto tempo cada jogador tem e quem pode mudar', 'Posicionar o relógio e iniciar a partida', 'Ensinar a apertar o relógio com a mão certa', 'Explicar o que acontece quando o tempo acaba'],
     abilities: ['Organização', 'Autocontrole', 'Respeito às regras'],
     intro: ['O relógio de xadrez tem dois mostradores, um para cada jogador. Só corre o tempo de quem está na vez: depois de jogar, o jogador aperta o botão do seu lado, o seu tempo para e começa a correr o do adversário.',
-      'Recomendado do 5º ano em diante, para Iniciantes e Intermediários. Com os menores, o relógio pode atrapalhar: use-o só quando a turma já joga partidas inteiras sem ajuda.'],
+      'Nas aulas curriculares (as que fazem parte da programação de aulas dos alunos), o relógio é para alunos do 3º ano em diante. Se a sua aula for extra, você pode usar o relógio sem restrição de idade. Com os menores, use-o só quando a turma já joga partidas inteiras sem ajuda.'],
     why: 'O relógio ensina a administrar o tempo, a pensar com foco e a respeitar a vez do outro. É também o primeiro contato com as regras de torneio.',
     concepts: [
       ['Tempo de cada um', 'Normalmente se começa com 10 minutos para cada jogador, brancas e pretas. O professor pode diminuir ou aumentar o tempo.'],
@@ -188,7 +188,7 @@ export const NOVOS = {
       ['Quem decide', 'Acima de tudo, quem decide a posição do relógio é o árbitro ou o professor. Sem intervenção de uma autoridade, ele fica do lado das pretas. Numa partida só para se divertir, fora de torneios e campeonatos, os dois jogadores podem combinar de que lado ele fica.'],
     ],
     rules: ['Jogou, apertou: com a mesma mão.', 'Uma mão em cima da mesa, a outra embaixo.', 'Tempo zerado perde, a não ser que o mate tenha vindo antes.', 'O relógio é tocado, não esmurrado.'],
-    exceptions: ['O xeque-mate dado antes de o tempo acabar encerra a partida, mesmo que o relógio continue correndo.', 'O professor pode mudar o tempo e o lado do relógio de acordo com a turma.'],
+    exceptions: ['Nem todos os alunos vão participar de torneios, mas mesmo assim vale a pena ensinar as regras de torneio em sala de aula. Você escolhe quais delas valem dentro da sala.', 'O xeque-mate dado antes de o tempo acabar encerra a partida, mesmo que o relógio continue correndo.', 'O professor pode mudar o tempo e o lado do relógio de acordo com a turma.'],
     errors: [['Apertar com a outra mão', 'Quer ganhar tempo.', 'Combine: mão ativa em cima, a outra embaixo da mesa.'], ['Esquecer de apertar', 'Ainda não criou o hábito.', 'Repita com a turma: jogou, apertou.'], ['Bater com força no relógio', 'Ansiedade.', 'Mostre que um toque basta e que o aparelho quebra.'], ['As brancas iniciarem o relógio', 'Confusão sobre quem começa.', 'Quem aperta primeiro são as pretas, depois do “bom jogo”.']],
     never: ['Deixar um aluno apertar o relógio do adversário.', 'Usar o relógio antes de a turma saber jogar a partida inteira.'],
     say: ['Bom jogo! Pretas apertam.', 'Jogou, apertou, com a mesma mão.'],
