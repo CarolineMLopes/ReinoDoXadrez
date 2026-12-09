@@ -11,11 +11,11 @@ export const SKILLS = {
   roque: 'Roque', abertura: 'Abertura', empates: 'Tipos de empate', enpassant: 'En passant',
   taticas: 'Garfo, espeto e cravada', notacao: 'Notação algébrica', descoberto: 'Xeque descoberto', duplo: 'Xeque duplo',
   fpeoes: 'Final de peões', material: 'Vantagem no tabuleiro', ganho: 'Ganho de material', centro: 'O centro', mate1: 'Mate em 1', mate2: 'Mate em 2', ftorres: 'Final de torres', inglesa: 'Abertura Inglesa', italiana: 'Abertura Italiana', siciliana: 'Abertura Siciliana',
-  relogio: 'O relógio de xadrez',
+  relogio: 'O relógio de xadrez', historia: 'História do xadrez',
 };
 
 /** Conteúdos que não estão na apostila oficial. */
-export const COMPLEMENTARES = new Set(['centro', 'mate1', 'mate2', 'taticas', 'abertura', 'fpeoes', 'pastor', 'descoberto', 'duplo', 'ftorres', 'inglesa', 'italiana', 'siciliana', 'relogio']);
+export const COMPLEMENTARES = new Set(['centro', 'mate1', 'mate2', 'taticas', 'abertura', 'fpeoes', 'pastor', 'descoberto', 'duplo', 'ftorres', 'inglesa', 'italiana', 'siciliana', 'relogio', 'historia']);
 
 const TEACHES = {
   // Iniciantes (apostila, p.2 a 4: tabuleiro até promoção)
@@ -29,7 +29,7 @@ const TEACHES = {
   // Complementar (fora da apostila)
   'e2-centro': ['centro'], 'e2-mate1': ['mate1'], 'e2-mate2': ['mate2'],
   'e2-taticas': ['taticas'], 'e1-abertura': ['abertura'], 'e2-final-peoes': ['fpeoes'],
-  'e2-inglesa': ['inglesa'], 'e2-italiana': ['italiana'], 'e2-siciliana': ['siciliana'], 'e2-relogio': ['relogio'], 'e2-coordenadas': ['enderecos'],
+  'e2-inglesa': ['inglesa'], 'e2-italiana': ['italiana'], 'e2-siciliana': ['siciliana'], 'e2-relogio': ['relogio'], 'e2-coordenadas': ['enderecos'], 'e2-historia': ['historia'],
   // Aulas antigas, mantidas só para turmas que já as marcaram
   'e1-conduta': ['conduta'], 'e1-pecas': ['valor'], 'e1-pecas-1': ['torre', 'bispo', 'dama'], 'e1-pecas-2': ['cavalo', 'rei', 'peao'],
   // Antiga aula de Revisão (agora a revisão fica em Atividades): não ensina conteúdo novo
@@ -60,7 +60,7 @@ export const NEEDS = {
   taticas: [...FULL, 'xeque'], notacao: [...FULL, 'xeque', 'mate', 'roque'], descoberto: [...FULL, 'xeque'], duplo: [...FULL, 'xeque'],
   fpeoes: ['peao', 'rei'], ftorres: ['torre', 'rei', 'peao', 'xeque'], inglesa: [...FULL, 'roque'], italiana: [...FULL, 'roque'], siciliana: FULL,
   material: [...FULL, 'xeque', 'mate'], ganho: [...FULL, 'material'], centro: ['enderecos', ...FULL], mate1: [...FULL, 'xeque', 'mate'], mate2: [...FULL, 'xeque', 'mate', 'afogamento'],
-  relogio: ['mate'],
+  relogio: ['mate'], historia: [],
 };
 
 /** Linguagem de cada opção. */

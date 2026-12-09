@@ -58,6 +58,7 @@ const MATERIAL_DE = {
   abertura: [['apostila-estrategia', 'Apostila: estratégias']],
   final: [['apostila-estrategia', 'Apostila: estratégias']],
   relogio: [],
+  historia: [],
 };
 
 const minusculo = s => s.charAt(0).toLowerCase() + s.slice(1);

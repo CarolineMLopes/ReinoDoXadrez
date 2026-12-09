@@ -135,6 +135,29 @@ export const NOVOS = {
     summary: ['Vertical: letras de a até h.', 'Horizontal: números de 1 até 8.', 'Letra + número: e4, a1, h8.'],
     gloss: ['coluna', 'fileira', 'coordenada'],
   },
+  historia: {
+    master: ['Contar onde o xadrez surgiu e a lenda do trigo', 'Dizer o que cada peça representa', 'Conhecer variações do xadrez pelo mundo', 'Nomear o jogo e as peças em inglês e em espanhol'],
+    abilities: ['Curiosidade', 'Atenção', 'Vocabulário'],
+    intro: ['Aula para conhecer a origem do xadrez a partir do vídeo “A história do xadrez: a origem de um dos esportes mais estratégicos do mundo” (YouTube), que fica na primeira tela da projeção.',
+      'Depois do vídeo, a turma retoma o que viu, descobre o que cada peça representa, conhece outros xadrezes pelo mundo e aprende os nomes em inglês e em espanhol.'],
+    why: 'Conhecer a história aproxima o aluno do jogo: as peças deixam de ser só formas e viram personagens de um reino. O vocabulário em outras línguas liga o xadrez a outras disciplinas.',
+    concepts: [
+      ['Resumo do vídeo', 'O xadrez surgiu na Índia; as peças representavam o exército indiano; o sacerdote Lahur pediu como recompensa grãos de trigo; o xadrez ficou conhecido no mundo como um jogo de concentração, estratégia e criatividade.'],
+      ['Curiosidade sobre as peças', 'Peões são os soldados, torres são os castelos, cavalos são os cavaleiros, bispos são os bispos, a dama é a rainha e o rei é o rei.'],
+      ['Variações de xadrez', 'Xiangqi (xadrez chinês), shogi (xadrez japonês) e o xadrez bruxo dos filmes de Harry Potter.'],
+      ['Em inglês', 'Xadrez é chess e o tabuleiro é board. Peças: pawn (peão), rook (torre), knight (cavalo), bishop (bispo), queen (dama), king (rei). Outras palavras: check (xeque), checkmate (xeque-mate), promotion (promoção), draw (empate), castling (roque), opening (abertura).'],
+      ['Em espanhol', 'Xadrez é ajedrez e o tabuleiro é el tablero. Peças: peón (peão), torre (torre), caballo (cavalo), alfil (bispo), dama ou reina (dama), rey (rei).'],
+    ],
+    rules: ['Assista ao vídeo inteiro com a turma antes das perguntas.', 'Retome as respostas em voz alta.'],
+    exceptions: ['O dono do vídeo não permite que ele toque dentro de outros sites: a primeira tela abre o vídeo no YouTube, numa nova aba. Sem internet na sala, conte a história com as telas de resumo.'],
+    summary: ['O xadrez surgiu na Índia.', 'Cada peça representa alguém do reino.', 'Chess (inglês) e ajedrez (espanhol).'],
+    errors: [['Achar que o bispo e o cavalo sempre tiveram esses nomes em todas as línguas', 'Os nomes mudam de país para país.', 'Mostre o alfil (espanhol) e o knight (inglês).']],
+    never: ['Pular o vídeo: as perguntas dependem dele.'],
+    say: ['Cada peça é alguém do reino!', 'Chess, ajedrez, xadrez: o mesmo jogo.'],
+    demos: ['Projete o vídeo e pause para a turma adivinhar o que vem depois.', 'Mostre cada peça e peça para a turma dizer quem ela representa.'],
+    ask: [['Onde surgiu o xadrez?', 'Na Índia'], ['O que Lahur escolheu?', 'Trigo'], ['Xadrez em inglês?', 'Chess']],
+    gloss: ['xiangqi', 'shogi'],
+  },
   relogio: {
     master: ['Saber quanto tempo cada jogador tem e quem pode mudar', 'Posicionar o relógio e iniciar a partida', 'Ensinar a apertar o relógio com a mão certa', 'Explicar o que acontece quando o tempo acaba'],
     abilities: ['Organização', 'Autocontrole', 'Respeito às regras'],
@@ -163,6 +186,10 @@ export const NOVOS = {
 };
 
 export const SITUACOES_NOVAS = {
+  historia: [
+    ['A internet da sala não funciona na hora do vídeo.', 'Conte a história com as telas de resumo e deixe o vídeo para a próxima aula.'],
+    ['Um aluno diz que o bispo se chama assim em todas as línguas.', 'Mostre o alfil (espanhol) e o bishop (inglês): cada língua dá o seu nome à peça.'],
+  ],
   material: [
     ['Um aluno captura um peão com a dama e perde a dama na recaptura.', 'Ele ganhou 1 e perdeu 10. Antes de capturar, pergunte: “minha peça fica protegida ou atacada?”.'],
     ['Um aluno com uma torre a mais evita trocar peças.', 'Mostre que, com menos peças no tabuleiro, a torre a mais pesa ainda mais. Quem está na frente deve trocar.'],
@@ -187,6 +214,8 @@ export const SITUACOES_NOVAS = {
 
 /** Termos novos do glossário. */
 export const GLOSS_NOVOS = {
+  'xiangqi': 'Xadrez chinês: jogo parecido com o xadrez, jogado nos cruzamentos das linhas.',
+  'shogi': 'Xadrez japonês: as peças capturadas podem voltar ao jogo pelo lado de quem capturou.',
   'material': 'Conjunto das peças de cada lado, medido pelos valores relativos.',
   'peça solta': 'Peça sem defesa, que pode ser capturada sem perda.',
   'centro ampliado': 'O quadrado de c3 a f6, em volta do centro.',

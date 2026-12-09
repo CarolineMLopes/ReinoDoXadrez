@@ -562,6 +562,24 @@ export const ADVANCED = {
   inglesa: line(ING, movesOf(ING, 14), 'inglesa', 'Inglesa'),
   italiana: line(ITA, movesOf(ITA, 14), 'italiana', 'Italiana'),
   siciliana: line(SIC, movesOf(SIC, 14), 'siciliana', 'Siciliana'),
+  // história do xadrez: perguntas de escolha sobre o vídeo, as peças e as outras línguas
+  historia: [
+    bank([
+      ['Em que país surgiu o xadrez?', 'Índia', ['Brasil', 'Japão'], 'Lembrem do vídeo.', 'O xadrez surgiu na Índia.'],
+      ['O que o peão representa?', 'Um soldado', ['Um castelo', 'Um rei'], 'Ele vai na frente do exército.', 'Os peões são os soldados.'],
+      ['O que a torre representa?', 'Um castelo', ['Um soldado', 'Um cavaleiro'], 'Ela parece uma construção.', 'As torres são os castelos.'],
+    ]),
+    bank([
+      ['O que Lahur, o sacerdote, escolheu como recompensa?', 'Trigo', ['Ouro', 'Um castelo'], 'Grãos.', 'Ele pediu grãos de trigo.'],
+      ['Como se diz “xadrez” em inglês?', 'Chess', ['Board', 'King'], 'Xadrez → …', 'Xadrez em inglês é chess.'],
+      ['Como se diz “xadrez” em espanhol?', 'Ajedrez', ['Tablero', 'Rey'], 'Começa com A.', 'Xadrez em espanhol é ajedrez.'],
+    ]),
+    bank([
+      ['Em inglês, “knight” é qual peça?', 'O cavalo', ['O rei', 'A torre'], 'Knight é cavaleiro.', 'Knight é o cavalo.'],
+      ['Em espanhol, “alfil” é qual peça?', 'O bispo', ['O cavalo', 'O peão'], 'É bem diferente do português.', 'Alfil é o bispo.'],
+      ['Qual destes é o xadrez japonês?', 'Shogi', ['Xiangqi', 'Ajedrez'], 'O chinês é o xiangqi.', 'Shogi é o xadrez japonês.'],
+    ]),
+  ],
   // relógio: só perguntas de escolha, das regras mais simples às exceções
   relogio: [
     bank([

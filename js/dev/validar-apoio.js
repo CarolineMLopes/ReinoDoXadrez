@@ -29,7 +29,7 @@ export function validarApoio() {
     // temas só da apostila oficial: o texto de estudo está em content/oficial/temas.js
     if (!k) { if (!['conduta', 'montagem', 'guerra', 'ganho'].includes(s)) bad(s, 'sem texto de estudo'); continue; }
     // o relógio não usa tabuleiro: não tem exemplos com diagrama
-    const campos = ['master', 'abilities', 'intro', 'concepts', 'rules', 'exceptions', 'cases', 'examples', 'errors', 'never', 'say', 'demos', 'ask', 'summary', 'gloss'].filter(f => !(s === 'relogio' && f === 'examples'));
+    const campos = ['master', 'abilities', 'intro', 'concepts', 'rules', 'exceptions', 'cases', 'examples', 'errors', 'never', 'say', 'demos', 'ask', 'summary', 'gloss'].filter(f => !(['relogio', 'historia'].includes(s) && f === 'examples'));
     for (const f of campos) if (!k[f]?.length) bad(s, `falta ${f}`);
     k.gloss.forEach(t => { if (!GLOSSARIO[t]) bad(s, `glossário sem “${t}”`); });
     (k.examples ?? []).forEach(e => {

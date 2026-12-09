@@ -48,3 +48,14 @@
 /* Demonstração com botões de escolha (Andar, Capturar…) e Reverter */
 .choice-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .choice-bar .btn[aria-pressed="true"] { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+/* Vídeo (YouTube) e cartões de palavras (vocabulário, curiosidades) */
+.video-box { display: grid; gap: 10px; justify-items: center; width: min(760px, 100%); }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden; background: #000; box-shadow: 0 4px 14px rgb(0 0 0 / .2); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.roster.words .word { font-family: var(--font-title); font-size: 1.35em; color: var(--color-action-strong); }
+.roster.words .say { font-style: italic; }
+.roster small { text-align: center; }
+.video-capa { display: block; }
+.video-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 60px; display: grid; place-items: center; border-radius: 16px; background: rgb(220 30 30 / .92); color: #fff; font-size: 30px; padding-left: 4px; box-shadow: 0 4px 14px rgb(0 0 0 / .35); transition: transform .15s; }
+.video-capa:hover .video-play, .video-capa:focus-visible .video-play { transform: scale(1.08); }

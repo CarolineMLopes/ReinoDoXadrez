@@ -12,7 +12,7 @@ const FAMILIA = {
   roque: 'regra', promocao: 'regra', enpassant: 'regra', notacao: 'regra',
   abertura: 'abertura', inglesa: 'abertura', italiana: 'abertura', siciliana: 'abertura',
   taticas: 'tatica', descoberto: 'tatica', duplo: 'tatica', fpeoes: 'final', ftorres: 'final',
-  material: 'peca', centro: 'abertura', mate1: 'tatica', mate2: 'tatica', relogio: 'relogio',
+  material: 'peca', centro: 'abertura', mate1: 'tatica', mate2: 'tatica', relogio: 'relogio', historia: 'historia',
 };
 export const familiaDe = skill => FAMILIA[skill];
 
@@ -72,6 +72,13 @@ export const ADAPTA = {
     ano3: 'Contagem de lances e quem chega primeiro.',
     ano5: 'Rei ativo e oposição em posições simples.',
     em: 'Trabalhe posições teóricas com contagem exata, jogando com as duas cores e registrando o resultado esperado.',
+  },
+  historia: {
+    ano1: 'Vídeo e curiosidades das peças: quem é quem no reino. O vocabulário em outras línguas só falado, como brincadeira.',
+    ano2: 'Vídeo, curiosidades e o nome das peças em inglês, repetido em voz alta.',
+    ano3: 'Peça que recontem a lenda do trigo e liguem cada peça ao que ela representa.',
+    ano5: 'Discuta a lenda do trigo (os grãos dobram a cada casa) e compare os nomes em português, inglês e espanhol.',
+    em: 'Relacione a origem do xadrez com a história da Índia, da Pérsia e da Europa e pesquise as variações (xiangqi e shogi).',
   },
   relogio: {
     ano1: 'Ainda não use o relógio: a turma joga sem tempo.',

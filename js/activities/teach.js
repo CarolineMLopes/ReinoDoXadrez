@@ -8,6 +8,27 @@ import { relogio } from '../components/relogio.js';
 export function theory(step, ctx) {
   ctx.ready();
   if (step.clock) return relogio(step.clock);
+  // vídeo do YouTube (modo sem cookies), com link para abrir no próprio YouTube
+  // embed: false quando o dono do vídeo não deixa tocar fora do YouTube: aí a capa abre o vídeo lá
+  if (step.video) {
+    const url = `https://www.youtube.com/watch?v=${step.video}`;
+    const frame = step.embed === false
+      ? h('a', { class: 'video-frame video-capa', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Assistir no YouTube: ${step.videoTitle ?? 'vídeo'}` },
+        h('img', { src: `https://i.ytimg.com/vi/${step.video}/hqdefault.jpg`, alt: '' }),
+        h('span', { class: 'video-play', 'aria-hidden': 'true' }, '▶'))
+      : h('div', { class: 'video-frame' }, h('iframe', {
+        src: `https://www.youtube-nocookie.com/embed/${step.video}?rel=0`, title: step.videoTitle ?? 'Vídeo',
+        allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: '',
+        referrerpolicy: 'strict-origin-when-cross-origin', loading: 'lazy',
+      }));
+    return h('div', { class: 'video-box' }, frame,
+      h('a', { class: step.embed === false ? 'btn petrol small' : 'tool', href: url, target: '_blank', rel: 'noopener' }, icon('screen'), 'Assistir no YouTube'));
+  }
+  // cartões de palavras: [palavra, tradução ou explicação, pronúncia]
+  if (step.words) {
+    return h('div', { class: 'roster words' }, step.words.map(([word, meaning, say]) =>
+      h('div', {}, h('span', { class: 'word' }, word), meaning && h('small', {}, meaning), say && h('small', { class: 'say' }, `“${say}”`))));
+  }
   if (step.roster) {
     return h('div', { class: 'roster' }, step.roster.map(([code, name, qty]) =>
       h('div', {}, pieceEl(code), name, qty && h('small', {}, qty))));
