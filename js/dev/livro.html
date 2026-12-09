@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@500;600;700&display=swap">
 <style>
   @page { size: A4; margin: 18mm 17mm 20mm; @bottom-center { content: counter(page); font: 9pt Inter, sans-serif; color: #5d6b67; } }
-  @page :first { margin: 0; @bottom-center { content: none; } }
+  @page :first { @bottom-center { content: none; } }
   * { box-sizing: border-box; }
   body { margin: 0; font: 10.5pt/1.5 Inter, system-ui, sans-serif; color: #1d2a27; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   h1, h2, h3 { font-family: Lora, Georgia, serif; color: #0b4a3a; line-height: 1.2; }
@@ -15,8 +15,8 @@
   ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
   li { margin-bottom: 3pt; }
   strong { color: #0b3d30; }
-  .capa { height: 257mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10pt; break-after: page;
-    background: linear-gradient(160deg, #0b4a3a, #13654f); color: #fff; margin: 0; padding: 20mm; width: 210mm; height: 297mm; }
+  .capa { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10pt; break-after: page;
+    background: linear-gradient(160deg, #0b4a3a, #13654f); color: #fff; margin: 0; padding: 20mm; height: 255mm; border-radius: 10pt; }
   .capa h1 { color: #fff; font-size: 30pt; white-space: pre-line; margin: 0; }
   .capa .selo { font: 700 11pt Inter; letter-spacing: .2em; text-transform: uppercase; color: #e1b84a; margin: 0; }
   .capa .sub { font-size: 13pt; color: #e9f1ee; text-align: center; }
