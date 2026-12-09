@@ -78,12 +78,14 @@ export function validar() {
       }
       if (s.type === 'quiz' && !s.options[s.answer]) bad('resposta inexistente');
       if (s.type === 'demo') {
-        let g = new Game(s.fen, s.mode ?? 'training');
-        for (const f of s.frames) {
-          if (f.fen) g = new Game(f.fen, s.mode ?? 'training');
-          if (f.move && !g.move(f.move.slice(0, 2), f.move.slice(2, 4), f.move[4])) bad(`lance ilegal ${f.move}`);
+        for (const r of s.choices ?? [{ frames: s.frames }]) {
+          let g = new Game(s.fen, s.mode ?? 'training');
+          for (const f of r.frames) {
+            if (f.fen) g = new Game(f.fen, s.mode ?? 'training');
+            if (f.move && !g.move(f.move.slice(0, 2), f.move.slice(2, 4), f.move[4])) bad(`lance ilegal ${f.move}${r.label ? ` (${r.label})` : ''}`);
+          }
+          notes.push(`${id}${r.label ? ` [${r.label}]` : ''} final ${g.status()}`);
         }
-        notes.push(`${id} final ${g.status()}`);
       }
     } catch (e) { bad(e.message); }
   });

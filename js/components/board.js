@@ -180,6 +180,15 @@ export class Board {
     }));
   }
 
+  /** Selo animado que sobe da casa e some (ex.: “+1” na Guerra dos Peões). */
+  pop(sq, text = '+1') {
+    const [x, y] = this.#xy(sq);
+    const el = h('div', { class: 'pop-badge', 'aria-hidden': 'true' }, h('span', {}, text));
+    el.style.transform = `translate(${x * 100}%, ${y * 100}%)`;
+    this.pieceLayer.append(el);
+    setTimeout(() => el.remove(), 2200);
+  }
+
   /** Letras sobre as casas: {e4: 'A'}. Chame depois de arrows(). */
   labels(map = {}) {
     for (const [sq, letter] of Object.entries(map)) {

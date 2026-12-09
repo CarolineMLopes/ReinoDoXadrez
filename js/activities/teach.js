@@ -18,22 +18,31 @@ export function theory(step, ctx) {
   return board.el;
 }
 
-/** frames: [{move:'e2e4' | fen, text, marks, arrows}] */
+/**
+ * frames: [{move:'e2e4' | fen, text, marks, arrows, pop:['b8','+1']}]
+ * ou choices: [{label, frames}] — um botão por escolha e Reverter; cada escolha
+ * volta à posição inicial e mostra os seus passos, um depois do outro.
+ */
 export function demo(step, ctx) {
   const board = new Board({ fen: step.fen, mode: step.mode ?? 'training', interact: 'none', coords: step.coords, showStatus: step.mode === 'match', orientation: step.orientation ?? 'w' });
   const text = h('p', { class: 'frame-text', 'aria-live': 'polite' });
   let i = -1;
   const clear = () => { ['hl', 'ring', 'danger', 'good', 'target'].forEach(c => board.mark(c)); board.arrows(); };
-
-  function advance() {
-    i++;
-    const f = step.frames[i];
+  const show = f => {
     clear();
     if (f.fen) board.load(f.fen);
     if (f.move) board.play(f.move.slice(0, 2), f.move.slice(2, 4), f.move[4]);
     board.marks(f.marks);
     board.arrows(f.arrows);
-    text.replaceChildren(...rich(ctx.byBand(f.text)));
+    if (f.pop) board.pop(...f.pop);
+    if (f.text) text.replaceChildren(...rich(ctx.byBand(f.text)));
+  };
+  if (step.choices) return choiceDemo(step, ctx, board, text, show);
+
+  function advance() {
+    i++;
+    const f = step.frames[i];
+    show(f);
     const end = i === step.frames.length - 1;
     nextBtn.disabled = end;
     if (end) ctx.ready();
@@ -42,6 +51,29 @@ export function demo(step, ctx) {
   const again = h('button', { class: 'tool', type: 'button', onclick: () => { i = -1; clear(); board.load(step.fen); advance(); } }, icon('repeat'), 'Ver de novo');
   advance();
   return [board.el, text, h('div', { class: 'demo-bar' }, again, nextBtn)];
+}
+
+/** Botões de escolha (Andar, Capturar…) e Reverter, que volta à posição inicial. */
+function choiceDemo(step, ctx, board, text, show) {
+  const start = step.start ?? {};
+  let timers = [];
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const press = btn => buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  const reset = () => { stop(); press(null); show({ fen: step.fen, text: start.text ?? 'Toque num botão para ver o movimento.', marks: start.marks, arrows: start.arrows }); };
+  const run = (choice, btn) => {
+    reset();
+    press(btn);
+    // espera as peças voltarem ao lugar e então mostra cada passo da escolha
+    choice.frames.forEach((f, k) => timers.push(setTimeout(() => show(f), 380 + k * (step.pace ?? 1100))));
+  };
+  const buttons = step.choices.map(c => {
+    const btn = h('button', { class: 'btn petrol small', type: 'button', 'aria-pressed': 'false', onclick: () => run(c, btn) }, c.label);
+    return btn;
+  });
+  const back = h('button', { class: 'tool', type: 'button', onclick: reset }, icon('repeat'), 'Reverter');
+  reset();
+  ctx.ready();
+  return [board.el, text, h('div', { class: 'choice-bar' }, ...buttons, back)];
 }
 
 /** moves: quantos lances livres até liberar o Continuar */
@@ -56,5 +88,6 @@ export function explore(step, ctx) {
     onIllegal: () => ctx.note(step.hint ? ctx.byBand(step.hint) : 'Essa casa não vale. Siga as bolinhas!'),
   });
   show();
+  if (need === 0) { counter.textContent = step.tip ?? ''; ctx.ready(); }
   return [board.el, counter];
 }

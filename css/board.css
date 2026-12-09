@@ -57,3 +57,9 @@
 .sq-letter circle { fill: #fff; stroke: #10171f; stroke-width: .035; }
 .sq-letter text { text-anchor: middle; dominant-baseline: central; font-weight: 700; font-family: var(--font-text); fill: #10171f; stroke: none; }
 .opt-letter { display: grid; place-items: center; flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--petrol-700); color: #fff; }
+
+/* Selo que sobe da casa (Guerra dos Peões: “+1”) */
+.pop-badge { position: absolute; width: 12.5%; height: 12.5%; display: grid; place-items: center; z-index: 6; pointer-events: none; }
+.pop-badge span { font-weight: 800; font-size: clamp(1.2rem, 4cqw, 2.6rem); color: var(--color-success-ink); background: var(--color-highlight-soft); border-radius: 999px; padding: .1em .45em; box-shadow: 0 3px 8px rgb(0 0 0 / .25); animation: pop-badge 2s var(--ease) forwards; }
+@keyframes pop-badge { 0% { transform: scale(.3) translateY(30%); opacity: 0; } 20% { transform: scale(1.15) translateY(0); opacity: 1; } 70% { transform: scale(1) translateY(-40%); opacity: 1; } 100% { transform: scale(1) translateY(-90%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pop-badge span { animation-duration: 2.2s; animation-timing-function: steps(1, end); } }

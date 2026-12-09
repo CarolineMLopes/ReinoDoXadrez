@@ -13,6 +13,9 @@ const LIGHT = SQUARES.filter(s => !isDark(s));
 const reach = (fen, sq, mode) => new Game(fen, mode).movesFrom(sq).map(m => m.to);
 const t = (title, text, board = {}) => ({ type: 'theory', title, text, board: { fen: EMPTY, ...board } });
 const d = (title, text, fen, frames, extra = {}) => ({ type: 'demo', title, text, fen, frames, ...extra });
+// Tela com botões de escolha (Andar, Capturar…) e Reverter: start é a tela inicial; cada escolha tem os seus passos.
+const escolhas = (title, text, fen, start, choices, extra = {}) => ({ type: 'demo', title, text, fen, start, choices, ...extra });
+const so = (label, move, text, more = {}) => ({ label, frames: [{ move, text, ...more }] });
 const lesson = (id, title, piece, steps) => ({ id, title, kind: 'aula', piece, steps });
 const modulo = (id, title, piece, color, story, goal, lessons) => ({ id, title, piece, color, story, goal, lessons });
 
@@ -79,21 +82,32 @@ const minus = (list, sq) => list.filter(s => s !== sq);
 
 const peao = lesson('peao', 'Peão e a Guerra dos Peões', 'wP', [
   t('Conheça o peão', 'O peão é o **soldadinho** do xadrez. Cada jogador tem **8 peões**, todos lado a lado na frente das outras peças. É pequeno, mas muito valente! O peão **vale 1 ponto**.', { fen: GUERRA.peoes, marks: { ring: rank(2) } }),
-  d('1. Movimento: o peão anda para frente', 'O peão só anda **para frente**, como um soldado marchando.', '8/8/8/8/8/8/3P4/8', [
-    { text: 'Na **casa de saída** (fileira 2), ele pode andar **uma casa**…', marks: { hl: ['d3'] } },
-    { text: '…ou **duas casas** de uma vez! Só na primeira vez que ele anda.', marks: { hl: ['d3', 'd4'] }, arrows: [['d2', 'd4']] },
-    { move: 'd2d4', text: 'Andou duas casas. Agora ele já saiu de casa.' },
-    { text: 'Daqui para frente, ele anda **só uma casa** por vez.', marks: { hl: ['d5'] } },
+  d('1. Movimento: o peão anda para frente', 'O peão só anda **para frente**, como um soldado marchando.', '8/8/8/8/8/8/2P2P2/8', [
+    { text: 'Os dois peões estão na **casa de saída**. Na saída, o peão pode andar **uma casa** ou **duas casas**.', marks: { hl: ['c3', 'c4', 'f3', 'f4'] } },
+    { move: 'c2c3', text: 'Este peão andou **uma casa**.' },
+    { move: 'f2f4', text: 'E este andou **duas casas** de uma vez! Só pode na primeira vez que ele anda.' },
+    { text: 'Agora os dois já saíram de casa: cada um anda **só uma casa** por vez.', marks: { hl: ['c4', 'f5'] } },
+    { move: 'c3c4', text: 'Uma casa…' },
+    { move: 'f4f5', text: '…e mais uma casa. Daqui para frente é sempre **uma casa por vez**.' },
   ]),
   t('O peão não volta e não pula', 'O peão **nunca anda para trás**. E se tem uma peça **bem na frente** dele, ele fica parado: o peão **não pula** ninguém.', { fen: '8/8/8/3n4/3P4/8/8/8', marks: { danger: ['d3'], ring: ['d5'] } }),
-  d('2. Captura: na diagonal', 'Para **capturar**, o peão vai **uma casa na diagonal, para frente**. É diferente de como ele anda!', '8/8/8/2n1n3/3P4/8/8/8', [
-    { text: 'O peão pode capturar nas **duas casas da diagonal** da frente: c5 e e5.', arrows: [['d4', 'c5'], ['d4', 'e5']] },
-    { move: 'd4c5', text: 'Capturou o cavalo! O peão **toma o lugar** da peça capturada.' },
+  d('2. Captura: na diagonal', 'Para **capturar**, o peão vai **uma casa na diagonal, para frente**. É diferente de como ele anda!', '8/8/8/2nn4/3P4/8/8/8', [
+    { text: 'Tem dois cavalos: o **cavalo de casa preta** e o **cavalo de casa branca**.', marks: { ring: ['c5', 'd5'] } },
+    { text: 'O peão está numa casa **preta**, e a diagonal tem casas **da mesma cor**. Ele só alcança o **cavalo de casa preta**!', marks: { ring: ['c5'] }, arrows: [['d4', 'c5']] },
+    { text: 'O **cavalo de casa branca** está bem na frente: o peão **não captura para frente**.', marks: { danger: ['d5'] } },
+    { move: 'd4c5', text: 'Capturou o **cavalo de casa preta**! O peão **toma o lugar** da peça capturada.' },
   ]),
-  t('3. Observação: anda OU captura', 'Em cada jogada o peão **ou anda, ou captura**. Nunca faz as duas coisas juntas. Aqui ele pode andar para d5 **ou** capturar em c5: tem que escolher um!', { fen: '8/8/8/2n5/3P4/8/8/8', marks: { hl: ['d5'] }, arrows: [['d4', 'c5']] }),
+  escolhas('3. Observação: anda OU captura', 'Em cada jogada o peão **ou anda, ou captura**. Nunca faz as duas coisas juntas: tem que escolher um!', '8/8/8/2n5/3P4/8/8/8',
+    { marks: { hl: ['d5'] }, arrows: [['d4', 'c5']] }, [
+      so('Capturar', 'd4c5', 'O peão **capturou** o cavalo na diagonal. Nesta jogada ele **só capturou**.'),
+      so('Andar', 'd4d5', 'O peão **andou** uma casa para frente. Nesta jogada ele **só andou**: o cavalo continua lá.'),
+    ]),
   t('3. Observação: peões travados', 'Quando dois peões ficam **cara a cara**, um na frente do outro, eles ficam **travados**: nenhum dos dois anda. Só saem dali se puderem **capturar** alguma peça.', { fen: '8/8/8/3p4/3P4/8/8/8', marks: { danger: ['d4', 'd5'] } }),
   t('Guerra dos Peões', 'Agora vamos jogar! Cada lado começa com os **8 peões** nas casas de sempre. Vence quem **capturar mais peões** ou **eliminar todos** os do adversário. Se os dois ficarem com o mesmo número de peões, é **empate**.', { fen: GUERRA.peoes }),
-  t('Pontos da Guerra', 'O peão que chega à **última fileira** do outro lado ganha **+1 ponto**. O peão é o **herói** dessa guerra: andar, capturar, bloquear e chegar do outro lado!', { fen: '8/1P6/8/8/8/8/8/8', marks: { hl: ['b8'] } }),
+  d('Pontos da Guerra', 'O peão que chega à **última fileira** do outro lado ganha **+1 ponto**.', '8/1P6/8/8/8/8/8/8', [
+    { text: 'O peão está quase chegando do outro lado…', marks: { hl: ['b8'] }, arrows: [['b7', 'b8']] },
+    { fen: '1P6/8/8/8/8/8/8/8', text: 'Chegou na **última casa**: **+1 ponto**! O peão é o **herói** dessa guerra: andar, capturar, bloquear e chegar do outro lado!', marks: { ring: ['b8'] }, pop: ['b8', '+1'] },
+  ]),
   ...perguntasDaAula('e1-peao'),
 ]);
 
@@ -105,10 +119,11 @@ const torre = lesson('torre', 'Torre', 'wR', [
     { text: 'Juntando tudo, a torre forma uma **cruz** de casas!', marks: { hl: reach(SO('R', 'd4'), 'd4') } },
   ]),
   t('A torre não pula', 'Se tem uma peça no caminho, a torre **para antes**. Ela **não pula** ninguém. Aqui o peão branco de g4 fecha o caminho para a direita.', { fen: ROOK, marks: { hl: reach(ROOK, 'd4'), danger: ['h4'] } }),
-  d('2. Captura: do mesmo jeito que anda', 'A torre captura **do mesmo jeito que anda**: em linha reta. Ela **toma o lugar** da peça capturada.', ROOK, [
-    { text: 'O peão preto de d5 está no caminho da torre.', arrows: [['d4', 'd5']] },
-    { move: 'd4d5', text: 'Capturou! A torre agora está na casa do peão.' },
-  ]),
+  escolhas('2. Captura: do mesmo jeito que anda', 'A torre captura **do mesmo jeito que anda**: na **vertical** e na **horizontal**. Ela **toma o lugar** da peça capturada.', '8/8/8/3p4/3R2r1/8/8/8',
+    { arrows: [['d4', 'd5'], ['d4', 'g4']] }, [
+      so('Vertical', 'd4d5', 'Na **vertical**: a torre capturou o peão e tomou o lugar dele.'),
+      so('Horizontal', 'd4g4', 'Na **horizontal**: a torre capturou a torre preta e tomou o lugar dela.'),
+    ]),
   guerra('torres', GUERRA.torres, 'A torre pode ajudar o peão: **+1 ponto** (opcional) quando protege um peão avançado ou elimina uma peça que ameaçava um peão.'),
   ...perguntasDaAula('e1-ptorre'),
 ]);
@@ -121,11 +136,12 @@ const bispo = lesson('bispo', 'Bispo', 'wB', [
     { text: 'Juntando tudo, o bispo forma um **X** de casas!', marks: { hl: reach(SO('B', 'd4'), 'd4') } },
   ]),
   t('O bispo não pula', 'Se tem uma peça no caminho, o bispo **para antes**. Ele **não pula** ninguém. Aqui o peão branco de c3 fecha uma diagonal.', { fen: BISHOP, marks: { hl: reach(BISHOP, 'd4'), danger: ['b2', 'a1'] } }),
-  d('2. Captura: do mesmo jeito que anda', 'O bispo captura **do mesmo jeito que anda**: na diagonal.', BISHOP, [
-    { text: 'O peão preto de g7 está na diagonal do bispo.', arrows: [['d4', 'g7']] },
-    { move: 'd4g7', text: 'Capturou! O bispo agora está na casa do peão.' },
-  ]),
-  t('3. Observação: cada bispo na sua cor', 'Um bispo anda **só nas casas brancas** e o outro **só nas casas pretas**. Eles **nunca trocam de cor**, por isso um nunca encontra o outro!', { fen: '8/8/8/8/8/8/8/2B2B2', marks: { hl: [...reach('8/8/8/8/8/8/8/2B2B2', 'c1'), ...reach('8/8/8/8/8/8/8/2B2B2', 'f1')], ring: ['c1', 'f1'] } }),
+  escolhas('2. Captura: do mesmo jeito que anda', 'O bispo captura **do mesmo jeito que anda**: na diagonal da cor dele.', '8/8/8/1p4p1/8/8/8/2B2B2',
+    { marks: { ring: ['c1', 'f1'] }, arrows: [['f1', 'b5'], ['c1', 'g5']] }, [
+      so('Bispo de casa branca', 'f1b5', 'O **bispo de casa branca** capturou pela diagonal **branca**.'),
+      so('Bispo de casa preta', 'c1g5', 'O **bispo de casa preta** capturou pela diagonal **preta**.'),
+    ]),
+  { type: 'explore', title: '3. Observação: cada bispo na sua cor', text: 'Um bispo anda **só nas casas brancas** e o outro **só nas casas pretas**. Eles **nunca trocam de cor**, por isso um nunca encontra o outro! Mexam os dois bispos e confiram.', fen: '8/8/8/8/8/8/8/2B2B2', moves: 0, tip: 'Toque num bispo e depois na casa para onde ele vai.' },
   guerra('bispos', GUERRA.bispos, 'As torres saem: entram **só os bispos**.'),
   ...perguntasDaAula('e1-bispo'),
 ]);
@@ -138,10 +154,12 @@ const dama = lesson('dama', 'Dama', 'wQ', [
     { text: 'Tudo junto: uma **estrela** com 8 direções!', marks: { hl: reach(SO('Q', 'd4'), 'd4') } },
   ]),
   t('A dama não pula', 'Mesmo sendo tão forte, a dama **não pula** peças: se tem alguém no caminho, ela **para antes**.', { fen: QUEEN, marks: { hl: reach(QUEEN, 'd4') } }),
-  d('2. Captura: do mesmo jeito que anda', 'A dama captura **do mesmo jeito que anda**, em qualquer direção.', QUEEN, [
-    { text: 'O cavalo preto de f2 está na diagonal da dama.', arrows: [['d4', 'f2']] },
-    { move: 'd4f2', text: 'Capturou! A dama agora está na casa do cavalo.' },
-  ]),
+  escolhas('2. Captura: do mesmo jeito que anda', 'A dama captura **do mesmo jeito que anda**: na **vertical**, na **horizontal** e na **diagonal**.', '8/3p4/5b2/8/3Q2n1/8/8/8',
+    { arrows: [['d4', 'd7'], ['d4', 'g4'], ['d4', 'f6']] }, [
+      so('Vertical', 'd4d7', 'Na **vertical**: a dama capturou o peão.'),
+      so('Horizontal', 'd4g4', 'Na **horizontal**: a dama capturou o cavalo.'),
+      so('Diagonal', 'd4f6', 'Na **diagonal**: a dama capturou o bispo.'),
+    ]),
   guerra('dama', GUERRA.dama, 'Os bispos saem: entra **só a dama**.'),
   ...perguntasDaAula('e1-pdama'),
 ]);
@@ -167,7 +185,12 @@ const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
 const rei = lesson('rei', 'Rei', 'wK', [
   t('Conheça o rei', 'O rei tem uma **cruz na coroa**. Cada jogador tem **um só**, e ele começa ao lado da dama: e1 (brancas) e e8 (pretas). O rei **não tem preço**: vale **infinito** (∞), porque sem ele não tem jogo.', { fen: START, mode: 'match', marks: { ring: ['e1', 'e8'] } }),
   t('1. Movimento: uma casa por vez', 'O rei anda **só uma casa por vez**, em **qualquer direção**: pra cima, pra baixo, para os lados e na diagonal. Ele **não pula** peças.', { fen: KINGS, mode: 'match', marks: { hl: reach(KINGS, 'd3', 'match') } }),
-  t('2. Captura: do mesmo jeito que anda', 'O rei captura **do mesmo jeito que anda**: uma casa, em qualquer direção. Aqui ele pode capturar o peão de d5.', { fen: '7k/8/8/3p4/3K4/8/8/8 w - - 0 1', mode: 'match', arrows: [['d4', 'd5']] }),
+  escolhas('2. Captura: do mesmo jeito que anda', 'O rei captura **do mesmo jeito que anda**: **uma casa**, na **vertical**, na **horizontal** ou na **diagonal**.', '8/8/8/8/3Kn3/3pp3/8/8',
+    { arrows: [['d4', 'd3'], ['d4', 'e4'], ['d4', 'e3']] }, [
+      so('Vertical', 'd4d3', 'Na **vertical**: o rei capturou o peão da casa de baixo.'),
+      so('Horizontal', 'd4e4', 'Na **horizontal**: o rei capturou o cavalo do lado.'),
+      so('Diagonal', 'd4e3', 'Na **diagonal**: o rei capturou o peão da casa da diagonal.'),
+    ]),
   t('3. Observação: a peça mais importante', 'O rei é a **peça mais importante** do jogo: sem ele não tem partida! Por isso ele precisa estar sempre **protegido**.', { fen: START, mode: 'match', marks: { ring: ['e1'] } }),
   t('3. Observação: o rei nunca é capturado', 'O rei **nunca pode ser capturado**: ele nunca sai do tabuleiro. Quando uma peça ataca o rei, ele precisa **sair do perigo na hora**. Se não tiver jeito de escapar, o jogo **acaba** (isso se chama **xeque-mate**, e vamos aprender mais adiante).', { fen: '4r2k/8/8/8/8/8/8/4K3 w - - 0 1', mode: 'match', marks: { danger: ['e1'] }, arrows: [['e8', 'e1']] }),
   t('3. Observação: nunca em casa ameaçada', 'O rei **nunca** pode ir para uma casa **ameaçada** (atacada) pelo adversário. Aqui a torre preta ataca a coluna **e**: o rei não pode ir para lá.', { fen: THREAT, mode: 'match', marks: { hl: reach(THREAT, 'd4', 'match'), danger: ['e3', 'e4', 'e5'] } }),
@@ -182,17 +205,23 @@ const pecas = modulo('pecas', 'As peças', 'wN', '#a8480f', 'Peão, torre, bispo
 // ---------- Xeque e xeque-mate (p.3–4) ----------
 const FLEE = '4k3/8/8/8/8/8/8/r3K3 w - - 0 1';
 const COVER = '3r3k/8/8/8/8/8/4B3/3K4 w - - 0 1';
-const TAKE = '3r3k/8/8/6B1/8/8/8/3K4 w - - 0 1';
+const TAKE = '3r3k/7p/8/6B1/8/8/8/3K4 w - - 0 1';
 const STALE = '7k/5Q2/8/8/8/8/8/4K3 b - - 0 1';
 const xeque = modulo('xeque', 'Xeque e xeque-mate', 'wQ', '#7a1f2b', 'O rei atacado e as três respostas.',
   'Reconhecer o xeque, responder com fugir, cobrir ou capturar e diferenciar xeque, xeque-mate e afogamento.', [
     lesson('xeque', 'Xeque e xeque-mate', 'wQ', [
       theory('Xeque', 'O rei está sob **ataque direto**. Quem leva xeque **precisa responder já**.', FLEE, { marks: { danger: ['e1'] }, arrows: [['a1', 'e1']] }),
-      theory('1. Fugir', 'O rei vai para uma **casa segura**.', FLEE, { arrows: [['e1', 'e2']] }),
-      theory('2. Cobrir', 'Uma peça se coloca **entre** o atacante e o rei. Aqui o bispo vai para d3.', COVER, { arrows: [['e2', 'd3']] }),
-      theory('3. Capturar', 'Captura-se a peça que dá xeque — com o rei, se a casa for segura, ou com outra peça.', TAKE, { arrows: [['g5', 'd8']] }),
+      escolhas('1. Fugir', 'O rei vai para uma **casa segura**.', FLEE, { marks: { danger: ['e1'] }, arrows: [['a1', 'e1']] }, [
+        so('Fugir', 'e1e2', 'O rei **fugiu** para uma casa segura: saiu do xeque!'),
+      ], { mode: 'match' }),
+      escolhas('2. Cobrir', 'Uma peça se coloca **entre** o atacante e o rei.', COVER, { marks: { danger: ['d1'] }, arrows: [['d8', 'd1']] }, [
+        so('Cobrir', 'e2d3', 'O bispo **entrou na frente** da torre: o ataque foi coberto e o rei está protegido.'),
+      ], { mode: 'match' }),
+      escolhas('3. Capturar', 'Captura-se a peça que dá xeque: com o rei, se a casa for segura, ou com outra peça.', TAKE, { marks: { danger: ['d1'] }, arrows: [['d8', 'd1']] }, [
+        so('Capturar', 'g5d8', 'O bispo **capturou a torre** que atacava o rei!'),
+      ], { mode: 'match' }),
       theory('Quando cobrir não funciona', 'Não dá para cobrir o xeque do **cavalo** (ele pula) nem o de uma peça **colada** ao rei, como o **peão**. Aí só resta fugir ou capturar.', '4k3/8/8/8/8/5n2/8/4K3 w - - 0 1', { arrows: [['f3', 'e1']] }),
-      theory('Xeque-mate', 'O rei está em xeque e **não dá** para fugir, cobrir nem capturar. A partida **termina na hora**.', 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1', { marks: { danger: ['g8'] } }),
+      theory('Xeque-mate', 'O rei está em xeque e **não dá** para fugir, cobrir nem capturar. A partida **termina na hora**.', 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1', { marks: { danger: ['g8'] }, arrows: [['a8', 'g8']] }),
       theory('Regras que não podem faltar', 'O rei **nunca é capturado**. Ninguém pode **deixar o próprio rei em xeque** (nem mexendo uma peça cravada). **Todo mate é xeque**, mas nem todo xeque é mate.', 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1'),
       theory('Afogamento', 'O jogador da vez **não tem lance legal** e seu rei **não está em xeque**: é **empate**. Aqui, vez das pretas.', STALE, { marks: { hl: ['g8', 'g7', 'h7'] } }),
       ...perguntasDaAula('e1-xeque'),
@@ -204,7 +233,12 @@ const promocao = modulo('promocao', 'Promoção', 'wP', '#5b6b1e', 'O peão que 
   'Promover o peão corretamente e escolher a peça.', [
     lesson('promocao', 'Promoção do peão', 'wP', [
       theory('Quando acontece', 'O peão que chega à **última fileira** (8ª para as brancas, 1ª para as pretas) é promovido **na hora**, no **mesmo lance**.', '8/1P6/8/8/8/k7/8/4K3 w - - 0 1', { marks: { hl: ['b8'] }, arrows: [['b7', 'b8']] }),
-      theory('Em que peça', 'Em **dama, torre, bispo ou cavalo**, à escolha. **Não** pode virar rei nem continuar peão: a promoção é **obrigatória**. Tira-se o peão e coloca-se a peça **na mesma casa**, da **mesma cor**.', '8/1P6/8/8/8/k7/8/4K3 w - - 0 1'),
+      escolhas('Em que peça', 'Em **dama, bispo, cavalo ou torre**, à escolha. **Não** pode virar rei nem continuar peão: a promoção é **obrigatória**. Tira-se o peão e coloca-se a peça **na mesma casa**, da **mesma cor**.', '8/1P6/8/8/8/k7/8/4K3 w - - 0 1',
+        { marks: { hl: ['b8'] }, arrows: [['b7', 'b8']] },
+        [['Dama', 'Q', 'dama'], ['Bispo', 'B', 'bispo'], ['Cavalo', 'N', 'cavalo'], ['Torre', 'R', 'torre']].map(([label, p, nome]) => ({ label, frames: [
+          { fen: '1P6/8/8/8/8/k7/8/4K3 w - - 0 1', text: 'O peão chegou na **última casa**…', marks: { hl: ['b8'] } },
+          { fen: `1${p}6/8/8/8/8/k7/8/4K3 w - - 0 1`, text: `…e virou **${nome}**!`, marks: { ring: ['b8'] } },
+        ] }))),
       theory('Não depende das peças capturadas', 'Pode escolher dama **mesmo com a dama original no tabuleiro**: é possível ter duas damas (ou três torres, bispos ou cavalos).', '3Q4/1P6/8/8/8/k7/8/4K3 w - - 0 1', { marks: { ring: ['d8'] } }),
       demo('Efeito imediato', 'A peça nova já age no mesmo lance e pode dar **xeque** ou **mate**.', '8/3P1k2/8/8/8/8/8/4K3 w - - 0 1', [
         { text: 'Subpromoção: o peão vira **cavalo** para dar um **xeque imediato** que a dama não daria.', arrows: [['d7', 'd8']] },

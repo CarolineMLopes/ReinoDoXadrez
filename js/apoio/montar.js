@@ -41,12 +41,20 @@ function lessonFigures(lesson, band) {
   for (const step of splitLesson(lesson).explain) {
     const title = say(step.title) || lesson.title;
     if (step.type === 'demo') {
-      let g = new Game(step.fen, step.mode ?? 'training');
-      const figs = step.frames.map((f, i) => {
-        if (f.fen) g = new Game(f.fen, step.mode ?? 'training');
-        if (f.move) g.move(f.move.slice(0, 2), f.move.slice(2, 4), f.move[4]);
-        return FIG.marks(g.fen, f.marks, f.arrows, { title: `Passo ${i + 1}`, text: say(f.text) });
-      });
+      const mode = step.mode ?? 'training';
+      // demonstração com botões: a posição inicial e o fim de cada escolha
+      const runs = step.choices ? step.choices.map(c => ({ label: c.label, frames: c.frames })) : [{ frames: step.frames }];
+      const figs = step.choices ? [FIG.marks(step.fen, step.start?.marks, step.start?.arrows, { title: 'Início', text: say(step.text) })] : [];
+      for (const r of runs) {
+        let g = new Game(step.fen, mode);
+        r.frames.forEach((f, i) => {
+          if (f.fen) g = new Game(f.fen, mode);
+          if (f.move) g.move(f.move.slice(0, 2), f.move.slice(2, 4), f.move[4]);
+          if (!r.label) figs.push(FIG.marks(g.fen, f.marks, f.arrows, { title: `Passo ${i + 1}`, text: say(f.text) }));
+        });
+        const last = r.frames.at(-1);
+        if (r.label) figs.push(FIG.marks(g.fen, last.marks, last.arrows, { title: say(r.label), text: say(last.text) }));
+      }
       out.push({ title, text: say(step.text), figs });
     } else {
       const board = step.board;

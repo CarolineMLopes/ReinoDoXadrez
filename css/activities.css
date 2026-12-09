@@ -45,3 +45,6 @@
 .turma strong { font-size: clamp(4rem, 12cqw, 8rem); line-height: 1; }
 .option.good.sel { border-color: var(--mint); background: var(--mint-100); }
 .option.bad.sel { border-color: #d98a3a; background: var(--warm-100); }
+/* Demonstração com botões de escolha (Andar, Capturar…) e Reverter */
+.choice-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.choice-bar .btn[aria-pressed="true"] { outline: 3px solid var(--color-focus); outline-offset: 2px; }
