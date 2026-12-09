@@ -36,6 +36,7 @@ function secao([id, titulo, tema]) {
       ...(c.examples?.length ? [{ k: 'h4', text: 'Exemplos' }, ...c.examples.map(e => ({
         k: 'dia', fen: e.fen, legenda: `${e.t}: ${e.p}`, arrows: e.arrows, ring: e.ring, shade: e.hl,
       }))] : []),
+      ...lista('Para saber mais', c.more),
       ...lista('Resumo', c.summary),
     ].filter(Boolean),
   };

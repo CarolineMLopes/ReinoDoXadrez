@@ -222,6 +222,7 @@ export function montarApostila(aulaId) {
     ...k.concepts.flatMap(([t, text]) => [{ k: 'h4', text: t }, p(text)]),
     box('rule', 'Regras em resumo', k.rules),
     box('info', 'Exceções e observações', k.exceptions),
+    k.more?.length ? box('info', 'Para saber mais', k.more) : null,
     { k: 'h4', text: 'Situações práticas' }, ul(k.cases.map(([c, a]) => `**${c}** ${a}`)),
     { k: 'h4', text: 'Erros comuns' }, ul(k.errors.map(([e, , fix]) => `**${e}.** ${fix}`)),
   ]));
