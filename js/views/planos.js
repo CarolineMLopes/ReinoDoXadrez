@@ -104,6 +104,9 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
       h('div', {}, h('dt', {}, 'Duração'), h('dd', {}, `${p.min} minutos`), h('small', {}, `${p.fases.length} etapas`)),
       h('div', {}, h('dt', {}, 'Nível'), h('dd', {}, p.nivel.label), h('small', {}, p.nivel.resumo))),
 
+    h('p', { class: 'plano-bncc' }, h('strong', {}, 'Competências gerais da BNCC:'),
+      p.competencias.map(c => h('span', { class: 'badge plano-badge' }, c))),
+
     secao('Objetivos de aprendizagem', 'target', h('p', {}, 'Ao final da aula, o aluno deve:'), lista(p.objetivos.map(o => `${o}.`))),
     secao('Materiais necessários', 'board', lista(p.materiais.map(m => `${m}.`))),
 

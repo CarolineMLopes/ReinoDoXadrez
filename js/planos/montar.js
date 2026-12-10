@@ -62,6 +62,21 @@ const MATERIAL_DE = {
   historia: [],
 };
 
+// Competências gerais da BNCC que cada tipo de conteúdo trabalha. Só os nomes dos temas, sem códigos de habilidade.
+const COMPETENCIAS = ['Raciocínio lógico', 'Tomada de decisão', 'Respeito às regras', 'Resolução de problemas'];
+const COMPETENCIAS_DE = {
+  tabuleiro: ['Respeito às regras'],
+  peca: ['Respeito às regras', 'Raciocínio lógico'],
+  regra: ['Respeito às regras'],
+  rei: ['Respeito às regras', 'Raciocínio lógico'],
+  mates: ['Raciocínio lógico', 'Resolução de problemas'],
+  tatica: ['Raciocínio lógico', 'Resolução de problemas', 'Tomada de decisão'],
+  abertura: ['Tomada de decisão', 'Respeito às regras'],
+  final: ['Tomada de decisão', 'Raciocínio lógico'],
+  relogio: ['Respeito às regras', 'Tomada de decisão'],
+  historia: ['Respeito às regras'],
+};
+
 const minusculo = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** Redistribui os minutos das etapas para a duração pedida (soma exata, nenhuma etapa com menos de 2 min). */
@@ -166,6 +181,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
     nivel: NIVEIS.find(n => n.id === nivelDe(aulaId)),
     faixa, min, curta,
     objetivos: aula.goals,
+    competencias: COMPETENCIAS.filter(c => familias.some(f => (COMPETENCIAS_DE[f] ?? []).includes(c))),
     materiais,
     fases,
     pratica: { texto: pratica?.text ?? '', jogo: brincadeira, ajustes },
