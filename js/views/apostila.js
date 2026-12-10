@@ -4,6 +4,7 @@ import { h, rich } from '../core/dom.js';
 import { diagram } from '../components/diagram.js';
 import { TITULO, SECOES } from '../content/oficial/apostila-texto.js';
 import { SECOES_COMPLEMENTAR } from '../content/complementar-texto.js';
+import { secaoApostilaLiberada, etiquetaPlano } from '../core/planos.js';
 
 // **negrito** e *itálico*
 const inline = text => String(text).split('**').flatMap((part, i) => i % 2
@@ -35,9 +36,12 @@ function travar(page) {
   // a impressão fica bloqueada pelo CSS geral (body sem .pode-imprimir)
 }
 
+// no plano Gratuito, só os assuntos de amostra aparecem; os outros mostram o plano que libera
 const parte = (s, origem) => h('section', { id: `apo-${s.id}` },
   h('h2', {}, s.titulo, h('small', { class: 'apo-pag' }, origem)),
-  s.blocos.map(b => BLOCO[b.k](b)));
+  secaoApostilaLiberada(s.id)
+    ? s.blocos.map(b => BLOCO[b.k](b))
+    : h('p', { class: 'callout plain plano-trava' }, etiquetaPlano('essencial'), ' Este assunto da apostila faz parte do plano Essencial.'));
 
 /** #/apostila/:secao abre a aba já no assunto (seção ou peça) pedido. */
 export function apostilaView({ secao } = {}) {

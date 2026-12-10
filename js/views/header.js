@@ -5,6 +5,7 @@ import { conta } from '../core/conta.js';
 import { auth } from '../core/supa.js';
 import { go } from '../router.js';
 import { openFeedback } from './feedback.js';
+import { planoAtual, planoPorId } from '../core/planos.js';
 
 const LINKS = [
   ['', 'book', 'Aulas'],
@@ -81,7 +82,8 @@ function openAccount() {
   const p = conta.profile;
   openDialog(close => h('div', { class: 'dialog-body' },
     h('h2', {}, p.username),
-    h('p', { class: 'account-name' }, `${conta.email} · ${conta.isAdmin ? 'Administrador' : 'Professor'}`),
+    // conta de teste não tem e-mail de verdade (termina em @teste.invalid)
+    h('p', { class: 'account-name' }, [conta.email.endsWith('@teste.invalid') ? 'Conta de teste' : conta.email, conta.isAdmin ? 'Administrador' : 'Professor', `Plano ${planoPorId(planoAtual()).nome}`].join(' · ')),
     h('div', { class: 'dialog-actions', style: 'flex-wrap: wrap; justify-content: flex-start' },
       conta.isAdmin && h('button', { class: 'btn petrol small', type: 'button', onclick: () => { close(); go('admin'); } }, icon('users'), 'Professores'),
       h('button', { class: 'btn plain small', type: 'button', onclick: () => { close(); changePassword(); } }, icon('lock'), 'Trocar senha'),

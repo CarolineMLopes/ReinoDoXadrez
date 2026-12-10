@@ -290,6 +290,23 @@ a.list-main:hover strong { text-decoration: underline; }
 .plan-table .icon { display: inline-block; width: 20px; height: 20px; margin-inline: auto; color: var(--color-accent); stroke-width: 3; vertical-align: middle; }
 .plan-table thead th:first-child { text-align: left; }
 .plan-table .nao { color: var(--color-ink-soft); }
+/* conteúdo fora do plano da conta: etiqueta com cadeado e página de bloqueio */
+.plano-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--color-highlight-soft); color: var(--color-primary); }
+.plano-badge .icon { width: 14px; height: 14px; }
+.plano-trava { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.plano-bloqueio { justify-items: center; text-align: center; padding: var(--sp-8) var(--sp-6); }
+.plano-oque { font: var(--fw-bold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .12em; color: var(--color-accent); }
+.plano-bloqueio h1 { font-size: var(--fs-2xl); color: var(--color-primary); }
+.plano-bloqueio > p { max-width: 560px; }
+.plano-bloqueio .plans { width: 100%; text-align: left; margin-top: var(--sp-4); }
+.plano-bloqueio-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-highlight-soft); color: var(--color-primary); }
+.plano-bloqueio-ic .icon { width: 30px; height: 30px; }
+.plan-pick { display: grid; gap: var(--sp-2); }
+.plan-pick label { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: var(--border); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; }
+.plan-pick label:has(input:checked) { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-soft); }
+.plan-pick strong { color: var(--color-primary); }
+.plan-pick small { color: var(--color-ink-soft); }
+.plan-pick .plan-pick-preco { font-weight: var(--fw-bold); color: var(--color-primary); white-space: nowrap; }
 
 /* ---------- Rodapé do site ---------- */
 .site-footer { margin-top: var(--sp-8); background: var(--color-primary); color: rgb(255 255 255 / .82); border-top: 4px solid var(--color-highlight); }

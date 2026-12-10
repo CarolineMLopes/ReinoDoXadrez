@@ -7,6 +7,7 @@ import { SECAO_DA_AULA } from '../content/oficial/apostila-texto.js';
 import { store } from '../core/store.js';
 import { rerender } from '../router.js';
 import { conta } from '../core/conta.js';
+import { aulaLiberada, etiquetaPlano, temPlano } from '../core/planos.js';
 
 // Material: abre a aba Apostila no assunto da aula (as complementares, na parte Complementar).
 const material = (year, a) => `#/apostila${SECAO_DA_AULA[a.id] ? `/${SECAO_DA_AULA[a.id]}` : ''}`;
@@ -37,6 +38,7 @@ export function teacherView() {
       h('a', { class: 'list-main', href: material(year, a) },
         h('strong', {}, n ? `Aula ${n}: ${a.title}` : a.title),
         h('small', {}, `${a.goals.join('. ')}.`),
+        !aulaLiberada(a.id) && h('span', { class: 'cluster' }, etiquetaPlano('essencial')),
         tags.length > 0 && h('span', { class: 'cluster' }, tags.map(t => h('span', { class: `tag${rec?.label === t ? ' on' : ''}` }, `Recomendado: ${t}`)))),
       h('span', { class: 'list-acts' },
         h('a', { class: 'tool', href: `#/aulas/${a.id}/projetar` }, icon('screen'), 'Projetar'),
@@ -62,7 +64,7 @@ export function teacherView() {
       h('h1', {}, 'Aulas de ', h('span', {}, 'xadrez')),
       h('p', {}, 'Cada aula traz a projeção para a sala e o material para o professor estudar. Escolha a série para ver as aulas recomendadas.'),
       h('div', { class: 'cluster' },
-        h('a', { class: 'btn', href: '#/atividades' }, icon('users'), 'Minhas turmas'),
+        temPlano('completo') && h('a', { class: 'btn', href: '#/atividades' }, icon('users'), 'Minhas turmas'),
         h('a', { class: 'btn plain on-dark', href: '#/apostila' }, icon('doc'), 'Abrir a apostila'))),
     h('div', { class: 'hero-pieces', 'aria-hidden': 'true' }, ['wP', 'wN', 'wK', 'wQ', 'wP'].map(pieceEl)));
   const numeros = h('div', { class: 'stats' }, levels.map(l => h('div', { class: 'stat stat-icon' },

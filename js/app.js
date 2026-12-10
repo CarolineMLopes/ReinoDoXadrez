@@ -38,6 +38,8 @@ import { guardarSite } from './core/offline.js';
 import { conta } from './core/conta.js';
 import { toast } from './components/ui.js';
 import { h, icon } from './core/dom.js';
+import { soPlano, bloqueioView, materialLiberado, licaoEnsinarLiberada, aulaLiberada, categoriaLiberada } from './core/planos.js';
+import { licaoPorId as licaoEnsinar } from './content/ensinar/index.js';
 
 const routes = [
   ['', teacherView],
@@ -94,6 +96,27 @@ const routes = [
   ['design', designView],
 ];
 
+// ---------- planos: o que cada página exige (o resto abre em qualquer plano) ----------
+const EXIGE = {
+  planos: ['completo', 'Planos de aula'],
+  'planos/:aula/:faixa/:min': ['completo', 'Planos de aula'],
+  'atividades/ferramentas/turmas': ['completo', 'Organizador de turmas'],
+  'atividades/ferramentas/sequencia': ['completo', 'Planejamento de aulas'],
+  'atividades/ferramentas/campeonato': ['completo', 'Campeonato da sala'],
+};
+// dentro de Turmas, abrem em qualquer plano: a folha de anotação, o painel de ferramentas, o PDF, o gerador e o banco
+const ATIVIDADES_LIVRES = new Set(['atividades/anotacao', 'atividades/ferramentas', 'atividades/ferramentas/pdf', 'atividades/ferramentas/exercicios', 'atividades/ferramentas/banco']);
+function comPlano([pattern, view, opts]) {
+  const regra = EXIGE[pattern] ?? (pattern.startsWith('atividades') && !ATIVIDADES_LIVRES.has(pattern) ? ['completo', 'Turmas'] : null);
+  const so = (ok, min, oque) => [pattern, p => (ok(p) ? view(p) : bloqueioView(min, oque)), opts];
+  if (regra) return [pattern, soPlano(regra[0], view, regra[1]), opts];
+  if (pattern === 'materiais/:id') return so(p => materialLiberado(p.id), 'essencial', 'Material para imprimir');
+  if (pattern === 'ensinar/:licao') return so(p => !licaoEnsinar(p.licao) || licaoEnsinarLiberada(licaoEnsinar(p.licao)), 'completo', 'Aprenda a Ensinar');
+  if (pattern.startsWith('aulas/:aula')) return so(p => aulaLiberada(p.aula), 'essencial', 'Aula');
+  if (pattern === 'projetar/:year/:mod/:lesson') return so(p => categoriaLiberada(p.year), 'essencial', 'Aula');
+  return [pattern, view, opts];
+}
+
 const top = document.getElementById('topo');
 const main = document.getElementById('conteudo');
 const foot = document.getElementById('rodape');
@@ -109,8 +132,8 @@ function outside(el) {
   main.replaceChildren(el);
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
-const showLanding = () => outside(landingView({ onLogin: mode => showLogin({ mode }) }));
-const showLogin = ({ mode, notice } = {}) => outside(loginView({ mode, notice, onDone: () => enter(), onBack: showLanding }));
+const showLanding = () => outside(landingView({ onLogin: (mode, plano) => showLogin({ mode, plano }) }));
+const showLogin = ({ mode, notice, plano } = {}) => outside(loginView({ mode, notice, plano, onDone: () => enter(), onBack: showLanding }));
 
 async function enter(message) {
   outside(loadingView('Abrindo a sua conta…'));
@@ -125,7 +148,7 @@ async function enter(message) {
   if (routing) return setRouting(true);
   routing = true;
   setRouting(true);
-  startRouter(routes, main, ({ path, bare, print }) => {
+  startRouter(routes.map(comPlano), main, ({ path, bare, print }) => {
     hush();
     // impressão só nos Planos de aula, nos Materiais didáticos, na folha de anotação e nas provas; nas outras telas o CSS bloqueia
     document.body.classList.toggle('pode-imprimir', Boolean(print));

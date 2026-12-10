@@ -1,6 +1,7 @@
 // Telas de acesso: entrar, criar conta, esqueci a senha e nova senha.
 import { h, icon } from '../core/dom.js';
 import { auth, db } from '../core/supa.js';
+import { PLANOS } from '../core/planos.js';
 
 const USER_RE = /^[a-z0-9_.-]{3,30}$/;
 
@@ -25,7 +26,7 @@ async function busy(btn, job) {
 }
 
 /** onDone: chamado depois de entrar com sucesso. */
-export function loginView({ mode = 'entrar', notice = '', onDone, onBack }) {
+export function loginView({ mode = 'entrar', notice = '', plano = 'gratuito', onDone, onBack }) {
   const root = h('div');
   const render = (m, note = '') => {
     root.replaceChildren(SCREENS[m](note));
@@ -58,6 +59,12 @@ export function loginView({ mode = 'entrar', notice = '', onDone, onBack }) {
       const again = h('input', { type: 'password', required: true, minlength: 8, autocomplete: 'new-password' });
       const box = msgBox();
       const btn = h('button', { class: 'btn', type: 'submit' }, 'Criar conta');
+      // plano escolhido (vem marcado com o que a pessoa clicou na página inicial)
+      const radios = PLANOS.map(p => h('input', { type: 'radio', name: 'plano', value: p.id, checked: p.id === plano, required: true }));
+      const escolha = h('fieldset', { class: 'tp' }, h('legend', {}, 'Plano'),
+        h('div', { class: 'plan-pick' }, PLANOS.map((p, i) => h('label', {}, radios[i],
+          h('span', {}, h('strong', {}, p.nome), h('br'), h('small', {}, p.texto)),
+          h('span', { class: 'plan-pick-preco' }, p.preco, p.mes ? '/mês' : '')))));
       user.addEventListener('input', () => { user.value = user.value.toLowerCase().replace(/\s/g, ''); });
       return shell('Criar conta', 'Cada professor tem as próprias turmas, aulas dadas, atividades e provas.', tabs('cadastro'),
         h('form', { class: 'auth-form', onsubmit: e => { e.preventDefault(); busy(btn, async () => {
@@ -67,13 +74,15 @@ export function loginView({ mode = 'entrar', notice = '', onDone, onBack }) {
           if (pass.value !== again.value) return show(box, 'As duas senhas não são iguais.');
           try {
             if (!(await db.rpcPublic('username_available', { name }))) return show(box, 'Este nome de usuário já está em uso.');
-            const { confirm } = await auth.signUp(email.value.trim(), pass.value, name);
+            const escolhido = radios.find(r => r.checked)?.value;
+            if (!escolhido) return show(box, 'Escolha um plano.');
+            const { confirm } = await auth.signUp(email.value.trim(), pass.value, name, escolhido);
             if (confirm) return render('entrar', 'Conta criada! Enviamos um link para o seu e-mail: clique nele para confirmar e depois entre.');
             await onDone();
           } catch (err) { show(box, err.message); }
         }); } },
         field('Nome de usuário', user, 'Usado para entrar no site. Ex.: prof.ana'), field('E-mail', email, 'Usado para confirmar a conta e recuperar a senha.'),
-        field('Senha', pass, 'Pelo menos 8 caracteres.'), field('Repita a senha', again), box, btn));
+        field('Senha', pass, 'Pelo menos 8 caracteres.'), field('Repita a senha', again), escolha, box, btn));
     },
 
     recuperar() {

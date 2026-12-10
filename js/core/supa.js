@@ -86,9 +86,9 @@ export const auth = {
   get user() { return session?.user ?? null; },
   /** true quando a última sessão foi recusada pelo Supabase (venceu ou foi encerrada). */
   get expirou() { return expirou; },
-  async signUp(email, password, username) {
+  async signUp(email, password, username, plano = 'gratuito') {
     const redirect = encodeURIComponent(location.origin + location.pathname);
-    const d = await call(`/auth/v1/signup?redirect_to=${redirect}`, { method: 'POST', body: { email, password, data: { username } }, auth: false });
+    const d = await call(`/auth/v1/signup?redirect_to=${redirect}`, { method: 'POST', body: { email, password, data: { username, plano } }, auth: false });
     if (d?.access_token) keep(fromToken(d));
     return { confirm: !d?.access_token };
   },

@@ -9,12 +9,14 @@
 //   hero: { eyebrow, titulo: ['Aprenda a ', 'jogar'], texto, pecas: ['wP', ...], extra: [href, icone, rótulo] },
 //   passos: [['Leia', 'texto'], ...],      // a faixa "como funciona"
 //   itens: 'exercícios e desafios',        // como chamar o que conta para o progresso
+//   liberada: lic => true, plano: 'completo', // opcional: lições fora do plano da conta ganham a etiqueta do plano
 // }
 import { h, icon } from '../core/dom.js';
 import { diagram } from '../components/diagram.js';
 import { pieceEl } from '../components/pieces.js';
 import { PRATICAS, inline } from '../components/praticar.js';
 import { conta } from '../core/conta.js';
+import { etiquetaPlano } from '../core/planos.js';
 
 // ---------- blocos de leitura (comuns às bibliotecas) ----------
 const LEITURA = {
@@ -73,6 +75,7 @@ export function criarBiblioteca(cfg) {
         h('div', { class: 'learn-card-top' },
           h('span', { class: 'learn-num', 'aria-hidden': 'true' }, ok ? icon('check') : l.n),
           h('div', {}, h('small', {}, `Lição ${l.n}`), h('h3', {}, l.titulo))),
+        cfg.liberada && !cfg.liberada(l) && h('span', { class: 'cluster' }, etiquetaPlano(cfg.plano)),
         h('p', {}, l.resumo),
         h('div', { class: 'card-foot learn-card-foot' },
           h('div', { class: 'meter' }, h('small', {}, ok ? 'Concluída' : `${c.feitos} de ${c.total} ${itens}`), barra(c.feitos, c.total, `Progresso da lição ${l.n}`)),

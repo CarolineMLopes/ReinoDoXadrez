@@ -1,0 +1,68 @@
+// Planos da conta: Gratuito, Essencial e Completo (mesma tabela da página inicial).
+// O plano fica no perfil (profiles.plano). O administrador vê tudo, como no Completo.
+// Sem a coluna no banco (antes de rodar supabase/06-planos.sql), todos ficam no Completo.
+import { h, icon } from './dom.js';
+import { conta } from './conta.js';
+import { levels } from '../content/levels.js';
+
+export const PLANOS = [
+  { id: 'gratuito', nome: 'Gratuito', preco: 'Grátis', texto: 'Para conhecer a plataforma: as regras do xadrez e uma amostra das aulas, apostilas e atividades.' },
+  { id: 'essencial', nome: 'Essencial', preco: 'R$ 49,90', mes: true, texto: 'Todo o conteúdo para ensinar: aulas, apostilas, exercícios, atividades para imprimir e o banco de perguntas.' },
+  { id: 'completo', nome: 'Completo', preco: 'R$ 97,00', mes: true, destaque: 'Mais completo', texto: 'Tudo do Essencial e as ferramentas do professor: planos e planejamento de aulas, turmas e campeonatos.' },
+];
+const NIVEL = { gratuito: 0, essencial: 1, completo: 2 };
+export const planoPorId = id => PLANOS.find(p => p.id === id) ?? null;
+
+/** Plano da conta aberta ('gratuito' | 'essencial' | 'completo'). */
+export function planoAtual() {
+  if (conta.isAdmin) return 'completo';
+  const p = conta.profile?.plano;
+  return NIVEL[p] != null ? p : 'completo';
+}
+/** A conta tem pelo menos este plano? */
+export const temPlano = min => NIVEL[planoAtual()] >= NIVEL[min];
+export const gratuito = () => planoAtual() === 'gratuito';
+
+// ---------- o que o Gratuito libera (amostras) ----------
+// Aulas: as de Iniciantes (apostila p.2–4).
+const AULAS_GRATIS = new Set(levels.find(l => l.id === 'em1')?.aulas.map(a => a.id) ?? []);
+export const aulaLiberada = id => !gratuito() || AULAS_GRATIS.has(id);
+// Materiais para imprimir: algumas folhas.
+const MATERIAIS_GRATIS = new Set(['apostila-introducao', 'identificacao', 'colorir', 'tabuleiro-pecas', 'anotacao']);
+export const materialLiberado = id => !gratuito() || MATERIAIS_GRATIS.has(id);
+// Apostila: os assuntos das aulas de Iniciantes (e as orientações ao professor).
+const APOSTILA_GRATIS = new Set(['comecar', 'sobre', 'sala', 'conduta', 'tabuleiro', 'pecas', 'guerra', 'xeque', 'promocao']);
+export const secaoApostilaLiberada = id => !gratuito() || APOSTILA_GRATIS.has(id);
+// Exercícios e banco de perguntas: os temas das aulas de Iniciantes.
+const TEMAS_GRATIS = new Set(['cores', 'linhas', 'montagem', 'valor', 'peao', 'guerra', 'torre', 'bispo', 'dama', 'cavalo', 'rei', 'xeque', 'mate', 'promocao']);
+export const temaLiberado = id => !gratuito() || TEMAS_GRATIS.has(id);
+// Perguntas e projeção: no Gratuito, só a categoria Iniciantes.
+export const categoriaLiberada = year => !gratuito() || year === 'em1';
+// Aprenda a Ensinar: só a introdução (parte 1) no Gratuito e no Essencial.
+export const licaoEnsinarLiberada = lic => temPlano('completo') || lic.parte?.id === 'primeiros-passos';
+
+// ---------- telas de bloqueio ----------
+const nomeDo = min => planoPorId(min).nome;
+/** Etiqueta "Plano Completo" para cartões e linhas bloqueadas. */
+export const etiquetaPlano = min => h('span', { class: 'badge plano-badge' }, icon('lock'), `Plano ${nomeDo(min)}`);
+
+/** Página mostrada no lugar do conteúdo que o plano da conta não inclui. */
+export function bloqueioView(min, oque = 'Conteúdo') {
+  const atual = planoPorId(planoAtual());
+  return h('div', { class: 'wrap enter stack' },
+    h('a', { class: 'back', href: '#/' }, icon('back'), 'Aulas'),
+    h('section', { class: 'panel plano-bloqueio stack' },
+      h('span', { class: 'plano-bloqueio-ic', 'aria-hidden': 'true' }, icon('lock')),
+      h('p', { class: 'eyebrow plano-oque' }, oque),
+      h('h1', {}, `Disponível no plano ${nomeDo(min)}`),
+      h('p', { class: 'muted' }, `O seu plano agora é o ${atual.nome}. Para mudar de plano, fale com a administração do site pelo botão de Feedback, no alto da página.`),
+      h('div', { class: 'plans' }, PLANOS.filter(p => NIVEL[p.id] >= NIVEL[min]).map(p =>
+        h('article', { class: `plan-card${p.destaque ? ' destaque' : ''}` },
+          p.destaque && h('span', { class: 'plan-tag' }, p.destaque),
+          h('h3', {}, p.nome),
+          h('p', { class: 'plan-price' }, p.preco, p.mes && h('span', { class: 'plan-per' }, '/mês')),
+          h('p', {}, p.texto))))));
+}
+
+/** Envolve uma tela: só abre com o plano mínimo; senão mostra o bloqueio. */
+export const soPlano = (min, view, oque) => params => (temPlano(min) ? view(params) : bloqueioView(min, oque));

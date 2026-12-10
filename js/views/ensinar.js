@@ -2,11 +2,14 @@
 // #/ensinar mostra as lições por parte, com o progresso; #/ensinar/:licao abre uma lição.
 import { criarBiblioteca } from './biblioteca.js';
 import { PARTES, LICOES, licaoPorId, itensDaLicao } from '../content/ensinar/index.js';
+import { licaoEnsinarLiberada } from '../core/planos.js';
 
 const BIB = criarBiblioteca({
   rota: 'ensinar', nome: 'Aprenda a Ensinar', chave: 'ensinar-v1',
   PARTES, LICOES, licaoPorId, itensDaLicao,
   itens: 'exercícios',
+  // no Gratuito e no Essencial, só a introdução (Parte 1); o curso completo é do plano Completo
+  liberada: licaoEnsinarLiberada, plano: 'completo',
   hero: {
     eyebrow: 'Formação do professor',
     titulo: ['Aprenda a ', 'ensinar'],

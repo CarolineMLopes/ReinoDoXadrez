@@ -5,6 +5,7 @@ import { h, icon } from '../core/dom.js';
 import { turmas, hasNames } from '../core/turmas.js';
 import { pieceEl } from '../components/pieces.js';
 import { CATEGORIAS, MATERIAIS, materialPorId } from '../materiais/index.js';
+import { materialLiberado, etiquetaPlano } from '../core/planos.js';
 
 const ICONE = { apostilas: 'book', ludicas: 'hand', exercicios: 'target', avaliacoes: 'check', impressao: 'print' };
 
@@ -16,6 +17,7 @@ export function materiaisView() {
     h('p', {}, m.resumo),
     h('div', { class: 'card-foot mat-card-foot' },
       h('div', { class: 'cluster' },
+        !materialLiberado(m.id) && etiquetaPlano('essencial'),
         m.publico && h('span', { class: 'badge' }, m.publico),
         !m.semGabarito && !m.link && h('span', { class: 'badge ok' }, 'Com gabarito')),
       h('span', { class: 'card-go' }, m.link ? 'Abrir' : 'Ver e imprimir', icon('next'))));

@@ -16,12 +16,16 @@ import { rotaAnterior } from '../router.js';
 import { pctMeter } from './atividades.js';
 import { folha, gabarito, questoes, respostas, sanPt } from '../materiais/papel.js';
 import { Chess } from '../../vendor/chess.js';
+import { temaLiberado, temPlano, etiquetaPlano } from '../core/planos.js';
 
 const BASE = 'atividades/ferramentas';
 const TODOS = new Set(Object.keys(SKILLS));
 // conteúdos com gerador (sem o mate em 2, que demora para sortear)
-const APOSTILA = Object.keys(SKILLS).filter(s => !COMPLEMENTARES.has(s) && s !== 'conduta');
-const COMPL = [...COMPLEMENTARES].filter(s => s !== 'mate2');
+// no plano Gratuito, só os temas das aulas de Iniciantes (js/core/planos.js)
+const APOSTILA_TODOS = Object.keys(SKILLS).filter(s => !COMPLEMENTARES.has(s) && s !== 'conduta');
+const COMPL_TODOS = [...COMPLEMENTARES].filter(s => s !== 'mate2');
+const temasApostila = () => APOSTILA_TODOS.filter(temaLiberado);
+const temasCompl = () => COMPL_TODOS.filter(temaLiberado);
 const KEY = 'reino-xadrez-ferramentas';
 const ler = () => { try { return { caderno: [], seq: {}, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { caderno: [], seq: {} }; } };
 const gravar = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* modo privado */ } };
@@ -52,14 +56,14 @@ const imprimir = () => h('button', { class: 'btn', type: 'button', onclick: () =
 
 // ---------- painel das ferramentas ----------
 const FERRAMENTAS = [
-  ['Planejador de aulas', 'doc', 'Planos prontos de 30, 40 ou 50 minutos, por faixa de série e nível.', '#/planos'],
+  ['Planejador de aulas', 'doc', 'Planos prontos de 30, 40 ou 50 minutos, por faixa de série e nível.', '#/planos', 'completo'],
   ['Gerador de exercícios', 'plus', 'Monte uma folha de exercícios com os temas e o nível que quiser, com gabarito.', `#/${BASE}/exercicios`],
-  ['Organizador de turmas', 'users', 'Todas as turmas numa tabela: aulas dadas, próxima aula, aproveitamento e atalhos.', `#/${BASE}/turmas`],
+  ['Organizador de turmas', 'users', 'Todas as turmas numa tabela: aulas dadas, próxima aula, aproveitamento e atalhos.', `#/${BASE}/turmas`, 'completo'],
   ['Banco de questões', 'book', 'Procure questões por tema e nível, escolha as que quiser e imprima um caderno.', `#/${BASE}/banco`],
   ['Modelos de avaliações', 'medal', 'Avaliações prontas nos Materiais didáticos e provas montadas para cada turma.', '#/materiais'],
-  ['Gerador de certificados', 'crown', 'Certificado de participação com o nome de cada aluno, um por folha.', '#/materiais/certificado'],
-  ['Sequência didática', 'map', 'Distribua as aulas da turma pelas datas do calendário e imprima o planejamento.', `#/${BASE}/sequencia`],
-  ['Campeonato da sala', 'medal', 'Um campeonato simples para a sala de aula: sorteio das mesas, resultados e classificação.', `#/${BASE}/campeonato`],
+  ['Gerador de certificados', 'crown', 'Certificado de participação com o nome de cada aluno, um por folha.', '#/materiais/certificado', 'essencial'],
+  ['Sequência didática', 'map', 'Distribua as aulas da turma pelas datas do calendário e imprima o planejamento.', `#/${BASE}/sequencia`, 'completo'],
+  ['Campeonato da sala', 'medal', 'Um campeonato simples para a sala de aula: sorteio das mesas, resultados e classificação.', `#/${BASE}/campeonato`, 'completo'],
   ['Exportação em PDF', 'print', 'Como salvar em PDF as folhas, os planos, as provas e os materiais.', `#/${BASE}/pdf`],
 ];
 
@@ -67,12 +71,13 @@ export function ferramentasView() {
   lembrarOrigem();
   const t = turmaDeOrigem();
   return h('div', { class: 'wrap enter stack' },
-    t ? voltarTurma(t) : h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Turmas'),
+    t ? voltarTurma(t) : temPlano('completo') ? h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Turmas') : h('a', { class: 'back', href: '#/professor' }, icon('back'), 'Área do professor'),
     h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Ferramentas do professor'),
       h('p', {}, 'Para planejar, montar exercícios e avaliações, organizar as turmas e imprimir ou salvar em PDF. O gerador de atividades fica dentro de cada turma, em “Gerar atividade”.'))),
-    h('div', { class: 'grid-auto', style: '--min: 260px; --gap: var(--sp-3)' }, FERRAMENTAS.map(([t, ic, txt, href]) =>
+    h('div', { class: 'grid-auto', style: '--min: 260px; --gap: var(--sp-3)' }, FERRAMENTAS.map(([t, ic, txt, href, min]) =>
       h('a', { class: 'card card-link area-card', href },
         h('span', { class: 'area-ic', 'aria-hidden': 'true' }, icon(ic)), h('h2', {}, t), h('p', { class: 'muted' }, txt),
+        min && !temPlano(min) && h('span', { class: 'cluster' }, etiquetaPlano(min)),
         h('span', { class: 'card-go' }, 'Abrir', icon('next'))))));
 }
 
@@ -141,8 +146,8 @@ function montarFolhas(titulo, sub, itens, porFolha = 6) {
 
 // ---------- gerador de exercícios ----------
 export function geradorView() {
-  const ap = themePicker(APOSTILA, { initial: ['peao', 'torre', 'bispo', 'dama', 'cavalo', 'rei', 'xeque', 'mate'], title: 'Temas da apostila' });
-  const co = themePicker(COMPL, { initial: [], title: 'Temas complementares (fora da apostila)' });
+  const ap = themePicker(temasApostila(), { initial: ['peao', 'torre', 'bispo', 'dama', 'cavalo', 'rei', 'xeque', 'mate'], title: 'Temas da apostila' });
+  const co = themePicker(temasCompl(), { initial: [], title: 'Temas complementares (fora da apostila)' });
   const qtd = h('select', {}, [6, 8, 10, 12, 16, 20].map(n => h('option', { value: n, selected: n === 10 }, `${n} questões`)));
   const nivel = h('select', {}, h('option', { value: 'm' }, 'Misturado'), LEVELS.map((l, i) => h('option', { value: i }, l)));
   const titulo = h('input', { maxlength: 80, value: 'Exercícios de xadrez' });
@@ -176,7 +181,7 @@ export function geradorView() {
   return h('div', { class: 'wrap enter stack mat-page' },
     voltar(),
     cabeca('Gerador de exercícios', 'Escolha os temas, o nível e a quantidade. Cada vez sai uma folha diferente; as respostas do gabarito são calculadas pelas regras.'),
-    h('section', { class: 'panel no-print stack' }, ap.el, co.el,
+    h('section', { class: 'panel no-print stack' }, ap.el, temasCompl().length > 0 && co.el,
       h('div', { class: 'grid-auto', style: '--min: 200px; --gap: var(--sp-3)' },
         h('label', { class: 'field' }, 'Título da folha', titulo), h('label', { class: 'field' }, 'Quantidade', qtd), h('label', { class: 'field' }, 'Nível', nivel)),
       h('div', { class: 'mat-opcoes-in' },
@@ -221,8 +226,8 @@ export function bancoView() {
   const p = ler();
   const caderno = new Set(p.caderno);
   const tema = h('select', {},
-    h('optgroup', { label: 'Apostila' }, APOSTILA.map(s => h('option', { value: `g:${s}` }, SKILLS[s]))),
-    h('optgroup', { label: 'Complementar' }, COMPL.map(s => h('option', { value: `g:${s}` }, `${SKILLS[s]} (complementar)`))),
+    h('optgroup', { label: 'Apostila' }, temasApostila().map(s => h('option', { value: `g:${s}` }, SKILLS[s]))),
+    temasCompl().length > 0 && h('optgroup', { label: 'Complementar' }, temasCompl().map(s => h('option', { value: `g:${s}` }, `${SKILLS[s]} (complementar)`))),
     h('optgroup', { label: 'Perguntas das lições de Aprenda a Jogar' }, LICOES_Q.map(x => h('option', { value: `l:${x.l.id}` }, x.l.titulo))));
   const nivel = h('select', {}, LEVELS.map((l, i) => h('option', { value: i }, l)));
   const lista = h('div', { class: 'banco-lista' });
