@@ -715,6 +715,8 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .plano-info dt { font: var(--fw-bold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--color-accent); }
 .plano-info dd { margin: 0; font: var(--fw-bold) 1.15rem var(--font-title); color: var(--color-primary); }
 .plano-info small { color: var(--color-ink-soft); font-size: var(--fs-sm); }
+.plano-bncc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-sm); color: var(--color-ink-soft); }
+.plano-bncc strong { color: var(--color-primary); }
 .plano-h2 { display: flex; align-items: center; gap: var(--sp-2); color: var(--color-primary); }
 .plano-h2 .icon { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent); }
 .plano-secao h3 { color: var(--color-primary); font-size: 1.05rem; }
