@@ -59,6 +59,7 @@ const FERRAMENTAS = [
   ['Modelos de avaliações', 'medal', 'Avaliações prontas nos Materiais didáticos e provas montadas para cada turma.', '#/materiais'],
   ['Gerador de certificados', 'crown', 'Certificado de participação com o nome de cada aluno, um por folha.', '#/materiais/certificado'],
   ['Sequência didática', 'map', 'Distribua as aulas da turma pelas datas do calendário e imprima o planejamento.', `#/${BASE}/sequencia`],
+  ['Campeonato da sala', 'medal', 'Um campeonato simples para a sala de aula: sorteio das mesas, resultados e classificação.', `#/${BASE}/campeonato`],
   ['Exportação em PDF', 'print', 'Como salvar em PDF as folhas, os planos, as provas e os materiais.', `#/${BASE}/pdf`],
 ];
 
@@ -345,7 +346,7 @@ export function sequenciaView() {
 // ---------- exportação em PDF ----------
 export function pdfView() {
   const itens = [
-    ['Gerador de exercícios', `#/${BASE}/exercicios`], ['Banco de questões', `#/${BASE}/banco`], ['Sequência didática', `#/${BASE}/sequencia`],
+    ['Gerador de exercícios', `#/${BASE}/exercicios`], ['Banco de questões', `#/${BASE}/banco`], ['Sequência didática', `#/${BASE}/sequencia`], ['Campeonato da sala', `#/${BASE}/campeonato`],
     ['Planos de aula', '#/planos'], ['Materiais didáticos', '#/materiais'], ['Provas da turma (no Organizador)', `#/${BASE}/turmas`], ['Folha de anotação de partidas', '#/atividades/anotacao'],
   ];
   return h('div', { class: 'wrap enter stack' },

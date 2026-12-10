@@ -16,6 +16,7 @@ import { freeBoardView } from './views/freeboard.js';
 import { turmasView, turmaView, acompanhamentoView } from './views/atividades.js';
 import { fazerView } from './views/fazer.js';
 import { ferramentasView, organizadorView, geradorView, bancoView, sequenciaView, pdfView } from './views/ferramentas.js';
+import { campeonatoView } from './views/campeonato.js';
 import { alunosView } from './views/alunos.js';
 import { revisaoView } from './views/revisao.js';
 import { lancarView } from './views/lancar.js';
@@ -74,6 +75,7 @@ const routes = [
   ['atividades/ferramentas/exercicios', geradorView, { print: true }],
   ['atividades/ferramentas/banco', bancoView, { print: true }],
   ['atividades/ferramentas/sequencia', sequenciaView, { print: true }],
+  ['atividades/ferramentas/campeonato', campeonatoView, { print: true }],
   ['atividades/ferramentas/pdf', pdfView],
   ['atividades/:turma', turmaView],
   ['atividades/:turma/acompanhamento', acompanhamentoView],
