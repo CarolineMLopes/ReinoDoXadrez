@@ -6,6 +6,7 @@ import { validateFen } from '../../vendor/chess.js';
 import { Board } from '../components/board.js';
 import { toast } from '../components/ui.js';
 import { abasTabuleiro } from '../components/abas.js';
+import { relogioVivo } from '../components/relogio-vivo.js';
 import { GUERRA, MATES } from '../content/oficial/licoes.js';
 
 // [nome, fen, modo]: 'training' para a Guerra dos Peões, que não tem reis
@@ -59,6 +60,7 @@ export function freeBoardView() {
         abasTabuleiro('tabuleiro'),
         h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Tabuleiro livre'), h('p', {}, 'Monte posições movendo as peças livremente ou jogue com um colega no mesmo aparelho.'))),
         h('section', { class: 'panel stack sm' }, modo, dicaModo),
+        h('section', { class: 'panel stack sm' }, h('h2', {}, 'Relógio de xadrez'), relogioVivo()),
         h('section', { class: 'panel' },
           h('label', { class: 'field' }, 'Escolha uma posição', select),
           h('div', { class: 'callout tip' }, h('strong', {}, 'Guerra dos Peões'), h('p', {}, 'Vence quem capturar mais peões ou eliminar todos os do adversário; +1 para o peão que chega à última fileira. O professor define quando a rodada termina.'))),
