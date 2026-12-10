@@ -328,3 +328,14 @@
 .proj-atalhos td:first-child { width: 52%; }
 .proj-atalhos kbd { font-family: inherit; font-weight: var(--fw-semibold); white-space: pre; }
 .proj-dica { margin: 0; color: var(--color-ink-soft); font-size: .92rem; }
+/* gincana por equipes: placar na projeção */
+.gincana .gincana-corpo { display: grid; align-content: start; gap: var(--sp-3); min-height: 0; overflow-y: auto; }
+.gincana-placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-3); width: min(1500px, 100%); margin: 0 auto; padding: var(--sp-2) 20px 0; }
+.placar-equipe { display: grid; justify-items: center; gap: 2px; padding: var(--sp-3) var(--sp-4); background: var(--color-surface); border: 3px solid var(--color-line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); text-align: center; }
+.placar-equipe.da-vez { border-color: var(--color-action); box-shadow: 0 0 0 4px var(--color-accent-soft); }
+.placar-nome { font: var(--fw-semibold) var(--fs-lg) var(--font-ui); color: var(--color-ink); overflow-wrap: anywhere; }
+.placar-pts { font: var(--fw-bold) clamp(2.6rem, 6cqw, 4.5rem) / 1 var(--font-title); color: var(--color-primary); font-variant-numeric: tabular-nums; }
+.placar-vez { min-height: 1.3em; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-primary); }
+.gincana-setup .panel-foot { justify-content: flex-end; }
+.gincana-convite .btn { flex: none; }
+.presenting.gincana .player-top { flex-wrap: wrap; }

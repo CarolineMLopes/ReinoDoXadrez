@@ -25,7 +25,7 @@ import { provasView, novaProvaView, provaEditView } from './views/provas.js';
 import { adminView } from './views/admin.js';
 import { anotacaoView } from './views/anotacao.js';
 import { xequeMateView } from './views/xequemate.js';
-import { pratiqueView, praticaView } from './views/pratique.js';
+import { pratiqueView, praticaView, gincanaView } from './views/pratique.js';
 import { jogosView, jogoView } from './views/jogos.js';
 import { computadorView } from './views/computador.js';
 import { aberturasView } from './views/aberturas.js';
@@ -67,6 +67,7 @@ const routes = [
   ['pratique', pratiqueView],
   ['pratique/jogos', jogosView],
   ['pratique/jogos/:jogo', jogoView],
+  ['pratique/gincana', gincanaView, { bare: true }],
   ['pratique/:secao', praticaView, { bare: true }],
   ['xeque-mate', xequeMateView],
   ['xeque-mate/:cat', xequeMateView],
