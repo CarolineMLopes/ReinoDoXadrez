@@ -12,8 +12,10 @@ import { PLANOS } from '../core/planos.js';
 const WHATSAPP = '5519999511992'; // (19) 99951-1992
 const CONTATO = 'caroline.mlopes98@gmail.com';
 const MSG_ESCOLA = 'Reino do Xadrez: acesso para escola ou projeto';
+// mensagem que já vem escrita na conversa do WhatsApp
+const MSG_WHATSAPP = 'Olá, gostaria de falar sobre a plataforma Reino do Xadrez no uso de escolas e projetos.';
 const linkContato = () => (WHATSAPP
-  ? { href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! ${MSG_ESCOLA}.`)}`, target: '_blank', rel: 'noopener' }
+  ? { href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG_WHATSAPP)}`, target: '_blank', rel: 'noopener' }
   : { href: `mailto:${CONTATO}?subject=${encodeURIComponent(MSG_ESCOLA)}` });
 
 const SECOES = [
