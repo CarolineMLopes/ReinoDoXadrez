@@ -9,7 +9,7 @@ import { PLANOS } from '../core/planos.js';
 // contato para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
 // WHATSAPP: só números, com 55 e o DDD (ex.: '5511912345678'). Preenchido, o link abre o WhatsApp;
 // vazio, abre o e-mail.
-const WHATSAPP = '';
+const WHATSAPP = '5519999511992'; // (19) 99951-1992
 const CONTATO = 'caroline.mlopes98@gmail.com';
 const MSG_ESCOLA = 'Reino do Xadrez: acesso para escola ou projeto';
 const linkContato = () => (WHATSAPP
