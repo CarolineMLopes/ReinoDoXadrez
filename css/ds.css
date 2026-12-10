@@ -279,6 +279,8 @@ a.list-main:hover strong { text-decoration: underline; }
 .plan-card > .plan-price, .plan-price { font: 700 var(--fs-num) var(--font-title); color: var(--color-primary); }
 .plan-per { margin-left: 2px; font: 400 var(--fs-md) var(--font-text); color: var(--color-ink-soft); }
 .plan-price small { display: block; font: 400 var(--fs-sm) var(--font-text); color: var(--color-ink-soft); }
+/* desconto do plano anual ("Economize R$ 29,80 (2 meses grátis)") */
+.plan-economia { display: block; font-weight: var(--fw-bold); color: var(--color-accent); }
 .plan-card .btn { justify-self: stretch; justify-content: center; }
 .plan-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--color-surface); border: var(--border); border-radius: var(--radius-md); overflow: hidden; }
 .plan-table th, .plan-table td { padding: var(--sp-3) var(--sp-4); border-bottom: var(--border); text-align: center; }

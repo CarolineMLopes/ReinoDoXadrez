@@ -1,7 +1,7 @@
 // Telas de acesso: entrar, criar conta, esqueci a senha e nova senha.
 import { h, icon } from '../core/dom.js';
 import { auth, db } from '../core/supa.js';
-import { PLANOS } from '../core/planos.js';
+import { PLANOS, economiaAnual } from '../core/planos.js';
 
 const USER_RE = /^[a-z0-9_.-]{3,30}$/;
 
@@ -64,7 +64,7 @@ export function loginView({ mode = 'entrar', notice = '', plano = 'gratuito', on
       const escolha = h('fieldset', { class: 'tp' }, h('legend', {}, 'Plano'),
         h('div', { class: 'plan-pick' }, PLANOS.map((p, i) => h('label', {}, radios[i],
           h('span', {}, h('strong', {}, p.nome), h('br'), h('small', {}, p.texto)),
-          h('span', { class: 'plan-pick-preco' }, p.preco, p.mes ? '/mês' : '', p.anual && h('small', {}, `ou ${p.anual}/ano`))))));
+          h('span', { class: 'plan-pick-preco' }, p.preco, p.mes ? '/mês' : '', p.anual && h('small', {}, `ou ${p.anual}/ano`), p.anual && h('small', { class: 'plan-economia' }, economiaAnual(p)))))));
       user.addEventListener('input', () => { user.value = user.value.toLowerCase().replace(/\s/g, ''); });
       return shell('Criar conta', 'Cada professor tem as próprias turmas, aulas dadas, atividades e provas.', tabs('cadastro'),
         h('form', { class: 'auth-form', onsubmit: e => { e.preventDefault(); busy(btn, async () => {

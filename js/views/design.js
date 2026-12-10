@@ -133,7 +133,7 @@ export function designView() {
     secao('Planos', 'Página inicial: cartão de plano ("destaque" para o recomendado, com a etiqueta dourada), a tabela de comparação e a linha discreta abaixo dela (.plan-escola).',
       h('div', { class: 'plans' },
         h('article', { class: 'plan-card' }, h('h3', {}, 'Gratuito'), h('p', { class: 'plan-price' }, 'Valor em breve'), h('p', {}, 'Texto curto do plano.'), h('button', { class: 'btn petrol', type: 'button' }, 'Criar conta')),
-        h('article', { class: 'plan-card destaque' }, h('span', { class: 'plan-tag' }, 'Mais completo'), h('h3', {}, 'Completo'), h('p', { class: 'plan-price' }, 'Valor em breve'), h('p', {}, 'Texto curto do plano.'), h('button', { class: 'btn', type: 'button' }, 'Criar conta'))),
+        h('article', { class: 'plan-card destaque' }, h('span', { class: 'plan-tag' }, 'Mais completo'), h('h3', {}, 'Completo'), h('p', { class: 'plan-price' }, 'R$ 29,90', h('span', { class: 'plan-per' }, '/mês'), h('small', {}, 'ou R$ 299,00 por ano ', h('span', { class: 'plan-economia' }, 'Economize R$ 59,80 (2 meses grátis)'))), h('p', {}, 'Texto curto do plano.'), h('button', { class: 'btn', type: 'button' }, 'Criar conta'))),
       h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Recursos'), h('th', {}, 'Gratuito'), h('th', { class: 'destaque' }, 'Completo'))),
         h('tbody', {}, h('tr', {}, h('th', {}, 'Regras do xadrez'), h('td', {}, icon('check')), h('td', { class: 'destaque' }, icon('check'))),

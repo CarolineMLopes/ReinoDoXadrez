@@ -170,7 +170,7 @@ export function landingView({ onLogin }) {
           h('article', { class: `plan-card${pl.destaque ? ' destaque' : ''}`, 'aria-labelledby': `plano-${pl.id}` },
             pl.destaque && h('span', { class: 'plan-tag' }, pl.destaque),
             h('h3', { id: `plano-${pl.id}` }, pl.nome),
-            h('p', { class: 'plan-price' }, pl.preco ?? 'Valor em breve', pl.mes && h('span', { class: 'plan-per' }, '/mês'), pl.anual && h('small', {}, textoAnual(pl))),
+            h('p', { class: 'plan-price' }, pl.preco ?? 'Valor em breve', pl.mes && h('span', { class: 'plan-per' }, '/mês'), textoAnual(pl)),
             h('p', {}, pl.texto),
             h('button', { class: pl.destaque ? 'btn' : 'btn petrol', type: 'button', onclick: () => onLogin('cadastro', pl.id) }, 'Criar conta')))),
         h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },
