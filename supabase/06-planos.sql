@@ -87,3 +87,6 @@ revoke all on function public.admin_criar_conta_teste(text, text, text) from pub
 grant execute on function public.admin_list_users() to authenticated;
 grant execute on function public.admin_set_plano(uuid, text) to authenticated;
 grant execute on function public.admin_criar_conta_teste(text, text, text) to authenticated;
+
+-- avisa a API do Supabase que há funções novas (sem isto, o site pode levar alguns minutos para enxergá-las)
+notify pgrst, 'reload schema';
