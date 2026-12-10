@@ -9,7 +9,7 @@ const BIB = criarBiblioteca({
   PARTES, LICOES, licaoPorId, itensDaLicao,
   itens: 'exercícios',
   // no Gratuito e no Essencial, só a introdução (Parte 1); o curso completo é do plano Completo
-  liberada: licaoEnsinarLiberada, plano: 'completo',
+  liberada: licaoEnsinarLiberada, plano: 'essencial',
   hero: {
     eyebrow: 'Formação do professor',
     titulo: ['Aprenda a ', 'ensinar'],

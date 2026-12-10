@@ -113,7 +113,7 @@ function comPlano([pattern, view, opts]) {
   const so = (ok, min, oque) => [pattern, p => (ok(p) ? view(p) : bloqueioView(min, oque)), opts];
   if (regra) return [pattern, soPlano(regra[0], view, regra[1]), opts];
   if (pattern === 'materiais/:id') return so(p => materialLiberado(p.id), 'essencial', 'Material para imprimir');
-  if (pattern === 'ensinar/:licao') return so(p => !licaoEnsinar(p.licao) || licaoEnsinarLiberada(licaoEnsinar(p.licao)), 'completo', 'Aprenda a Ensinar');
+  if (pattern === 'ensinar/:licao') return so(p => !licaoEnsinar(p.licao) || licaoEnsinarLiberada(licaoEnsinar(p.licao)), 'essencial', 'Aprenda a Ensinar');
   if (pattern === 'pratique/:secao') return so(p => pratiqueLiberada(p.secao), 'essencial', 'Pratique Xadrez');
   // sem categoria, o Xeque-mate abre no mate em 1; no Gratuito, abre na escadinha
   if (pattern === 'xeque-mate') return [pattern, p => view(mateLiberado('mate1') ? p : { ...p, cat: 'escadinha' }), opts];

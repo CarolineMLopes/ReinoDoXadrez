@@ -39,7 +39,7 @@ const RECURSOS = [
   ['Atividades para imprimir', 'Algumas', 'Todas', 'Todas'],
   ['Banco de perguntas', 'Limitado', 'Completo', 'Completo'],
   ['Plano de aulas', null, null, true],
-  ['Metodologia de ensino', 'Introdução', 'Introdução', 'Completo'],
+  ['Metodologia de ensino', 'Introdução', 'Completo', 'Completo'],
   ['Planejamento de aulas', null, null, true],
   ['Organização de turmas', null, null, true],
   ['Campeonatos escolares', null, null, true],

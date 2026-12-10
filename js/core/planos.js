@@ -7,7 +7,7 @@ import { levels } from '../content/levels.js';
 
 export const PLANOS = [
   { id: 'gratuito', nome: 'Gratuito', preco: 'Grátis', texto: 'Para conhecer a plataforma: as regras do xadrez e uma amostra das aulas, apostilas e atividades.' },
-  { id: 'essencial', nome: 'Essencial', preco: 'R$ 49,90', mes: true, texto: 'Todo o conteúdo para ensinar: aulas, apostilas, exercícios, atividades para imprimir e o banco de perguntas.' },
+  { id: 'essencial', nome: 'Essencial', preco: 'R$ 49,90', mes: true, texto: 'Todo o conteúdo para ensinar: aulas, apostilas, exercícios, atividades para imprimir, o banco de perguntas e o curso Aprenda a Ensinar.' },
   { id: 'completo', nome: 'Completo', preco: 'R$ 97,00', mes: true, destaque: 'Mais completo', texto: 'Tudo do Essencial e as ferramentas do professor: planos e planejamento de aulas, turmas e campeonatos.' },
 ];
 const NIVEL = { gratuito: 0, essencial: 1, completo: 2 };
@@ -48,8 +48,8 @@ export const mateLiberado = id => !gratuito() || MATES_GRATIS.has(id);
 export const nivelLiberado = id => !gratuito() || id <= 4;
 // Conteúdo complementar (fora da apostila) nos exercícios: a partir do Essencial.
 export const complementarLiberado = () => !gratuito();
-// Aprenda a Ensinar: só a introdução (parte 1) no Gratuito e no Essencial.
-export const licaoEnsinarLiberada = lic => temPlano('completo') || lic.parte?.id === 'primeiros-passos';
+// Aprenda a Ensinar: só a introdução (parte 1) no Gratuito; inteiro a partir do Essencial.
+export const licaoEnsinarLiberada = lic => temPlano('essencial') || lic.parte?.id === 'primeiros-passos';
 
 // ---------- telas de bloqueio ----------
 const nomeDo = min => planoPorId(min).nome;
