@@ -10,6 +10,7 @@ const SECOES = [
   ['publicos', 'users', 'Para quem'],
   ['beneficios', 'medal', 'Benefícios'],
   ['como-funciona', 'map', 'Como funciona'],
+  ['planos', 'crown', 'Planos'],
 ];
 
 const BENEFICIOS = [
@@ -25,6 +26,27 @@ const PASSOS = [
   ['user', 'Crie a sua conta', 'O cadastro pede só nome de usuário, e-mail e senha. Cada professor tem um espaço só seu.'],
   ['users', 'Cadastre as turmas', 'Informe a série e a quantidade de alunos. Se quiser, registre os nomes.'],
   ['screen', 'Dê a aula e acompanhe', 'Projete a aula, aplique atividades e provas e veja o desempenho de cada turma.'],
+];
+
+// Planos: o valor (preco) ainda não foi definido; enquanto for null, aparece "Valor em breve".
+const PLANOS = [
+  { id: 'gratuito', nome: 'Gratuito', texto: 'Para conhecer a plataforma: as regras do xadrez e uma amostra das aulas, apostilas e atividades.', preco: null },
+  { id: 'essencial', nome: 'Essencial', texto: 'Todo o conteúdo para ensinar: aulas, apostilas, exercícios, atividades para imprimir e o banco de perguntas.', preco: null },
+  { id: 'completo', nome: 'Completo', texto: 'Tudo do Essencial e as ferramentas do professor: planos e planejamento de aulas, turmas e campeonatos.', preco: null, destaque: 'Mais completo' },
+];
+// Comparação dos planos (true = incluído, null = não incluído)
+const RECURSOS = [
+  ['Regras do xadrez', true, true, true],
+  ['Aulas de aprendizagem', 'Limitadas', 'Todas', 'Todas'],
+  ['Apostilas', 'Amostras', 'Todas', 'Todas'],
+  ['Exercícios', 'Limitados', 'Todos', 'Todos'],
+  ['Atividades para imprimir', 'Algumas', 'Todas', 'Todas'],
+  ['Banco de perguntas', 'Limitado', 'Completo', 'Completo'],
+  ['Plano de aulas', null, null, true],
+  ['Metodologia de ensino', 'Introdução', 'Introdução', 'Completo'],
+  ['Planejamento de aulas', null, null, true],
+  ['Organização de turmas', null, null, true],
+  ['Campeonatos escolares', null, null, true],
 ];
 
 const irPara = id => e => {
@@ -132,6 +154,26 @@ export function landingView({ onLogin }) {
         intro('Como funciona', 'Comece em três passos', null),
         h('ol', { class: 'steps' }, PASSOS.map(([ic, t, d], i) =>
           h('li', { class: 'step' }, h('span', { class: 'step-n' }, i + 1), h('span', { class: 'feature-ic', 'aria-hidden': 'true' }, icon(ic)), h('h3', {}, t), h('p', {}, d))))),
+
+      // planos
+      h('section', { class: 'landing-section', id: 'planos' },
+        intro('Planos', 'Escolha o plano da sua escola', 'Comece pelo Gratuito e mude de plano quando quiser.'),
+        h('div', { class: 'plans' }, PLANOS.map(pl =>
+          h('article', { class: `plan-card${pl.destaque ? ' destaque' : ''}`, 'aria-labelledby': `plano-${pl.id}` },
+            pl.destaque && h('span', { class: 'plan-tag' }, pl.destaque),
+            h('h3', { id: `plano-${pl.id}` }, pl.nome),
+            h('p', { class: 'plan-price' }, pl.preco ?? 'Valor em breve'),
+            h('p', {}, pl.texto),
+            h('button', { class: pl.destaque ? 'btn' : 'btn petrol', type: 'button', onclick: () => onLogin('cadastro') }, 'Criar conta')))),
+        h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },
+          h('caption', { class: 'sr-only' }, 'Comparação dos planos'),
+          h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Recursos'),
+            PLANOS.map(pl => h('th', { scope: 'col', class: pl.destaque ? 'destaque' : null }, pl.nome)))),
+          h('tbody', {}, RECURSOS.map(([nome, ...v]) => h('tr', {}, h('th', { scope: 'row' }, nome),
+            v.map((x, i) => h('td', { class: PLANOS[i].destaque ? 'destaque' : null },
+              x === true ? [icon('check'), h('span', { class: 'sr-only' }, 'Incluído')]
+                : x === null ? [h('span', { class: 'nao', 'aria-hidden': 'true' }, '—'), h('span', { class: 'sr-only' }, 'Não incluído')]
+                  : x)))))))),
 
       // chamada final
       h('section', { class: 'cta-band' },
