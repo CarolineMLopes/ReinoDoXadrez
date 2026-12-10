@@ -104,8 +104,6 @@
 .btn-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: var(--sp-3); }
 .btn-grid .btn { min-width: 0; padding-inline: var(--sp-3); }
 .btn-grid.five { --cols: 5; }
-/* 6 botões: duas fileiras de 3 (em uma fileira só os nomes longos ficam cortados) */
-.btn-grid.six { --cols: 3; }
 
 /* ---------- Lista de campos numerados (nomes dos alunos, notas) ---------- */
 .names-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--sp-3); }
@@ -498,7 +496,7 @@ body:not(.has-nav) #rodape:empty { display: none; }
   .pick { flex: 1 1 140px; min-width: 0; padding: var(--sp-2) var(--sp-3); }
   .table th, .table td { padding: 8px 10px; }
   .field.field-inline { width: 100%; }
-  .btn-grid, .btn-grid.six { --cols: 2; }
+  .btn-grid { --cols: 2; }
   .btn-grid .btn { gap: 6px; white-space: nowrap; }
   .panel-foot .field { max-width: none; }
   .panel-foot > .btn:last-child { flex: 1 1 100%; margin: 0; }
@@ -543,25 +541,6 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .visao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .visao-lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-line); }
 .visao-lista li:first-child { border-top: 0; }
-/* ---------- Relatório da turma (boletim para a direção; imprime em A4) ---------- */
-.rel-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-4); }
-.rel-tools .back { margin-right: auto; }
-.rel-doc { gap: var(--sp-5); }
-.rel-cab { display: grid; gap: var(--sp-1); padding-bottom: var(--sp-3); border-bottom: 2px solid var(--color-primary); }
-.rel-cab h1 { margin: 0; color: var(--color-primary); }
-.rel-cab p { margin: 0; color: var(--color-ink-soft); }
-.rel-sec { display: grid; gap: var(--sp-3); align-content: start; }
-.rel-sec h2 { margin: 0; color: var(--color-primary); font-size: var(--fs-lg); }
-.rel-nota { margin: 0; color: var(--color-ink-soft); font-size: var(--fs-sm); }
-.rel-aulas { columns: 2; column-gap: var(--sp-4); margin: 0; padding-left: 1.4em; }
-.rel-aulas li { break-inside: avoid; }
-@media (max-width: 560px) { .rel-aulas { columns: 1; } }
-@media print {
-  .rel-doc { gap: 6mm; }
-  .rel-doc .stat { box-shadow: none; }
-  .rel-sec, .rel-aulas li, .rel-doc tr { break-inside: avoid; }
-  .rel-cab { border-bottom-width: 0.6mm; }
-}
 /* ---------- Materiais Didáticos (folhas A4 para imprimir) ---------- */
 .mat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
 .mat-card { display: grid; gap: var(--sp-3); grid-template-rows: auto 1fr auto; align-content: start; }
@@ -736,8 +715,6 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .plano-info dt { font: var(--fw-bold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--color-accent); }
 .plano-info dd { margin: 0; font: var(--fw-bold) 1.15rem var(--font-title); color: var(--color-primary); }
 .plano-info small { color: var(--color-ink-soft); font-size: var(--fs-sm); }
-.plano-bncc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-sm); color: var(--color-ink-soft); }
-.plano-bncc strong { color: var(--color-primary); }
 .plano-h2 { display: flex; align-items: center; gap: var(--sp-2); color: var(--color-primary); }
 .plano-h2 .icon { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent); }
 .plano-secao h3 { color: var(--color-primary); font-size: 1.05rem; }

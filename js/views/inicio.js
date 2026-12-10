@@ -4,7 +4,7 @@ import { h, icon } from '../core/dom.js';
 import { pieceEl } from '../components/pieces.js';
 import { levels, complementares } from '../content/levels.js';
 import { siteFooter } from './rodape.js';
-import { PLANOS, RECURSOS, textoAnual } from '../core/planos.js';
+import { PLANOS, textoAnual } from '../core/planos.js';
 
 // contato para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
 // WHATSAPP: só números, com 55 e o DDD (ex.: '5511912345678'). Preenchido, o link abre o WhatsApp;
@@ -41,7 +41,21 @@ const PASSOS = [
   ['screen', 'Dê a aula e acompanhe', 'Projete a aula, aplique atividades e provas e veja o desempenho de cada turma.'],
 ];
 
-// Planos e tabela comparativa: os mesmos da conta (js/core/planos.js). Com preco null, aparece "Valor em breve".
+// Planos: os mesmos da conta (js/core/planos.js). Com preco null, aparece "Valor em breve".
+// Comparação dos planos (true = incluído, null = não incluído)
+const RECURSOS = [
+  ['Regras do xadrez', true, true, true],
+  ['Aulas de aprendizagem', 'Limitadas', 'Todas', 'Todas'],
+  ['Apostilas', 'Amostras', 'Todas', 'Todas'],
+  ['Exercícios', 'Limitados', 'Todos', 'Todos'],
+  ['Atividades para imprimir', 'Algumas', 'Todas', 'Todas'],
+  ['Banco de perguntas', 'Limitado', 'Completo', 'Completo'],
+  ['Plano de aulas', null, null, true],
+  ['Metodologia de ensino', 'Introdução', 'Completo', 'Completo'],
+  ['Planejamento de aulas', null, null, true],
+  ['Organização de turmas', null, null, true],
+  ['Campeonatos escolares', null, null, true],
+];
 
 const irPara = id => e => {
   e?.preventDefault?.();

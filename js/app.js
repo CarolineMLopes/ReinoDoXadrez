@@ -13,9 +13,7 @@ import { planosView, planoView } from './views/planos.js';
 import { presentView } from './views/present.js';
 import { apoioView } from './views/apoio.js';
 import { freeBoardView } from './views/freeboard.js';
-import { glossarioView } from './views/glossario.js';
 import { turmasView, turmaView, acompanhamentoView } from './views/atividades.js';
-import { relatorioView } from './views/relatorio.js';
 import { fazerView } from './views/fazer.js';
 import { ferramentasView, organizadorView, geradorView, bancoView, sequenciaView, pdfView } from './views/ferramentas.js';
 import { campeonatoView } from './views/campeonato.js';
@@ -26,7 +24,7 @@ import { provasView, novaProvaView, provaEditView } from './views/provas.js';
 import { adminView } from './views/admin.js';
 import { anotacaoView } from './views/anotacao.js';
 import { xequeMateView } from './views/xequemate.js';
-import { pratiqueView, praticaView, gincanaView } from './views/pratique.js';
+import { pratiqueView, praticaView } from './views/pratique.js';
 import { jogosView, jogoView } from './views/jogos.js';
 import { computadorView } from './views/computador.js';
 import { aberturasView } from './views/aberturas.js';
@@ -60,7 +58,6 @@ const routes = [
   ['materiais/:id', materialView, { print: true }],
   ['exercicios', exercisesView],
   ['tabuleiro', freeBoardView],
-  ['glossario', glossarioView],
   ['tabuleiro/computador', computadorView],
   ['tabuleiro/aberturas', aberturasView],
   ['tabuleiro/aberturas/:abertura', aberturasView],
@@ -68,7 +65,6 @@ const routes = [
   ['pratique', pratiqueView],
   ['pratique/jogos', jogosView],
   ['pratique/jogos/:jogo', jogoView],
-  ['pratique/gincana', gincanaView, { bare: true }],
   ['pratique/:secao', praticaView, { bare: true }],
   ['xeque-mate', xequeMateView],
   ['xeque-mate/:cat', xequeMateView],
@@ -76,7 +72,6 @@ const routes = [
   // print: as únicas telas que podem ser impressas (Planos de aula, Materiais didáticos, folha de anotação e provas)
   ['atividades/anotacao', anotacaoView, { print: true }],
   ['atividades/:turma/anotacao', anotacaoView, { print: true }],
-  ['atividades/:turma/relatorio', relatorioView, { print: true }],
   // Ferramentas do professor (antes de :turma, para não confundir com o id de uma turma)
   ['atividades/ferramentas', ferramentasView],
   ['atividades/ferramentas/turmas', organizadorView],
