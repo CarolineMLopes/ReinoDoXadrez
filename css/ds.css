@@ -104,6 +104,8 @@
 .btn-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: var(--sp-3); }
 .btn-grid .btn { min-width: 0; padding-inline: var(--sp-3); }
 .btn-grid.five { --cols: 5; }
+/* 6 botões: duas fileiras de 3 (em uma fileira só os nomes longos ficam cortados) */
+.btn-grid.six { --cols: 3; }
 
 /* ---------- Lista de campos numerados (nomes dos alunos, notas) ---------- */
 .names-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--sp-3); }
@@ -496,7 +498,7 @@ body:not(.has-nav) #rodape:empty { display: none; }
   .pick { flex: 1 1 140px; min-width: 0; padding: var(--sp-2) var(--sp-3); }
   .table th, .table td { padding: 8px 10px; }
   .field.field-inline { width: 100%; }
-  .btn-grid { --cols: 2; }
+  .btn-grid, .btn-grid.six { --cols: 2; }
   .btn-grid .btn { gap: 6px; white-space: nowrap; }
   .panel-foot .field { max-width: none; }
   .panel-foot > .btn:last-child { flex: 1 1 100%; margin: 0; }

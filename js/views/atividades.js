@@ -176,12 +176,13 @@ export function turmaView({ turma: id }) {
         h('button', { class: 'btn plain small', type: 'button', onclick: () => editTurma(t) }, icon('gear'), 'Editar turma'))),
     h('div', { class: 'stats five' },
       stat('Atividades', s.sets), stat('Acertos', s.ok), stat('Erros', s.wrong), stat('Aproveitamento', percent(s.pct)), stat('Nível alcançado', s.reached < 0 ? '—' : LEVELS[s.reached])),
-    h('nav', { class: 'btn-grid five', 'aria-label': 'Ferramentas da turma' },
+    h('nav', { class: 'btn-grid six', 'aria-label': 'Ferramentas da turma' },
       h('a', { class: 'btn plain', href: `#/atividades/${t.id}/alunos` }, icon('users'), 'Alunos'),
       h('a', { class: 'btn plain', href: `#/atividades/${t.id}/acompanhamento` }, icon('chart'), 'Acompanhamento'),
       h('a', { class: 'btn plain', href: `#/atividades/${t.id}/revisao` }, icon('repeat'), 'Revisão'),
       h('a', { class: 'btn plain', href: `#/atividades/${t.id}/anotacao` }, icon('print'), 'Folha de anotação'),
-      h('a', { class: 'btn plain', href: `#/atividades/${t.id}/provas` }, icon('print'), 'Provas')),
+      h('a', { class: 'btn plain', href: `#/atividades/${t.id}/provas` }, icon('print'), 'Provas'),
+      h('a', { class: 'btn plain', href: `#/atividades/${t.id}/relatorio` }, icon('doc'), 'Relatório')),
 
     // ferramentas do professor dentro da turma: planejar, gerar e imprimir (js/views/ferramentas.js)
     h('section', { class: 'panel ferramentas-faixa' },
