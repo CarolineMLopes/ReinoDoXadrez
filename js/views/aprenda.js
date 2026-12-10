@@ -2,10 +2,13 @@
 // #/aprenda mostra as lições por parte, com o progresso; #/aprenda/:licao abre uma lição.
 import { criarBiblioteca } from './biblioteca.js';
 import { PARTES, LICOES, licaoPorId, itensDaLicao } from '../content/aprenda/index.js';
+import { licaoJogarLiberada } from '../core/planos.js';
 
 const BIB = criarBiblioteca({
   rota: 'aprenda', nome: 'Aprenda a Jogar', chave: 'aprenda-v1',
   PARTES, LICOES, licaoPorId, itensDaLicao,
+  // no Gratuito, só as partes Começando e As regras do jogo
+  liberada: licaoJogarLiberada, plano: 'essencial',
   hero: {
     eyebrow: 'Biblioteca do Reino do Xadrez',
     titulo: ['Aprenda a ', 'jogar'],

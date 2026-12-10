@@ -8,7 +8,7 @@ const BIB = criarBiblioteca({
   rota: 'ensinar', nome: 'Aprenda a Ensinar', chave: 'ensinar-v1',
   PARTES, LICOES, licaoPorId, itensDaLicao,
   itens: 'exercícios',
-  // no Gratuito e no Essencial, só a introdução (Parte 1); o curso completo é do plano Completo
+  // no Gratuito, só a introdução (Parte 1); o curso completo é do plano Essencial
   liberada: licaoEnsinarLiberada, plano: 'essencial',
   hero: {
     eyebrow: 'Formação do professor',

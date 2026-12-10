@@ -16,7 +16,7 @@ import { rotaAnterior } from '../router.js';
 import { pctMeter } from './atividades.js';
 import { folha, gabarito, questoes, respostas, sanPt } from '../materiais/papel.js';
 import { Chess } from '../../vendor/chess.js';
-import { temaLiberado, temPlano, etiquetaPlano } from '../core/planos.js';
+import { temaLiberado, temPlano, etiquetaPlano, licaoJogarLiberada } from '../core/planos.js';
 
 const BASE = 'atividades/ferramentas';
 const TODOS = new Set(Object.keys(SKILLS));
@@ -228,7 +228,7 @@ export function bancoView() {
   const tema = h('select', {},
     h('optgroup', { label: 'Apostila' }, temasApostila().map(s => h('option', { value: `g:${s}` }, SKILLS[s]))),
     temasCompl().length > 0 && h('optgroup', { label: 'Complementar' }, temasCompl().map(s => h('option', { value: `g:${s}` }, `${SKILLS[s]} (complementar)`))),
-    h('optgroup', { label: 'Perguntas das lições de Aprenda a Jogar' }, LICOES_Q.map(x => h('option', { value: `l:${x.l.id}` }, x.l.titulo))));
+    h('optgroup', { label: 'Perguntas das lições de Aprenda a Jogar' }, LICOES_Q.filter(x => licaoJogarLiberada(x.l)).map(x => h('option', { value: `l:${x.l.id}` }, x.l.titulo))));
   const nivel = h('select', {}, LEVELS.map((l, i) => h('option', { value: i }, l)));
   const lista = h('div', { class: 'banco-lista' });
   const contagem = h('strong', {});

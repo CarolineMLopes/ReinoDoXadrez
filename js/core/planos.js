@@ -6,9 +6,9 @@ import { conta } from './conta.js';
 import { levels } from '../content/levels.js';
 
 export const PLANOS = [
-  { id: 'gratuito', nome: 'Gratuito', preco: 'Grátis', texto: 'Para conhecer a plataforma: as regras do xadrez e uma amostra das aulas, apostilas e atividades.' },
-  { id: 'essencial', nome: 'Essencial', preco: 'R$ 49,90', mes: true, texto: 'Todo o conteúdo para ensinar: aulas, apostilas, exercícios, atividades para imprimir, o banco de perguntas e o curso Aprenda a Ensinar.' },
-  { id: 'completo', nome: 'Completo', preco: 'R$ 97,00', mes: true, destaque: 'Mais completo', texto: 'Tudo do Essencial e as ferramentas do professor: planos e planejamento de aulas, turmas e campeonatos.' },
+  { id: 'gratuito', nome: 'Gratuito', preco: 'Grátis', texto: 'Ideal para conhecer o site, trabalhar o nível Iniciante e testar as ferramentas básicas: 5 folhas, a parte 1 de Aprenda a Ensinar, os mates básicos e o computador até o nível Fácil.' },
+  { id: 'essencial', nome: 'Essencial', preco: 'R$ 49,90', mes: true, texto: 'Conteúdo completo para estudar e aplicar as aulas: todas as aulas e perguntas, a apostila inteira, táticas e problemas avançados, treino de aberturas, o computador até o nível Máximo, todos os materiais didáticos e os certificados.' },
+  { id: 'completo', nome: 'Completo', preco: 'R$ 97,00', mes: true, destaque: 'Mais completo', texto: 'Tudo do Essencial e a gestão pedagógica completa para o professor: Turmas, Planos de aula, Organizador de turmas, Sequência didática e Campeonato da sala.' },
 ];
 const NIVEL = { gratuito: 0, essencial: 1, completo: 2 };
 export const planoPorId = id => PLANOS.find(p => p.id === id) ?? null;
@@ -28,7 +28,8 @@ export const gratuito = () => planoAtual() === 'gratuito';
 const AULAS_GRATIS = new Set(levels.find(l => l.id === 'em1')?.aulas.map(a => a.id) ?? []);
 export const aulaLiberada = id => !gratuito() || AULAS_GRATIS.has(id);
 // Materiais para imprimir: algumas folhas.
-const MATERIAIS_GRATIS = new Set(['apostila-introducao', 'identificacao', 'colorir', 'tabuleiro-pecas', 'anotacao']);
+// (e os modelos de avaliação básicos: a diagnóstica e a dos Iniciantes)
+const MATERIAIS_GRATIS = new Set(['apostila-introducao', 'identificacao', 'colorir', 'tabuleiro-pecas', 'anotacao', 'avaliacao-diagnostica', 'avaliacao-iniciantes']);
 export const materialLiberado = id => !gratuito() || MATERIAIS_GRATIS.has(id);
 // Apostila: os assuntos das aulas de Iniciantes (e as orientações ao professor).
 const APOSTILA_GRATIS = new Set(['comecar', 'sobre', 'sala', 'conduta', 'tabuleiro', 'pecas', 'guerra', 'xeque', 'promocao']);
@@ -50,6 +51,8 @@ export const nivelLiberado = id => !gratuito() || id <= 4;
 export const complementarLiberado = () => !gratuito();
 // Aprenda a Ensinar: só a introdução (parte 1) no Gratuito; inteiro a partir do Essencial.
 export const licaoEnsinarLiberada = lic => temPlano('essencial') || lic.parte?.id === 'primeiros-passos';
+// Aprenda a Jogar: no Gratuito, as regras do zero (Começando e As regras do jogo); "Jogando melhor" é do Essencial.
+export const licaoJogarLiberada = lic => temPlano('essencial') || ['comecando', 'regras'].includes(lic.parte?.id);
 
 // ---------- telas de bloqueio ----------
 const nomeDo = min => planoPorId(min).nome;

@@ -38,8 +38,9 @@ import { guardarSite } from './core/offline.js';
 import { conta } from './core/conta.js';
 import { toast } from './components/ui.js';
 import { h, icon } from './core/dom.js';
-import { soPlano, bloqueioView, materialLiberado, licaoEnsinarLiberada, aulaLiberada, categoriaLiberada, pratiqueLiberada, mateLiberado } from './core/planos.js';
+import { soPlano, bloqueioView, materialLiberado, licaoEnsinarLiberada, licaoJogarLiberada, aulaLiberada, categoriaLiberada, pratiqueLiberada, mateLiberado } from './core/planos.js';
 import { licaoPorId as licaoEnsinar } from './content/ensinar/index.js';
+import { licaoPorId as licaoJogar } from './content/aprenda/index.js';
 
 const routes = [
   ['', teacherView],
@@ -113,6 +114,7 @@ function comPlano([pattern, view, opts]) {
   const so = (ok, min, oque) => [pattern, p => (ok(p) ? view(p) : bloqueioView(min, oque)), opts];
   if (regra) return [pattern, soPlano(regra[0], view, regra[1]), opts];
   if (pattern === 'materiais/:id') return so(p => materialLiberado(p.id), 'essencial', 'Material para imprimir');
+  if (pattern === 'aprenda/:licao') return so(p => !licaoJogar(p.licao) || licaoJogarLiberada(licaoJogar(p.licao)), 'essencial', 'Aprenda a Jogar');
   if (pattern === 'ensinar/:licao') return so(p => !licaoEnsinar(p.licao) || licaoEnsinarLiberada(licaoEnsinar(p.licao)), 'essencial', 'Aprenda a Ensinar');
   if (pattern === 'pratique/:secao') return so(p => pratiqueLiberada(p.secao), 'essencial', 'Pratique Xadrez');
   // sem categoria, o Xeque-mate abre no mate em 1; no Gratuito, abre na escadinha
