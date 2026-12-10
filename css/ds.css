@@ -541,6 +541,25 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .visao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .visao-lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-line); }
 .visao-lista li:first-child { border-top: 0; }
+/* ---------- Relatório da turma (boletim para a direção; imprime em A4) ---------- */
+.rel-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-4); }
+.rel-tools .back { margin-right: auto; }
+.rel-doc { gap: var(--sp-5); }
+.rel-cab { display: grid; gap: var(--sp-1); padding-bottom: var(--sp-3); border-bottom: 2px solid var(--color-primary); }
+.rel-cab h1 { margin: 0; color: var(--color-primary); }
+.rel-cab p { margin: 0; color: var(--color-ink-soft); }
+.rel-sec { display: grid; gap: var(--sp-3); align-content: start; }
+.rel-sec h2 { margin: 0; color: var(--color-primary); font-size: var(--fs-lg); }
+.rel-nota { margin: 0; color: var(--color-ink-soft); font-size: var(--fs-sm); }
+.rel-aulas { columns: 2; column-gap: var(--sp-4); margin: 0; padding-left: 1.4em; }
+.rel-aulas li { break-inside: avoid; }
+@media (max-width: 560px) { .rel-aulas { columns: 1; } }
+@media print {
+  .rel-doc { gap: 6mm; }
+  .rel-doc .stat { box-shadow: none; }
+  .rel-sec, .rel-aulas li, .rel-doc tr { break-inside: avoid; }
+  .rel-cab { border-bottom-width: 0.6mm; }
+}
 /* ---------- Materiais Didáticos (folhas A4 para imprimir) ---------- */
 .mat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
 .mat-card { display: grid; gap: var(--sp-3); grid-template-rows: auto 1fr auto; align-content: start; }
