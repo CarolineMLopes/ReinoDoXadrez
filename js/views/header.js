@@ -8,15 +8,15 @@ import { openFeedback } from './feedback.js';
 
 const LINKS = [
   ['', 'book', 'Aulas'],
-  ['professor', 'user', 'Área do professor'],
   ['exercicios', 'target', 'Perguntas'],
-  ['atividades', 'users', 'Turmas'],
+  ['professor', 'user', 'Área do professor'],
   ['pratique', 'crown', 'Pratique'],
   ['tabuleiro', 'board', 'Tabuleiro'],
   ['apostila', 'doc', 'Apostila'],
 ];
 
-const AREA = ['planos', 'aprenda', 'ensinar', 'materiais'];
+// Turmas (atividades) também fica dentro da Área do professor
+const AREA = ['planos', 'aprenda', 'ensinar', 'materiais', 'atividades'];
 
 const marca = cls => h('a', { class: cls, href: '#/' }, h('img', { src: 'assets/icone.svg', alt: '' }),
   h('span', {}, h('strong', {}, 'Reino do Xadrez'), h('small', {}, 'para professores')));

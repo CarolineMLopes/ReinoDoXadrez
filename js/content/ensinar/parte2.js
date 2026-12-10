@@ -76,10 +76,11 @@ const idades = {
     sec('O que ensinar em cada série',
       tabela(['Série', 'Recomendado'], [
         ['1º ano', 'Do tabuleiro até a promoção do peão.'],
-        ['2º, 3º e 4º ano', 'Todo o conteúdo da apostila, mais centro, mates em 1 e em 2, abertura e final de peões.'],
-        ['5º ano ao Ensino Médio', 'Todo o conteúdo da apostila e toda a parte Complementar, incluindo táticas, aberturas e relógio.'],
+        ['2º ano', 'Do tabuleiro até a promoção do peão; mate escadinha, mate com dama, mate com torre e roque; História do xadrez e Abertura Ruy Lopes.'],
+        ['3º, 4º e 5º ano', 'Todo o conteúdo da apostila, menos a notação algébrica, e todo o Complementar para Iniciantes (coordenadas, história, centro, mates em 1 e em 2, Ruy Lopes, final de peões e relógio).'],
+        ['6º ano ao Ensino Médio', 'Todo o conteúdo da apostila, incluindo a notação algébrica, e toda a parte Complementar, incluindo táticas e aberturas.'],
       ]),
-      p('O **relógio** também segue a idade: no 1º ano, a turma joga sem tempo; com 7 e 8 anos, só se mostra o gesto “jogou, apertou”; do 5º ano em diante, partidas de 10 minutos com as regras completas.')),
+      p('O **relógio** também segue a idade: no 1º e no 2º ano, a turma joga sem tempo; nas aulas curriculares, ele entra do **3º ano em diante**, com partidas de 10 minutos. Em aula extra, o relógio pode ser usado sem restrição de idade.')),
     sec('Linguagem e exemplos',
       exemplos(
         { t: '1º ano', fen: '8/8/8/8/3B4/8/8/8 w - - 0 1', p: '“O bispo anda pelos cantinhos e nunca muda de cor!”', shade: ['a1', 'b2', 'c3', 'e5', 'f6', 'g7', 'h8', 'a7', 'b6', 'c5', 'e3', 'f2', 'g1'] },

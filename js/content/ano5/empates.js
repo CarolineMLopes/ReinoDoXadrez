@@ -26,7 +26,7 @@ export const empates = {
     {
       id: 'empates', title: 'Tipos de empate', kind: 'aula', piece: 'bK',
       steps: [
-        theory('1. Acordo', 'Propõe-se **depois de jogar** e **antes** de o adversário responder. Insistir na proposta é falta de respeito.', SHUFFLE),
+        theory('1. Acordo', 'Só **depois de 15 lances de cada lado** (15 das brancas e 15 das pretas). Propõe-se **depois de jogar** e **antes** de o adversário responder. Insistir na proposta é falta de respeito.', SHUFFLE),
         theory('2. Afogamento', 'Sem xeque e sem lance legal. É um **recurso de defesa** para quem está perdendo.', STALE, { marks: { danger: ['e1', 'g1', 'e2', 'g2'] } }),
         demo('3. Repetição de diagrama', 'Mesma posição, **três vezes**, com o mesmo lado a jogar e os **mesmos direitos** (roque, en passant).', SHUFFLE, [
           { text: '**1ª vez**, vez das brancas.' }, ...round(2), ...round(3),

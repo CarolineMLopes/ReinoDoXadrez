@@ -63,5 +63,5 @@ export const IMPRESSAO = [
   { id: 'tabuleiro-pecas', titulo: 'Tabuleiro e peças de papel', publico: 'Todas as idades', resumo: 'Tabuleiro A4 com letras e números e as peças brancas e pretas para recortar, com uma dama extra.', semGabarito: true, gerar: tabuleiro },
   { id: 'cartazes', titulo: 'Cartazes para a sala', publico: 'Todas as idades', resumo: 'As regras de conduta, o valor das peças e as três defesas do xeque, em letras grandes.', semGabarito: true, gerar: cartazes },
   { id: 'certificado', titulo: 'Certificado de participação', publico: 'Fim do curso', resumo: 'Folha deitada, um por aluno: escreva os nomes e saem todos prontos para assinar.', semGabarito: true, nomes: true, gerar: certificado },
-  { id: 'anotacao', titulo: 'Folha de anotação de partidas', publico: '5º ano em diante', resumo: 'Folha A5 com 60 lances, duas por página, para anotar as partidas.', link: '#/atividades/anotacao' },
+  { id: 'anotacao', titulo: 'Folha de anotação de partidas', publico: '6º ano em diante', resumo: 'Folha A5 com 60 lances, duas por página, para anotar as partidas.', link: '#/atividades/anotacao' },
 ];

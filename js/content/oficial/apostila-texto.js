@@ -415,7 +415,7 @@ export const SECOES = [
       { k: 'p', text: '**Como explicar para o aluno:** é uma regra de “desbloqueio” para impedir que finais sem progresso se arrastem indefinidamente tentando forçar um erro.' },
       { k: 'p', text: '**Ponto obrigatório para o professor:** assim que um peão anda ou uma peça é capturada, o contador volta **do zero**. Em aulas para iniciantes, raramente se chega a 50 lances sem mexer peões, mas vale citar para que conheçam a regra completa.' },
       { k: 'h4', text: '5. Empate por acordo' },
-      { k: 'p', text: '**Como funciona:** os jogadores podem concordar em empatar a partida em qualquer momento, independentemente do que está no tabuleiro. Um jogador faz a proposta e o adversário aceita ou recusa, continuando o jogo.' },
+      { k: 'p', text: '**Como funciona:** os jogadores podem concordar em empatar a partida, independentemente do que está no tabuleiro, **depois de 15 lances de cada lado** (15 lances das Brancas e 15 lances das Pretas). Antes disso, ninguém pode propor o empate. Um jogador faz a proposta e o adversário aceita ou recusa, continuando o jogo.' },
       { k: 'p', text: '**Como explicar para o aluno:** o empate não é “desistência” nem sinal de fraqueza — é uma decisão mútua quando ambos entendem que a luta chegou a um equilíbrio ou quando o acordo é aceito.' },
       { k: 'p', text: '**Ponto obrigatório para o professor:** em torneios escolares e aulas, oriente o aluno a propor o empate de forma educada, **após fazer o seu lance e antes de acionar o relógio**, sem pressionar o colega.' },
       { k: 'nota', text: '**Dica:** nem todos os alunos vão participar de torneios, mas mesmo assim vale a pena ensinar as regras de torneio em sala de aula. Você escolhe quais delas valem dentro da sala.' },
@@ -426,13 +426,14 @@ export const SECOES = [
         ['Falta de material', 'Sem possibilidade teórica de mate com as peças restantes', 'Sim, quando constatado'],
         ['Repetição de posição', 'Mesma posição (e mesmos direitos) ocorre 3 vezes', 'Sim, ao ser reivindicada/aplicada'],
         ['Regra dos 50 lances', '50 lances de cada lado sem mexer peão nem capturar', 'Sim, ao ser reivindicada'],
-        ['Acordo', 'Ambos os jogadores aceitam encerrar em empate', 'Sim, após aceitação mútua'],
+        ['Acordo', 'Depois de 15 lances de cada lado, ambos os jogadores aceitam encerrar em empate', 'Sim, após aceitação mútua'],
       ] },
     ],
   },
   {
     id: 'notacao', pag: 'p.8–9', titulo: 'Notação algébrica', blocos: [
       { k: 'p', text: 'A **notação algébrica** é o padrão oficial do xadrez para registrar partidas, estudar posições e analisar jogadas com precisão. Na prática escolar, ela é muito mais simples e rápida de ensinar do que a antiga notação descritiva (que hoje é histórica e raramente usada em livros ou torneios).' },
+      { k: 'nota', text: '**Dica:** nas aulas curriculares, a notação algébrica é recomendada do **6º ano em diante**. Com o 3º, o 4º e o 5º ano, basta o nome das casas (aula “Coordenadas do tabuleiro”).' },
       { k: 'h4', text: '1. Notação algébrica completa vs. abreviada' },
       { k: 'p', text: 'Permitir que o aluno comece pela forma completa e depois migre para a abreviada ajuda a fixar as coordenadas do tabuleiro (a1 até h8):' },
       { k: 'ul', items: [

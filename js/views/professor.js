@@ -1,9 +1,10 @@
-// Área do professor: reúne Planos de aula, Aprenda a Jogar, Aprenda a Ensinar e Materiais didáticos.
+// Área do professor: reúne Turmas, Planos de aula, Aprenda a Jogar, Aprenda a Ensinar e Materiais didáticos.
 // Montada com os componentes do design system (css/ds.css).
 import { h, icon } from '../core/dom.js';
 import { pieceEl } from '../components/pieces.js';
 
 const ITENS = [
+  ['atividades', 'users', 'Turmas', 'Suas turmas: aulas dadas, alunos, atividades, provas, acompanhamento e as ferramentas do professor (organizador de turmas, gerador de exercícios, sequência didática).'],
   ['planos', 'doc', 'Planos de aula', 'Planos prontos de 30, 40 ou 50 minutos, por faixa de série e nível: objetivos, desenvolvimento, atividade prática e avaliação.'],
   ['materiais', 'print', 'Materiais didáticos', 'Exercícios, jogos, avaliações e folhas para imprimir e usar na sala.'],
   ['ensinar', 'bulb', 'Aprenda a Ensinar', 'Lições para quem sabe jogar e vai ensinar: como explicar, o que dizer e o que evitar.'],
@@ -16,7 +17,7 @@ export function professorView() {
       h('div', { class: 'hero-text' },
         h('p', { class: 'hero-eyebrow' }, 'Para preparar as aulas'),
         h('h1', {}, 'Área do ', h('span', {}, 'professor')),
-        h('p', {}, 'Planos, materiais para a sala e as lições para aprender a jogar e a ensinar, tudo baseado na apostila oficial.')),
+        h('p', {}, 'Suas turmas, planos, materiais para a sala e as lições para aprender a jogar e a ensinar, tudo baseado na apostila oficial.')),
       h('div', { class: 'hero-pieces', 'aria-hidden': 'true' }, ['wB', 'wQ', 'wK', 'wN'].map(pieceEl))),
     h('div', { class: 'grid-auto', style: '--min: 280px; --gap: var(--sp-3)' }, ITENS.map(([rota, ic, titulo, texto]) =>
       h('a', { class: 'card card-link area-card', href: `#/${rota}` },

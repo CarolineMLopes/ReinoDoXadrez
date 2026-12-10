@@ -1,6 +1,7 @@
 // Aba Xeque-mate: mate em 1 e em 2 (partidas reais ou posições geradas) e os mates básicos
-// a partir de posições fixas. Nos mates básicos quem resolve move as duas cores; o computador
-// (Stockfish) só entra no “Mostrar solução” e na defesa do mate em 2.
+// a partir de posições fixas. Nos mates básicos o computador (Stockfish) defende com o rei preto
+// (modo “Contra o computador”) ou quem resolve move as duas cores (modo “Mover as duas cores”).
+// O motor também mostra a solução e defende no mate em 2.
 import { h, icon } from '../core/dom.js';
 import { db } from '../core/supa.js';
 import { Board } from '../components/board.js';
@@ -45,6 +46,8 @@ export function xequeMateView({ cat = 'mate1' }) {
   const c = CATS.find(x => x.id === cat);
   if (!c) return null;
   let fonte = sessionStorage.getItem('xm-fonte') ?? 'partida';
+  let modo = sessionStorage.getItem('xm-modo') ?? 'ia'; // mates básicos: 'ia' (o computador defende) ou 'duas'
+  const contraIA = () => Boolean(c.fen) && modo === 'ia';
   let ex = null;          // exercício atual { fen, solucao, origem, fonte }
   let tok = 0;            // muda a cada reinício: respostas antigas do motor são ignoradas
   let lances = 0;         // lances do aluno
@@ -92,12 +95,14 @@ export function xequeMateView({ cat = 'mate1' }) {
       if (t !== tok) return;
       board.load(ex.fen);
       board.orientation !== ex.fen.split(' ')[1] && board.flip();
-      // mates básicos: quem resolve move as duas cores (o computador não responde)
-      board.o.side = c.fen ? null : ex.fen.split(' ')[1];
+      // mates básicos: contra o computador, o aluno move só as brancas; senão, move as duas cores
+      board.o.side = c.fen ? (contraIA() ? 'w' : null) : ex.fen.split(' ')[1];
       const lado = COR[ex.fen.split(' ')[1]];
       if (c.fen) {
         titulo.textContent = `${lado[0].toUpperCase() + lado.slice(1)} jogam e dão xeque-mate`;
-        origem.textContent = `${c.casas} Você move as brancas e também o rei preto, procurando a melhor defesa.`;
+        origem.textContent = contraIA()
+          ? `${c.casas} Você joga com as brancas; o computador defende com o rei preto, sempre fugindo do mate.`
+          : `${c.casas} Você move as brancas e também o rei preto, procurando a melhor defesa.`;
       } else {
         titulo.textContent = `${lado[0].toUpperCase() + lado.slice(1)} jogam e dão mate em ${c.n}`;
         origem.replaceChildren(...(ex.origem === 'partida'
@@ -120,7 +125,7 @@ export function xequeMateView({ cat = 'mate1' }) {
     busy(false);
     board.lock(false);
     say('info', c.fen
-      ? `Mova as brancas e depois o rei preto, um lance de cada vez. ${c.dica}`
+      ? (contraIA() ? `Jogue com as brancas: o computador responde com o rei preto. ${c.dica}` : `Mova as brancas e depois o rei preto, um lance de cada vez. ${c.dica}`)
       : c.n === 1 ? 'Encontre o lance que dá xeque-mate.' : 'Encontre o primeiro lance: depois dele, qualquer defesa leva mate.');
   }
   const recomecar = () => { if (ex) iniciar(); };
@@ -160,12 +165,30 @@ export function xequeMateView({ cat = 'mate1' }) {
     // sem material para dar mate (a peça foi capturada): fim do exercício
     if (st === 'draw') return fim(false, `O rei preto capturou ${m.captured === 'q' ? 'a dama' : 'a torre'}. Sem ela, não há mais mate. Tente de novo ou veja a solução.`);
     if (lances >= 50) return fim(false, 'Passaram 50 lances sem mate: pela regra dos 50 lances, é empate. Tente de novo.');
+    if (contraIA() && m.color === 'w') return defesaIA(t, st);
     board.lock(false);
     if (m.color === 'w') {
       say('info', st === 'check' ? 'Xeque! Agora mova o rei preto para sair do xeque.' : 'Agora mova o rei preto: procure a melhor defesa.');
     } else {
       say('info', m.captured ? `O rei preto capturou uma ${pieceName(m.captured)}, mas ainda dá mate com a outra. Vez das brancas.` : `Vez das brancas (${lances} ${lances === 1 ? 'lance' : 'lances'} até agora).`);
     }
+  }
+
+  // ---------- mates básicos contra o computador: o rei preto escolhe a melhor defesa ----------
+  async function defesaIA(t, st) {
+    say('wait', st === 'check' ? 'Xeque! O computador procura uma fuga para o rei preto…' : 'O computador procura a melhor defesa…');
+    await espera(350);
+    const r = await motor.analisar(board.game.fen, { depth: 14 });
+    if (t !== tok || !vivo() || !r.best) return;
+    const { from, to, promotion } = uci(r.best);
+    const mv = board.play(from, to, promotion);
+    board.arrows([[from, to]]);
+    atualizarVez();
+    if (board.game.status() === 'draw') return fim(false, `O rei preto capturou ${mv?.captured === 'q' ? 'a dama' : 'a torre'}. Sem ela, não há mais mate. Tente de novo ou veja a solução.`);
+    board.lock(false);
+    say('info', mv?.captured
+      ? `O rei preto capturou uma ${pieceName(mv.captured)}, mas ainda dá mate com a outra. Sua vez.`
+      : `O rei preto foi para ${to}. Sua vez (${lances} ${lances === 1 ? 'lance' : 'lances'} até agora).`);
   }
 
   // ---------- solução ----------
@@ -210,6 +233,15 @@ export function xequeMateView({ cat = 'mate1' }) {
         carregar();
       } }, label)));
 
+  // mates básicos: jogar contra o computador ou mover as duas cores
+  const modos = c.fen && h('div', { class: 'segmented', role: 'group', 'aria-label': 'Quem move o rei preto' },
+    [['ia', 'Contra o computador'], ['duas', 'Mover as duas cores']].map(([id, label]) =>
+      h('button', { type: 'button', 'aria-pressed': String(modo === id), onclick: e => {
+        modo = id; sessionStorage.setItem('xm-modo', id);
+        e.currentTarget.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+        carregar();
+      } }, label)));
+
   // categorias em dois grupos: mates básicos da apostila e complementares
   const grupo = (rotulo, ids) => h('div', { class: 'stack sm' },
     h('span', { class: 'muted small' }, rotulo),
@@ -221,11 +253,11 @@ export function xequeMateView({ cat = 'mate1' }) {
     h('div', { class: 'free' }, board.el,
       h('div', { class: 'free-side stack' },
         h('a', { class: 'back', href: '#/pratique' }, icon('back'), 'Pratique Xadrez'),
-        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos. Os lances são conferidos na hora.'))),
+        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos, com o computador defendendo. Os lances são conferidos na hora.'))),
         h('nav', { class: 'panel', 'aria-label': 'Categorias' },
           grupo('Mates básicos (apostila)', ['escadinha', 'dama', 'torre']),
           grupo('Complementar', ['mate1', 'mate2']),
-          fontes),
+          fontes, modos),
         h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg,
           h('div', { class: 'cluster', style: '--gap: var(--sp-2)' }, btnRetry, btnSol, !c.fen && btnNext)))));
   carregar();

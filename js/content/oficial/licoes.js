@@ -491,7 +491,8 @@ const empates = modulo('empates', 'Tipos de empate', 'wK', '#4b5563', 'Cinco for
         { text: '…e assim por diante. Se chegar a **50 lances de cada lado**, pode-se pedir o **empate**.' },
         { move: 'a2a3', text: '**Um peão andou: o contador volta a 0!** Uma **captura** também zera a contagem.', arrows: [['a2', 'a3']], marks: { good: ['a3'] } },
       ], { mode: 'match' }),
-      demo('5. Acordo', 'Os dois combinam o empate, **a qualquer momento**. Empate por acordo **não é desistência**. Veja a ordem certa:', START, [
+      demo('5. Acordo', 'Os dois combinam o empate, mas só **depois de 15 lances de cada lado** (15 das brancas e 15 das pretas). Empate por acordo **não é desistência**. Veja a ordem certa:', START, [
+        { text: '**Antes:** confira se já foram **15 lances das brancas** e **15 lances das pretas**. Antes disso, ninguém pode propor o empate.' },
         { move: 'e2e4', text: '**1º** Faça o **seu lance**.', arrows: [['e2', 'e4']] },
         { text: '**2º** Diga com educação: **“Proponho empate.”**' },
         { text: '**3º** Só então **aperte o relógio**. O adversário aceita ou recusa e, se recusar, o jogo continua.' },
@@ -507,9 +508,10 @@ const empates = modulo('empates', 'Tipos de empate', 'wK', '#4b5563', 'Cinco for
         { fen: '8/8/3k4/8/8/P1K5/8/1R5r w - - 0 1', text: 'E 50 lances de cada lado sem peão e sem captura?' },
         { text: '**Regra dos 50 lances**: termina **ao ser reivindicada**.' },
         { fen: START, text: 'E quando os dois combinam?' },
-        { text: '**Acordo**: termina **quando os dois aceitam**.' },
+        { text: '**Acordo**: depois de **15 lances de cada lado**; termina **quando os dois aceitam**.' },
       ], { mode: 'match', nextLabel: 'Conferir' }),
       ask('No empate, cada jogador recebe…', ['Meio ponto', 'Um ponto', 'Nada'], 0, 'Ninguém vence.'),
+      ask('A partir de quando pode propor o empate por acordo?', ['Depois de 15 lances de cada lado', 'A qualquer momento', 'Depois de 5 lances'], 0, '15 lances das brancas e 15 das pretas.'),
       classify(STALE, ['check', 'mate', 'stalemate'], 'O rei preto está em xeque?', 'Xeque, xeque-mate ou afogamento?'),
       ask('Rei e cavalo contra rei. Resultado?', ['Empate por falta de material', 'Vitória do cavalo', 'A partida continua'], 0, 'Dá para dar mate?', { board: { fen: '8/8/4k3/8/8/3KN3/8/8 w - - 0 1' } }),
       ask('A dama deu o mesmo xeque, Dd8+, três vezes, e a posição se repetiu 3 vezes. Resultado?', ['Empate por repetição', 'Vitória das brancas', 'A partida continua para sempre'], 0, 'Xeque perpétuo.', { board: { fen: '3Q2k1/5p2/6p1/8/8/8/5PPP/6K1 b - - 0 1', marks: { ring: ['d8'] } } }),

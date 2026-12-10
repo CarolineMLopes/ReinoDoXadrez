@@ -12,7 +12,7 @@ import { inglesa, italiana, siciliana } from './em2/aberturas.js';
 const COMP_MODS = ['coordenadas', 'historia', 'centro', 'tatica', 'taticas', 'abertura', 'final-peoes', 'relogio'];
 const COMP_AULAS = ['e2-coordenadas', 'e2-historia', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e2-taticas', 'e1-abertura', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-final-peoes', 'e2-relogio'];
 // Complementar dividido por nível: o professor vê o que combina com Iniciantes e com Intermediários.
-// O relógio serve aos dois (aulas curriculares do 3º ano em diante; está no filtro do 2º ao 4º ano).
+// O relógio serve aos dois (aulas curriculares do 3º ano em diante).
 const COMP_GRUPOS = [
   { title: 'Complementar para Iniciantes', aulas: ['e2-coordenadas', 'e2-historia', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes', 'e2-relogio'] },
   { title: 'Complementar para Intermediários', aulas: ['e2-taticas', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-relogio'] },
@@ -87,8 +87,11 @@ const ate = (de, fim) => oficiais.slice(oficiais.findIndex(a => a.id === de), of
 /** Aulas recomendadas para cada série. */
 export const RECOMENDADO = [
   { id: '1', label: '1º ano', aulas: [...ate('e1-tabuleiro', 'e1-promocao'), 'e2-historia'] },
-  { id: '2-4', label: '2º, 3º e 4º ano', aulas: [...ate('e1-tabuleiro', 'e2-ganho'), 'e2-coordenadas', 'e2-historia', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes', 'e2-relogio'] },
-  { id: '5', label: '5º ano ao Ensino Médio', aulas: [...ate('e1-tabuleiro', 'e1-notacao'), 'e2-coordenadas', 'e2-historia', 'e2-centro', 'e2-mate1', 'e2-mate2', 'e1-abertura', 'e2-final-peoes', 'e2-taticas', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-relogio'] },
+  { id: '2', label: '2º ano', aulas: [...ate('e1-tabuleiro', 'e1-promocao'), 'e1-escadinha', 'e1-dama', 'e1-torre', 'e1-roque', 'e2-historia', 'e1-abertura'] },
+  // 3º ao 5º ano: Iniciantes e Intermediários (sem a notação algébrica) e todo o Complementar para Iniciantes
+  { id: '3-5', label: '3º, 4º e 5º ano', aulas: [...ate('e1-tabuleiro', 'e2-ganho'), ...COMP_GRUPOS[0].aulas] },
+  // 6º ano ao Ensino Médio: tudo
+  { id: '6-em', label: '6º ano ao Ensino Médio', aulas: [...ate('e1-tabuleiro', 'e1-notacao'), ...COMP_AULAS] },
 ];
 
 /** Lição avulsa, com o módulo a que pertence. */
