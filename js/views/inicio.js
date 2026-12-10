@@ -4,7 +4,7 @@ import { h, icon } from '../core/dom.js';
 import { pieceEl } from '../components/pieces.js';
 import { levels, complementares } from '../content/levels.js';
 import { siteFooter } from './rodape.js';
-import { PLANOS, textoAnual } from '../core/planos.js';
+import { PLANOS, textoAnual, COMPARACAO } from '../core/planos.js';
 
 // contato para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
 // WHATSAPP: só números, com 55 e o DDD (ex.: '5511912345678'). Preenchido, o link abre o WhatsApp;
@@ -42,20 +42,13 @@ const PASSOS = [
 ];
 
 // Planos: os mesmos da conta (js/core/planos.js). Com preco null, aparece "Valor em breve".
-// Comparação dos planos (true = incluído, null = não incluído)
-const RECURSOS = [
-  ['Regras do xadrez', true, true, true],
-  ['Aulas de aprendizagem', 'Limitadas', 'Todas', 'Todas'],
-  ['Apostilas', 'Amostras', 'Todas', 'Todas'],
-  ['Exercícios', 'Limitados', 'Todos', 'Todos'],
-  ['Atividades para imprimir', 'Algumas', 'Todas', 'Todas'],
-  ['Banco de perguntas', 'Limitado', 'Completo', 'Completo'],
-  ['Plano de aulas', null, null, true],
-  ['Metodologia de ensino', 'Introdução', 'Completo', 'Completo'],
-  ['Planejamento de aulas', null, null, true],
-  ['Organização de turmas', null, null, true],
-  ['Campeonatos escolares', null, null, true],
-];
+// Comparação dos planos: a tabela (COMPARACAO) fica em js/core/planos.js, ao lado das regras de cada plano.
+// Célula: incluído (check), limite exato (texto em destaque) ou não incluído (cadeado), sempre com texto para leitor de tela.
+function celulaPlano(x) {
+  if (x === true) return h('span', { class: 'plan-ok' }, icon('check'), h('span', { class: 'sr-only' }, 'Incluído'));
+  if (x === false) return h('span', { class: 'plan-no' }, icon('lock'), h('span', {}, 'Não incluído'));
+  return h('span', { class: 'plan-limite' }, x);
+}
 
 const irPara = id => e => {
   e?.preventDefault?.();
@@ -174,14 +167,16 @@ export function landingView({ onLogin }) {
             h('p', {}, pl.texto),
             h('button', { class: pl.destaque ? 'btn' : 'btn petrol', type: 'button', onclick: () => onLogin('cadastro', pl.id) }, 'Criar conta')))),
         h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },
-          h('caption', { class: 'sr-only' }, 'Comparação dos planos'),
+          h('caption', { class: 'sr-only' }, 'Comparação dos planos: o que entra em cada um'),
           h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Recursos'),
-            PLANOS.map(pl => h('th', { scope: 'col', class: pl.destaque ? 'destaque' : null }, pl.nome)))),
-          h('tbody', {}, RECURSOS.map(([nome, ...v]) => h('tr', {}, h('th', { scope: 'row' }, nome),
-            v.map((x, i) => h('td', { class: PLANOS[i].destaque ? 'destaque' : null },
-              x === true ? [icon('check'), h('span', { class: 'sr-only' }, 'Incluído')]
-                : x === null ? [h('span', { class: 'nao', 'aria-hidden': 'true' }, '—'), h('span', { class: 'sr-only' }, 'Não incluído')]
-                  : x))))))),
+            PLANOS.map(pl => h('th', { scope: 'col', class: pl.destaque ? 'destaque' : null }, pl.nome,
+              h('small', {}, pl.mes ? `${pl.preco}/mês` : pl.preco ?? 'Valor em breve'))))),
+          h('tbody', {}, COMPARACAO.map(([nome, ...v]) => h('tr', {}, h('th', { scope: 'row' }, nome),
+            v.map((x, i) => h('td', { class: PLANOS[i].destaque ? 'destaque' : null }, celulaPlano(x)))))))),
+        h('p', { class: 'plan-legenda muted small' },
+          h('span', { class: 'plan-ok' }, icon('check')), 'Incluído',
+          h('span', { class: 'plan-limite' }, 'Limite'), 'O que o plano libera',
+          h('span', { class: 'plan-no' }, icon('lock')), 'Não incluído'),
         // pacotes maiores (escolas e projetos), combinados por e-mail
         h('p', { class: 'plan-escola muted small' }, 'Precisa de acesso para uma escola ou projeto com vários alunos? ',
           h('a', linkContato(), 'Fale conosco'))),

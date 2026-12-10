@@ -6,7 +6,7 @@ import { conta } from './conta.js';
 import { levels } from '../content/levels.js';
 
 export const PLANOS = [
-  { id: 'gratuito', nome: 'Gratuito', preco: 'Grátis', texto: 'Ideal para conhecer o site, trabalhar o nível Iniciante e testar as ferramentas básicas: 5 folhas, a parte 1 de Aprenda a Ensinar, os mates básicos e o computador até o nível Fácil.' },
+  { id: 'gratuito', nome: 'Gratuito', preco: 'Grátis', texto: 'Ideal para conhecer o site, trabalhar o nível Iniciante e testar as ferramentas básicas: 7 folhas, a parte 1 de Aprenda a Ensinar, os mates básicos e o computador até o nível Fácil.' },
   { id: 'essencial', nome: 'Essencial', preco: 'R$ 14,90', mes: true, anual: 'R$ 149,00', texto: 'Conteúdo completo para estudar e aplicar as aulas: todas as aulas e perguntas, a apostila inteira, táticas e problemas avançados, treino de aberturas, o computador até o nível Máximo, todos os materiais didáticos e os certificados.' },
   { id: 'completo', nome: 'Completo', preco: 'R$ 29,90', mes: true, anual: 'R$ 299,00', destaque: 'Mais completo', texto: 'Tudo do Essencial e a gestão pedagógica completa para o professor: Turmas, Planos de aula, Organizador de turmas, Sequência didática e Campeonato da sala.' },
 ];
@@ -66,6 +66,31 @@ export const complementarLiberado = () => !gratuito();
 export const licaoEnsinarLiberada = lic => temPlano('essencial') || lic.parte?.id === 'primeiros-passos';
 // Aprenda a Jogar: no Gratuito, as regras do zero (Começando e As regras do jogo); "Jogando melhor" é do Essencial.
 export const licaoJogarLiberada = lic => temPlano('essencial') || ['comecando', 'regras'].includes(lic.parte?.id);
+
+// ---------- tabela comparativa (página inicial) ----------
+// Cada linha: [recurso, gratuito, essencial, completo]. true = incluído; false = não incluído; texto = limite exato.
+// Os números vêm das regras acima e das rotas (EXIGE em js/app.js): ao mudar o que um plano libera, mude a linha aqui também.
+const TOTAL_AULAS = new Set(levels.flatMap(l => l.aulas.map(a => a.id))).size;
+export const COMPARACAO = [
+  ['Aulas com projeção para a sala', `${AULAS_GRATIS.size} aulas (Iniciantes)`, `Todas as ${TOTAL_AULAS}`, `Todas as ${TOTAL_AULAS}`],
+  ['Perguntas para a turma', 'Só Iniciantes', true, true],
+  ['Apostila', 'Assuntos de Iniciantes', 'Completa + Complementar', 'Completa + Complementar'],
+  ['Materiais para imprimir', `${MATERIAIS_GRATIS.size} folhas`, 'Todos', 'Todos'],
+  ['Certificados', false, true, true],
+  ['Gerador de exercícios e banco de perguntas', 'Temas de Iniciantes', 'Todos os temas', 'Todos os temas'],
+  ['Pratique: desafio do dia, movimentação, jogos e regras', true, true, true],
+  ['Pratique: melhor lance, captura, ameaças, xeque‑mate e quiz', false, true, true],
+  ['Xeque-mate', '3 mates básicos', 'Mates básicos + mate em 1 e em 2', 'Mates básicos + mate em 1 e em 2'],
+  ['Tabuleiro livre', true, true, true],
+  ['Jogar contra o computador', 'Até o nível Fácil', 'Todos os níveis', 'Todos os níveis'],
+  ['Treino de aberturas', false, true, true],
+  ['Aprenda a Jogar', 'Começando + As regras do jogo', 'Completo', 'Completo'],
+  ['Aprenda a Ensinar', 'Primeiros passos', 'Completo', 'Completo'],
+  ['Turmas, alunos, atividades e provas', false, false, true],
+  ['Planos de aula (30, 40 ou 50 min)', false, false, true],
+  ['Organizador de turmas e sequência didática', false, false, true],
+  ['Campeonato da sala', false, false, true],
+];
 
 // ---------- telas de bloqueio ----------
 const nomeDo = min => planoPorId(min).nome;
