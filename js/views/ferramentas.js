@@ -64,6 +64,7 @@ const FERRAMENTAS = [
   ['Gerador de certificados', 'crown', 'Certificado de participação com o nome de cada aluno, um por folha.', '#/materiais/certificado', 'essencial'],
   ['Sequência didática', 'map', 'Distribua as aulas da turma pelas datas do calendário e imprima o planejamento.', `#/${BASE}/sequencia`, 'completo'],
   ['Campeonato da sala', 'medal', 'Um campeonato simples para a sala de aula: sorteio das mesas, resultados e classificação.', `#/${BASE}/campeonato`, 'completo'],
+  ['Glossário ilustrado', 'book', 'Coluna, fileira, diagonal, afogamento, promoção, roque, en passant, cravada e garfo, cada um com um tabuleiro.', '#/glossario'],
   ['Exportação em PDF', 'print', 'Como salvar em PDF as folhas, os planos, as provas e os materiais.', `#/${BASE}/pdf`],
 ];
 

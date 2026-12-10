@@ -13,6 +13,7 @@ import { planosView, planoView } from './views/planos.js';
 import { presentView } from './views/present.js';
 import { apoioView } from './views/apoio.js';
 import { freeBoardView } from './views/freeboard.js';
+import { glossarioView } from './views/glossario.js';
 import { turmasView, turmaView, acompanhamentoView } from './views/atividades.js';
 import { fazerView } from './views/fazer.js';
 import { ferramentasView, organizadorView, geradorView, bancoView, sequenciaView, pdfView } from './views/ferramentas.js';
@@ -58,6 +59,7 @@ const routes = [
   ['materiais/:id', materialView, { print: true }],
   ['exercicios', exercisesView],
   ['tabuleiro', freeBoardView],
+  ['glossario', glossarioView],
   ['tabuleiro/computador', computadorView],
   ['tabuleiro/aberturas', aberturasView],
   ['tabuleiro/aberturas/:abertura', aberturasView],
