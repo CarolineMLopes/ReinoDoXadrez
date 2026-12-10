@@ -28,11 +28,11 @@ const PASSOS = [
   ['screen', 'Dê a aula e acompanhe', 'Projete a aula, aplique atividades e provas e veja o desempenho de cada turma.'],
 ];
 
-// Planos: o valor (preco) ainda não foi definido; enquanto for null, aparece "Valor em breve".
+// Planos: valor mensal (preco). Com preco null, aparece "Valor em breve".
 const PLANOS = [
-  { id: 'gratuito', nome: 'Gratuito', texto: 'Para conhecer a plataforma: as regras do xadrez e uma amostra das aulas, apostilas e atividades.', preco: null },
-  { id: 'essencial', nome: 'Essencial', texto: 'Todo o conteúdo para ensinar: aulas, apostilas, exercícios, atividades para imprimir e o banco de perguntas.', preco: null },
-  { id: 'completo', nome: 'Completo', texto: 'Tudo do Essencial e as ferramentas do professor: planos e planejamento de aulas, turmas e campeonatos.', preco: null, destaque: 'Mais completo' },
+  { id: 'gratuito', nome: 'Gratuito', texto: 'Para conhecer a plataforma: as regras do xadrez e uma amostra das aulas, apostilas e atividades.', preco: 'Grátis' },
+  { id: 'essencial', nome: 'Essencial', texto: 'Todo o conteúdo para ensinar: aulas, apostilas, exercícios, atividades para imprimir e o banco de perguntas.', preco: 'R$ 49,90', mes: true },
+  { id: 'completo', nome: 'Completo', texto: 'Tudo do Essencial e as ferramentas do professor: planos e planejamento de aulas, turmas e campeonatos.', preco: 'R$ 97,00', mes: true, destaque: 'Mais completo' },
 ];
 // Comparação dos planos (true = incluído, null = não incluído)
 const RECURSOS = [
@@ -162,7 +162,7 @@ export function landingView({ onLogin }) {
           h('article', { class: `plan-card${pl.destaque ? ' destaque' : ''}`, 'aria-labelledby': `plano-${pl.id}` },
             pl.destaque && h('span', { class: 'plan-tag' }, pl.destaque),
             h('h3', { id: `plano-${pl.id}` }, pl.nome),
-            h('p', { class: 'plan-price' }, pl.preco ?? 'Valor em breve'),
+            h('p', { class: 'plan-price' }, pl.preco ?? 'Valor em breve', pl.mes && h('span', { class: 'plan-per' }, '/mês')),
             h('p', {}, pl.texto),
             h('button', { class: pl.destaque ? 'btn' : 'btn petrol', type: 'button', onclick: () => onLogin('cadastro') }, 'Criar conta')))),
         h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },

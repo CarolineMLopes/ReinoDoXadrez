@@ -276,7 +276,8 @@ a.list-main:hover strong { text-decoration: underline; }
 .plan-card > p { color: var(--color-ink-soft); }
 .plan-card.destaque { border-color: var(--color-highlight); border-top-color: var(--color-highlight); box-shadow: var(--shadow-md); }
 .plan-tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: var(--color-highlight); color: var(--color-primary); font: var(--fw-bold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
-.plan-price { font: 700 var(--fs-xl) var(--font-title); color: var(--color-primary); }
+.plan-card > .plan-price, .plan-price { font: 700 var(--fs-num) var(--font-title); color: var(--color-primary); }
+.plan-per { margin-left: 2px; font: 400 var(--fs-md) var(--font-text); color: var(--color-ink-soft); }
 .plan-price small { display: block; font: 400 var(--fs-sm) var(--font-text); color: var(--color-ink-soft); }
 .plan-card .btn { justify-self: stretch; justify-content: center; }
 .plan-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--color-surface); border: var(--border); border-radius: var(--radius-md); overflow: hidden; }
