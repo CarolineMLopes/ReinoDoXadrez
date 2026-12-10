@@ -10,6 +10,7 @@ import { SKILLS } from '../gerador/conteudos.js';
 import { SECOES, secaoPorId, montar, hoje } from '../pratique/secoes.js';
 import { CATS } from './xequemate.js';
 import { BUILD } from './fazer.js';
+import { pratiqueLiberada, mateLiberado, complementarLiberado, etiquetaPlano } from '../core/planos.js';
 
 // ---------- progresso no aparelho ----------
 const KEY = 'reino-xadrez-pratique';
@@ -43,6 +44,7 @@ export function pratiqueView() {
       h('span', { class: 'area-ic', 'aria-hidden': 'true' }, icon(s.icone)),
       h('h2', {}, s.titulo, s.complementar && h('span', { class: 'tag' }, 'Complementar')),
       h('p', { class: 'muted' }, s.texto),
+      !pratiqueLiberada(s.id) && etiquetaPlano('essencial'),
       h('span', { class: 'cluster between card-go-row' },
         h('span', { class: 'muted small' }, m ? `Melhor: ${m.ok} de ${m.total}` : ''),
         h('span', { class: 'card-go' }, 'Praticar', icon('next'))));
@@ -66,7 +68,7 @@ export function pratiqueView() {
           h('a', { class: `btn ${fezHoje ? 'plain' : ''}`, href: '#/pratique/diario' }, icon(fezHoje ? 'repeat' : 'flag'), fezHoje ? 'Refazer' : 'Começar')))),
 
     h('div', { class: 'grid-auto', style: '--min: 280px; --gap: var(--sp-3)' }, SECOES.filter(s => !s.diario).map(cartao)),
-    comp,
+    complementarLiberado() && comp,
 
     h('section', { class: 'panel' },
       h('div', { class: 'section-head' }, h('h2', {}, 'Xeque-mate'),
@@ -75,6 +77,7 @@ export function pratiqueView() {
         h('a', { class: 'card card-link xm-card', href: `#/xeque-mate/${c.id}` },
           h('strong', {}, c.nome.replace(' (complementar)', '')),
           h('span', { class: 'muted small' }, c.fen ? 'Mate básico da apostila' : 'Complementar'),
+          !mateLiberado(c.id) && etiquetaPlano('essencial'),
           h('span', { class: 'card-go' }, 'Abrir', icon('next')))))));
 }
 
@@ -83,7 +86,7 @@ export function praticaView({ secao: id }) {
   const s = secaoPorId(id);
   if (!s) return null;
   document.documentElement.dataset.band = 's';
-  const items = montar(s, { comp: ler().comp });
+  const items = montar(s, { comp: ler().comp && complementarLiberado() });
   const results = [];
   let index = 0;
 

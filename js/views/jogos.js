@@ -4,6 +4,7 @@ import { h, icon } from '../core/dom.js';
 import { Board } from '../components/board.js';
 import { EMPTY, FILES } from '../core/game.js';
 import { play } from '../core/audio.js';
+import { temPlano, etiquetaPlano } from '../core/planos.js';
 
 const KEY = 'reino-xadrez-pratique';
 const ler = () => { try { return { jogos: {}, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { jogos: {} }; } };
@@ -38,7 +39,7 @@ export function jogosView() {
         h('p', { class: 'muted' }, 'Uma partida completa, com o nível que você escolher.'), h('span', { class: 'card-go' }, 'Jogar', icon('next'))),
       h('a', { class: 'card card-link area-card', href: '#/tabuleiro/aberturas' },
         h('span', { class: 'area-ic', 'aria-hidden': 'true' }, icon('flag')), h('h2', {}, 'Treino de aberturas', h('span', { class: 'tag' }, 'Complementar')),
-        h('p', { class: 'muted' }, 'Jogue os primeiros lances das aberturas e veja por que cada um é bom.'), h('span', { class: 'card-go' }, 'Treinar', icon('next')))));
+        h('p', { class: 'muted' }, 'Jogue os primeiros lances das aberturas e veja por que cada um é bom.'), !temPlano('essencial') && etiquetaPlano('essencial'), h('span', { class: 'card-go' }, 'Treinar', icon('next')))));
 }
 
 export function jogoView({ jogo: id }) {

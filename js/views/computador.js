@@ -8,6 +8,7 @@ import { abasTabuleiro } from '../components/abas.js';
 import { motor, uci } from '../core/motor.js';
 import { sanPt } from '../gerador/mates.js';
 import { conta } from '../core/conta.js';
+import { nivelLiberado, etiquetaPlano } from '../core/planos.js';
 
 const NIVEIS = [
   { id: 0, nome: 'Iniciante', ms: 150 },
@@ -20,7 +21,9 @@ const COR = { w: 'brancas', b: 'pretas' };
 
 export function computadorView() {
   let cor = sessionStorage.getItem('ia-cor') ?? 'w';
-  let nivel = NIVEIS.find(n => String(n.id) === sessionStorage.getItem('ia-nivel')) ?? NIVEIS[1];
+  // no Gratuito, só os níveis mais fáceis
+  const niveis = NIVEIS.filter(n => nivelLiberado(n.id));
+  let nivel = niveis.find(n => String(n.id) === sessionStorage.getItem('ia-nivel')) ?? NIVEIS[1];
   let tok = 0;
   let ativa = false;      // partida em andamento
   let salva = false;
@@ -48,7 +51,8 @@ export function computadorView() {
       } }, texto))));
   const config = h('section', { class: 'panel', 'aria-label': 'Configurar partida' },
     grupo('Você joga com', [['w', 'Brancas'], ['b', 'Pretas']], () => cor, v => { cor = v; sessionStorage.setItem('ia-cor', v); }),
-    grupo('Nível do computador', NIVEIS.map(n => [n.id, n.nome]), () => nivel.id, v => { nivel = NIVEIS.find(n => n.id === v); sessionStorage.setItem('ia-nivel', v); }));
+    grupo('Nível do computador', niveis.map(n => [n.id, n.nome]), () => nivel.id, v => { nivel = NIVEIS.find(n => n.id === v); sessionStorage.setItem('ia-nivel', v); }),
+    niveis.length < NIVEIS.length && h('p', { class: 'muted small cluster' }, `Níveis ${NIVEIS.filter(n => !nivelLiberado(n.id)).map(n => n.nome).join(', ').replace(/, (?=[^,]*$)/, ' e ')}: `, etiquetaPlano('essencial')));
 
   const btnStart = h('button', { class: 'btn small', type: 'button', onclick: () => comecar() }, icon('next'), 'Começar partida');
   const btnRestart = h('button', { class: 'btn plain small', type: 'button', onclick: () => comecar() }, icon('reset'), 'Reiniciar');

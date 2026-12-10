@@ -38,7 +38,7 @@ import { guardarSite } from './core/offline.js';
 import { conta } from './core/conta.js';
 import { toast } from './components/ui.js';
 import { h, icon } from './core/dom.js';
-import { soPlano, bloqueioView, materialLiberado, licaoEnsinarLiberada, aulaLiberada, categoriaLiberada } from './core/planos.js';
+import { soPlano, bloqueioView, materialLiberado, licaoEnsinarLiberada, aulaLiberada, categoriaLiberada, pratiqueLiberada, mateLiberado } from './core/planos.js';
 import { licaoPorId as licaoEnsinar } from './content/ensinar/index.js';
 
 const routes = [
@@ -103,6 +103,8 @@ const EXIGE = {
   'atividades/ferramentas/turmas': ['completo', 'Organizador de turmas'],
   'atividades/ferramentas/sequencia': ['completo', 'Planejamento de aulas'],
   'atividades/ferramentas/campeonato': ['completo', 'Campeonato da sala'],
+  'tabuleiro/aberturas': ['essencial', 'Treino de aberturas'],
+  'tabuleiro/aberturas/:abertura': ['essencial', 'Treino de aberturas'],
 };
 // dentro de Turmas, abrem em qualquer plano: a folha de anotação, o painel de ferramentas, o PDF, o gerador e o banco
 const ATIVIDADES_LIVRES = new Set(['atividades/anotacao', 'atividades/ferramentas', 'atividades/ferramentas/pdf', 'atividades/ferramentas/exercicios', 'atividades/ferramentas/banco']);
@@ -112,6 +114,10 @@ function comPlano([pattern, view, opts]) {
   if (regra) return [pattern, soPlano(regra[0], view, regra[1]), opts];
   if (pattern === 'materiais/:id') return so(p => materialLiberado(p.id), 'essencial', 'Material para imprimir');
   if (pattern === 'ensinar/:licao') return so(p => !licaoEnsinar(p.licao) || licaoEnsinarLiberada(licaoEnsinar(p.licao)), 'completo', 'Aprenda a Ensinar');
+  if (pattern === 'pratique/:secao') return so(p => pratiqueLiberada(p.secao), 'essencial', 'Pratique Xadrez');
+  // sem categoria, o Xeque-mate abre no mate em 1; no Gratuito, abre na escadinha
+  if (pattern === 'xeque-mate') return [pattern, p => view(mateLiberado('mate1') ? p : { ...p, cat: 'escadinha' }), opts];
+  if (pattern === 'xeque-mate/:cat') return so(p => mateLiberado(p.cat), 'essencial', 'Xeque-mate');
   if (pattern.startsWith('aulas/:aula')) return so(p => aulaLiberada(p.aula), 'essencial', 'Aula');
   if (pattern === 'projetar/:year/:mod/:lesson') return so(p => categoriaLiberada(p.year), 'essencial', 'Aula');
   return [pattern, view, opts];

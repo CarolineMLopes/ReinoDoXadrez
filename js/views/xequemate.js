@@ -8,6 +8,7 @@ import { Board } from '../components/board.js';
 import { pieceName } from '../core/game.js';
 import { motor, uci } from '../core/motor.js';
 import { forcaMate, gerarMate, linha, uciOf } from '../gerador/mates.js';
+import { mateLiberado } from '../core/planos.js';
 
 // Posições fixas pedidas pela coordenação. Não alterar as casas.
 export const CATS = [
@@ -246,7 +247,7 @@ export function xequeMateView({ cat = 'mate1' }) {
   const grupo = (rotulo, ids) => h('div', { class: 'stack sm' },
     h('span', { class: 'muted small' }, rotulo),
     h('div', { class: 'cluster' }, CATS.filter(x => ids.includes(x.id)).map(x =>
-      h('a', { class: 'tool', href: `#/xeque-mate/${x.id}`, 'aria-current': x.id === c.id ? 'page' : null, 'aria-pressed': String(x.id === c.id) }, x.nome.replace(' (complementar)', '')))));
+      h('a', { class: 'tool', href: `#/xeque-mate/${x.id}`, 'aria-current': x.id === c.id ? 'page' : null, 'aria-pressed': String(x.id === c.id) }, !mateLiberado(x.id) && icon('lock'), x.nome.replace(' (complementar)', '')))));
 
   // montada com os componentes do design system (css/ds.css)
   const el = h('div', { class: 'wrap free-page enter' },

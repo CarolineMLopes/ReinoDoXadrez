@@ -38,6 +38,16 @@ const TEMAS_GRATIS = new Set(['cores', 'linhas', 'montagem', 'valor', 'peao', 'g
 export const temaLiberado = id => !gratuito() || TEMAS_GRATIS.has(id);
 // Perguntas e projeção: no Gratuito, só a categoria Iniciantes.
 export const categoriaLiberada = year => !gratuito() || year === 'em1';
+// Pratique: no Gratuito, o desafio do dia, a movimentação, os jogos e os questionários de regras.
+const PRATIQUE_GRATIS = new Set(['diario', 'movimento', 'jogos', 'regras']);
+export const pratiqueLiberada = id => !gratuito() || PRATIQUE_GRATIS.has(id);
+// Xeque-mate: no Gratuito, os mates básicos da apostila (mate em 1 e em 2 são do Essencial).
+const MATES_GRATIS = new Set(['escadinha', 'dama', 'torre']);
+export const mateLiberado = id => !gratuito() || MATES_GRATIS.has(id);
+// Contra o computador: no Gratuito, só os níveis Iniciante e Fácil (ids do Stockfish 0 e 4).
+export const nivelLiberado = id => !gratuito() || id <= 4;
+// Conteúdo complementar (fora da apostila) nos exercícios: a partir do Essencial.
+export const complementarLiberado = () => !gratuito();
 // Aprenda a Ensinar: só a introdução (parte 1) no Gratuito e no Essencial.
 export const licaoEnsinarLiberada = lic => temPlano('completo') || lic.parte?.id === 'primeiros-passos';
 
