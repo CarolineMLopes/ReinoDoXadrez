@@ -11,6 +11,25 @@ export const PLANOS = [
   { id: 'completo', nome: 'Completo', preco: 'R$ 29,90', mes: true, anual: 'R$ 299,00', destaque: 'Mais completo', texto: 'Tudo do Essencial e a gestão pedagógica completa para o professor: Turmas, Planos de aula, Organizador de turmas, Sequência didática e Campeonato da sala.' },
 ];
 const NIVEL = { gratuito: 0, essencial: 1, completo: 2 };
+
+/**
+ * Tabela comparativa da página inicial: uma coluna por plano, na ordem de PLANOS
+ * (true = incluído, null = não incluído, texto = incluído em parte).
+ * Fica aqui, junto das regras de liberação abaixo: ao mudar o que um plano libera, ajuste também esta tabela.
+ */
+export const RECURSOS = [
+  ['Regras do xadrez', true, true, true],
+  ['Aulas de aprendizagem', 'Limitadas', 'Todas', 'Todas'],
+  ['Apostilas', 'Amostras', 'Todas', 'Todas'],
+  ['Exercícios', 'Limitados', 'Todos', 'Todos'],
+  ['Atividades para imprimir', 'Algumas', 'Todas', 'Todas'],
+  ['Banco de perguntas', 'Limitado', 'Completo', 'Completo'],
+  ['Plano de aulas', null, null, true],
+  ['Metodologia de ensino', 'Introdução', 'Completo', 'Completo'],
+  ['Planejamento de aulas', null, null, true],
+  ['Organização de turmas', null, null, true],
+  ['Campeonatos escolares', null, null, true],
+];
 export const planoPorId = id => PLANOS.find(p => p.id === id) ?? null;
 
 // plano anual: o valor do ano e quanto economiza em relação a 12 meses
