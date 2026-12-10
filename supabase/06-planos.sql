@@ -6,6 +6,8 @@
 -- • Ninguém muda o próprio plano: só o administrador, no painel de Administração.
 -- • O administrador pode criar contas de teste só com nome de usuário, senha e plano
 --   (sem e-mail de verdade: o endereço fica como <usuario>@teste.invalid, que não recebe nada).
+-- • Também dá para criar pelo painel do Supabase (Authentication > Users > Add user > Create new user,
+--   com "Auto Confirm User" marcado): o nome de usuário vira a parte do e-mail antes do @.
 
 -- ============ Coluna do plano ============
 alter table public.profiles add column if not exists plano text not null default 'completo';
@@ -19,8 +21,10 @@ language plpgsql security definer set search_path = public as $$
 declare
   escolhido text := lower(coalesce(new.raw_user_meta_data ->> 'plano', ''));
 begin
+  -- sem nome de usuário (conta criada pelo painel do Supabase, em Authentication > Users > Add user),
+  -- o nome vira a parte do e-mail antes do @: teste.gratuito@teste.invalid -> teste.gratuito
   insert into profiles (id, username, role, plano)
-  values (new.id, lower(trim(new.raw_user_meta_data ->> 'username')), 'professor',
+  values (new.id, lower(trim(coalesce(nullif(new.raw_user_meta_data ->> 'username', ''), split_part(new.email, '@', 1)))), 'professor',
           case when escolhido in ('gratuito', 'essencial', 'completo') then escolhido else 'gratuito' end);
   return new;
 end;
