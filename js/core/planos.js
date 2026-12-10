@@ -7,11 +7,17 @@ import { levels } from '../content/levels.js';
 
 export const PLANOS = [
   { id: 'gratuito', nome: 'Gratuito', preco: 'Grátis', texto: 'Ideal para conhecer o site, trabalhar o nível Iniciante e testar as ferramentas básicas: 5 folhas, a parte 1 de Aprenda a Ensinar, os mates básicos e o computador até o nível Fácil.' },
-  { id: 'essencial', nome: 'Essencial', preco: 'R$ 14,90', mes: true, texto: 'Conteúdo completo para estudar e aplicar as aulas: todas as aulas e perguntas, a apostila inteira, táticas e problemas avançados, treino de aberturas, o computador até o nível Máximo, todos os materiais didáticos e os certificados.' },
-  { id: 'completo', nome: 'Completo', preco: 'R$ 29,90', mes: true, destaque: 'Mais completo', texto: 'Tudo do Essencial e a gestão pedagógica completa para o professor: Turmas, Planos de aula, Organizador de turmas, Sequência didática e Campeonato da sala.' },
+  { id: 'essencial', nome: 'Essencial', preco: 'R$ 14,90', mes: true, anual: 'R$ 149,00', texto: 'Conteúdo completo para estudar e aplicar as aulas: todas as aulas e perguntas, a apostila inteira, táticas e problemas avançados, treino de aberturas, o computador até o nível Máximo, todos os materiais didáticos e os certificados.' },
+  { id: 'completo', nome: 'Completo', preco: 'R$ 29,90', mes: true, anual: 'R$ 299,00', destaque: 'Mais completo', texto: 'Tudo do Essencial e a gestão pedagógica completa para o professor: Turmas, Planos de aula, Organizador de turmas, Sequência didática e Campeonato da sala.' },
 ];
 const NIVEL = { gratuito: 0, essencial: 1, completo: 2 };
 export const planoPorId = id => PLANOS.find(p => p.id === id) ?? null;
+
+// plano anual: o valor do ano e quanto economiza em relação a 12 meses
+const reais = s => Number(s.replace(/[^\d,]/g, '').replace(',', '.'));
+const brl = v => `R$ ${v.toFixed(2).replace('.', ',')}`;
+/** "ou R$ 149,00 por ano (economia de R$ 29,80)"; null sem plano anual. */
+export const textoAnual = p => (p.anual ? `ou ${p.anual} por ano (economia de ${brl(reais(p.preco) * 12 - reais(p.anual))})` : null);
 
 /** Plano da conta aberta ('gratuito' | 'essencial' | 'completo'). */
 export function planoAtual() {
@@ -73,7 +79,7 @@ export function bloqueioView(min, oque = 'Conteúdo') {
         h('article', { class: `plan-card${p.destaque ? ' destaque' : ''}` },
           p.destaque && h('span', { class: 'plan-tag' }, p.destaque),
           h('h3', {}, p.nome),
-          h('p', { class: 'plan-price' }, p.preco, p.mes && h('span', { class: 'plan-per' }, '/mês')),
+          h('p', { class: 'plan-price' }, p.preco, p.mes && h('span', { class: 'plan-per' }, '/mês'), p.anual && h('small', {}, textoAnual(p))),
           h('p', {}, p.texto))))));
 }
 

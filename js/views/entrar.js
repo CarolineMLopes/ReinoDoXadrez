@@ -64,7 +64,7 @@ export function loginView({ mode = 'entrar', notice = '', plano = 'gratuito', on
       const escolha = h('fieldset', { class: 'tp' }, h('legend', {}, 'Plano'),
         h('div', { class: 'plan-pick' }, PLANOS.map((p, i) => h('label', {}, radios[i],
           h('span', {}, h('strong', {}, p.nome), h('br'), h('small', {}, p.texto)),
-          h('span', { class: 'plan-pick-preco' }, p.preco, p.mes ? '/mês' : '')))));
+          h('span', { class: 'plan-pick-preco' }, p.preco, p.mes ? '/mês' : '', p.anual && h('small', {}, `ou ${p.anual}/ano`))))));
       user.addEventListener('input', () => { user.value = user.value.toLowerCase().replace(/\s/g, ''); });
       return shell('Criar conta', 'Cada professor tem as próprias turmas, aulas dadas, atividades e provas.', tabs('cadastro'),
         h('form', { class: 'auth-form', onsubmit: e => { e.preventDefault(); busy(btn, async () => {
