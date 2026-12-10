@@ -6,8 +6,15 @@ import { levels, complementares } from '../content/levels.js';
 import { siteFooter } from './rodape.js';
 import { PLANOS } from '../core/planos.js';
 
-// e-mail para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
+// contato para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
+// WHATSAPP: só números, com 55 e o DDD (ex.: '5511912345678'). Preenchido, o link abre o WhatsApp;
+// vazio, abre o e-mail.
+const WHATSAPP = '';
 const CONTATO = 'caroline.mlopes98@gmail.com';
+const MSG_ESCOLA = 'Reino do Xadrez: acesso para escola ou projeto';
+const linkContato = () => (WHATSAPP
+  ? { href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! ${MSG_ESCOLA}.`)}`, target: '_blank', rel: 'noopener' }
+  : { href: `mailto:${CONTATO}?subject=${encodeURIComponent(MSG_ESCOLA)}` });
 
 const SECOES = [
   ['proposta', 'book', 'Proposta'],
@@ -175,7 +182,7 @@ export function landingView({ onLogin }) {
                   : x))))))),
         // pacotes maiores (escolas e projetos), combinados por e-mail
         h('p', { class: 'plan-escola muted small' }, 'Precisa de acesso para uma escola ou projeto com vários alunos? ',
-          h('a', { href: `mailto:${CONTATO}?subject=${encodeURIComponent('Reino do Xadrez: acesso para escola ou projeto')}` }, 'Fale conosco'))),
+          h('a', linkContato(), 'Fale conosco'))),
 
       // chamada final
       h('section', { class: 'cta-band' },
