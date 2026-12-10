@@ -283,6 +283,9 @@ a.list-main:hover strong { text-decoration: underline; }
 .plan-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--color-surface); border: var(--border); border-radius: var(--radius-md); overflow: hidden; }
 .plan-table th, .plan-table td { padding: var(--sp-3) var(--sp-4); border-bottom: var(--border); text-align: center; }
 .plan-table tr:last-child td { border-bottom: 0; }
+/* linha discreta abaixo da tabela: pacotes para escolas e projetos */
+.plan-escola { text-align: center; margin-top: var(--sp-3); }
+.plan-escola a { font-weight: 600; }
 .plan-table thead th { background: var(--color-primary); color: #fff; font-family: var(--font-title); }
 .plan-table thead th.destaque { background: var(--color-highlight); color: var(--color-primary); }
 .plan-table tbody th { text-align: left; font-weight: var(--fw-bold); color: var(--color-ink); }

@@ -130,12 +130,13 @@ export function designView() {
         h('thead', {}, h('tr', {}, ['Conteúdo', 'Respostas', 'Aproveitamento'].map(x => h('th', {}, x)))),
         h('tbody', {}, [['Peão', 12, '92%'], ['Torre', 8, '75%']].map(r => h('tr', {}, r.map(x => h('td', {}, x)))))))),
 
-    secao('Planos', 'Página inicial: cartão de plano ("destaque" para o recomendado, com a etiqueta dourada) e a tabela de comparação.',
+    secao('Planos', 'Página inicial: cartão de plano ("destaque" para o recomendado, com a etiqueta dourada), a tabela de comparação e a linha discreta abaixo dela (.plan-escola).',
       h('div', { class: 'plans' },
         h('article', { class: 'plan-card' }, h('h3', {}, 'Gratuito'), h('p', { class: 'plan-price' }, 'Valor em breve'), h('p', {}, 'Texto curto do plano.'), h('button', { class: 'btn petrol', type: 'button' }, 'Criar conta')),
         h('article', { class: 'plan-card destaque' }, h('span', { class: 'plan-tag' }, 'Mais completo'), h('h3', {}, 'Completo'), h('p', { class: 'plan-price' }, 'Valor em breve'), h('p', {}, 'Texto curto do plano.'), h('button', { class: 'btn', type: 'button' }, 'Criar conta'))),
       h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Recursos'), h('th', {}, 'Gratuito'), h('th', { class: 'destaque' }, 'Completo'))),
         h('tbody', {}, h('tr', {}, h('th', {}, 'Regras do xadrez'), h('td', {}, icon('check')), h('td', { class: 'destaque' }, icon('check'))),
-          h('tr', {}, h('th', {}, 'Plano de aulas'), h('td', {}, h('span', { class: 'nao' }, '—')), h('td', { class: 'destaque' }, icon('check'))))))));
+          h('tr', {}, h('th', {}, 'Plano de aulas'), h('td', {}, h('span', { class: 'nao' }, '—')), h('td', { class: 'destaque' }, icon('check')))))),
+      h('p', { class: 'plan-escola muted small' }, 'Precisa de acesso para uma escola ou projeto com vários alunos? ', h('a', { href: '#/design' }, 'Fale conosco'))));
 }

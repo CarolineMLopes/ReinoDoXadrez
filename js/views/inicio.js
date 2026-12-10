@@ -6,6 +6,9 @@ import { levels, complementares } from '../content/levels.js';
 import { siteFooter } from './rodape.js';
 import { PLANOS } from '../core/planos.js';
 
+// e-mail para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
+const CONTATO = 'caroline.mlopes98@gmail.com';
+
 const SECOES = [
   ['proposta', 'book', 'Proposta'],
   ['publicos', 'users', 'Para quem'],
@@ -169,7 +172,10 @@ export function landingView({ onLogin }) {
             v.map((x, i) => h('td', { class: PLANOS[i].destaque ? 'destaque' : null },
               x === true ? [icon('check'), h('span', { class: 'sr-only' }, 'Incluído')]
                 : x === null ? [h('span', { class: 'nao', 'aria-hidden': 'true' }, '—'), h('span', { class: 'sr-only' }, 'Não incluído')]
-                  : x)))))))),
+                  : x))))))),
+        // pacotes maiores (escolas e projetos), combinados por e-mail
+        h('p', { class: 'plan-escola muted small' }, 'Precisa de acesso para uma escola ou projeto com vários alunos? ',
+          h('a', { href: `mailto:${CONTATO}?subject=${encodeURIComponent('Reino do Xadrez: acesso para escola ou projeto')}` }, 'Fale conosco'))),
 
       // chamada final
       h('section', { class: 'cta-band' },
