@@ -3,7 +3,7 @@
 // Avança com os botões, as setas do teclado ou um passador de slides (PageUp/PageDown).
 // Atalhos, tela preta, sala escura e letra maior ficam em components/projecao.js.
 import { h, icon, rich, pick } from '../core/dom.js';
-import { findAula, findLesson } from '../content/levels.js';
+import { findAula, findLesson, aulaNumero } from '../content/levels.js';
 import { lessonSlides, paraSerie } from '../core/lesson.js';
 import { store } from '../core/store.js';
 import { PRAISE, SOFTEN } from '../core/messages.js';
@@ -172,7 +172,10 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
     move, ir: goTo, revelar: () => built.get(index)?.reveal(), telaCheia: () => full.click(),
   });
   show();
+  // título da página para leitor de tela (a projeção não mostra um título fixo)
+  const tituloPagina = id ? `Projeção: aula ${aulaNumero(found.aula.id) ?? ''} ${found.aula.title}`.replace('  ', ' ') : `Projeção: ${mod.title}`;
   player.append(
+    h('h1', { class: 'sr-only' }, tituloPagina),
     h('div', { class: 'player-top' },
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Sair da projeção', onclick: leave }, icon('close')),
       progress, count, lessonIds.length > 1 ? jump : '', ajustes, full),

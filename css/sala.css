@@ -26,6 +26,55 @@
 /* Link "Voltar" com ícone na mesma linha */
 .auth-back { display: inline-flex; align-items: center; gap: var(--sp-1); }
 
+/* ================= Componentes globais na direção "Sala de projeção" ================= */
+
+/* Cartões de entrada (Área do professor, Pratique, Ferramentas): índice numerado, ícone no palco,
+   seta que avança ao passar o mouse. O número vem de um contador CSS: não muda o HTML nem a ordem. */
+.grid-auto:has(> .area-card) { counter-reset: hub; }
+.area-card { counter-increment: hub; position: relative; padding: var(--sp-5); gap: var(--sp-3); min-height: 220px; }
+.area-card::after { content: counter(hub, decimal-leading-zero); position: absolute; top: var(--sp-4); right: var(--sp-5); font: var(--fw-semibold) var(--fs-sm) var(--font-title); color: var(--color-ink-soft); letter-spacing: .08em; opacity: .7; }
+.area-card h2 { font-size: clamp(1.25rem, 1.6vw, 1.45rem); letter-spacing: -.01em; }
+.area-ic { width: 52px; height: 52px; border-radius: var(--radius-sm); background: var(--stage-bg); box-shadow: inset 0 0 0 1px rgb(245 212 119 / .35); }
+.card-go .icon { transition: transform var(--dur) var(--ease-out); }
+.card-link:hover .card-go .icon, .card-link:focus-visible .card-go .icon { transform: translateX(4px); }
+.card-link:hover .area-ic { box-shadow: inset 0 0 0 1px var(--color-highlight); }
+
+/* Números (estatísticas): editoriais, sem a faixa dourada lateral */
+.stat { border-left-width: 1px; border-top: 3px solid var(--color-highlight); }
+.stat.stat-icon { border-top-width: 3px; }
+.stat strong { font-size: clamp(1.6rem, 2.4vw, 2rem); letter-spacing: -.02em; line-height: 1.1; }
+
+/* Listas: barra dourada à esquerda na linha sob o mouse ou o teclado */
+.list-row { position: relative; transition: background var(--dur-fast); }
+.list-row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--color-highlight); transform: scaleY(0); transition: transform var(--dur) var(--ease-out); }
+.list-row:hover::before, .list-row:focus-within::before { transform: scaleY(1); }
+
+/* Tabelas: cabeçalho no palco */
+.table thead th { background: var(--color-stage); }
+
+/* Seleção por série/nível (.pick) e abas segmentadas: o selecionado no palco */
+.pick[aria-pressed="true"], .pick[aria-current="page"] { background: var(--stage-bg); }
+.segmented button[aria-pressed="true"], .segmented button[aria-selected="true"] { background: var(--color-stage); }
+
+/* Link de voltar: com seta que recua ao passar o mouse */
+.back { color: var(--color-primary); text-decoration: none; }
+.back:hover { text-decoration: none; color: var(--color-accent); }
+.back .icon { transition: transform var(--dur) var(--ease-out); }
+.back:hover .icon { transform: translateX(-3px); }
+
+/* Janelas (confirmar, mensagem) e aviso rápido */
+dialog { border-top-color: var(--color-highlight); box-shadow: var(--shadow-lg); }
+dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
+.toast { background: var(--color-stage-deep); box-shadow: var(--shadow-lg); }
+
+/* Campos: foco com o anel da marca */
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 4px var(--color-highlight-wash); border-color: var(--color-primary); }
+/* seletor compacto dentro de tabela (ex.: plano na tela Professores) com área de toque confortável */
+.table select { min-height: 40px; padding: 4px 8px; border: var(--border); border-radius: var(--radius-xs); background: var(--color-surface); font: inherit; }
+
+/* Títulos de grupo (dentro dos painéis) com o filete dourado curto */
+.group-title:not(:has(.piece-svg))::before { content: ""; width: 4px; height: .9em; border-radius: 2px; background: var(--color-highlight); flex: none; }
+
 /* Leitura longa (Apostila e Material de apoio): no computador, o sumário fica fixo ao lado do texto,
    em vez de um bloco de botões no topo e a lateral vazia. */
 @media (min-width: 1180px) {
@@ -49,3 +98,81 @@
 /* Professores (administrador): 9 colunas cabem na largura do computador sem rolagem lateral */
 .admin .table th, .admin .table td { padding-inline: 10px; }
 .admin .table td:nth-child(2) { overflow-wrap: anywhere; min-width: 16ch; }
+
+/* ================= Aulas (página inicial depois de entrar) ================= */
+.aulas-home { --barra-h: 64px; }
+.aulas-palco { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-8); padding: clamp(28px, 4vw, 56px); }
+.aulas-palco.com-turmas { grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: stretch; }
+.aulas-fatos { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin-top: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--color-stage-line); }
+.aulas-fatos div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: var(--sp-2); }
+.aulas-fatos dd { margin: 0; font: var(--fw-semibold) 1.9rem/1 var(--font-title); color: var(--color-highlight); }
+.aulas-fatos dt { color: var(--color-stage-ink); font-size: var(--fs-sm); }
+.aulas-continuar { position: relative; z-index: 1; display: grid; align-content: start; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--radius-md); background: rgb(255 255 255 / .06); border: 1px solid var(--color-stage-line); backdrop-filter: blur(6px); }
+.aulas-continuar h2 { font: var(--fw-semibold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .14em; color: var(--color-highlight-soft); }
+.aulas-continuar ul { display: grid; gap: var(--sp-2); }
+.aulas-continuar li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3); border-radius: var(--radius-sm); background: rgb(0 0 0 / .18); }
+.aulas-continuar-txt { display: grid; gap: 2px; min-width: 0; }
+.aulas-continuar-txt small { color: var(--color-stage-ink); font-size: var(--fs-xs); }
+.aulas-continuar-txt strong { font: var(--fw-semibold) 1.05rem/1.25 var(--font-title); color: var(--color-ink-inverse); }
+.aulas-continuar .btn { flex: none; }
+.aulas-continuar-mais { display: inline-flex; align-items: center; gap: 4px; justify-self: start; min-height: 40px; color: var(--color-highlight-soft); font-weight: var(--fw-semibold); text-decoration: none; }
+.aulas-continuar-mais:hover { text-decoration: underline; }
+
+/* barra fixa logo abaixo do topo: série + atalhos dos níveis */
+.aulas-barra { position: sticky; top: var(--topbar-h); z-index: 5; margin-inline: calc(-1 * var(--sp-2)); padding: var(--sp-2); background: color-mix(in srgb, var(--color-bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: var(--border); }
+.aulas-barra-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-5); }
+.aulas-series, .aulas-niveis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
+.aulas-barra-rotulo { margin-right: var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: .12em; color: var(--color-ink-soft); }
+.aulas-serie, .aulas-nivel { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--sp-3); border: var(--border); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-primary); font: var(--fw-semibold) var(--fs-sm) var(--font-ui); white-space: nowrap; transition: background var(--dur-fast), border-color var(--dur-fast); }
+.aulas-serie:hover, .aulas-nivel:hover { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.aulas-serie[aria-pressed="true"] { background: var(--color-stage); border-color: var(--color-stage); color: var(--color-highlight-soft); box-shadow: inset 0 -2px 0 var(--color-highlight); }
+.aulas-nivel .piece-svg { width: 22px; height: 22px; }
+
+/* cada nível: cabeçalho editorial com o total em destaque */
+.aulas-nivel-secao { display: grid; gap: var(--sp-6); padding-top: var(--sp-6); scroll-margin-top: calc(var(--topbar-h) + var(--barra-h) + var(--sp-4)); }
+.aulas-nivel-cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); padding-bottom: var(--sp-4); border-bottom: 2px solid var(--color-primary); }
+.aulas-nivel-cab h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--color-primary); letter-spacing: -.015em; }
+.aulas-nivel-cab p { color: var(--color-ink-soft); max-width: 70ch; margin-top: var(--sp-1); }
+.aulas-nivel-peca { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--stage-bg); box-shadow: inset 0 0 0 2px var(--color-highlight); }
+.aulas-nivel-peca .piece-svg { width: 42px; height: 42px; }
+.aulas-nivel-total { display: grid; justify-items: end; font: var(--fw-semibold) clamp(2.2rem, 4vw, 3.2rem)/1 var(--font-title); color: var(--color-highlight); }
+.aulas-nivel-total small { font: var(--fw-semibold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .12em; color: var(--color-ink-soft); }
+.aulas-modulo { display: grid; gap: var(--sp-3); }
+.aulas-modulo .group-title small { margin-left: auto; font: var(--fw-semibold) var(--fs-xs) var(--font-ui); color: var(--color-ink-soft); }
+
+/* cartões das aulas */
+.aulas-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: var(--sp-3); }
+.aula-card { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-5); padding-top: var(--sp-4); background: var(--color-surface); border: var(--border); border-top: 3px solid var(--accent, var(--color-primary)); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: box-shadow var(--dur), transform var(--dur) var(--ease), opacity var(--dur); }
+.aula-card:hover, .aula-card:focus-within { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.aula-num { font: var(--fw-semibold) 2.4rem/1 var(--font-title); color: var(--color-highlight); letter-spacing: -.02em; }
+.aula-card h4 { font: var(--fw-semibold) 1.22rem/1.25 var(--font-title); }
+.aula-num + h4 { margin-top: calc(-1 * var(--sp-1)); }
+.aula-card h4 a { color: var(--color-primary); text-decoration: none; }
+.aula-card h4 a:hover { text-decoration: underline; }
+.aula-card > p { color: var(--color-ink-soft); font-size: var(--fs-sm); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.aula-tags { --gap: 4px; }
+.aula-acoes { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-2); }
+.aula-acoes .btn { flex: 1 1 0; min-width: 0; padding-inline: var(--sp-3); }
+.aula-card.dim { opacity: .5; }
+.aula-card.dim:hover, .aula-card.dim:focus-within { opacity: 1; }
+.aula-card.recomendada { border-color: var(--color-highlight); box-shadow: 0 0 0 1px var(--color-highlight), var(--shadow-sm); }
+
+@media (max-width: 900px) {
+  .aulas-palco, .aulas-palco.com-turmas { grid-template-columns: minmax(0, 1fr); }
+  .aulas-palco .hero-pieces { display: none; }
+}
+@media (max-width: 760px) {
+  .aulas-barra-in { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .aulas-series, .aulas-niveis { flex-wrap: nowrap; }
+  .aulas-nivel-cab { grid-template-columns: auto minmax(0, 1fr); }
+  .aulas-nivel-total { display: none; }
+  .aulas-nivel-peca { width: 52px; height: 52px; }
+  .aulas-continuar li { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .aula-card, .aula-card:hover { transition: none; transform: none; } }
+@media print { .aulas-barra, .aula-acoes, .aulas-continuar { display: none; } }
+
+/* Grades de cartões de entrada com 6 ou 9 itens: 3 por linha no computador (sem cartão sobrando sozinho) */
+@media (min-width: 980px) {
+  .grid-auto:has(> .area-card:nth-child(6):last-child), .grid-auto:has(> .area-card:nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -161,6 +161,10 @@ Impressão: só as rotas com `{ print: true }` (Planos de aula, Materiais, folha
 
 `css/sala.css` (carregado por último) leva a mesma direção da página inicial para todas as telas de dentro, sem mudar o HTML delas: barra do topo e destaques (`.hero`) no palco escuro com a luz do projetor; título das telas (`.page-header h1`) maior e com o filete dourado; faixa de título dos painéis no palco; cartões-link com filete dourado no topo ao passar o mouse ou focar. A tela de projetar não muda, para continuar legível no projetor.
 
+Aulas (página inicial depois de entrar, `js/views/teacher.js`): palco com as boas-vindas e "Continue de onde parou" (a próxima aula de até 3 turmas, só no plano com Turmas); barra fixa `.aulas-barra` com a série (`.aulas-serie`, guarda a escolha em `store.settings.rec`) e os atalhos dos níveis; cada nível tem cabeçalho editorial com o total de aulas, e as aulas são `.aula-card` (número grande, título, objetivos em até 3 linhas, séries recomendadas, Projetar e Material). Com uma série escolhida, as recomendadas ganham contorno dourado e as outras ficam claras.
+
+Cartões de entrada (`.area-card`): numerados por contador CSS, ícone no palco, seta que avança; com 6 ou 9 cartões, 3 por linha no computador. Lista completa dos problemas encontrados e corrigidos: `AUDITORIA-VISUAL.md`.
+
 Leitura longa (Apostila e Material de apoio): a partir de 1180px o sumário (`.apo-sumario`) vira uma coluna fixa ao lado do texto, e `js/components/sumario-ativo.js` marca com `aria-current` o assunto que está na tela (os botões levam `data-alvo` com o id da seção). Abaixo disso o sumário continua em botões no topo.
 
 A tela de entrar/criar conta (`js/views/entrar.js`, estilos em `css/teacher.css`, bloco "Acesso") tem duas metades: `.auth-palco` (marca, frase e três itens do que o site tem) e `.auth-lado` com o `.auth-card`. Até 860px o palco vira uma faixa curta só com a marca.
