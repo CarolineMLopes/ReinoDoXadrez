@@ -91,7 +91,7 @@ export function adminView() {
   filter.addEventListener('input', draw);
   load();
 
-  return h('div', { class: 'wrap enter stack' },
+  return h('div', { class: 'wrap enter stack admin' },
     h('div', { class: 'page-header' },
       h('div', {}, h('h1', {}, 'Professores'), h('p', {}, 'Contas cadastradas no site. Os dados de cada professor continuam visíveis só para ele.')),
       h('button', { class: 'btn plain small', type: 'button', onclick: load }, icon('repeat'), 'Atualizar')),

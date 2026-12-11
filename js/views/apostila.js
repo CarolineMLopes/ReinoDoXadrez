@@ -5,6 +5,7 @@ import { diagram } from '../components/diagram.js';
 import { TITULO, SECOES } from '../content/oficial/apostila-texto.js';
 import { SECOES_COMPLEMENTAR } from '../content/complementar-texto.js';
 import { secaoApostilaLiberada, etiquetaPlano } from '../core/planos.js';
+import { sumarioAtivo } from '../components/sumario-ativo.js';
 
 // **negrito** e *itálico*
 const inline = text => String(text).split('**').flatMap((part, i) => i % 2
@@ -54,10 +55,10 @@ export function apostilaView({ secao } = {}) {
     h('div', { class: 'panel apo-sumario' },
       h('nav', { class: 'stack sm', 'aria-label': 'Assuntos da apostila' },
         h('h2', { class: 'group-title' }, 'Assuntos da apostila'),
-        h('div', { class: 'cluster' }, SECOES.map(s => h('button', { class: 'tool', type: 'button', onclick: jump(s.id) }, s.pag ? `${s.titulo} (${s.pag})` : s.titulo)))),
+        h('div', { class: 'cluster' }, SECOES.map(s => h('button', { class: 'tool', type: 'button', 'data-alvo': `apo-${s.id}`, onclick: jump(s.id) }, s.pag ? `${s.titulo} (${s.pag})` : s.titulo)))),
       h('nav', { class: 'stack sm', 'aria-label': 'Assuntos do Complementar' },
         h('h2', { class: 'group-title' }, 'Complementar'),
-        h('div', { class: 'cluster' }, SECOES_COMPLEMENTAR.map(s => h('button', { class: 'tool', type: 'button', onclick: jump(s.id) }, s.titulo))))),
+        h('div', { class: 'cluster' }, SECOES_COMPLEMENTAR.map(s => h('button', { class: 'tool', type: 'button', 'data-alvo': `apo-${s.id}`, onclick: jump(s.id) }, s.titulo))))),
     SECOES.map(s => parte(s, s.pag ? `Apostila, ${s.pag}` : 'Orientações ao professor')),
     h('h2', { class: 'section-title apo-parte', id: 'apo-complementar' }, 'Complementar'),
     SECOES_COMPLEMENTAR.map(s => parte(s, 'Complementar')));

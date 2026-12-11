@@ -161,6 +161,8 @@ Impressão: só as rotas com `{ print: true }` (Planos de aula, Materiais, folha
 
 `css/sala.css` (carregado por último) leva a mesma direção da página inicial para todas as telas de dentro, sem mudar o HTML delas: barra do topo e destaques (`.hero`) no palco escuro com a luz do projetor; título das telas (`.page-header h1`) maior e com o filete dourado; faixa de título dos painéis no palco; cartões-link com filete dourado no topo ao passar o mouse ou focar. A tela de projetar não muda, para continuar legível no projetor.
 
+Leitura longa (Apostila e Material de apoio): a partir de 1180px o sumário (`.apo-sumario`) vira uma coluna fixa ao lado do texto, e `js/components/sumario-ativo.js` marca com `aria-current` o assunto que está na tela (os botões levam `data-alvo` com o id da seção). Abaixo disso o sumário continua em botões no topo.
+
 A tela de entrar/criar conta (`js/views/entrar.js`, estilos em `css/teacher.css`, bloco "Acesso") tem duas metades: `.auth-palco` (marca, frase e três itens do que o site tem) e `.auth-lado` com o `.auth-card`. Até 860px o palco vira uma faixa curta só com a marca.
 
 ### Página inicial pública e rodapé

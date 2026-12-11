@@ -3,6 +3,7 @@ import { h, icon, rich } from '../core/dom.js';
 import { diagram } from '../components/diagram.js';
 import { montarApostila } from '../apoio/montar.js';
 import { apoioButtons } from '../apoio/painel.js';
+import { sumarioAtivo } from '../components/sumario-ativo.js';
 
 const cells = (tag, row) => row.map(c => h(tag, {}, rich(c)));
 const tableEl = (head, rows) => h('div', { class: 'table-scroll' }, h('table', { class: 'table' },
@@ -30,12 +31,14 @@ export function apoioView({ aula: id }) {
   const doc = montarApostila(id);
   if (!doc) return null;
   const jump = n => () => document.getElementById(`ap-${n}`).scrollIntoView({ behavior: 'smooth' });
-  return h('article', { class: 'wrap ap enter' },
+  const page = h('article', { class: 'wrap ap enter' },
     h('a', { class: 'back no-print', href: '#/' }, icon('back'), 'Todas as aulas'),
     h('header', { class: 'page-header' }, h('div', {}, h('h1', {}, doc.title), h('p', {}, `Material de apoio ao professor. ${doc.subtitle}.`))),
     h('div', { class: 'no-print' }, apoioButtons(id, { showView: false })),
     h('nav', { class: 'panel apo-sumario no-print', 'aria-label': 'Seções' },
       h('h2', { class: 'group-title' }, 'Seções'),
-      h('div', { class: 'cluster' }, doc.sections.map(s => h('button', { class: 'tool', type: 'button', onclick: jump(s.n) }, `${s.n}. ${s.title}`)))),
+      h('div', { class: 'cluster' }, doc.sections.map(s => h('button', { class: 'tool', type: 'button', 'data-alvo': `ap-${s.n}`, onclick: jump(s.n) }, `${s.n}. ${s.title}`)))),
     doc.sections.map(s => h('section', { id: `ap-${s.n}` }, h('h2', {}, `${s.n}. ${s.title}`), s.blocks.map(b => BLOCK[b.k](b)))));
+  sumarioAtivo(page);
+  return page;
 }
