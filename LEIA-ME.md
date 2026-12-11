@@ -27,9 +27,17 @@ Para muitos cadastros, configure um serviço de e-mail próprio em **Authenticat
 Turmas da versão sem login, guardadas no navegador, podem ser copiadas para a conta pelo botão **Importar** da aba Turmas.
 
 ## Publicar na Netlify
-Dê dois cliques em `gerar-netlify.bat`. Ele atualiza a pasta `D:\Claude\xadrez-netlify` a partir do site atual (só `index.html`, `_headers`, `assets`, `css`, `js` sem `js/dev` e `vendor`), confere que todos os arquivos ficaram iguais aos do site e gera `D:\Claude\xadrez-netlify.zip`. Envie o zip (ou arraste a pasta) na área Deploys do mesmo site na Netlify. Para só atualizar a pasta, sem o zip: `gerar-netlify.ps1 -SemZip`. Não edite a pasta `xadrez-netlify` à mão: ela é refeita a cada vez. O arquivo `_headers` pede aos buscadores que não mostrem o site.
+Dê dois cliques em `gerar-netlify.bat`. Ele atualiza a pasta `D:\Claude\xadrez-netlify` a partir do site atual (só `index.html`, `_headers`, `assets`, `css`, `js` sem `js/dev` e `vendor`), confere que todos os arquivos ficaram iguais aos do site e gera `D:\Claude\xadrez-netlify.zip`. Envie o zip (ou arraste a pasta) na área Deploys do mesmo site na Netlify. Para só atualizar a pasta, sem o zip: `gerar-netlify.ps1 -SemZip`. Não edite a pasta `xadrez-netlify` à mão: ela é refeita a cada vez. O arquivo `_headers` pede aos buscadores que não mostrem o site e liga as proteções do navegador: **CSP** (o site só carrega código dele mesmo; conversa só com o Supabase do projeto, as fontes do Google e o YouTube das aulas; `wasm-unsafe-eval` é para o motor de xadrez), HSTS, Permissions-Policy e o bloqueio de abrir o site dentro de outro. **Ao ligar um serviço novo** (outro banco, pagamento, analytics, vídeo de outro site), acrescente o endereço dele na linha `Content-Security-Policy`, senão o navegador bloqueia. A CSP foi testada no servidor local (como `<meta>`), sem nenhum bloqueio nas telas principais; confira o console na primeira publicação.
+
+**Hospedagem (decisão de 11/12/2026): continua na Netlify.** O site é só de arquivos (HTML, CSS, JS) e o banco é o Supabase, então não precisa de servidor próprio. Railway (a partir de US$ 5/mês mais o uso) e VPS Hostinger (a partir de ~US$ 6,49/mês no contrato de 24 meses, com atualização, firewall e certificado por nossa conta) só trariam custo e manutenção. Se um dia o site precisar de um servidor (por exemplo, para receber o aviso de pagamento), a escolha recomendada é a Railway, por ser mais simples de manter que uma VPS; o Supabase também tem Edge Functions para isso.
 
 **Internet fraca ou sem internet.** No site publicado, o `sw.js` guarda o site no aparelho na primeira visita: depois ele abre na hora, mesmo sem internet. O `gerar-netlify.bat` escreve no `sw.js` a lista dos arquivos da versão, e quem já abriu o site só baixa de novo o que mudou. Quando há versão nova, aparece o aviso "Há uma versão nova do site" com o botão Atualizar (na projeção o aviso espera). O perfil e as turmas também ficam guardados no aparelho: sem internet, o professor entra e vê as turmas como estavam, mas as mudanças só são gravadas com internet. No servidor local (`servidor.ps1`) nada é guardado, para as mudanças aparecerem na hora.
+
+## Como o código é carregado
+- `js/app.js` abre o site: página inicial pública, tela de entrar e cadastro. Ele carrega só uns 18 arquivos (cerca de 80 KB), para a primeira visita ser rápida.
+- `js/area.js` tem as rotas, as telas de dentro e o que cada plano libera (`EXIGE`). Ele só é baixado depois que o professor entra.
+- `js/core/planos-dados.js`: nomes, preços, textos dos planos e a tabela comparativa (sem depender da conta). `js/core/planos.js` tem as regras de liberação e reexporta os dados.
+- `js/content/numeros.js`: as quantidades de aulas da página inicial (9, 9, 12 e 30). Ao incluir ou tirar uma aula, mude ali; `(await import('/js/dev/validar.js')).validar()` no console avisa se os números não batem.
 
 ## Área do professor
 A aba **Área do professor** (`#/professor`, `js/views/professor.js`) reúne quatro partes, que não aparecem mais sozinhas no menu: **Planos de aula** (`#/planos`, `js/views/planos.js` e `js/planos/`), **Materiais didáticos** (`#/materiais`, `js/views/materiais.js` e `js/materiais/`), **Aprenda a Ensinar** (`#/ensinar`) e **Aprenda a Jogar** (`#/aprenda`), as duas montadas por `js/views/biblioteca.js` com o conteúdo em `js/content/ensinar/` e `js/content/aprenda/`. Dentro delas, a aba Área do professor fica acesa no menu. Os planos e os materiais podem ser impressos.
@@ -54,6 +62,8 @@ As folhas novas usam `js/materiais/papel.js` e podem ser impressas (rotas com `{
 | Conteúdo oficial (apostila) | `js/content/oficial/`: `licoes.js` (lições e posições), `aulas.js` (planos), `temas.js` (material em 8 partes e perguntas) |
 | Conteúdo complementar | `js/content/em2/` (lições e planos reaproveitados), listados em `js/content/levels.js` |
 | Cores, fontes, tamanhos | `css/tokens.css` |
+| Página inicial pública | `js/views/inicio.js` e `css/inicio.css` |
+| Preços e tabela dos planos | `js/core/planos-dados.js` |
 | Mensagens | `js/core/messages.js` |
 | Tipos de atividade | `js/activities/` |
 | Tabuleiro | `js/components/board.js` |

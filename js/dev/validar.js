@@ -1,6 +1,7 @@
 // Confere o conteúdo com o chess.js. No console do navegador:
 //   (await import('/js/dev/validar.js')).validar()
-import { levels } from '../content/levels.js';
+import { levels, complementares } from '../content/levels.js';
+import { NUMEROS } from '../content/numeros.js';
 import { Game } from '../core/game.js';
 import { validateFen } from '../../vendor/chess.js';
 import { activities } from '../activities/index.js';
@@ -106,5 +107,13 @@ export function validar() {
       notes.push(`${a.id} ficha ${i + 1}: ${key}`);
     });
   }
+  // os números da página inicial (js/content/numeros.js) precisam bater com as aulas de verdade
+  const conta = {
+    iniciantes: levels.find(l => l.id === 'em1')?.aulas.length,
+    intermediarios: levels.find(l => l.id === 'em2')?.aulas.length,
+    complementares: complementares.length,
+    total: new Set(levels.flatMap(l => l.aulas.map(a => a.id))).size,
+  };
+  for (const [k, v] of Object.entries(conta)) if (NUMEROS[k] !== v) problems.push(`numeros.js: ${k} diz ${NUMEROS[k]}, mas o conteúdo tem ${v}`);
   return { steps, problems, notes };
 }

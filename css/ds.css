@@ -181,7 +181,7 @@ a.list-main:hover strong { text-decoration: underline; }
 .callout.plain { background: var(--color-surface); color: var(--color-ink); border: var(--border); }
 
 /* ---------- Tabela ---------- */
-.table-scroll { overflow-x: auto; border: var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+.table-scroll { position: relative; overflow-x: auto; /* relative: os textos .sr-only da tabela ficam presos aqui, sem criar rolagem lateral na página */ border: var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
 .table { width: 100%; border-collapse: collapse; background: var(--color-surface); font-variant-numeric: tabular-nums; }
 .table th, .table td { text-align: left; padding: 12px 16px; border-bottom: var(--border); }
 .table tr:last-child td { border-bottom: 0; }

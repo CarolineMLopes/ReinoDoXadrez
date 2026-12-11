@@ -28,7 +28,7 @@ Estrutura: **barra superior verde fixa** (`--topbar-h` 84px, `js/views/header.js
 - **Celular (≤ 760px)**: botão “Menu” (três linhas) abre um painel suspenso abaixo da barra; fecha ao escolher um item, com Esc ou tocando fora. No fim do painel, `.nav-extra` repete “Feedback e problemas” e “Ajustes”.
 - O conteúdo ocupa a largura toda (`.wrap` até 1280px); as âncoras da Apostila param abaixo da barra (`scroll-margin-top`).
 - **Rodapé** (`js/views/rodape.js`, `#rodape`): marca e descrição, Navegação, Recursos e Contato (só o botão Feedback; sem e-mail ou telefone), e a linha final com o ano. Some na projeção e na impressão.
-- **Página inicial pública** (`js/views/inicio.js`): quem não entrou vê a apresentação (barra com Proposta, Para quem, Benefícios, Como funciona + Entrar/Criar conta; destaque; proposta; os dois públicos; benefícios; passos; chamada final; rodapé). Depois de entrar, a página inicial continua sendo Aulas. A tela de Entrar tem “Voltar ao início”.
+- **Página inicial pública** (`js/views/inicio.js` + `css/inicio.css`), direção de arte **"Sala de projeção"** (escolhida em 11/12/2026): o topo é um **palco** verde-profundo com a luz dourada do projetor e uma aula de verdade projetada (aula 2, o peão, que anda duas casas uma vez); as seções do meio são claras (proposta com números e trilha Prepare → Ensine → Pratique → Avalie, os dois públicos — um cartão no palco e outro no papel —, benefícios em lista editorial, três passos ligados por um filete, planos e tabela comparativa); a chamada final volta ao palco. Depois de entrar, a página inicial continua sendo Aulas. A tela de Entrar tem “Voltar ao início”.
 
 Marca: ícone `assets/icone.svg` (peão dourado sobre verde) + “Reino do Xadrez” em Lora dourado. Ícones: traço simples 24×24 de `js/core/dom.js` (`icon('nome')`; lista completa no catálogo). Padrões visuais: faixa verde com filete dourado, tabuleiro discreto ao fundo do destaque, ícones em círculo verde com borda dourada, cantos arredondados e sombras leves.
 
@@ -159,10 +159,25 @@ Impressão: só as rotas com `{ print: true }` (Planos de aula, Materiais, folha
 
 ### Página inicial pública e rodapé
 
+A página inicial usa as classes de `css/inicio.css` (abaixo). As classes antigas da tabela seguinte continuam no `ds.css` para o catálogo `#/design` e outras telas.
+
+| Classe (`css/inicio.css`) | Uso |
+|---|---|
+| `.palco` + `.palco-luz` + `.palco-in` | Faixa escura (tokens `--stage-bg` e `--stage-glow`): o topo e a chamada final (`.palco-final`). Título com `--fs-display`; a parte em dourado vai num `<span>`. |
+| `.palco-selo`, `.palco-lead`, `.palco-acoes`, `.palco-fatos` | Selo com o peão, texto de apoio, botões (principal dourado + `.btn.plain.on-dark`) e os números reais. |
+| `.palco-cena` + `.palco-tela` + `.palco-tabuleiro` + `.palco-peao` | A tela projetada: entra inclinada e se endireita com a rolagem (só onde o navegador tem `animation-timeline`); no celular fica reta. |
+| `.faixa` (`.faixa-papel` = fundo branco) | Seção clara com o espaço `--section-gap`. |
+| `.proposta` + `.numeros` + `.trilha` | Texto à esquerda, números grandes à direita, os 4 passos embaixo. |
+| `.publicos` + `.publico.escuro` / `.publico.claro` | Os dois públicos. |
+| `.beneficios` + `.beneficios-lista` + `.beneficio-ic` | Benefícios em duas colunas, sem caixas; o título fica parado ao rolar (desktop). |
+| `.passos` + `.passo` + `.passo-n` + `.passos-acao` | Como funciona, com as chamadas Começar grátis e Ver os planos. |
+| `[data-revela]` | Bloco que sobe e aparece ao entrar na tela (uma vez). O JS só liga isso (`.revela-on`) se o movimento for permitido. |
+
+
 | Classe | Uso |
 |---|---|
 | `.site-nav` | Barra da página pública (mesma `.topnav`), com links para as seções e Entrar/Criar conta; `.nav-cta` repete os botões no menu do celular. |
-| `.hero.hero-lg` + `.hero-facts` | Destaque maior com a linha de números reais (aulas, páginas da apostila, faixas de série). |
+| `.hero.hero-lg` + `.hero-facts` (antigo) | Destaque maior com a linha de números reais (aulas, páginas da apostila, faixas de série). |
 | `.landing-section` + `.section-intro` | Seção da página pública: sobretítulo + título centralizado com filete dourado. |
 | `.stat-row` / `.flow` | Números da proposta e os 4 passos (Prepare, Ensine, Pratique, Avalie). |
 | `.audience` + `.audience-card` (`.alt`) + `.audience-ic` + `.check-list` | Os dois públicos lado a lado (empilham no celular), com lista de vantagens. |

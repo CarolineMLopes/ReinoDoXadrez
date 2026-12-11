@@ -1,7 +1,7 @@
 // Telas de acesso: entrar, criar conta, esqueci a senha e nova senha.
 import { h, icon } from '../core/dom.js';
 import { auth, db } from '../core/supa.js';
-import { PLANOS, economiaAnual } from '../core/planos.js';
+import { PLANOS, economiaAnual } from '../core/planos-dados.js';
 
 const USER_RE = /^[a-z0-9_.-]{3,30}$/;
 

@@ -65,6 +65,7 @@
   --color-action-ink: var(--green-900);  /* texto sobre o dourado */
   --color-highlight: var(--gold-500);    /* realce, item atual no menu */
   --color-highlight-soft: var(--gold-300);
+  --color-highlight-wash: var(--gold-100); /* fundo bem claro de destaque (plano em destaque) */
   --color-focus: var(--gold-500);        /* contorno de foco do teclado */
 
   --color-success: var(--mint);
@@ -79,6 +80,16 @@
   --color-info-ink: var(--petrol-900);
   --color-info-soft: var(--petrol-100);
   --color-overlay: rgb(6 61 40 / .55);
+
+  /* palco (direção "Sala de projeção"): faixas escuras da página inicial e chamadas finais.
+     Só para áreas de destaque: o resto do site continua claro. */
+  --color-stage: var(--green-900);
+  --color-stage-deep: #031f14;            /* borda do palco, onde a luz não chega */
+  --color-stage-lit: #0f5a3b;             /* centro iluminado */
+  --color-stage-ink: rgb(255 255 255 / .8);   /* texto de apoio sobre o palco */
+  --color-stage-line: rgb(245 212 119 / .28); /* filete dourado sobre o palco */
+  --stage-bg: radial-gradient(120% 90% at 70% 0%, var(--color-stage-lit) 0%, var(--color-stage) 45%, var(--color-stage-deep) 100%);
+  --stage-glow: radial-gradient(closest-side, rgb(245 212 119 / .22), transparent); /* luz do projetor */
 
   /* tabuleiro */
   --sq-light: #f0e9d2;
@@ -138,6 +149,11 @@
   --ease: cubic-bezier(.2, .8, .3, 1);
   --dur-fast: .15s;
   --dur: .25s;
+  --dur-slow: .7s;    /* entradas de seção na página inicial */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --fs-display: clamp(2.5rem, 6vw, 5rem);   /* título do palco */
+  --section-gap: clamp(64px, 9vw, 128px);   /* espaço entre seções da página inicial */
+  --shadow-lg: 0 30px 80px -30px rgb(6 61 40 / .45);
   --z-nav: 30;
   --z-float: 40;
   --z-toast: 60;
