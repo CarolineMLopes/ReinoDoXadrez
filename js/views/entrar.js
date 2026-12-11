@@ -5,12 +5,21 @@ import { PLANOS, economiaAnual } from '../core/planos-dados.js';
 
 const USER_RE = /^[a-z0-9_.-]{3,30}$/;
 
-// montadas com os componentes do design system (css/ds.css)
+// Montadas com os componentes do design system. Direção "Sala de projeção": à esquerda o palco escuro
+// com a marca e o que o professor encontra (textos da página inicial); à direita o formulário.
+// No celular o palco vira uma faixa curta em cima, só com a marca.
+const NO_SITE = ['Aulas prontas para projetar na sala', 'Material de apoio para preparar cada aula', 'Atividades, provas e acompanhamento das turmas'];
 function shell(title, sub, ...kids) {
-  return h('div', { class: 'wrap auth-page enter' },
-    h('div', { class: 'panel auth-card' },
-      h('div', { class: 'auth-brand' }, h('img', { src: 'assets/icone.svg', alt: '' }), 'Reino do Xadrez'),
-      h('div', { class: 'stack sm' }, h('h1', {}, title), sub && h('p', { class: 'muted' }, sub)), ...kids));
+  return h('div', { class: 'auth-page enter' },
+    h('aside', { class: 'auth-palco' },
+      h('div', { class: 'palco-luz', 'aria-hidden': 'true' }),
+      h('div', { class: 'auth-brand' }, h('img', { src: 'assets/icone.svg', alt: '', width: 40, height: 40 }), h('span', {}, 'Reino do Xadrez', h('small', {}, 'para professores'))),
+      h('div', { class: 'auth-palco-texto' },
+        h('p', { class: 'auth-palco-titulo' }, 'A aula de xadrez ', h('span', {}, 'pronta para projetar')),
+        h('ul', { class: 'auth-palco-lista' }, NO_SITE.map(t => h('li', {}, icon('check'), t))))),
+    h('div', { class: 'auth-lado' },
+      h('div', { class: 'auth-card' },
+        h('div', { class: 'stack sm' }, h('h1', {}, title), sub && h('p', { class: 'muted' }, sub)), ...kids)));
 }
 const field = (label, input, help) => h('label', { class: 'field' }, label, input, help && h('small', { class: 'field-hint' }, help));
 const msgBox = () => h('p', { class: 'callout danger', role: 'alert', hidden: true });
@@ -123,4 +132,4 @@ export function setupView() {
     h('p', { class: 'callout plain' }, 'O passo a passo está no LEIA-ME, na seção “Banco de dados e login”.'));
 }
 
-export const loadingView = (text = 'Carregando…') => h('div', { class: 'wrap auth-page' }, h('p', { class: 'cluster muted', role: 'status' }, h('span', { class: 'spinner', 'aria-hidden': 'true' }), text));
+export const loadingView = (text = 'Carregando…') => h('div', { class: 'auth-page auth-carregando' }, h('p', { class: 'cluster muted', role: 'status' }, h('span', { class: 'spinner', 'aria-hidden': 'true' }), text));

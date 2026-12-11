@@ -1,0 +1,35 @@
+/* Direção de arte "Sala de projeção" nas telas de dentro (depois de entrar).
+   Camada fina sobre os componentes do ds.css: o palco escuro (tokens --stage-*) nos destaques e nas faixas
+   de título; títulos de página com o filete dourado. Só tokens. Carregado por último no index.html. */
+
+/* Barra do topo: o mesmo palco da página inicial */
+.topnav { background: var(--color-stage-deep); background-image: linear-gradient(180deg, var(--color-stage) 0%, var(--color-stage-deep) 100%); }
+
+/* Destaque das telas principais (Aulas, Área do professor, Pratique, Materiais, Planos) */
+.hero { isolation: isolate; background: var(--stage-bg); box-shadow: var(--shadow-lg); }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: -40% auto auto 10%; width: 70%; aspect-ratio: 11 / 8; background: var(--stage-glow); pointer-events: none; }
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing: -.02em; line-height: 1.05; }
+.hero-eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: var(--fs-xs); }
+
+/* Título das demais telas: maior, com o filete dourado da marca */
+.page-header h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: -.015em; line-height: 1.1; }
+.page-header h1::after { content: ""; display: block; width: 48px; height: 4px; margin-top: var(--sp-3); border-radius: 2px; background: var(--color-highlight); }
+
+/* Faixa de título dos painéis: palco escuro em vez do degradê */
+.panel > .section-head:first-child { background: var(--stage-bg); background-size: 160% 220%; background-position: 20% 0; }
+
+/* Cartões que levam a outra tela: filete dourado aparece no topo ao passar o mouse ou focar */
+.card-link { position: relative; overflow: hidden; }
+.card-link::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-highlight); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
+.card-link:hover::before, .card-link:focus-visible::before { transform: scaleX(1); }
+
+/* Link "Voltar" com ícone na mesma linha */
+.auth-back { display: inline-flex; align-items: center; gap: var(--sp-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link::before { transition: none; }
+}
+@media print {
+  .hero, .panel > .section-head:first-child { background: none; box-shadow: none; }
+  .hero::before, .page-header h1::after, .card-link::before { display: none; }
+}

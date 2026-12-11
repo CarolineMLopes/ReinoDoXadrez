@@ -157,6 +157,12 @@ Os materiais são gerados por código em `js/materiais/`: `papel.js` (folha A4, 
 
 Impressão: só as rotas com `{ print: true }` (Planos de aula, Materiais, folha de anotação e provas) podem ser impressas; as outras telas continuam bloqueadas. No celular a folha encolhe para caber na tela, mas sai em A4 na impressão.
 
+### Telas de dentro e tela de entrar ("Sala de projeção")
+
+`css/sala.css` (carregado por último) leva a mesma direção da página inicial para todas as telas de dentro, sem mudar o HTML delas: barra do topo e destaques (`.hero`) no palco escuro com a luz do projetor; título das telas (`.page-header h1`) maior e com o filete dourado; faixa de título dos painéis no palco; cartões-link com filete dourado no topo ao passar o mouse ou focar. A tela de projetar não muda, para continuar legível no projetor.
+
+A tela de entrar/criar conta (`js/views/entrar.js`, estilos em `css/teacher.css`, bloco "Acesso") tem duas metades: `.auth-palco` (marca, frase e três itens do que o site tem) e `.auth-lado` com o `.auth-card`. Até 860px o palco vira uma faixa curta só com a marca.
+
 ### Página inicial pública e rodapé
 
 A página inicial usa as classes de `css/inicio.css` (abaixo). As classes antigas da tabela seguinte continuam no `ds.css` para o catálogo `#/design` e outras telas.

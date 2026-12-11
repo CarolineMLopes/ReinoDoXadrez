@@ -245,13 +245,34 @@
 .a-mark { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 124px; min-height: 44px; border: 2px solid var(--mint); border-radius: 10px; background: var(--mint-100); color: var(--mint-dark); font-weight: 600; }
 .a-mark[aria-pressed="false"] { border-color: var(--coral); background: #fde9e4; color: var(--coral-dark); }
 /* ---------- Acesso: entrar, criar conta, senha ---------- */
-.auth-page { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; width: 100%; max-width: none; padding-block: 32px;
-  background: radial-gradient(circle at 80% 15%, rgb(229 173 50 / .22), transparent 40%), linear-gradient(135deg, var(--green-900) 40%, var(--green-500)); }
-.auth-page::before { content: ""; position: fixed; inset: auto 0 0 0; height: 30vh; opacity: .1; pointer-events: none; background: repeating-conic-gradient(var(--gold-300) 0 25%, transparent 0 50%) 0 0 / 48px 48px; mask-image: linear-gradient(transparent, #000); }
-.auth-card { position: relative; border-top: 6px solid var(--color-highlight); box-shadow: 0 24px 60px rgb(0 0 0 / .3); }.auth-card { width: min(440px, 100%); }
-.auth-card h1 { margin: 0; font-size: 1.7rem; }
-.auth-brand { display: flex; align-items: center; gap: 10px; font: 700 1.1rem var(--font-title); color: var(--color-accent); }
-.auth-brand img { width: 32px; height: 32px; }
+/* Direção "Sala de projeção": palco escuro com a marca à esquerda, formulário à direita (celular: faixa em cima). */
+.auth-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; width: 100%; background: var(--color-bg); }
+.auth-palco { position: relative; overflow: hidden; isolation: isolate; display: grid; align-content: space-between; gap: var(--sp-8); padding: clamp(32px, 5vw, 72px); background: var(--stage-bg); color: var(--color-ink-inverse); }
+.auth-palco .palco-luz { position: absolute; z-index: -1; top: -20%; left: 30%; width: 900px; aspect-ratio: 11 / 8; transform: translateX(-50%); background: var(--stage-glow); pointer-events: none; }
+.auth-palco::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0 0; height: 34%; opacity: .1; pointer-events: none; background: repeating-conic-gradient(var(--color-highlight-soft) 0 25%, transparent 0 50%) 0 0 / 48px 48px; mask-image: linear-gradient(transparent, #000); }
+.auth-brand { display: flex; align-items: center; gap: var(--sp-3); font: var(--fw-bold) 1.25rem var(--font-title); color: var(--color-highlight-soft); }
+.auth-brand img { width: 40px; height: 40px; }
+.auth-brand span { display: grid; line-height: 1.15; }
+.auth-brand small { font: var(--fw-regular) var(--fs-xs) var(--font-ui); color: var(--color-stage-ink); }
+.auth-palco-texto { display: grid; gap: var(--sp-6); }
+.auth-palco-titulo { font: var(--fw-semibold) clamp(2.2rem, 4vw, 3.6rem)/1.04 var(--font-title); letter-spacing: -.02em; max-width: 14ch; text-wrap: balance; }
+.auth-palco-titulo span { color: var(--color-highlight); }
+.auth-palco-lista { display: grid; gap: var(--sp-3); color: var(--color-stage-ink); }
+.auth-palco-lista li { display: flex; align-items: center; gap: var(--sp-3); }
+.auth-palco-lista .icon { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: rgb(245 212 119 / .16); color: var(--color-highlight-soft); stroke-width: 3; }
+.auth-lado { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(24px, 5vw, 64px) var(--sp-5); }
+.auth-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); width: min(440px, 100%); }
+.auth-card h1 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.3rem); color: var(--color-primary); }
+.auth-card h1::after { content: ""; display: block; width: 48px; height: 4px; margin-top: var(--sp-3); border-radius: 2px; background: var(--color-highlight); }
+.auth-back { justify-self: start; }
+.auth-carregando { grid-template-columns: minmax(0, 1fr); place-items: center; background: var(--stage-bg); color: var(--color-ink-inverse); }
+.auth-carregando .muted { color: var(--color-stage-ink); }
+@media (max-width: 860px) {
+  .auth-page { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .auth-palco { gap: 0; padding: var(--sp-4) var(--sp-5); }
+  .auth-palco::after, .auth-palco-texto { display: none; }
+  .auth-lado { place-items: start center; padding-top: var(--sp-7); }
+}
 .auth-form { display: grid; gap: 14px; }
 .auth-form .callout { margin: 0; font-weight: 600; }
 .auth-tabs.segmented { justify-self: stretch; display: grid; }
