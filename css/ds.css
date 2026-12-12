@@ -1109,3 +1109,15 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .ferr-ajuda a { min-height: 44px; display: inline-flex; align-items: center; font-weight: var(--fw-bold); color: var(--color-primary); }
 .ferr-busca { max-width: 420px; }
 .org-dadas { display: inline-flex; flex-direction: column; gap: 4px; }
+
+/* ===== Xeque-mate (Pratique) ===== */
+.free-side .page-header .eyebrow { margin: 0 0 var(--sp-1); font: var(--fw-bold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .12em; color: var(--color-accent); }
+.xm-nota { margin: 0; }
+.xm-acertos { margin: var(--sp-3) 0 0; }
+.xm-passos h2 { font-size: 1.15rem; margin: 0; }
+.xm-passos ol { margin: 0; }
+.xm-passos li + li { margin-top: var(--sp-2); }
+.xm-apostila { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-weight: var(--fw-bold); color: var(--color-primary); }
+.xm-apostila:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.xm-lista { padding-left: 1.4em; }
+.xm-lista li::marker { color: var(--color-accent); font-weight: var(--fw-bold); }

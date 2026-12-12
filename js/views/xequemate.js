@@ -10,14 +10,36 @@ import { pieceName } from '../core/game.js';
 import { motor, uci } from '../core/motor.js';
 import { forcaMate, gerarMate, linha, uciOf } from '../gerador/mates.js';
 import { mateLiberado } from '../core/planos.js';
+import { inline } from '../components/praticar.js';
+
+// acertos de cada mate, guardados neste aparelho (só para a turma ver o avanço)
+const KEY_ACERTOS = 'reino-xadrez-xm-acertos';
+const lerAcertos = () => { try { return JSON.parse(localStorage.getItem(KEY_ACERTOS)) ?? {}; } catch { return {}; } };
+const somarAcerto = cat => { const a = lerAcertos(); a[cat] = (a[cat] ?? 0) + 1; try { localStorage.setItem(KEY_ACERTOS, JSON.stringify(a)); } catch { /* modo privado */ } return a[cat]; };
 
 // Posições fixas pedidas pela coordenação. Não alterar as casas.
+// intro: o que é, em linguagem de criança (vira o subtítulo da página).
+// passos: o método da apostila em frases curtas, com as mesmas palavras dela (“corta”, “L”,
+// “tempo”, “oposição”). seta: o primeiro lance, mostrado no tabuleiro. apostila: [seção, nome].
 export const CATS = [
-  { id: 'mate1', nome: 'Mate em 1 (complementar)', n: 1 },
-  { id: 'mate2', nome: 'Mate em 2 (complementar)', n: 2 },
-  { id: 'escadinha', nome: 'Escadinha', fen: '8/8/8/8/4k3/8/4K3/RR6 w - - 0 1', casas: 'Apostila, p.4–5. Rei preto em e4. Brancas: rei em e2 e torres em a1 e b1.', dica: 'Ta3 bloqueia a 3ª fileira; Tb4+ empurra o rei. Alterne os degraus (Ta5+, Tb6+, Ta7+) até Tb8#. Torre ameaçada: afaste-a ao máximo na mesma fileira.' },
-  { id: 'dama', nome: 'Mate com dama', fen: '8/8/8/8/4k3/8/4K3/Q7 w - - 0 1', casas: 'Apostila, p.5–6. Rei preto em e4. Brancas: rei em e2 e dama em a1.', dica: 'Da3 corta a fileira; traga o rei em “L”; reis em L e a sua vez: dama uma casa (tempo); oposição: xeque na fileira do rei. Regra de ouro: está em xeque? Tem casa? Cuidado com o afogamento!' },
-  { id: 'torre', nome: 'Mate com torre', fen: '8/8/8/8/4k3/8/4K3/R7 w - - 0 1', casas: 'Apostila, p.6. Rei preto em e4. Brancas: rei em e2 e torre em a1.', dica: 'Ta3 corta a fileira; rei em “L”; tempo com a torre; na oposição, Ta5+. O mate é à distância, na borda (Ta8#).' },
+  { id: 'mate1', nome: 'Mate em 1 (complementar)', n: 1, apostila: ['mate1', 'Mate em 1'],
+    intro: 'Um lance só: procure o xeque que deixa o rei sem nenhuma casa para fugir.',
+    passos: ['**Olhe primeiro os xeques:** todo mate começa com um xeque.', '**Para cada xeque, pergunte:** o rei pode fugir? Alguém pode capturar a peça? Dá para colocar uma peça na frente?', '**Se a resposta for não para as três,** é xeque-mate.'] },
+  { id: 'mate2', nome: 'Mate em 2 (complementar)', n: 2, apostila: ['mate2', 'Mate em 2'],
+    intro: 'Dois lances seus: o primeiro prepara, o segundo dá o mate, seja qual for a defesa.',
+    passos: ['**Procure o mate que quase funciona:** o que está faltando? Uma casa de fuga? Uma peça no caminho?', '**O primeiro lance resolve isso:** muitas vezes é um xeque ou um lance que tira a última casa do rei.', '**Confira a defesa:** depois do seu lance, o computador escolhe a melhor resposta. Aí é a sua vez de dar o mate.'] },
+  { id: 'escadinha', nome: 'Escadinha', fen: '8/8/8/8/4k3/8/4K3/RR6 w - - 0 1', seta: ['a1', 'a3'], apostila: ['escadinha', 'Mate escadinha'],
+    casas: 'Rei preto em e4. Brancas: rei em e2 e torres em a1 e b1.',
+    intro: 'As duas torres sobem como uma escada: uma fecha a fileira e a outra dá xeque. O rei preto é empurrado até a borda.',
+    passos: ['**Feche a porta:** leve uma torre para a fileira de baixo do rei preto (Ta3, a seta no tabuleiro).', '**Xeque com a outra torre** na fileira do rei (Tb4+): ele tem que subir.', '**Suba um degrau de cada vez,** alternando as torres (Ta5+, Tb6+, Ta7+).', '**Último degrau:** o xeque na 8ª fileira é mate (Tb8#).', '**Torre ameaçada?** Leve-a para longe, na mesma fileira.'] },
+  { id: 'dama', nome: 'Mate com dama', fen: '8/8/8/8/4k3/8/4K3/Q7 w - - 0 1', seta: ['a1', 'a3'], apostila: ['mdama', 'Mate com dama'],
+    casas: 'Rei preto em e4. Brancas: rei em e2 e dama em a1.',
+    intro: 'A dama sozinha não basta: ela fecha o caminho e o seu rei vem ajudar. Juntos, empurram o rei preto até a borda.',
+    passos: ['**Corte a fileira:** a dama fica na fileira de baixo do rei preto (Da3, a seta no tabuleiro).', '**Traga o seu rei** até ficar em “L” com o rei preto, como o pulo do cavalo.', '**Reis em “L” e é a sua vez?** Mexa a dama uma casa só. Esse lance de espera é o “tempo”.', '**Reis frente a frente (oposição)?** Xeque com a dama na fileira do rei preto: ele sobe.', '**Antes do último lance, pergunte:** está em xeque? Tem casa para fugir? Sem xeque e sem casa é **afogamento**, e a partida empata.'] },
+  { id: 'torre', nome: 'Mate com torre', fen: '8/8/8/8/4k3/8/4K3/R7 w - - 0 1', seta: ['a1', 'a3'], apostila: ['mtorre', 'Mate com torre'],
+    casas: 'Rei preto em e4. Brancas: rei em e2 e torre em a1.',
+    intro: 'É o mesmo jeito do mate com dama, agora com uma torre. Ela não anda na diagonal: cuide para o rei preto não capturá-la.',
+    passos: ['**Corte a fileira:** a torre fica na fileira de baixo do rei preto (Ta3, a seta no tabuleiro).', '**Traga o seu rei** até ficar em “L” com o rei preto.', '**Reis em “L” e é a sua vez?** Mexa a torre para o lado, na mesma fileira. Esse lance de espera é o “tempo”.', '**Reis frente a frente (oposição)?** Xeque com a torre na fileira do rei preto (Ta5+): ele sobe.', '**O mate é de longe,** na borda, com os reis frente a frente (por exemplo, Ta8#).'] },
 ];
 const COR = { w: 'brancas', b: 'pretas' };
 const PROF = 30; // profundidade que encontra o mate de rei e torre (cerca de 1 s)
@@ -63,6 +85,10 @@ export function xequeMateView({ cat = 'mate1' }) {
   const titulo = h('h2', { class: 'xm-goal' });
   const vez = h('span', { class: 'turn' });
   const origem = h('p', { class: 'xm-src' });
+  const acertos = h('p', { class: 'xm-acertos muted small', 'aria-live': 'polite' });
+  const mostrarAcertos = n => { acertos.textContent = n ? `${n} ${n === 1 ? 'acerto' : 'acertos'} neste aparelho` : 'Nenhum acerto ainda neste aparelho'; };
+  mostrarAcertos(lerAcertos()[c.id] ?? 0);
+  const linkApostila = h('a', { class: 'xm-apostila', href: `#/apostila/${c.apostila[0]}` }, icon('book'), `Ler na apostila: ${c.apostila[1]}`);
   const msg = h('p', { class: 'callout xm-msg', role: 'status', 'aria-live': 'polite' });
   // aviso do design system: informação, certo, errado ou aguardando
   const TOM = { info: '', ok: ' ok', bad: ' danger', wait: '' };
@@ -102,14 +128,12 @@ export function xequeMateView({ cat = 'mate1' }) {
       const lado = COR[ex.fen.split(' ')[1]];
       if (c.fen) {
         titulo.textContent = `${lado[0].toUpperCase() + lado.slice(1)} jogam e dão xeque-mate`;
-        origem.textContent = contraIA()
-          ? `${c.casas} Você joga com as brancas; o computador defende com o rei preto, sempre fugindo do mate.`
-          : `${c.casas} Você move as brancas e também o rei preto, procurando a melhor defesa.`;
+        origem.textContent = `Posição da apostila. ${c.casas}`;
       } else {
         titulo.textContent = `${lado[0].toUpperCase() + lado.slice(1)} jogam e dão mate em ${c.n}`;
         origem.replaceChildren(...(ex.origem === 'partida'
-          ? ['Posição de uma partida real (base pública do Lichess). ', ex.fonte && h('a', { href: ex.fonte, target: '_blank', rel: 'noopener' }, 'Ver a partida')]
-          : ['Posição gerada agora e conferida duas vezes: busca completa de lances e motor Stockfish.']).filter(Boolean));
+          ? ['Posição de uma partida real. ', ex.fonte && h('a', { href: ex.fonte, target: '_blank', rel: 'noopener' }, 'Ver esta partida no Lichess')]
+          : ['Posição criada agora pelo site e conferida por um programa de xadrez: o mate funciona.']).filter(Boolean));
       }
       iniciar();
     } catch (e) {
@@ -121,13 +145,13 @@ export function xequeMateView({ cat = 'mate1' }) {
 
   function iniciar() {
     tok++;
-    board.reset(); board.arrows();
+    board.reset(); board.arrows(c.seta ? [c.seta] : []);
     lances = 0; fase = 1; registrado = false;
     atualizarVez();
     busy(false);
     board.lock(false);
     say('info', c.fen
-      ? (contraIA() ? `Jogue com as brancas: o computador responde com o rei preto. ${c.dica}` : `Mova as brancas e depois o rei preto, um lance de cada vez. ${c.dica}`)
+      ? (contraIA() ? 'Você joga com as brancas; o computador defende com o rei preto, sempre fugindo do mate. Comece pela seta.' : 'Mova as brancas e depois o rei preto, um lance de cada vez, procurando a melhor defesa. Comece pela seta.')
       : c.n === 1 ? 'Encontre o lance que dá xeque-mate.' : 'Encontre o primeiro lance: depois dele, qualquer defesa leva mate.');
   }
   const recomecar = () => { if (ex) iniciar(); };
@@ -136,7 +160,7 @@ export function xequeMateView({ cat = 'mate1' }) {
     board.lock();
     say(acertou ? 'ok' : 'bad', text);
     atualizarVez();
-    if (!registrado) { registrado = true; registrar(c.id, ex.fen, ex.origem, acertou, lances); }
+    if (!registrado) { registrado = true; registrar(c.id, ex.fen, ex.origem, acertou, lances); if (acertou) mostrarAcertos(somarAcerto(c.id)); }
   }
 
   // ---------- lances do aluno ----------
@@ -144,6 +168,7 @@ export function xequeMateView({ cat = 'mate1' }) {
     const t = tok;
     lances++;
     board.lock();
+    if (c.fen) board.arrows(); // a seta do primeiro lance some depois que o aluno joga
     atualizarVez();
     const st = board.game.status();
     if (st === 'mate') return fim(true, c.fen ? `Xeque-mate em ${lances} lances! Muito bem.` : 'Xeque-mate! Resposta certa.');
@@ -227,17 +252,19 @@ export function xequeMateView({ cat = 'mate1' }) {
   }
 
   // ---------- montagem ----------
+  const NOTA_FONTE = { partida: 'Partidas reais: posições tiradas de jogos de verdade.', gerado: 'Posições geradas: criadas agora pelo site e conferidas por um programa de xadrez.' };
+  const notaFonte = !c.fen && h('p', { class: 'muted small xm-nota' }, NOTA_FONTE[fonte] ?? '');
   const fontes = !c.fen && h('div', { class: 'segmented', role: 'group', 'aria-label': 'Origem das posições' },
     [['partida', 'Partidas reais'], ['gerado', 'Posições geradas']].map(([id, label]) =>
       h('button', { type: 'button', 'aria-pressed': String(fonte === id), onclick: e => {
-        fonte = id; sessionStorage.setItem('xm-fonte', id);
+        fonte = id; sessionStorage.setItem('xm-fonte', id); notaFonte.textContent = NOTA_FONTE[id];
         e.currentTarget.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
         carregar();
       } }, label)));
 
   // mates básicos: jogar contra o computador ou mover as duas cores
   const modos = c.fen && h('div', { class: 'segmented', role: 'group', 'aria-label': 'Quem move o rei preto' },
-    [['ia', 'Contra o computador'], ['duas', 'Mover as duas cores']].map(([id, label]) =>
+    [['ia', 'Contra o computador'], ['duas', 'Jogar sozinho']].map(([id, label]) =>
       h('button', { type: 'button', 'aria-pressed': String(modo === id), onclick: e => {
         modo = id; sessionStorage.setItem('xm-modo', id);
         e.currentTarget.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
@@ -252,7 +279,12 @@ export function xequeMateView({ cat = 'mate1' }) {
 
   // na tela cheia vão só os botões do exercício (tela limpa); textos ficam na página
   const botoes = h('div', { class: 'cluster', style: '--gap: var(--sp-2)' }, btnRetry, btnSol, !c.fen && btnNext);
-  const painel = h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg, botoes);
+  const painel = h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg, botoes, acertos);
+  // como fazer: os passos da apostila, numerados, e o link para ler a explicação inteira
+  const comoFazer = h('section', { class: 'panel stack sm xm-passos' },
+    h('h2', {}, 'Como fazer'),
+    h('ol', { class: 'xm-lista' }, c.passos.map(p => h('li', {}, ...inline(p)))),
+    linkApostila);
   const barra = h('div', { class: 'board-tools free-barra' });
   const cheia = telaCheia(h('div', { class: 'free-tab' }, board.el, barra), { levar: [botoes] });
   barra.append(cheia.botao);
@@ -261,12 +293,12 @@ export function xequeMateView({ cat = 'mate1' }) {
     h('div', { class: 'free' }, cheia.palco,
       h('div', { class: 'free-side stack' },
         h('a', { class: 'back', href: '#/pratique' }, icon('back'), 'Pratique Xadrez'),
-        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos, com o computador defendendo. Os lances são conferidos na hora.'))),
+        h('div', { class: 'page-header' }, h('div', {}, h('p', { class: 'eyebrow' }, 'Xeque-mate'), h('h1', {}, c.nome.replace(' (complementar)', '')), h('p', {}, c.intro))),
         h('nav', { class: 'panel', 'aria-label': 'Categorias' },
           grupo('Mates básicos (apostila)', ['escadinha', 'dama', 'torre']),
           grupo('Complementar', ['mate1', 'mate2']),
-          fontes, modos),
-        painel)));
+          fontes, notaFonte, modos),
+        painel, comoFazer)));
   carregar();
   return el;
 }
