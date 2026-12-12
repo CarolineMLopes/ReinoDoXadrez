@@ -380,9 +380,8 @@ const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
     { move: 'f5e5', text: 'O rei preto entrou na **oposição**: reis **frente a frente**.', marks: { ring: ['e3', 'e5'], hl: rank(4) } },
     { move: 'a4a5', text: '**Ta5+**: xeque na fileira do rei preto!', marks: { danger: ['e5'], hl: rank(5) }, arrows: [['a4', 'a5']] },
     { move: 'e5e6', text: 'O rei preto **foge para cima**: 6ª fileira.', marks: { hl: rank(5) } },
-    { move: 'e3e4', text: 'O **seu rei** sobe junto: **Re4**.', arrows: [['e3', 'e4']], marks: { hl: rank(5) } },
-    { move: 'e6f6', text: 'O rei preto **foge para o lado**: reis em **“L”** de novo (e4 e f6).', marks: { ring: ['e4', 'f6'], hl: rank(5) }, arrows: [['e4', 'e6', 'f6']] },
-    { move: 'a5b5', text: '**Reis em “L”: dê um tempo!** A torre anda **uma casa só** (Tb5). Agora o rei preto é que tem de se mexer.', marks: { hl: rank(5) }, arrows: [['a5', 'b5']] },
+    { move: 'e3d4', text: 'O **seu rei** sobe para **d4**: reis em **“L”** de novo (d4 e e6).', marks: { ring: ['d4', 'e6'], hl: rank(5) }, arrows: [['e3', 'd4'], ['d4', 'd6', 'e6']] },
+    { fen: '8/8/4k3/R7/3K4/8/8/8 w - - 0 1', move: 'a5b5', text: '**Reis em “L” e é a sua vez? Dê um tempo!** A torre anda **uma casa só** (Tb5). Agora o rei preto é que tem de se mexer.', marks: { ring: ['d4', 'e6'], hl: rank(5) }, arrows: [['a5', 'b5']] },
   ]),
   demo('5. Dê xeque e empurre', 'Reis em **oposição**: xeque com a torre **na fileira do rei** adversário.', '8/8/8/8/4k3/R7/4K3/8 w - - 0 1', [
     { text: 'Reis **frente a frente**: e2 e e4.', marks: { ring: ['e2', 'e4'], hl: rank(3) } },
