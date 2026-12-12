@@ -141,12 +141,26 @@ dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
 .aulas-modulo .group-title small { margin-left: auto; font: var(--fw-semibold) var(--fs-xs) var(--font-ui); color: var(--color-ink-soft); }
 
 /* cartões das aulas */
-.aulas-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: var(--sp-3); }
-.aula-card { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-5); padding-top: var(--sp-4); background: var(--color-surface); border: var(--border); border-top: 3px solid var(--accent, var(--color-primary)); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: box-shadow var(--dur), transform var(--dur) var(--ease), opacity var(--dur); }
+/* cor de cada nível: acompanha cartões, número, cabeçalho e total */
+.nivel-em1 { --nivel: var(--color-accent); --nivel-num: var(--color-accent); }
+.nivel-em2 { --nivel: var(--color-stage); --nivel-num: var(--color-stage); }
+.nivel-comp { --nivel: var(--color-highlight); --nivel-num: var(--color-action-strong); }
+.aulas-nivel-secao .aulas-nivel-cab { border-bottom-color: var(--nivel); }
+.aulas-nivel-secao .aulas-nivel-total { color: var(--nivel-num); }
+.aulas-nivel-secao .aulas-nivel-peca { box-shadow: inset 0 0 0 3px var(--nivel); }
+/* grade simétrica: 3 colunas iguais (9, 9 e 12 aulas fecham linhas cheias), todos os cartões da mesma altura */
+.aulas-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--sp-4); }
+/* tablet: continua em 3 colunas (linhas cheias); os botões ficam um embaixo do outro */
+@media (max-width: 1000px) { .aulas-grade { gap: var(--sp-3); } .aula-card { padding: var(--sp-4); } .aula-acoes { flex-direction: column; } .aula-acoes .btn { flex: none; } .aula-assunto { max-width: 100%; } .aula-topo { flex-direction: column; } }
+@media (max-width: 680px) { .aulas-grade { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .aula-acoes { flex-direction: row; } .aula-acoes .btn { flex: 1 1 0; } .aula-topo { flex-direction: row; } }
+.aula-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); }
+.aula-assunto { display: inline-flex; align-items: center; gap: 4px; max-width: 65%; padding: 2px 10px 2px 4px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--nivel) 12%, var(--color-surface)); color: var(--color-primary); font-size: var(--fs-xs); font-weight: var(--fw-semibold); line-height: 1.3; }
+.aula-assunto .piece-svg { width: 22px; height: 22px; flex: none; }
+.aula-card { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-5); padding-top: var(--sp-4); background: var(--color-surface); border: var(--border); border-top: 4px solid var(--nivel, var(--color-primary)); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: box-shadow var(--dur), transform var(--dur) var(--ease), opacity var(--dur); }
 .aula-card:hover, .aula-card:focus-within { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.aula-num { font: var(--fw-semibold) 2.4rem/1 var(--font-title); color: var(--color-highlight); letter-spacing: -.02em; }
+.aula-num { font: var(--fw-semibold) 2.4rem/1 var(--font-title); color: var(--nivel-num, var(--color-highlight)); letter-spacing: -.02em; }
 .aula-card h4 { font: var(--fw-semibold) 1.22rem/1.25 var(--font-title); }
-.aula-num + h4 { margin-top: calc(-1 * var(--sp-1)); }
+.aula-card h4 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .aula-card h4 a { color: var(--color-primary); text-decoration: none; }
 .aula-card h4 a:hover { text-decoration: underline; }
 .aula-card > p { color: var(--color-ink-soft); font-size: var(--fs-sm); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

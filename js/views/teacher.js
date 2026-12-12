@@ -74,13 +74,15 @@ export function teacherView() {
         levels.map(l => h('button', { type: 'button', class: 'aulas-nivel', onclick: () => pular(l.id) },
           pieceEl(pecaDoNivel(l)), l.complementar ? 'Complementares' : l.title)))));
 
-  const cartao = a => {
+  const cartao = (a, assunto) => {
     const n = aulaNumero(a.id);
     const tags = series(a.id);
     const on = !rec || rec.aulas.includes(a.id);
     const titulo = n ? `Aula ${n}: ${a.title}` : a.title;
     return h('li', { class: `aula-card${on ? '' : ' dim'}${rec && on ? ' recomendada' : ''}` },
-      h('span', { class: 'aula-num', 'aria-hidden': 'true' }, n ? doisDigitos(n) : '+'),
+      h('div', { class: 'aula-topo' },
+        h('span', { class: 'aula-num', 'aria-hidden': 'true' }, n ? doisDigitos(n) : '+'),
+        assunto && h('span', { class: 'aula-assunto' }, assunto.peca && pieceEl(assunto.peca), assunto.nome)),
       h('h4', {}, h('a', { href: material(a) }, n && h('span', { class: 'sr-only' }, `Aula ${n}: `), a.title)),
       h('p', {}, `${a.goals.join('. ')}.`),
       (!aulaLiberada(a.id) || tags.length > 0) && h('div', { class: 'cluster aula-tags' },
@@ -92,21 +94,25 @@ export function teacherView() {
         h('a', { class: 'btn plain small', href: material(a), 'aria-label': `Material: ${titulo}` }, icon('doc'), 'Material')));
   };
 
-  const bloco = (titulo, aulas, extra = {}) => aulas.length > 0 && h('section', { class: 'aulas-modulo', ...extra },
-    h('h3', { class: 'group-title' }, ...titulo, h('small', {}, `${aulas.length} ${aulas.length === 1 ? 'aula' : 'aulas'}`)),
-    h('ul', { class: 'aulas-grade' }, aulas.map(cartao)));
+  // Todas as aulas do nível numa grade só (3 colunas iguais no computador); o assunto vai no cartão.
+  const aulasDoNivel = year => year.grupos
+    // Complementar: na ordem dos grupos "para Iniciantes" e "para Intermediários"
+    // (uma aula que está nos dois grupos, como O relógio de xadrez, aparece uma vez só, com os dois públicos)
+    ? [...year.grupos.reduce((mapa, g) => {
+      const publico = g.title.replace(/^Complementar para /, '');
+      g.aulas.forEach(id => { const x = year.aulas.find(y => y.id === id); if (!x) return; const atual = mapa.get(id); mapa.set(id, [x, { nome: atual ? `${atual[1].nome} e ${publico}` : publico }]); });
+      return mapa;
+    }, new Map()).values()]
+    : year.aulas.map(x => { const m = year.modules.find(mm => mm.id === x.mod); return [x, m && { nome: m.title, peca: m.piece }]; });
 
-  const parte = year => h('section', { class: 'aulas-nivel-secao', id: `nivel-${year.id}`, 'aria-labelledby': `nivel-${year.id}-t` },
+  const parte = year => h('section', { class: `aulas-nivel-secao nivel-${year.complementar ? 'comp' : year.id}`, id: `nivel-${year.id}`, 'aria-labelledby': `nivel-${year.id}-t` },
     h('header', { class: 'aulas-nivel-cab' },
       h('span', { class: 'aulas-nivel-peca', 'aria-hidden': 'true' }, pieceEl(pecaDoNivel(year))),
       h('div', {},
         h('h2', { id: `nivel-${year.id}-t` }, year.complementar ? 'Complementares' : year.title),
         h('p', {}, `${year.resumo} ${year.fonte}`)),
       h('strong', { class: 'aulas-nivel-total' }, year.aulas.length, h('small', {}, 'aulas'))),
-    year.grupos
-      // Complementar: dividido em "para Iniciantes" e "para Intermediários"
-      ? year.grupos.map(g => bloco([g.title], g.aulas.map(id => year.aulas.find(a => a.id === id)).filter(Boolean)))
-      : year.modules.map(mod => bloco([pieceEl(mod.piece), mod.title], year.aulas.filter(a => a.mod === mod.id), { style: `--accent:${mod.color}` })));
+    h('ul', { class: 'aulas-grade' }, aulasDoNivel(year).map(([x, assunto]) => cartao(x, assunto))));
 
   return h('div', { class: 'wrap enter stack aulas-home' },
     palco(),
