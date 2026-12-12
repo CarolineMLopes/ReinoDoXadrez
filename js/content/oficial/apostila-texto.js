@@ -350,6 +350,7 @@ export const SECOES = [
         '**Proteja a Torre quando o rei inimigo se aproximar:** diferente da Dama, a Torre fica vulnerável quando o rei adversário anda na diagonal em direção a ela. Se o rei preto ameaçar capturar a Torre, leve-a **o mais longe possível na mesma fileira** (por exemplo, de a3 para h3) sem perder o corte da fileira.',
         '**Muito menos risco de afogamento:** como a Torre ataca apenas em linha reta (fileira e coluna), é muito mais difícil afogar o rei adversário por acidente do que com a Dama — o único cuidado é não prender o rei inimigo no canto antes de colocar os reis em oposição.',
       ] },
+      { k: 'nota', text: '**Dica:** a aula projetada mostra a partida inteira, lance a lance, da posição de referência até o mate (1. Ta3 Rd4 2. Tb3 Rc4 3. Th3 Rd4 4. Tg3 Rc4 5. Rd2 Rb4 6. Rc2 Rc4 7. Tg4+ Rd5 8. Rc3 Re5 9. Rd3 Rd5 10. Tg5+ Re6 11. Rd4 Rf6 12. Tb5 Rg6 13. Re4 Rh6 14. Rf4 Rg6 15. Tc5 Rf6 16. Tc6+ Rg7 17. Rf5 Rh7 18. Rg5 Rg7 19. Tc7+ Rf8 20. Rg6 Re8 21. Rf6 Rd8 22. Th7 Re8 23. Tg7 Rd8 24. Re6 Re8 25. Tg8#). Passe por ela antes de ensinar.' },
       { k: 'nota', text: '**Dica:** ensine este mate logo depois do mate com dama e repita as mesmas palavras (“corta”, “L”, “tempo”, “oposição”, “xeque”). A turma percebe que é o mesmo método.' },
     ],
   },
