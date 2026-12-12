@@ -338,7 +338,7 @@ export const SECOES = [
         '**Localizar o Rei adversário:** veja em qual fileira ele está (ex.: Rei em e4 — 4ª fileira).',
         '**Cortar a passagem:** coloque a sua Torre na fileira logo abaixo dele (3ª fileira, Ta3) para impedi-lo de descer.',
         '**Formar o “L” com os Reis:** com a Torre na fileira que fica entre os dois Reis (ex.: Torre em a4), aproxime o seu Rei até formar um “L” (salto de cavalo) em relação ao Rei adversário (ex.: Rei preto em f5 — o Rei branco vai de d3 para e3).',
-        '**Esperar a oposição:** se o Rei adversário entrar na oposição (ficar de frente para o seu Rei), dê xeque com a Torre (ex.: Ta5+) e ele recua uma fileira; suba com o seu Rei formando o “L” de novo (ex.: Rei branco de e3 para d4, contra o Rei preto em e6). Com os Reis em “L”, dê um lance de tempo movendo a Torre apenas uma casa na mesma fileira (ex.: Tb5).',
+        '**Esperar a oposição:** se o Rei adversário entrar na oposição (ficar de frente para o seu Rei), dê xeque com a Torre (ex.: Ta5+) e ele recua uma fileira; suba com o seu Rei formando o “L” de novo (ex.: Rei branco de e3 para d4, contra o Rei preto em e6). Observação: se o Rei adversário fugir, mantenha o “L” com o seu Rei; se ele entrar em oposição, dê xeque com a Torre.',
         '**Dar xeque e empurrar:** com os Reis em oposição, dê xeque com a Torre na fileira do Rei adversário, obrigando-o a recuar (para a 5ª fileira).',
         '**Repetir até a borda:** continue esse ciclo até encostar o Rei na 8ª fileira e aplicar o xeque-mate (Ta8#)!',
         '**Atenção:** no mate com Dama, podemos pôr a Dama na frente do Rei (beijo fatal), pois a Dama pode andar na diagonal. Com a Torre não podemos fazer isso: a Torre não anda na diagonal, e o Rei teria como fugir.',
