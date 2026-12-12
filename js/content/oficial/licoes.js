@@ -704,6 +704,8 @@ const vantagem = modulo('vantagem', 'Vantagem e ganho de material', 'wQ', '#7a4a
         { text: 'Sobrou só o **cavalo** branco. Rei e cavalo **não dão mate**: **empate** por falta de material.', marks: { ring: ['f3'] } },
         { fen: RESUMO_BOA, text: '**Exemplo 3.** O **bispo** de b4 captura a **dama** de d6. Ruim, igual ou boa?', marks: { ring: ['b4', 'd6'] } },
         { text: '**Boa**: 10 − 3 = **+7** → vantajosa. O **bispo** de e7 ou o **peão** de c7 capturam de volta, mas a dama já foi.', arrows: [['b4', 'd6'], ['e7', 'd6'], ['c7', 'd6']], marks: { danger: ['d6'] } },
+        { move: 'b4d6', text: '**Bxd6**: o bispo branco captura a **dama**. As brancas ganham **10**.', arrows: [['b4', 'd6']], marks: { good: ['d6'] } },
+        { move: 'e7d6', text: '**Bxd6**: o bispo preto captura de volta. As brancas perdem **3** (o bispo). Saldo: **+7**.', arrows: [['e7', 'd6']], marks: { danger: ['d6'] } },
         { text: 'Atenção às **recapturas em cadeia** e a lances intermediários (um xeque). Não conte só pontos: atividade, segurança do rei e **peão passado** também contam.' },
       ] },
       ask('Qual pergunta fazer antes de capturar?', ['O que o adversário pode capturar de volta?', 'Qual peça é mais bonita?', 'Quantos lances faltam?'], 0, 'Regra de ouro.'),
