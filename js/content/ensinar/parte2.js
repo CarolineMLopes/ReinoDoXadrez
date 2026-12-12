@@ -178,6 +178,7 @@ const turma = {
   ],
   secoes: [
     sec('A sala',
+      p('O texto completo está na apostila, em [Postura do professor e organização da turma](#/apostila/sala). Aqui, o essencial para a sala:'),
       ul('**Deixe as mesas prontas para as duplas** antes de a turma chegar.', '**Os alunos arrumam o tabuleiro sozinhos:** distribua os tabuleiros e o saco com as peças e peça que peguem só as peças da aula (na aula de peão, só os peões; depois peões e torres, e assim por diante). Se o aluno não souber onde fica uma peça, relembre com ele e deixe que ele monte; só intervenha se for necessário.',
         '**Combine um sinal** para pedir silêncio e atenção (por exemplo, a mão levantada) e use-o sempre.',
         '**Separe um lugar** para as peças capturadas e para as damas extras (promoção), ao lado do tabuleiro.',

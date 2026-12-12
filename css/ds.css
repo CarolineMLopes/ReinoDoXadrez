@@ -990,3 +990,83 @@ body:not(.has-nav) #rodape:empty { display: none; }
 @media (max-width: 640px) {
   .gloss-tip { position: fixed; left: var(--sp-4); right: var(--sp-4); bottom: var(--sp-4); width: auto; max-width: none; transform: none; }
 }
+
+/* ---------- Apostila: sumário em grupos, assuntos lidos, busca, "Para a aula", notas e diagramas ---------- */
+.wrap.apo.enter { animation-name: learn-sobe; } /* o texto nunca depende da animação: só desloca */
+.apo-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); }
+.apo-meter { min-width: 240px; color: var(--color-ink-soft); font: var(--fw-semibold) var(--fs-sm) var(--font-ui); }
+
+.apo-sum > summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; cursor: pointer; list-style: none; color: var(--color-primary); font: var(--fw-bold) 1.05rem var(--font-title); border-radius: var(--radius-sm); }
+.apo-sum > summary::-webkit-details-marker { display: none; }
+.apo-sum > summary > span { display: inline-flex; align-items: center; gap: 8px; }
+.apo-sum > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline: auto 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform var(--dur-fast); }
+.apo-sum[open] > summary::after { transform: rotate(-135deg); }
+.apo-sum > summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.apo-sum[open] > summary { margin-bottom: var(--sp-3); }
+.apo-sum-n { color: var(--color-ink-soft); font: var(--fw-semibold) var(--fs-xs) var(--font-ui); white-space: nowrap; }
+.apo-grupo + .apo-grupo { margin-top: var(--sp-4); }
+.apo-grupo .group-title { margin-bottom: 6px; font-size: var(--fs-sm); }
+.apo-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.apo-lista .tool { width: 100%; min-height: 44px; justify-content: flex-start; gap: 10px; text-align: left; }
+.apo-lista .tool small { margin-left: auto; padding-left: var(--sp-2); color: var(--color-ink-soft); font-size: var(--fs-xs); white-space: nowrap; }
+.apo-lista .tool[aria-current="true"] { border-color: var(--color-primary); color: var(--color-primary); font-weight: var(--fw-semibold); }
+.apo-sum-ic { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--color-line-strong); border-radius: 50%; color: var(--color-ink-soft); }
+.apo-sum-ic:has(.icon) { border-color: transparent; }
+.apo-sum-ic .icon { width: 13px; height: 13px; }
+.apo-lista .lida .apo-sum-ic { border-color: var(--color-success); background: var(--color-success); color: #fff; }
+.apo-lista .lida .apo-sum-ic .icon { stroke-width: 3; }
+@media (min-width: 1180px) {
+  .ap > .apo-sumario .apo-lista { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+/* cada assunto: título com "Ouvir" ao lado */
+.apo section[id]:focus { outline: none; }
+.apo-sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding-bottom: 6px; border-bottom: 3px solid var(--petrol-500); }
+.apo-sec-head h2 { flex: 1 1 22rem; padding-bottom: 0; border-bottom: 0; }
+
+/* Dica (amarela, lâmpada) e Atenção (vermelha, mão): a cor nunca fica sozinha, o texto começa pelo nome da caixa */
+.apo-nota { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--sp-3); max-width: 75ch; }
+.apo-nota-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(255 255 255 / .7); }
+.apo-nota-ic .icon { width: 17px; height: 17px; }
+.apo-atencao { border-left-width: 6px; }
+
+/* Para a aula: o próximo passo do professor depois de ler */
+.apo-aula { display: grid; gap: var(--sp-3); max-width: 860px; margin-top: var(--sp-2); padding: var(--sp-4) var(--sp-5); border-radius: var(--radius-md); background: var(--color-primary); color: #fff; box-shadow: var(--shadow-sm); }
+.apo-aula-head small { display: block; color: var(--color-highlight); font: var(--fw-bold) var(--fs-xs) var(--font-ui); letter-spacing: .08em; text-transform: uppercase; }
+.apo-aula-head strong { font-family: var(--font-title); font-size: 1.2rem; }
+.apo-aula-frases { display: grid; gap: 6px; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm); background: rgb(255 255 255 / .08); }
+.apo-aula-frases > span { display: inline-flex; align-items: center; gap: 6px; color: var(--color-highlight); font: var(--fw-bold) var(--fs-sm) var(--font-ui); }
+.apo-aula-frases > span .icon { width: 16px; height: 16px; }
+.apo-aula-frases ul { display: grid; gap: 4px; margin: 0; padding-left: 1.1em; }
+.apo-aula-acoes { gap: var(--sp-2); }
+
+/* diagramas: o lance passo a passo e a posição em texto */
+.apo-lances { display: grid; gap: 6px; }
+.apo-lances .cluster { gap: var(--sp-2); }
+.apo-lances .tool { min-height: 44px; }
+.apo-lances .tool:disabled { opacity: .45; cursor: default; }
+.apo-lance-estado { margin: 0; color: var(--color-primary); font: var(--fw-semibold) var(--fs-sm) var(--font-ui); }
+.apo-pos summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--color-ink-soft); font: var(--fw-semibold) var(--fs-sm) var(--font-ui); }
+.apo-pos summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.apo-pos p { margin: 0; font-size: var(--fs-sm); line-height: 1.5; }
+@media (max-width: 640px) {
+  .apo-meter { min-width: 0; width: 100%; }
+  .apo-aula { padding: var(--sp-4); }
+  .apo-aula-acoes .btn { width: 100%; justify-content: center; }
+}
+.apo .panel h2 { justify-content: flex-start; padding-bottom: 0; border-bottom: 0; }
+.apo .panel .section-head h2 { font-size: var(--fs-xl); }
+@media (min-width: 1180px) {
+  /* na lateral, o sumário fica sempre aberto: o resumo vira só um título com a contagem embaixo */
+  .ap > .apo-sumario .apo-sum > summary { flex-wrap: wrap; row-gap: 2px; pointer-events: none; }
+  .ap > .apo-sumario .apo-sum > summary::after { display: none; }
+  .ap > .apo-sumario .apo-sum-n { flex-basis: 100%; padding-left: 30px; }
+  .ap > .apo-sumario .apo-lista .tool { gap: 8px; padding-inline: 8px; font-size: var(--fs-sm); line-height: 1.3; }
+  .ap > .apo-sumario .apo-sum-ic { width: 18px; height: 18px; }
+}
+.apo > .callout { max-width: none; }
+.apo section > * { min-width: 0; } /* a tabela rola dentro da própria caixa, sem alargar a página */
+/* explicação do glossário: escondida, não ocupa espaço; aberta, é empurrada para dentro da tela (--dx, calculado no JS) */
+.gloss-tip { display: none; transform: translateX(calc(-50% + var(--dx, 0px))); }
+.gloss:hover .gloss-tip, .gloss:focus .gloss-tip { display: block; }
+@media (max-width: 640px) { .gloss-tip { transform: none; } }

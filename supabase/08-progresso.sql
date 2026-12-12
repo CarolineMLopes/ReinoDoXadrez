@@ -4,7 +4,7 @@
 
 create table if not exists public.progresso_cursos (
   owner uuid not null default auth.uid() references public.profiles (id) on delete cascade,
-  curso text not null check (curso in ('aprenda-v1', 'ensinar-v1')),
+  curso text not null check (curso in ('aprenda-v1', 'ensinar-v1', 'apostila-v1')),
   -- { feitos: [ids], lidas: [ids], notas: { licao: texto }, ultima: licao }
   dados jsonb not null default '{}' check (pg_column_size(dados) < 200000),
   atualizado_em timestamptz not null default now(),

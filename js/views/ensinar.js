@@ -4,6 +4,7 @@
 import { criarBiblioteca } from './biblioteca.js';
 import { PARTES, LICOES, licaoPorId, itensDaLicao } from '../content/ensinar/index.js';
 import { licaoEnsinarLiberada } from '../core/planos.js';
+import { GLOSSARIO } from '../components/leitura.js';
 
 const BIB = criarBiblioteca({
   rota: 'ensinar', nome: 'Aprenda a Ensinar', chave: 'ensinar-v1',
@@ -44,23 +45,7 @@ const BIB = criarBiblioteca({
     // raízes que também valem na busca (sem acento, minúsculas)
     sinonimos: { sobr: ['impar', 'sem dupla'], chor: ['chor', 'frustr', 'perde'], brig: ['discuss', 'grito'], bagun: ['agitad', 'convers'], barul: ['silenc', 'convers'], agita: ['agitad', 'sinal'], dica: ['individual'], cola: ['dica', 'individual'], atras: ['tempo', 'demor'], falto: ['falt'], tempo: ['demor'] },
   },
-  glossario: {
-    'en passant': 'Captura especial do peão: logo depois que o peão adversário avança duas casas e para ao lado do seu, você o captura como se ele tivesse andado uma.',
-    roque: 'Lance do rei com a torre: o rei anda duas casas em direção à torre, e a torre passa para o outro lado dele.',
-    afogamento: 'Empate: o lado que tem a vez não está em xeque e não tem nenhum lance legal.',
-    cravada: 'Uma peça não pode (ou não deve) sair do lugar porque deixaria uma peça mais valiosa atacada atrás dela.',
-    garfo: 'Uma peça ataca duas peças adversárias ao mesmo tempo.',
-    espeto: 'Ataque a uma peça valiosa; quando ela sai, a peça que estava atrás é capturada.',
-    oposição: 'Os dois reis frente a frente, com uma casa entre eles.',
-    'Guerra dos Peões': 'O jogo que acompanha o curso: os 8 peões de cada lado e só a peça recém-ensinada. Vence quem capturar mais peões.',
-    súmula: 'A folha em que os jogadores anotam os lances da partida.',
-    FIDE: 'Federação Internacional de Xadrez. Publica as Leis do Xadrez, usadas nos torneios oficiais.',
-    chaturanga: 'Jogo indiano, de por volta do século VI, que deu origem ao xadrez.',
-    'lances candidatos': 'Os dois ou três lances possíveis que o jogador compara antes de escolher.',
-    Buchholz: 'Critério de desempate: a soma dos pontos dos adversários que o jogador enfrentou.',
-    suíço: 'Sistema de torneio com número fixo de rodadas, em que se enfrentam jogadores com pontos parecidos, sem repetir adversário.',
-    promoção: 'Quando o peão chega à última fileira, ele vira dama, torre, bispo ou cavalo, no mesmo lance.',
-  },
+  glossario: GLOSSARIO,
 });
 
 export const ensinarView = BIB.indice;

@@ -24,6 +24,7 @@ import { conta } from '../core/conta.js';
 import { etiquetaPlano } from '../core/planos.js';
 import { rerender } from '../router.js';
 import { lerDaConta, gravarNaConta, juntar, salvaNaConta } from '../core/progresso-conta.js';
+import { aplicarGlossario, botaoOuvir as ouvir, limpo, normal, observarLeitura } from '../components/leitura.js';
 
 // ---------- etiquetas das regras ----------
 const TIPO_REGRA = {
@@ -67,7 +68,6 @@ const LEITURA = {
 };
 
 // ---------- texto puro de uma lição (tempo de leitura, busca, ouvir) ----------
-const limpo = t => String(t ?? '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*+/g, '');
 function textosDoBloco(b) {
   switch (b.k) {
     case 'p': case 'nota': return [b.text];
@@ -83,7 +83,6 @@ function textosDoBloco(b) {
   }
 }
 const palavras = lic => lic.secoes.flatMap(s => s.blocos.flatMap(textosDoBloco)).join(' ').split(/\s+/).length;
-const normal = t => limpo(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 export function criarBiblioteca(cfg) {
   const { rota, nome, PARTES, LICOES, licaoPorId, itensDaLicao } = cfg;
@@ -263,56 +262,9 @@ export function criarBiblioteca(cfg) {
       }));
   }
 
-  // ---------- glossário: o primeiro uso de cada termo ganha uma explicação ao passar o mouse ou focar ----------
-  function glossario(raizEl) {
-    const termos = Object.entries(cfg.glossario ?? {});
-    if (!termos.length) return;
-    const usados = new Set();
-    let n = 0;
-    const re = new RegExp(`(^|[^\\p{L}])(${termos.map(([t]) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}])`, 'iu');
-    const walker = document.createTreeWalker(raizEl, NodeFilter.SHOW_TEXT, {
-      acceptNode: no => (no.parentElement.closest('a, button, .gloss, .practice, .learn-regras .regra-selo, h2, h3, select, textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
-    });
-    const nos = [];
-    for (let no = walker.nextNode(); no; no = walker.nextNode()) nos.push(no);
-    for (const no of nos) {
-      const m = re.exec(no.nodeValue);
-      if (!m) continue;
-      const termo = termos.find(([t]) => t.toLowerCase() === m[2].toLowerCase());
-      if (!termo || usados.has(termo[0])) continue;
-      usados.add(termo[0]);
-      const ini = m.index + m[1].length;
-      const resto = no.splitText(ini);
-      resto.nodeValue = resto.nodeValue.slice(m[2].length);
-      const id = `gloss-${rota}-${n++}`;
-      no.after(h('span', { class: 'gloss', tabindex: '0', 'aria-describedby': id }, m[2], h('span', { class: 'gloss-tip', role: 'tooltip', id }, termo[1])));
-    }
-  }
-
-  // ---------- ouvir a seção (voz do navegador) ----------
-  const temVoz = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  let falando = null;
-  const calar = () => { if (temVoz) speechSynthesis.cancel(); falando?.setAttribute('aria-pressed', 'false'); falando = null; };
-  window.addEventListener('hashchange', calar);
-  function botaoOuvir(sec) {
-    if (!temVoz) return null;
-    const bt = h('button', { class: 'tool learn-ouvir', type: 'button', 'aria-pressed': 'false' }, icon('sound'), 'Ouvir');
-    bt.addEventListener('click', () => {
-      const era = falando === bt;
-      calar();
-      if (era) return;
-      const texto = [...sec.querySelectorAll('.learn-body > p, .learn-body li, .learn-body td, .learn-body figcaption')]
-        .filter(e => !e.closest('.practice')).map(e => e.textContent.trim()).filter(Boolean).join('. ');
-      const fala = new SpeechSynthesisUtterance(`${sec.querySelector('h2').textContent}. ${texto}`);
-      fala.lang = 'pt-BR';
-      const voz = speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith('pt-br'));
-      if (voz) fala.voice = voz;
-      fala.onend = () => { if (falando === bt) calar(); };
-      speechSynthesis.speak(fala);
-      falando = bt; bt.setAttribute('aria-pressed', 'true');
-    });
-    return bt;
-  }
+  // ---------- glossário e "Ouvir" (componentes de leitura, também usados na Apostila) ----------
+  const glossario = raizEl => aplicarGlossario(raizEl, rota, cfg.glossario ?? {});
+  const botaoOuvir = sec => ouvir(sec, { titulo: () => sec.querySelector('h2').textContent, seletor: '.learn-body > p, .learn-body li, .learn-body td, .learn-body figcaption' });
 
   // ---------- lição ----------
   function licao({ licao: id }) {
@@ -418,16 +370,16 @@ export function criarBiblioteca(cfg) {
           botoes.forEach(b => b.setAttribute('aria-current', String(b.dataset.alvo === v.target.id)));
           botoes.find(b => b.dataset.alvo === v.target.id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }, { rootMargin: '-25% 0px -65% 0px' });
-        // lida: a seção passou inteira pela tela (o fim dela passou por baixo das barras fixas)
-        const lida = new IntersectionObserver(es => es.forEach(e => {
-          if (e.isIntersecting || e.boundingClientRect.top > 0) return;
-          const k = Number(e.target.id.slice(4));
+        // lida: a seção ficou na tela por alguns segundos e passou inteira (pular pelo sumário não conta)
+        const lida = el => {
+          const k = Number(el.id.slice(4));
           progresso.ler(marca(k));
           const b = botoes[k];
           if (b && !b.classList.contains('lida')) { b.classList.add('lida'); b.firstChild.replaceChildren(icon('check')); b.append(h('span', { class: 'sr-only' }, ' (lida)')); }
-          lida.unobserve(e.target);
-        }), { rootMargin: '-170px 0px 0px 0px' }); // o topo da tela fica coberto pela barra do site e pelo sumário
-        secoes.forEach(s => { atual.observe(s); if (!lidas.has(marca(Number(s.id.slice(4))))) lida.observe(s); });
+        };
+        secoes.forEach(s => atual.observe(s));
+        // o topo da tela fica coberto pela barra do site e pelo sumário
+        observarLeitura(secoes.filter(s => !lidas.has(marca(Number(s.id.slice(4))))), lida, { margem: 170 });
       }
       let pedida = null;
       try { pedida = sessionStorage.getItem(`${cfg.chave}:secao`); sessionStorage.removeItem(`${cfg.chave}:secao`); } catch { /* sem sessão */ }
