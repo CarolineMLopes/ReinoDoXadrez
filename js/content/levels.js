@@ -29,7 +29,7 @@ export const levels = [
       'Siga a ordem da apostila: peão, torre, bispo, dama, cavalo e rei. Ensine xeque e xeque-mate só depois de todas as peças.',
       'Na Guerra dos Peões, comece só com peões e acrescente apenas a peça recém-ensinada.',
       'Para os pequenos: frases curtas, uma regra por vez e perguntas respondidas em voz alta.',
-      'A conduta do jogador (aba Apostila, p.1–2) é para o professor: aplique as seis frases aos poucos, nas próprias aulas.',
+      'A conduta do jogador (aba Apostila, p.1–2) é para o professor: aplique as 6 frases aos poucos, nas próprias aulas.',
     ],
   },
   {

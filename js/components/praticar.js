@@ -6,10 +6,14 @@ import { Board } from './board.js';
 import { diagram } from './diagram.js';
 import { Game } from '../core/game.js';
 
-// **negrito** e *itálico*
-export const inline = text => String(text).split('**').flatMap((part, i) => i % 2
+// **negrito**, *itálico* e [link](#/rota) (só links internos do site)
+const enfase = text => String(text).split('**').flatMap((part, i) => i % 2
   ? [h('strong', {}, part)]
   : part.split('*').map((p, j) => (j % 2 ? h('em', {}, p) : p)));
+export const inline = text => String(text).split(/(\[[^\]]+\]\(#\/[^)\s]*\))/).flatMap(part => {
+  const m = /^\[([^\]]+)\]\((#\/[^)\s]*)\)$/.exec(part);
+  return m ? [h('a', { class: 'link-inline', href: m[2] }, enfase(m[1]))] : enfase(part);
+});
 
 const TIPOS = {
   tabuleiro: ['Experimente', 'board'],
@@ -272,7 +276,7 @@ function quiz(b, { feitos, onDone }) {
           bt.classList.add('wrong');
           bt.disabled = true;
           aviso.className = 'callout danger quiz-msg';
-          aviso.replaceChildren(h('p', {}, h('strong', {}, 'Ainda não. '), 'Tente outra resposta.'));
+          aviso.replaceChildren(h('p', {}, h('strong', {}, 'Ainda não. '), ...(q.por?.[k] ? [...inline(q.por[k]), ' '] : []), 'Tente outra resposta.'));
         }
       } }, h('span', { class: 'quiz-letter', 'aria-hidden': 'true' }, 'ABCD'[k]), h('span', {}, inline(texto))));
       if (certo) { ops[q.a].classList.add('right'); ops.forEach((o, k) => { if (k !== q.a) o.disabled = true; }); }

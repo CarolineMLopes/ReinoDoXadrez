@@ -34,7 +34,10 @@ export const rota = o => ({ k: 'rota', ...o });
  * erros: { 'd4d7': 'explicação' } para lances permitidos que não resolvem.
  */
 export const desafio = o => ({ k: 'desafio', modo: 'match', ...o });
-/** perguntas: { q, op: [...], a: índice certo, ex: explicação, fen?, arrows?, shade? } */
+/**
+ * perguntas: { q, op: [...], a: índice certo, ex: explicação, nao?: [...], fen?, arrows?, shade? }
+ * nao: por que cada alternativa errada não funciona, na ordem em que as erradas aparecem em op.
+ */
 export const quiz = (...perguntas) => ({ k: 'quiz', perguntas });
 
 /** Frases prontas para usar com a turma (caixa verde): fala('frase 1', 'frase 2') ou fala({ titulo }, ...). */
@@ -42,7 +45,15 @@ export const fala = (...frases) => (typeof frases[0] === 'object' ? { k: 'fala',
 /** O que evitar (caixa vermelha): evite('item 1', 'item 2') ou evite({ titulo }, ...). */
 export const evite = (...itens) => (typeof itens[0] === 'object' ? { k: 'evite', ...itens[0], itens: itens.slice(1) } : { k: 'evite', itens });
 
-export const sec = (titulo, ...blocos) => ({ titulo, blocos: blocos.flat() });
+/**
+ * Regras com a etiqueta do tipo: regras({ titulo }, ['oficial', 'texto'], ['combinado', 'texto'], ...).
+ * oficial = Leis do Xadrez da FIDE; combinado = combinado de sala; regulamento = depende do regulamento do torneio.
+ */
+export const regras = (...itens) => (Array.isArray(itens[0]) ? { k: 'regras', itens } : { k: 'regras', ...itens[0], itens: itens.slice(1) });
+/** Ensaio cronometrado com os tempos do plano de aula do site: { aula: 'e1-bispo', faixa: '3' }. */
+export const ensaio = o => ({ k: 'ensaio', ...o });
+
+export const sec =(titulo, ...blocos) => ({ titulo, blocos: blocos.flat() });
 
 /** Blocos de prática que contam para o progresso (exercícios e desafios). */
 export const PRATICA = new Set(['casas', 'achar', 'rota', 'desafio', 'quiz']);

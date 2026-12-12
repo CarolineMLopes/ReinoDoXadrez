@@ -1,13 +1,18 @@
-// Aprenda a Ensinar, lições 1 a 6: começar a ensinar e ensinar o conteúdo do jogo.
+// Aprenda a Ensinar: primeiros passos (introdução, como começar, tabuleiro) e o ensino das peças, das regras e do xeque.
 // Tudo segue a apostila oficial (ordem do curso, conduta, postura do professor e "como aplicar em aula").
-import { p, ul, ol, nota, tabela, dia, exemplos, experimente, casas, achar, desafio, quiz, sec, fala, evite, START, VAZIO } from '../aprenda/blocos.js';
+import { p, ul, ol, nota, tabela, dia, exemplos, experimente, casas, achar, desafio, quiz, sec, fala, evite, regras, START, VAZIO } from '../aprenda/blocos.js';
 import { GUERRA } from '../oficial/licoes.js';
 
-// ---------- 1. Introdução ao ensino de xadrez ----------
+// ---------- Introdução ao ensino de xadrez ----------
 const introducao = {
   id: 'introducao', titulo: 'Introdução ao ensino de xadrez', icone: 'book',
   resumo: 'O que é preciso para ensinar xadrez, por que vale a pena e como o curso está organizado.',
   objetivos: ['Entender o que um bom professor de xadrez precisa saber', 'Conhecer os benefícios do xadrez para os alunos', 'Conhecer a ordem do curso e como estudar cada assunto'],
+  usar: [
+    ['#/apostila/comecar','book','Abrir a apostila: Antes de começar','A ordem do curso e como estudar cada assunto.'],
+    ['#/aprenda','next','Abrir Aprenda a Jogar','As regras explicadas do zero, para revisar antes de ensinar.'],
+    ['#/','screen','Ver as aulas por série','Escolha a série da turma e veja as aulas recomendadas.'],
+  ],
   secoes: [
     sec('Você não precisa ser campeão',
       p('Para dar boas aulas de xadrez você **não precisa ser um bom jogador**. Precisa conhecer as regras, saber mostrá-las com calma e organizar a turma. O resto vem com a prática.'),
@@ -44,72 +49,92 @@ const introducao = {
       ol('**Entenda o jogo:** leia a regra (o que é, como funciona, o que pode e o que não pode). A biblioteca **Aprenda a Jogar** explica tudo do zero.',
         '**Experimente:** monte a posição no **Tabuleiro** e mexa as peças você mesmo, até a regra ficar natural.',
         '**Veja como ensinar:** leia, na **Apostila**, as partes “Como treinar em aula”, “Como aplicar em aula” e as caixas de dica.',
-        '**Ensaie a aula:** abra a aula em **Aulas → Projetar** e passe as telas antes de ir para a turma.'),
+        '**Ensaie a aula:** abra a aula em [Aulas → Projetar](#/) e passe as telas antes de ir para a turma.'),
       quiz(
         { q: 'Na aula do bispo, um aluno diz que “o bispo pode mudar de cor quando captura”. Você não tem certeza. O que fazer?', op: ['Dizer que sim, para não parecer inseguro', 'Dizer “vamos conferir” e mostrar no tabuleiro com a turma', 'Mudar de assunto', 'Pedir que o aluno pesquise em casa'], a: 1,
+          nao: ['Afirmar uma regra errada para parecer seguro ensina errado à turma inteira.','Mudar de assunto deixa a dúvida no ar, e o aluno continua achando que pode.','A resposta cabe em um minuto no tabuleiro: não precisa esperar até a próxima aula.'],
           ex: 'Conferir junto ensina a turma a checar regras. E aqui a resposta é clara no tabuleiro: o bispo captura na mesma diagonal em que anda, então nunca muda de cor.' },
         { q: 'A turma já sabe mexer o peão e a torre. Um aluno pede para aprender o roque. O que fazer?', op: ['Ensinar o roque na hora, para manter o interesse', 'Elogiar a curiosidade e explicar que o roque vem depois das peças, do xeque e dos mates', 'Ignorar o pedido', 'Pular direto para o rei'], a: 1,
+          nao: ['O roque depende do rei e do xeque, que a turma ainda não conhece: a explicação vira confusão.','Ignorar desanima a curiosidade; responda que vão chegar lá.','Pular peças deixa buracos: o bispo, a dama e o cavalo ainda não foram ensinados.'],
           ex: 'O roque depende do rei e do xeque (não se pode rocar em xeque). Ensinar fora de ordem cria confusão. Guarde a curiosidade: “vamos chegar lá!”.' },
         { q: 'Qual destas é a ordem certa das peças no curso?', op: ['Rei, dama, torre, bispo, cavalo, peão', 'Peão, torre, bispo, dama, cavalo, rei', 'Peão, cavalo, bispo, torre, dama, rei', 'Torre, bispo, cavalo, dama, rei, peão'], a: 1,
+          nao: ['Começar pelo rei leva direto ao xeque, antes de a turma saber mexer as outras peças.','O cavalo é a peça mais diferente; ele vem depois da dama, quando a turma já domina as linhas.','A Guerra dos Peões acompanha todo o curso, por isso o peão vem primeiro.'],
           ex: 'Peão, torre, bispo, dama, cavalo e rei. A dama vem depois da torre e do bispo porque junta os dois movimentos; o rei fica por último porque leva direto ao xeque.' })),
   ],
 };
 
-// ---------- 2. Como começar a ensinar xadrez ----------
+// ---------- Como começar a ensinar xadrez ----------
 const comecar = {
   id: 'comecar', titulo: 'Como começar a ensinar xadrez', icone: 'flag',
-  resumo: 'Material, preparação e a primeira aula: o que fazer antes de entrar na sala.',
-  objetivos: ['Preparar o material e a sala antes da primeira aula', 'Planejar a primeira aula da turma', 'Introduzir as regras de conduta aos poucos'],
+  resumo: 'O material indispensável, a preparação e a primeira aula: o que fazer antes de entrar na sala.',
+  objetivos: ['Separar o material indispensável do apoio opcional', 'Planejar a primeira aula da turma', 'Introduzir as 6 frases da conduta aos poucos'],
+  usar: [
+    ['#/aulas/e1-tabuleiro/projetar', 'screen', 'Projetar a aula do tabuleiro', 'A primeira aula de conteúdo, pronta para a turma ver.'],
+    ['#/planos/e1-tabuleiro/1/50', 'doc', 'Abrir o plano de aula', 'O passo a passo da aula do tabuleiro, com os tempos.'],
+    ['#/apostila/conduta', 'book', 'Abrir a apostila: Conduta do jogador', 'As 6 frases, com o que explicar e como treinar.'],
+  ],
   secoes: [
     sec('O material',
-      tabela(['Material', 'Para quê'], [
+      p('Para dar aula de xadrez, o **indispensável** é pouco: **mesas** e **um jogo por dupla**. Todas as aulas acontecem sentados à mesa, com tabuleiro e peças, como numa partida de torneio. Os alunos **não usam apostila impressa**.'),
+      tabela(['Indispensável', 'Para quê'], [
+        ['**Mesas e cadeiras** para as duplas', 'A aula acontece à mesa desde o primeiro dia. Ninguém precisa sentar no chão.'],
         ['Um tabuleiro com peças **por dupla**', 'Cada dupla joga e treina no próprio tabuleiro.'],
         ['**Damas extras**', 'Para a promoção do peão. Deixe-as separadas, ao lado do tabuleiro.'],
-        ['Projetor ou TV (ou um tabuleiro grande na parede)', 'Para a turma inteira ver a explicação ao mesmo tempo.'],
-        ['Fichas impressas', 'Para o trabalho individual no fim da aula.'],
-        ['Feijões, tampinhas, barbante (opcional)', 'Para marcar casas e mostrar linhas no tabuleiro da mesa, com os pequenos.'],
+      ]),
+      tabela(['Apoio (opcional)', 'Para quê'], [
+        ['Projetor ou TV, com [Aulas → Projetar](#/)', 'Para a turma inteira ver a explicação ao mesmo tempo. Sem projetor, use o quadro ou um tabuleiro grande na parede.'],
+        ['Fichas impressas ([Materiais didáticos](#/materiais))', 'Para um trabalho individual no fim da aula, quando houver tempo.'],
+        ['Feijões, tampinhas, barbante', 'Para marcar casas e mostrar linhas no tabuleiro da mesa, com os pequenos.'],
       ]),
       nota('**Dica:** antes da primeira aula, conte as peças de cada caixa. Peça faltando atrapalha a aula inteira, e a turma aprende desde o início a guardar tudo contado.')),
     sec('Antes de entrar na sala',
-      ul('**Estude o assunto** pelas quatro etapas: entenda, experimente, veja como ensinar e ensaie (lição 1).',
-        '**Abra a aula em Aulas → Projetar** e passe todas as telas. Veja onde estão as perguntas e as respostas.',
-        '**Deixe as mesas prontas para as duplas** antes de a turma chegar.', '**Os alunos arrumam o tabuleiro sozinhos:** distribua os tabuleiros e o saco com as peças e peça que peguem só as peças da aula (na aula de peão, só os peões; depois peões e torres, e assim por diante). Se o aluno não souber onde fica uma peça, relembre com ele e deixe que ele monte; só intervenha se for necessário.',
-        '**Separe as fichas** e confira se há lápis para todos.',
-        '**Defina as duplas** e quem começa com as brancas.')),
+      ul('**Estude o assunto** pelas quatro etapas: entenda, experimente, veja como ensinar e ensaie ([Introdução ao ensino de xadrez](#/ensinar/introducao)).',
+        '**Abra a aula** em [Aulas → Projetar](#/) e passe todas as telas. Veja onde estão as perguntas e as respostas.',
+        '**Leia o plano de aula** da série da turma, nos [Planos de aula](#/planos): ele traz os 7 passos da aula e o tempo de cada um.',
+        '**Organize a sala e as duplas** como mostra a lição [Como organizar uma turma](#/ensinar/turma): mesas prontas, tabuleiros e peças separados e a regra do rodízio de duplas.')),
     sec('A primeira aula',
       p('A primeira aula marca o tom do curso. Ela tem três objetivos: combinar como a aula funciona, despertar a curiosidade e ensinar o **tabuleiro**, que é o primeiro conteúdo.'),
       ol('**Combine o sinal de silêncio** (por exemplo, a mão levantada) e use-o desde o primeiro minuto.',
         '**Conte uma história curta:** o xadrez nasceu na Índia, por volta do século VI, como *chaturanga*, um jogo que imitava um exército.',
         '**Apresente a primeira frase da conduta:** “Para jogar um jogo de xadrez, deve estar em silêncio.”',
-        '**Ensine o tabuleiro** (lição 3 desta biblioteca) e faça a montagem com a turma.',
+        '**Ensine o tabuleiro** (lição [Como apresentar o tabuleiro](#/ensinar/tabuleiro)) e faça a montagem com a turma.',
         '**Guarde junto:** nos últimos minutos, a turma conta as peças de cada caixa com você.'),
       nota('**Atenção:** não tente ensinar tudo na primeira aula. Uma aula com uma ideia bem aprendida vale mais do que uma aula com cinco ideias pela metade.')),
-    sec('As seis frases da conduta',
+    sec('As 6 frases da conduta',
       p('As regras de conduta (etiqueta do xadrez) não servem para intimidar a turma, e sim para criar **hábitos desde as primeiras partidas**. Não cobre todas na primeira aula: apresente uma frase por vez e retome as anteriores no começo de cada aula.'),
-      fala({ titulo: 'As frases, nesta ordem' },
-        '**Frase 1:** “Para jogar um jogo de xadrez, deve estar em silêncio.”',
-        '**Frase 2:** “Peça tocada, peça mexida.”',
-        '**Frase 3:** “Não encostar na peça do outro, apenas quando for capturar.”',
-        '**Frase 4:** “Se for arrumar a peça, tem que pedir licença.”',
-        '**Frase 5:** “Antes de começar a partida, cumprimentar o colega desejando ‘bom jogo’.”',
-        '**Frase 6:** “As brancas podem começar a jogar.”'),
-      nota('**Atenção:** desde as primeiras partidas, reforce também que **o jogo é individual**: ninguém dá dica na partida do colega, nem quem já terminou o próprio jogo.'),
+      p('Cada frase tem uma etiqueta. **Regra oficial** vem das Leis do Xadrez da FIDE e vale em qualquer torneio; **combinado de sala** é um hábito que você combina com a turma.'),
+      regras({ titulo: 'As 6 frases, nesta ordem' },
+        ['combinado', '**Frase 1:** “Para jogar um jogo de xadrez, deve estar em silêncio.” Nos torneios, a regra oficial proíbe distrair ou incomodar o adversário.'],
+        ['oficial', '**Frase 2:** “Peça tocada, peça mexida.” Vale para o toque **intencional** numa peça própria que tenha lance legal.'],
+        ['oficial', '**Frase 3:** “Não encostar na peça do outro, apenas quando for capturar.” Tocar de propósito numa peça adversária obriga a capturá-la, se for possível.'],
+        ['oficial', '**Frase 4:** “Se for arrumar a peça, tem que pedir licença.” Primeiro avisa (“com licença”), depois arruma, na sua vez.'],
+        ['combinado', '**Frase 5:** “Antes de começar a partida, cumprimentar o colega desejando ‘bom jogo’.”'],
+        ['oficial', '**Frase 6:** “As brancas podem começar a jogar.” Pelas regras, quem joga de brancas faz sempre o primeiro lance.']),
+      nota('**Atenção:** desde as primeiras partidas, reforce também que **o jogo é individual**: ninguém dá dica na partida do colega, nem quem já terminou o próprio jogo. Em torneio, receber conselho durante a partida é proibido pelas regras oficiais.'),
       p('**Seja o exemplo:** peça licença para arrumar peças, use uma só mão e cumprimente os alunos. Eles copiam o que veem.'),
       quiz(
-        { q: 'É a primeira aula. Quantas regras de conduta você deve cobrar?', op: ['Todas as sete, para já criar o hábito', 'Só a primeira frase (silêncio); as outras vêm aos poucos', 'Nenhuma: conduta é só para torneio', 'Só “peça tocada, peça mexida”'], a: 1,
+        { q: 'É a primeira aula. Quantas frases da conduta você deve cobrar?', op: ['Todas as 6, para já criar o hábito', 'Só a primeira frase (silêncio); as outras vêm aos poucos', 'Nenhuma: conduta é só para torneio', 'Só “peça tocada, peça mexida”'], a: 1,
+          nao: ['Seis regras novas de uma vez não viram hábito: a turma esquece e você passa a aula corrigindo.', 'A conduta cria hábitos desde a primeira partida; quem aprende certo não precisa desaprender antes do torneio.', '“Peça tocada” é importante, mas o primeiro combinado é o silêncio, que permite explicar todo o resto.'],
           ex: 'A apostila orienta introduzir as frases gradualmente. Na primeira aula, o silêncio; as outras entram nas aulas seguintes, junto com as partidas.' },
         { q: 'Um aluno esbarrou numa peça com a manga da blusa. Ele tem que mexer essa peça?', op: ['Sim: peça tocada, peça mexida', 'Não: só o toque intencional obriga; corrija e deixe o jogo continuar', 'Sim, e perde a vez', 'Depende do adversário'], a: 1,
+          nao: ['A regra fala do toque intencional. Esbarrão não é decisão de jogar aquela peça.', 'Não existe “perder a vez” no xadrez; e o esbarrão não obriga a nada.', 'A regra não depende da vontade do adversário: vale igual para os dois.'],
           ex: 'A regra vale para o toque intencional. Esbarrões acidentais, como com o cotovelo ou a manga, não contam.' },
         { q: 'Quem já terminou a partida quer ajudar o colega que ainda está jogando. O que você diz?', op: ['Pode ajudar, se for baixinho', 'O jogo é individual: quem terminou analisa a própria partida, resolve um desafio ou observa em silêncio', 'Pode ajudar o colega que está perdendo', 'Manda o aluno sair da sala'], a: 1,
+          nao: ['Baixinho ou não, a dica decide a partida pelo colega, e o adversário joga contra dois.', 'Ajudar quem está perdendo continua sendo jogar no lugar dele; ele perde a chance de pensar sozinho.', 'Ele não fez nada de errado: só precisa de uma tarefa para o tempo que sobrou.'],
           ex: 'Cada partida é só dos dois jogadores. Ofereça uma tarefa para quem terminou antes: analisar a própria partida, resolver um desafio ou observar em silêncio.' })),
   ],
 };
 
-// ---------- 3. Como apresentar o tabuleiro ----------
+// ---------- Como apresentar o tabuleiro ----------
 const tabuleiro = {
   id: 'tabuleiro', titulo: 'Como apresentar o tabuleiro', icone: 'board',
   resumo: 'O roteiro da primeira aula de conteúdo: casas, linhas, nomes das casas e montagem.',
   objetivos: ['Saber o que a turma precisa aprender sobre o tabuleiro', 'Usar frases e demonstrações que funcionam', 'Corrigir os erros mais comuns de montagem e de nome das casas'],
+  usar: [
+    ['#/aulas/e1-tabuleiro/projetar','screen','Projetar a aula do tabuleiro','As telas da aula, com perguntas e demonstrações.'],
+    ['#/planos/e1-tabuleiro/1/50','doc','Abrir o plano de aula','O passo a passo da aula, com os tempos.'],
+    ['#/apostila/tabuleiro','book','Abrir a apostila: O tabuleiro','O texto oficial do assunto.'],
+  ],
   secoes: [
     sec('O que a turma aprende nesta aula',
       ul('O tabuleiro tem **64 casas**: 32 brancas e 32 pretas.',
@@ -154,19 +179,27 @@ const tabuleiro = {
       ]),
       quiz(
         { q: 'Na hora da montagem, uma dupla colocou o tabuleiro com a casa preta à direita. O que você faz?', op: ['Deixa assim: não muda nada no jogo', 'Pergunta “de que cor é a casa do seu canto direito?” e deixa a dupla consertar', 'Arruma você mesmo, rapidamente', 'Pede para outra dupla arrumar'], a: 1,
+          nao: ['Muda, sim: com o tabuleiro virado, dama e rei ficam trocados.','Arrumar por eles resolve hoje, mas eles não aprendem a conferir.','A outra dupla aprende; a que errou, não.'],
           ex: 'Faça a pergunta e deixe a própria dupla consertar. Assim ela aprende a conferir sozinha na próxima vez. E muda, sim: com o tabuleiro virado, dama e rei ficam trocados.' },
         { q: 'Um aluno diz que a casa se chama “4e”. Qual a melhor correção?', op: ['“Está errado.”', '“Primeiro a rua, depois o número: primeiro a letra, depois o número. Como fica?”', '“Tanto faz a ordem.”', '“Decore até a próxima aula.”'], a: 1,
+          nao: ['“Está errado” não diz como acertar.','A ordem importa: a letra vem primeiro em todo o xadrez, inclusive na notação.','Decorar sem um jeito de lembrar não funciona com essa idade.'],
           ex: 'A comparação com o endereço dá ao aluno um jeito de lembrar, e a pergunta no fim faz ele mesmo corrigir.' },
         { q: 'Para alunos de 6 anos, qual é a melhor forma de ensinar as linhas do tabuleiro?', op: ['Explicar a definição de coluna, fileira e diagonal', 'Percorrer as linhas com o dedo no tabuleiro da mesa, contando em voz alta', 'Passar uma ficha para casa', 'Pular essa parte'], a: 1,
+          nao: ['Definições abstratas se perdem com crianças de 6 anos.','Ficha para casa, sem a mão no tabuleiro, não ensina o que a criança ainda não viveu.','Sem as linhas, depois a turma não entende o movimento da torre e do bispo.'],
           ex: 'Com os menores, a mão ensina: a criança percorre a linha com o dedo, conta em voz alta e repete. Uma informação por vez, com muita repetição.' })),
   ],
 };
 
-// ---------- 4. Como ensinar a movimentação das peças ----------
+// ---------- Como ensinar a movimentação das peças ----------
 const movimentacao = {
   id: 'movimentacao', titulo: 'Como ensinar a movimentação das peças', icone: 'next',
   resumo: 'Uma peça por aula, na ordem da apostila, com demonstração e a Guerra dos Peões.',
   objetivos: ['Ensinar as peças na ordem certa, uma por vez', 'Fazer a demonstração de cada peça no tabuleiro', 'Usar a Guerra dos Peões para treinar cada peça nova'],
+  usar: [
+    ['#/aulas/e1-peao/projetar','screen','Projetar a aula do peão','A primeira aula de peça, com a Guerra dos Peões.'],
+    ['#/planos','doc','Abrir os Planos de aula','Um plano para cada peça, por série e duração.'],
+    ['#/apostila/pecas','book','Abrir a apostila: Peças','O movimento e a captura de cada peça.'],
+  ],
   secoes: [
     sec('Uma peça por vez, na ordem certa',
       p('A ordem é sempre: **peão, torre, bispo, dama, cavalo e rei**. Cada peça ganha a sua aula.'),
@@ -213,19 +246,27 @@ const movimentacao = {
       evite('Mostrar duas peças novas na mesma aula.', 'Explicar todas as observações de uma vez, antes de a turma mexer a peça.', 'Jogar pelo aluno: se ele errar o movimento, pergunte “como essa peça anda?” e deixe que ele mesmo corrija.'),
       quiz(
         { q: 'Na aula do cavalo, como deve ser a Guerra dos Peões?', op: ['Todas as peças já aprendidas', 'Os peões e só os cavalos', 'Só os cavalos', 'Peões, cavalos e a dama'], a: 1,
+          nao: ['Com todas as peças, a atenção se divide e o cavalo some no meio do jogo.','Sem os peões, o jogo perde o objetivo da Guerra (capturar mais peões).','A dama tira o foco da peça nova e decide a partida sozinha.'],
           ex: 'Entra só a peça nova. Assim a atenção fica toda nela, e o peão continua sendo o protagonista.' },
         { q: 'Um aluno move o cavalo de b1 para b3 dizendo “um, dois, vira” e conta a casa de partida. O que fazer?', op: ['Aceitar, porque ele se esforçou', 'Pedir que conte só as casas novas: a partida não conta', 'Ensinar a regra de outra forma, com a definição oficial', 'Trocar de peça'], a: 1,
+          nao: ['Aceitar um lance ilegal fixa o erro.','A definição oficial é mais difícil; o problema é só a contagem.','Trocar de peça deixa o cavalo sem aprender.'],
           ex: 'É o erro mais comum do cavalo: contar a casa de onde saiu. Contando só as casas novas, ele chega a uma casa de cor diferente, como deve ser.' },
         { q: 'Qual é o melhor primeiro passo para mostrar o movimento de uma peça?', op: ['Mostrar uma posição de partida real', 'Deixar a peça sozinha no centro do tabuleiro e pedir que a turma aponte as casas', 'Ditar a regra para a turma copiar', 'Jogar uma partida inteira'], a: 1,
+          nao: ['Na posição inicial, as outras peças escondem o alcance da peça.','Copiar a regra não é ver a peça andar.','Uma partida inteira mistura tudo: a peça nova se perde.'],
           ex: 'Sozinha no centro, a peça mostra todo o seu alcance, sem nada atrapalhando. Os obstáculos e as capturas vêm depois.' })),
   ],
 };
 
-// ---------- 5. Como ensinar as regras ----------
-const regras = {
+// ---------- Como ensinar as regras ----------
+const regrasEspeciais = {
   id: 'regras', titulo: 'Como ensinar as regras', icone: 'doc',
   resumo: 'Promoção, roque, en passant e empates: uma regra por vez, com conferência em voz alta.',
-  objetivos: ['Ensinar cada regra especial no momento certo do curso', 'Usar listas de conferência e demonstrações curtas', 'Resolver discussões sobre regras sem conflito'],
+  objetivos: ['Ensinar cada regra especial no momento certo do curso', 'Separar regra oficial, combinado de sala e regulamento de torneio', 'Usar listas de conferência e resolver discussões sem conflito'],
+  usar: [
+    ['#/aulas/e1-promocao/projetar','screen','Projetar a aula da promoção','A primeira regra especial do curso.'],
+    ['#/apostila/roque','book','Abrir a apostila: Roque','As condições do roque, com exemplos.'],
+    ['#/apostila/empates','book','Abrir a apostila: Tipos de empate','Afogamento, repetição, 50 lances e acordo.'],
+  ],
   secoes: [
     sec('Cada regra no seu momento',
       p('As regras especiais seguem a ordem do curso: a **promoção** vem logo depois do xeque e do xeque-mate; **roque**, **en passant** e **empates** vêm depois dos mates básicos.'),
@@ -237,12 +278,21 @@ const regras = {
         ['5º ano em diante', 'Discuta quando vale a pena usar a regra, não só quando ela é permitida.'],
         ['Ensino Médio', 'O texto da regra, os casos-limite e o uso em partidas reais, com registro.'],
       ])),
+    sec('Regra oficial, combinado ou regulamento?',
+      p('Nem tudo o que se combina na sala é regra do xadrez. Para não ensinar um combinado da escola como se fosse regra oficial, esta biblioteca usa três etiquetas:'),
+      regras(
+        ['oficial', '**Regra oficial:** está nas Leis do Xadrez da FIDE e vale em qualquer partida e em qualquer torneio. Exemplos: peça tocada, peça mexida; a promoção no mesmo lance; o afogamento é empate.'],
+        ['combinado', '**Combinado de sala:** um jeito de organizar a aula, que você combina com a turma. Exemplos: levantar a mão para conferir o mate; chamar o professor na promoção; o rodízio de duplas.'],
+        ['regulamento', '**Depende do regulamento:** muda de um torneio para outro e fica escrito no regulamento da competição. Exemplos: o tempo no relógio, os critérios de desempate, a partir de quando se pode propor empate.']),
+      nota('**Dica:** quando um aluno disser “no torneio é assim”, pergunte qual torneio e confira o regulamento. Combinados de sala podem mudar de escola para escola; regras oficiais, não.')),
     sec('A promoção na sala',
       p('Quando o peão chega à última fileira, ele vira dama, torre, bispo ou cavalo, **no mesmo lance**. A peça nova já vale na hora, inclusive para dar xeque.'),
-      ul('Deixe **damas extras** ao lado do tabuleiro antes de a partida começar.',
-        'Treine a **troca limpa**: tirar o peão e colocar a peça nova com uma só mão.',
-        'Uma torre de cabeça para baixo **continua valendo torre**. Não use como dama.'),
-      nota('**Atenção:** com Iniciantes, e sempre no 1º ano, o aluno **chama o professor** para ajudar a trocar o peão pela peça nova. Assim ninguém pega peça do jogo do colega, a escolha fica clara e a troca é feita do jeito certo.'),
+      regras(
+        ['oficial', 'O peão **vira outra peça no mesmo lance**: dama, torre, bispo ou cavalo, da mesma cor. Não pode continuar peão nem virar rei.'],
+        ['oficial', 'O lance é feito **com uma só mão**: tirar o peão e colocar a peça nova.'],
+        ['oficial', 'Uma torre de cabeça para baixo **continua valendo torre**. Não use como dama.'],
+        ['combinado', 'Com Iniciantes, e sempre no 1º ano, o aluno **chama o professor** para ajudar a trocar o peão pela peça nova. Assim ninguém pega peça do jogo do colega e a troca é feita do jeito certo.']),
+      nota('**Dica:** deixe **damas extras** ao lado do tabuleiro antes de a partida começar.'),
       desafio({ titulo: 'Demonstração: a promoção', texto: 'Mostre a promoção à turma: avance o peão até a última fileira e escolha a dama.', fen: '8/4P3/8/8/k7/8/8/4K3 w - - 0 1', passos: ['e7e8q'],
         erro: 'Você promoveu, mas escolheu outra peça. Na demonstração, escolha a dama.', dica: 'Arraste o peão até e8 e escolha a dama na janela.', fim: 'Promoção! Pergunte à turma: “a dama nova já pode dar xeque neste lance?”. Pode!' })),
     sec('Roque e en passant: conferir em voz alta',
@@ -253,7 +303,8 @@ const regras = {
         ['O rei não está em xeque?', '“O rei está sendo atacado agora?”'],
         ['O rei não passa nem chega em casa atacada?', '“Alguém ataca as casas por onde o rei vai passar?”'],
       ]),
-      nota('**Dica:** ensine a tocar **primeiro no rei** e depois na torre, com uma só mão. Quem toca primeiro na torre tem que jogar só a torre.'),
+      regras(['oficial', 'O roque se faz **tocando primeiro no rei**, com uma só mão. Quem toca primeiro na torre, de propósito, não pode mais rocar com ela: joga um lance de torre.'],
+        ['oficial', 'O **en passant** só pode ser feito no lance seguinte ao avanço de duas casas do peão adversário.']),
       desafio({ titulo: 'Demonstração: o roque proibido', texto: 'Use esta posição para a conferência em voz alta. O bispo de a6 ataca f1. Faça o roque permitido.', fen: 'r3k2r/8/b7/8/8/8/8/R3K2R w KQkq - 0 1', passos: ['e1c1'],
         erros: { e1g1: 'Não pode: o rei passaria por f1, atacada pelo bispo. É a 4ª condição da lista.' }, erro: 'Faça um roque: leve o rei duas casas para um dos lados.',
         dica: 'Siga a diagonal do bispo: a6, b5, c4, d3, e2, f1.', fim: 'Isso! O roque menor falha na 4ª condição; o roque maior passa nas quatro.' }),
@@ -261,6 +312,7 @@ const regras = {
         erro: 'Esse lance é permitido, mas a chance do en passant era agora: no lance seguinte, ela acaba.', dica: 'O peão de e5 vai para d6, a casa que o peão preto pulou.', fim: 'En passant! Destaque para a turma: o peão capturado não estava em d6, e sim em d5.' })),
     sec('Quando surge uma discussão',
       p('Discussões sobre regras vão acontecer. O importante é que **ninguém resolva no grito**.'),
+      regras(['regulamento', 'Num torneio, quem decide é o **árbitro**, seguindo as regras oficiais e o regulamento. Na sala, o árbitro é você.']),
       ol('Os alunos **param o jogo**, levantam a mão e chamam o professor.',
         'O professor pede que **cada um mostre** o que aconteceu, sem mexer nas peças.',
         'Se precisar, **confira a regra junto**, na apostila ou no tabuleiro.',
@@ -268,19 +320,27 @@ const regras = {
       fala('Parou, mão para cima, chama o professor.', 'Vamos conferir juntos.', 'Me mostre como estava antes do lance.'),
       quiz(
         { q: 'Um aluno do 1º ano levou o peão à última fileira e não sabe o que fazer. O que acontece?', op: ['Ele pega uma dama do jogo do colega', 'Ele chama o professor, que ajuda a trocar o peão pela peça escolhida', 'O peão fica parado lá', 'Ele vira a torre de cabeça para baixo'], a: 1,
+          nao: ['Pegar peça de outro tabuleiro atrapalha a outra partida.','O peão não pode ficar parado: a promoção é obrigatória, no mesmo lance.','A torre invertida continua sendo torre, não dama.'],
           ex: 'Com Iniciantes, e sempre no 1º ano, o aluno chama o professor para a troca. Ninguém pega peça de outro tabuleiro.' },
         { q: 'Dois alunos discutem se o roque é permitido. O que fazer primeiro?', op: ['Decidir pelo aluno que joga melhor', 'Pedir que parem, levantem a mão e mostrem a posição; depois conferir as condições em voz alta', 'Mandar recomeçar a partida', 'Proibir o roque na turma'], a: 1,
+          nao: ['Jogar melhor não dá razão a ninguém: quem decide é a regra.','Recomeçar perde a partida e não resolve a dúvida.','Proibir o roque tira uma regra oficial do jogo.'],
           ex: 'Parar, chamar o professor e conferir juntos transforma a discussão em aula: os dois aprendem a regra e a forma de resolver.' },
         { q: 'Para uma turma de 8 anos, qual a melhor forma de ensinar as condições do roque?', op: ['Ler o texto oficial da regra', 'Uma lista curta de conferência, com cartões de “pode” e “não pode”', 'Mostrar só o roque menor e não falar das condições', 'Deixar para o Ensino Médio'], a: 1,
+          nao: ['O texto oficial é longo demais para 8 anos.','Esconder as condições faz a turma rocar quando não pode.','Roque é ensinado no Ensino Fundamental; esperar deixa a regra de fora por anos.'],
           ex: 'Para 7 e 8 anos, lista curta e cartões. Cada condição vira uma pergunta simples que a turma responde em voz alta.' })),
   ],
 };
 
-// ---------- 6. Como explicar xeque e xeque-mate ----------
+// ---------- Como explicar xeque e xeque-mate ----------
 const xeque = {
   id: 'xeque', titulo: 'Como explicar xeque e xeque-mate', icone: 'crown',
   resumo: 'O objetivo real do jogo: as três defesas, o xeque-mate e as posições de demonstração.',
   objetivos: ['Introduzir o xeque e as três defesas na hora certa', 'Fazer a turma provar que um xeque é mate', 'Evitar as confusões mais comuns'],
+  usar: [
+    ['#/aulas/e1-xeque/projetar','screen','Projetar a aula do xeque','As três defesas e o xeque-mate, tela por tela.'],
+    ['#/planos','doc','Abrir os Planos de aula','O plano da aula de xeque para a sua série.'],
+    ['#/apostila/xeque','book','Abrir a apostila: Xeque e xeque-mate','O texto oficial do assunto.'],
+  ],
   secoes: [
     sec('Quando e por que',
       p('O xeque entra **depois que a turma já sabe mexer todas as peças**. É a passagem da contagem de pontos da Guerra dos Peões para o **objetivo real do xadrez**: atacar o rei adversário sem dar chance de defesa.'),
@@ -302,10 +362,12 @@ const xeque = {
       desafio({ titulo: 'Sua vez: dê o mate e prove', texto: 'Brancas jogam e dão xeque-mate em um lance. Depois, diga as três provas em voz alta.', fen: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1', passos: ['#'], solucao: 'a1a8', dica: 'A torre ataca pela 8ª fileira.', fim: 'Xeque-mate! Fugir? Não. Cobrir? Não. Capturar? Não.' }),
       nota('**Dica:** um bom jogo para fixar é o **Alarme do rei**: você mostra posições; se for xeque, a turma bate uma palma; se for mate, duas.')),
     sec('Pontos que não podem ficar de fora',
-      ul('**O rei nunca é capturado:** a partida termina antes, no xeque-mate.',
-        '**Ninguém pode se colocar em xeque:** nem com o rei, nem movendo uma peça que deixe o rei exposto (a **cravada**).',
-        '**Afogamento:** sem xeque e sem nenhum lance legal, não é mate: é **empate**.',
-        '**Rei não dá xeque em rei:** os reis nunca ficam encostados.'),
+      regras(
+        ['oficial', '**O rei nunca é capturado:** a partida termina antes, no xeque-mate.'],
+        ['oficial', '**Ninguém pode se colocar em xeque:** nem com o rei, nem movendo uma peça que deixe o rei exposto (a **cravada**).'],
+        ['oficial', '**Afogamento:** sem xeque e sem nenhum lance legal, não é mate: é **empate**.'],
+        ['oficial', '**Rei não dá xeque em rei:** os reis nunca ficam encostados.'],
+        ['combinado', '**Mão levantada:** na sala, quem acha que deu mate levanta a mão para o professor conferir.']),
       tabela(['Erro comum', 'Como corrigir'], [
         ['Chamar todo xeque de mate', 'Teste as três defesas em voz alta.'],
         ['Dizer que o rei “foi capturado”', 'A partida termina antes: o rei nunca sai do tabuleiro.'],
@@ -314,13 +376,16 @@ const xeque = {
       ]),
       quiz(
         { q: 'Um aluno diz “xeque-mate!” e começa a guardar as peças. Qual a melhor atitude?', op: ['Confirmar e passar para a próxima partida', 'Pedir que ele prove: o rei foge? Alguém cobre? Alguém captura?', 'Conferir sozinho, sem falar nada', 'Dar a vitória ao adversário'], a: 1,
+          nao: ['Confirmar sem conferir aceita mates que não aconteceram.','Conferir sozinho resolve, mas o aluno não aprende a provar.','Ainda não se sabe se é mate: dar a vitória a alguém é decidir sem conferir.'],
           ex: 'A apostila orienta usar o mate como confirmação: o aluno mostra por que não há fuga, cobertura nem captura. Assim ele entende pela lógica, não por chute.' },
-        { q: 'Na posição, o rei preto não está em xeque, mas não tem nenhum lance legal. O que é?', op: ['Xeque-mate', 'Afogamento: empate', 'Xeque', 'O jogo continua'], a: 1, fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',
+        { q: 'Na posição, o rei preto não está em xeque, mas não tem nenhum lance legal. O que é?', op: ['Xeque-mate', 'Afogamento: empate', 'Xeque', 'O jogo continua'], a: 1,
+          nao: ['Para ser mate, o rei precisa estar em xeque, e aqui ele não está.','O xeque é um ataque ao rei; aqui nenhuma peça o ataca.','O jogo termina: sem lance legal, quem tem a vez não pode jogar.'], fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',
           ex: 'O rei preto não está atacado, mas todas as casas dele estão. Sem lance legal e sem xeque, é afogamento: empate.' },
         { q: 'Qual xeque NÃO pode ser coberto?', op: ['O da torre', 'O do cavalo', 'O da dama', 'O do bispo'], a: 1,
+          nao: ['O xeque de torre vem por uma linha: dá para pôr uma peça no meio.','A dama ataca por linhas: dá para cobrir, se houver casa entre ela e o rei.','O bispo ataca pela diagonal: dá para cobrir, se houver casa no meio.'],
           ex: 'O cavalo pula: não há casa entre ele e o rei. O xeque de peão também não pode ser coberto, porque o peão ataca a casa vizinha.' })),
   ],
 };
 
 export const PARTE1 = [introducao, comecar, tabuleiro];
-export const PARTE2 = [movimentacao, regras, xeque];
+export const PARTE2 = [movimentacao, regrasEspeciais, xeque];

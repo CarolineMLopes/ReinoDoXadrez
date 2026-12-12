@@ -4,14 +4,17 @@
 import { PARTE1, PARTE2 } from './parte1.js';
 import { PARTE3, PARTE4 } from './parte2.js';
 import { PARTE5 } from './parte3.js';
+import { LICOES_NOVAS as N } from './parte4.js';
 export { itensDaLicao, PRATICA } from '../aprenda/blocos.js';
 
+// A aula na prática vem logo depois dos primeiros passos: é o que o professor precisa para a primeira aula.
+// Os ids das lições não mudam (o progresso salvo continua valendo); só a ordem e a numeração.
 export const PARTES = [
   { id: 'primeiros-passos', titulo: 'Primeiros passos', texto: 'O que é preciso para ensinar, como preparar a primeira aula e como apresentar o tabuleiro.', licoes: PARTE1 },
-  { id: 'ensinando-o-jogo', titulo: 'Ensinando o jogo', texto: 'As peças, as regras, o xeque e o xeque-mate: o que mostrar, em que ordem e com quais frases.', licoes: PARTE2 },
-  { id: 'os-alunos', titulo: 'Conhecendo os alunos', texto: 'Crianças, idades diferentes e níveis diferentes na mesma turma.', licoes: PARTE3 },
-  { id: 'a-aula', titulo: 'A aula na prática', texto: 'Organizar a turma, conduzir a aula, perceber as dificuldades e avaliar.', licoes: PARTE4 },
-  { id: 'na-escola', titulo: 'O xadrez na escola', texto: 'O raciocínio lógico e revezamentos de Educação Física que levam ao tabuleiro da mesa.', licoes: PARTE5 },
+  { id: 'a-aula', titulo: 'A aula na prática', texto: 'Organizar a turma, conduzir a aula nos 7 passos, perceber as dificuldades e avaliar.', licoes: PARTE4 },
+  { id: 'ensinando-o-jogo', titulo: 'Ensinando o jogo', texto: 'As peças, as regras, o xeque, os mates básicos, a notação, as táticas e as aberturas: o que mostrar, em que ordem e com quais frases.', licoes: [...PARTE2, N.mates, N.notacao, N.taticas] },
+  { id: 'os-alunos', titulo: 'Conhecendo os alunos', texto: 'Crianças, idades e níveis diferentes, inclusão e ritmos diferentes na mesma turma.', licoes: [...PARTE3, N.inclusao] },
+  { id: 'na-escola', titulo: 'O xadrez na escola', texto: 'O raciocínio lógico, revezamentos de Educação Física que levam à mesa e os torneios da escola.', licoes: [...PARTE5, N.torneios] },
 ];
 
 /**
@@ -26,7 +29,9 @@ function espalhar(licao, n) {
       tipo: 'Situações de sala', ...b, perguntas: b.perguntas.map(q => {
         const alvo = (k++ * 7 + 2) % q.op.length;
         const resto = q.op.filter((_, i) => i !== q.a);
-        return { ...q, op: [...resto.slice(0, alvo), q.op[q.a], ...resto.slice(alvo)], a: alvo };
+        // nao: por que cada alternativa errada não funciona (na ordem de "resto"); vira "por", alinhado às alternativas
+        const por = q.nao && [...q.nao.slice(0, alvo), null, ...q.nao.slice(alvo)];
+        return { ...q, op: [...resto.slice(0, alvo), q.op[q.a], ...resto.slice(alvo)], a: alvo, por };
       }),
     })),
   }));

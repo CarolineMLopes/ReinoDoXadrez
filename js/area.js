@@ -8,7 +8,7 @@ import { exercisesView } from './views/exercises.js';
 import { apostilaView } from './views/apostila.js';
 import { professorView } from './views/professor.js';
 import { aprendaView, licaoView } from './views/aprenda.js';
-import { ensinarView, ensinarLicaoView } from './views/ensinar.js';
+import { ensinarView, ensinarLicaoView, ensinarColaView, ensinarComprovanteView } from './views/ensinar.js';
 import { materiaisView, materialView } from './views/materiais.js';
 import { planosView, planoView } from './views/planos.js';
 import { presentView } from './views/present.js';
@@ -48,7 +48,9 @@ const routes = [
   ['aprenda', aprendaView],
   ['aprenda/:licao', licaoView],
   ['ensinar', ensinarView],
+  ['ensinar/comprovante', ensinarComprovanteView, { print: true }],
   ['ensinar/:licao', ensinarLicaoView],
+  ['ensinar/:licao/cola', ensinarColaView, { print: true }],
   ['materiais', materiaisView],
   ['materiais/:id', materialView, { print: true }],
   ['exercicios', exercisesView],
@@ -64,7 +66,8 @@ const routes = [
   ['xeque-mate', xequeMateView],
   ['xeque-mate/:cat', xequeMateView],
   ['atividades', turmasView],
-  // print: as únicas telas que podem ser impressas (Planos de aula, Materiais didáticos, folha de anotação e provas)
+  // print: as únicas telas que podem ser impressas (Planos de aula, Materiais didáticos, folha de anotação, provas,
+  // a cola de bolso e o comprovante do Aprenda a Ensinar)
   ['atividades/anotacao', anotacaoView, { print: true }],
   ['atividades/:turma/anotacao', anotacaoView, { print: true }],
   // Ferramentas do professor (antes de :turma, para não confundir com o id de uma turma)
@@ -110,7 +113,7 @@ function comPlano([pattern, view, opts]) {
   if (regra) return [pattern, soPlano(regra[0], view, regra[1]), opts];
   if (pattern === 'materiais/:id') return so(p => materialLiberado(p.id), 'essencial', 'Material para imprimir');
   if (pattern === 'aprenda/:licao') return so(p => !licaoJogar(p.licao) || licaoJogarLiberada(licaoJogar(p.licao)), 'essencial', 'Aprenda a Jogar');
-  if (pattern === 'ensinar/:licao') return so(p => !licaoEnsinar(p.licao) || licaoEnsinarLiberada(licaoEnsinar(p.licao)), 'essencial', 'Aprenda a Ensinar');
+  if (pattern === 'ensinar/:licao' || pattern === 'ensinar/:licao/cola') return so(p => !licaoEnsinar(p.licao) || licaoEnsinarLiberada(licaoEnsinar(p.licao)), 'essencial', 'Aprenda a Ensinar');
   if (pattern === 'pratique/:secao') return so(p => pratiqueLiberada(p.secao), 'essencial', 'Pratique Xadrez');
   // sem categoria, o Xeque-mate abre no mate em 1; no Gratuito, abre na escadinha
   if (pattern === 'xeque-mate') return [pattern, p => view(mateLiberado('mate1') ? p : { ...p, cat: 'escadinha' }), opts];

@@ -1,13 +1,18 @@
-// Aprenda a Ensinar, lições 7 a 13: os alunos (crianças, idades, níveis) e a aula na prática
+// Aprenda a Ensinar: os alunos (crianças, idades, níveis) e a aula na prática
 // (turma, condução, dificuldades e avaliação). Base: postura e organização da sala da apostila,
 // adaptação por faixa etária (apostila/faixas.js) e os erros comuns de cada assunto.
-import { p, ul, ol, nota, tabela, exemplos, experimente, casas, quiz, sec, fala, evite } from '../aprenda/blocos.js';
+import { p, ul, ol, nota, tabela, exemplos, experimente, casas, quiz, sec, fala, evite, regras, ensaio } from '../aprenda/blocos.js';
 
-// ---------- 7. Como ensinar crianças ----------
+// ---------- Como ensinar crianças ----------
 const criancas = {
   id: 'criancas', titulo: 'Como ensinar crianças', icone: 'hand',
   resumo: 'Mão no tabuleiro, história, brincadeira e rotina: como os pequenos aprendem xadrez.',
   objetivos: ['Adaptar a explicação para crianças pequenas', 'Usar o tabuleiro da mesa, histórias e brincadeiras para ensinar regras', 'Lidar com agitação, choro e frustração sem broncas'],
+  usar: [
+    ['#/planos','doc','Abrir os Planos de aula','Escolha Educação Infantil ou 1º ano: o plano já vem adaptado.'],
+    ['#/materiais','print','Abrir os Materiais didáticos','Fichas e jogos de apoio para os pequenos.'],
+    ['#/apostila/sala','book','Abrir a apostila: Postura do professor','A organização da turma e a postura em sala.'],
+  ],
   secoes: [
     sec('Como a criança aprende',
       p('Criança pequena aprende **mexendo nas peças**, com **histórias** e com **repetição**. Explicações longas e regras abstratas se perdem; uma ideia mostrada, vivida e repetida fica.'),
@@ -41,19 +46,27 @@ const criancas = {
       experimente({ titulo: 'Experimente: a Guerra com 4 peões', texto: 'A versão para os pequenos: menos peões, partidas rápidas e muitas revanches. As brancas começam.', fen: '8/2pppp2/8/8/8/8/2PPPP2/8 w - - 0 1' }),
       quiz(
         { q: 'Uma criança de 6 anos perdeu a partida e começou a chorar. O que fazer?', op: ['Dizer que xadrez não é para quem chora', 'Acolher em particular, elogiar o que ela fez bem e oferecer uma revanche ou uma tarefa curta', 'Pedir ao vencedor que deixe ela ganhar na próxima', 'Tirar o xadrez dela por hoje'], a: 1,
+          nao: ['Expor a criança aumenta a frustração e ensina que errar é vergonha.','Combinar a derrota de alguém tira o valor do jogo e não ensina a perder.','Tirar o xadrez vira castigo e afasta a criança.'],
           ex: 'Acolha sem expor e valorize o esforço. Uma revanche rápida ou uma tarefa curta (arrumar o tabuleiro, contar as peças) ajuda a criança a se recompor.' },
         { q: 'Qual destas é a melhor forma de ensinar o movimento da torre ao 1º ano?', op: ['Ditar a regra para copiarem', 'Fazer a criança levar a torre pelo tabuleiro da mesa e depois pegar feijões com ela', 'Mostrar uma partida de campeonato', 'Explicar todas as peças de uma vez para comparar'], a: 1,
+          nao: ['Copiar a regra não é ver a torre andar.','Uma partida de campeonato tem peças demais para quem está começando.','Todas as peças de uma vez é informação demais para essa idade.'],
           ex: 'Primeiro a mão (levar a peça pelo caminho certo) e depois uma meta concreta no tabuleiro (pegar os feijões).' },
         { q: 'A turma do 1º ano está agitada no começo da aula. O que funciona melhor?', op: ['Gritar mais alto que a turma', 'Usar o sinal combinado (mão levantada) e esperar a turma copiar', 'Começar a explicação mesmo assim', 'Cancelar a aula'], a: 1,
+          nao: ['Gritar aumenta o barulho e ensina a turma a gritar também.','Sem atenção, a explicação se perde e você repete tudo depois.','Cancelar mostra que a agitação funciona.'],
           ex: 'O sinal combinado, usado sempre, vira rotina. Levante a mão e espere: a turma copia o gesto e faz silêncio.' })),
   ],
 };
 
-// ---------- 8. Como trabalhar com diferentes idades ----------
+// ---------- Como trabalhar com diferentes idades ----------
 const idades = {
   id: 'idades', titulo: 'Como trabalhar com diferentes idades', icone: 'users',
   resumo: 'O mesmo conteúdo, ensinado de jeitos diferentes do 1º ano ao Ensino Médio.',
   objetivos: ['Reconhecer o que muda de uma faixa etária para outra', 'Adaptar a explicação de um mesmo assunto para cada idade', 'Saber o que é recomendado para cada série'],
+  usar: [
+    ['#/','screen','Ver as aulas por série','O recomendado para cada série, na ordem do curso.'],
+    ['#/planos','doc','Abrir os Planos de aula','O mesmo assunto ajustado a cada faixa.'],
+    ['#/apostila/sala','book','Abrir a apostila: Postura do professor','Como adaptar a linguagem.'],
+  ],
   secoes: [
     sec('O que muda com a idade',
       p('O conteúdo do xadrez é o mesmo para todos. O que muda é a **forma**: a linguagem, o tamanho do desafio e o quanto o aluno precisa justificar.'),
@@ -89,19 +102,27 @@ const idades = {
       evite('Infantilizar adolescentes: com eles, vá direto à regra e ao desafio.', 'Usar termos técnicos com os pequenos sem mostrar no tabuleiro.', 'Exigir do 1º ano a mesma justificativa que do 5º ano.'),
       quiz(
         { q: 'Para uma turma de 10 anos, qual é a melhor forma de apresentar a diagonal?', op: ['Ditar a definição', 'Perguntar “o que acontece com a cor quando ando pelo canto da casa?” e deixar que descubram', 'Andar no tabuleiro do chão, só com gestos', 'Pular, porque é fácil'], a: 1,
+          nao: ['A definição pronta tira da turma a chance de descobrir.','As aulas são à mesa; e só gestos é pouco para 10 anos.','A diagonal é a base do bispo e da dama: não dá para pular.'],
           ex: 'De 9 a 11 anos, a turma descobre o padrão antes de ouvir a regra, e você cobra a justificativa.' },
         { q: 'Uma turma do 1º ano já domina a promoção. Qual o próximo passo mais adequado?', op: ['Ensinar en passant', 'Revisar e jogar: o recomendado para o 1º ano vai até a promoção', 'Começar as aberturas', 'Usar o relógio com 10 minutos'], a: 1,
+          nao: ['O en passant fica para turmas mais velhas.','Aberturas ficam para depois dos mates e das regras especiais.','No 1º ano, as aulas curriculares são sem relógio.'],
           ex: 'Para o 1º ano, o recomendado vai do tabuleiro até a promoção. Consolide com jogos, revisões e partidas.' },
         { q: 'Com alunos do Ensino Médio, como apresentar o xeque?', op: ['Com uma história do rei em perigo', 'Com a definição exata, casos-limite e verificação lance a lance', 'Só com gestos', 'Sem explicar: eles já sabem'], a: 1,
+          nao: ['A história funciona com os pequenos; adolescentes se sentem infantilizados.','Gestos sozinhos não dão a precisão que eles conseguem.','Muitos “sabem” com regras inventadas: confira sempre.'],
           ex: 'Adolescentes aproveitam a regra direto, os casos-limite e a verificação completa. A história funciona melhor com os pequenos.' })),
   ],
 };
 
-// ---------- 9. Como trabalhar com diferentes níveis ----------
+// ---------- Como trabalhar com diferentes níveis ----------
 const niveis = {
   id: 'niveis', titulo: 'Como trabalhar com diferentes níveis', icone: 'chart',
   resumo: 'Iniciantes, Intermediários e a turma mista: diagnóstico, desafios graduados e o aluno que já sabe.',
   objetivos: ['Descobrir o que a turma já sabe', 'Escolher o ponto de partida da turma', 'Atender alunos de níveis diferentes na mesma aula'],
+  usar: [
+    ['#/atividades','users','Abrir Turmas','Marque as aulas dadas e acompanhe cada aluno.'],
+    ['#/exercicios','target','Abrir os Exercícios','Desafios extras para quem termina antes.'],
+    ['#/planos','doc','Abrir os Planos de aula','As caixas “Para os menores” e “Para os maiores”.'],
+  ],
   secoes: [
     sec('As categorias do curso',
       tabela(['Categoria', 'Conteúdo', 'Para quem'], [
@@ -126,80 +147,112 @@ const niveis = {
         ['Prática', 'Versão menor (Guerra com 4 peões).', 'Versão com bônus ou com uma condição a mais.'],
         ['Ficha', 'Questões de reconhecer.', 'Questões de justificar ou de criar uma posição.'],
       ]),
-      ul('**Duplas de níveis próximos** nas partidas: jogo equilibrado é mais divertido e ensina mais.',
-        '**Troque as duplas** de vez em quando, para todos jogarem com todos.',
+      ul('**Rodízio de duplas:** cada dupla joga duas partidas, uma de cada cor, e troca de parceiro (veja [Como organizar uma turma](#/ensinar/turma)). Assim todos jogam com todos.',
+        '**Evite repetir o desequilíbrio:** no rodízio, não deixe o mesmo aluno avançado sempre contra quem está começando.',
         '**O aluno que já sabe** pode ajudar na demonstração para a turma, mas nunca dá dica na partida de um colega: o jogo é individual.')),
     sec('O aluno que já sabe mais',
       fala('Ótimo! Mostre para a turma como você fez.', 'Agora me prove: por que esse lance é o melhor?', 'Consegue achar outro jeito?'),
       evite('Deixar o aluno avançado sem tarefa: ele se entedia e atrapalha.', 'Pular o conteúdo da turma por causa de um aluno.', 'Colocar o aluno avançado sempre contra os que estão começando.'),
       quiz(
         { q: 'Numa turma nova, metade já move as peças e metade nunca jogou. Por onde começar?', op: ['Pelos mates básicos, para não entediar quem sabe', 'Pelo diagnóstico e, depois, pelo tabuleiro e pelas peças, com desafios extras para quem já sabe', 'Separar a turma em duas salas', 'Pela notação'], a: 1,
+          nao: ['Quem nunca jogou fica perdido nos mates.','Separar a turma não é possível na escola e não resolve o ensino.','Notação sem saber mover as peças não tem sentido.'],
           ex: 'O diagnóstico mostra onde a turma está. Comece pelo que todos precisam e dê desafios maiores a quem já sabe.' },
         { q: 'Um aluno avançado termina sempre antes. O que propor?', op: ['Que ajude os colegas que estão jogando', 'Que analise a própria partida, resolva um desafio ou observe em silêncio', 'Que vá para o recreio', 'Que jogue contra o professor sempre'], a: 1,
+          nao: ['Ajudar quem está jogando é dar dica na partida do colega.','Recreio no meio da aula é tirar o aluno da aula.','Sempre contra o professor, ele deixa de jogar com a turma e de fazer o rodízio.'],
           ex: 'Quem termina antes analisa a própria partida, resolve um desafio ou observa em silêncio. Dar dica na partida do colega nunca.' },
         { q: 'Uma turma de Intermediários já sabe o xeque, mas erra a promoção. Por onde começar?', op: ['Pelos mates básicos, como manda a categoria', 'Pela promoção: o professor escolhe o ponto de partida da turma', 'Pelo tabuleiro', 'Pelas aberturas'], a: 1,
+          nao: ['A categoria indica o caminho, mas quem escolhe o ponto de partida é o professor.','O tabuleiro a turma já domina.','Aberturas ficam para o Complementar, depois das regras.'],
           ex: 'Os Intermediários podem começar no xeque, na promoção ou nos mates básicos. Comece onde a turma ainda erra.' })),
   ],
 };
 
-// ---------- 10. Como organizar uma turma ----------
+// ---------- Como organizar uma turma ----------
 const turma = {
   id: 'turma', titulo: 'Como organizar uma turma', icone: 'board',
-  resumo: 'A sala, as duplas, as cores, o material e os combinados que fazem a aula fluir.',
-  objetivos: ['Organizar a sala antes e depois da aula', 'Formar duplas e alternar as cores', 'Combinar regras de comportamento com a turma'],
+  resumo: 'A sala, o rodízio de duplas e cores, a mão levantada e os combinados que fazem a aula fluir.',
+  objetivos: ['Organizar a sala antes e depois da aula, inclusive em turmas seguidas', 'Fazer o rodízio de duplas e cores', 'Combinar com a turma como pedir ajuda e conferir o xeque-mate'],
+  usar: [
+    ['#/apostila/metodologia', 'book', 'Abrir a apostila: Metodologia', 'Duplas, rodízio, mão levantada e turmas seguidas.'],
+    ['#/planos', 'doc', 'Abrir os Planos de aula', 'Cada plano lembra o rodízio e a conferência do mate na prática.'],
+    ['#/atividades', 'users', 'Abrir Turmas', 'Crie a turma e marque as aulas dadas.'],
+  ],
   secoes: [
     sec('A sala',
       ul('**Deixe as mesas prontas para as duplas** antes de a turma chegar.', '**Os alunos arrumam o tabuleiro sozinhos:** distribua os tabuleiros e o saco com as peças e peça que peguem só as peças da aula (na aula de peão, só os peões; depois peões e torres, e assim por diante). Se o aluno não souber onde fica uma peça, relembre com ele e deixe que ele monte; só intervenha se for necessário.',
         '**Combine um sinal** para pedir silêncio e atenção (por exemplo, a mão levantada) e use-o sempre.',
         '**Separe um lugar** para as peças capturadas e para as damas extras (promoção), ao lado do tabuleiro.',
-        '**Deixe o projetor visível** para todas as mesas. Se não houver projetor, use um tabuleiro grande na parede.',
-        '**Reserve os últimos minutos** para guardar as peças, contando as peças de cada caixa junto com a turma.'),
+        '**Se usar projetor**, deixe-o visível para todas as mesas. Ele é um apoio: sem projetor, use o quadro ou um tabuleiro grande na parede.',
+        '**Reserve os últimos minutos** para guardar as peças, contando as peças de cada caixa junto com a turma, antes da revisão final.'),
+      nota('**Dica:** em aulas curriculares seguidas, com várias turmas no mesmo dia, peça à primeira turma que monte os tabuleiros. Ao final de cada aula, os alunos só arrumam as peças na posição inicial para a próxima sala. Apenas a última turma do dia guarda todo o material.'),
       nota('**Dica:** organize as mesas de modo que você consiga **circular** por todas durante as partidas. O professor que circula vê os erros na hora.')),
     sec('Duplas e cores',
-      ul('**Defina como se formam as duplas** antes da aula, para não perder tempo.',
-        '**Duplas de níveis próximos** deixam o jogo equilibrado. Troque as duplas de tempos em tempos.',
-        '**Alterne as cores a cada partida:** quem jogou de brancas joga de pretas na próxima.',
-        'Se sobrar um aluno, ele joga com você ou resolve um desafio até a próxima rodada.'),
+      regras(
+        ['combinado', '**Rodízio de parceiros e cores:** cada dupla joga **duas partidas seguidas**, uma com as brancas e outra com as pretas, e depois avisa você para formar novas duplas.'],
+        ['combinado', '**Turma pequena:** se não houver alunos para trocar as duplas, mantenha os pares, mas **alterne as cores** a cada partida.'],
+        ['combinado', '**Número ímpar:** **jogue você** com o aluno que ficou sem dupla. Não tenha receio de perder: quando um aluno vence o professor, é sinal de que o ensino está funcionando.']),
+      p('**Por que o rodízio:** sem ele, os alunos jogam sempre com os mesmos colegas. Os mais novos tendem a brincar com os amigos próximos e a jogar com mais seriedade contra colegas com quem têm menos afinidade. No rodízio, evite também deixar o mesmo aluno avançado sempre contra quem está começando.'),
       exemplos(
         { t: 'Antes da partida', fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', p: 'A dupla monta o tabuleiro, confere a casa branca à direita e as damas, e cumprimenta: “bom jogo!”.', ring: ['h1', 'd1', 'd8'] },
         { t: 'Durante a partida', fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', p: 'Silêncio, uma mão só, peças capturadas ao lado do tabuleiro. Dúvida: mão levantada.' })),
     sec('Os combinados',
-      ul('**Combine as regras no primeiro dia** (as frases da conduta) e retome-as no começo de cada aula.',
-        '**Cada partida é individual:** ninguém dá dica na partida do colega, nem quem já terminou o próprio jogo.',
-        '**Quem termina antes** pode analisar a própria partida com o adversário, resolver um desafio ou observar em silêncio.',
-        '**Derrota e vitória:** quem perde cumprimenta e agradece; quem ganha não comemora em cima do colega.',
-        '**Discussão sobre regra:** os alunos param o jogo, levantam a mão e chamam o professor. Ninguém resolve no grito.'),
-      fala('Mesas prontas? Tabuleiro com a casa branca à direita?', 'Terminou? Analise a sua partida ou pegue um desafio.', 'Hora de guardar: vamos contar as peças.')),
+      regras(
+        ['combinado', '**Pedir ajuda:** o aluno levanta a mão e espera no lugar. Nada de resolver “no grito” nem de levantar da mesa para ir até você.'],
+        ['combinado', '**Mão levantada para o xeque-mate:** quem acha que deu mate levanta a mão. Se o rei ainda tiver saída, diga só “o jogo ainda não acabou” e deixe a dupla descobrir. Se for mate, confirme a vitória e peça que arrumem as peças para jogar de novo, trocando as cores.'],
+        ['oficial', '**Cada partida é individual:** ninguém dá dica na partida do colega, nem quem já terminou o próprio jogo.'],
+        ['combinado', '**Quem termina antes** analisa a própria partida com o adversário, resolve um desafio ou observa em silêncio.'],
+        ['combinado', '**Derrota e vitória:** quem perde cumprimenta e agradece; quem ganha não comemora em cima do colega.'],
+        ['combinado', '**Discussão sobre regra:** os alunos param o jogo, levantam a mão e chamam o professor.']),
+      p('Combine tudo isso no primeiro dia, junto com as frases da conduta, e retome no começo de cada aula.'),
+      fala('Mesas prontas? Tabuleiro com a casa branca à direita?', 'Acha que deu mate? Mão para cima e espere.', 'Duas partidas, uma de cada cor. Depois, me avisem para trocar de dupla.', 'Hora de guardar: vamos contar as peças.')),
     sec('A turma no site',
-      p('Em **Turmas**, crie a turma e **marque as aulas dadas**. A partir daí, as atividades e as provas usam só o que a turma já estudou, e você acompanha o desempenho de cada aluno.'),
-      p('Na página **Aulas**, escolha a série da turma para ver as aulas recomendadas, na ordem do curso.'),
+      p('Em [Turmas](#/atividades), crie a turma e **marque as aulas dadas**. A partir daí, as atividades e as provas usam só o que a turma já estudou, e você acompanha o desempenho de cada aluno.'),
+      p('Na página [Aulas](#/), escolha a série da turma para ver as aulas recomendadas, na ordem do curso.'),
       quiz(
         { q: 'Um aluno não sabe onde posicionar o bispo. O que fazer?', op: ['Arrumar o bispo por ele', 'Relembrar com ele onde o bispo fica e deixar que ele mesmo monte', 'Pedir para o colega arrumar', 'Deixar o bispo fora do jogo'], a: 1,
+          nao: ['Arrumando por ele, você resolve hoje, mas ele vai perguntar de novo na próxima aula.', 'O colega também monta por ele: o aluno continua sem saber.', 'Sem o bispo, a partida fica errada e a dúvida continua.'],
           ex: 'Os alunos arrumam o tabuleiro sozinhos. O professor relembra onde a peça fica e só intervém se for realmente necessário.' },
-        { q: 'Como distribuir as cores entre as partidas?', op: ['Sempre o mesmo aluno com as brancas', 'Alternar: quem jogou de brancas joga de pretas na próxima', 'O vencedor escolhe', 'Por sorteio a cada lance'], a: 1,
-          ex: 'Alternar as cores é justo e faz todos treinarem com os dois lados.' },
-        { q: 'No fim da aula, faltam peças em algumas caixas. O que fazer nas próximas aulas?', op: ['Comprar jogos novos', 'Reservar os últimos minutos para guardar e contar as peças de cada caixa com a turma', 'Deixar as peças nas mesas', 'Guardar tudo sozinho depois da aula'], a: 1,
-          ex: 'Guardar contando faz parte da rotina e da responsabilidade da turma.' })),
+        { q: 'Como organizar as duplas e as cores durante a prática?', op: ['A mesma dupla o ano inteiro, sempre com as mesmas cores', 'Cada dupla joga duas partidas, uma de cada cor, e depois troca de parceiro', 'O vencedor escolhe a cor e o próximo adversário', 'Sorteio de cor a cada partida, sem trocar a dupla'], a: 1,
+          nao: ['Sempre a mesma dupla e a mesma cor: cada aluno treina um lado só e joga sempre com o mesmo colega.', 'Deixar o vencedor escolher cria disputas e favorece sempre os mesmos.', 'O sorteio pode repetir a mesma cor várias vezes, e a dupla nunca muda.'],
+          ex: 'É o rodízio da metodologia: duas partidas, uma com cada cor, e troca de dupla. Em turma pequena, mantenha os pares e alterne as cores.' },
+        { q: 'A turma tem 21 alunos. Um aluno sobrou, sem dupla. O que fazer?', op: ['Ele espera a próxima rodada sentado', 'Você joga com ele', 'Ele joga com uma dupla, formando um trio', 'Ele só observa a aula'], a: 1,
+          nao: ['Esperar sem jogar é perder a parte mais importante da aula.', 'No trio, dois jogam contra um, e a partida deixa de ser individual.', 'Observar não substitui jogar: é na partida que ele fixa o conteúdo.'],
+          ex: 'Com número ímpar, o professor joga com o aluno que sobrou. Se ele vencer, ótimo: é sinal de que está aprendendo.' },
+        { q: 'Um aluno levanta a mão e diz que deu xeque-mate, mas o rei adversário ainda pode fugir. O que você diz?', op: ['“Não é mate: o rei foge para tal casa.”', '“O jogo ainda não acabou.” E deixa a dupla descobrir a saída', '“Vale como mate, foi quase.”', '“Recomecem a partida.”'], a: 1,
+          nao: ['Mostrar a casa de fuga entrega a resposta: os dois deixam de pensar.', 'Aceitar um mate que não aconteceu ensina a regra errada.', 'Recomeçar apaga uma posição boa para aprender a procurar as defesas.'],
+          ex: 'Dizer só que o jogo não acabou faz os dois procurarem a defesa sozinhos. É assim que aprendem a conferir o mate.' })),
   ],
 };
 
-// ---------- 11. Como conduzir uma aula ----------
+// ---------- Como conduzir uma aula ----------
 const aula = {
   id: 'aula', titulo: 'Como conduzir uma aula', icone: 'screen',
-  resumo: 'As seis etapas da aula de 50 minutos e a postura do professor em cada uma.',
-  objetivos: ['Conhecer as etapas de uma aula de 50 minutos', 'Conduzir cada etapa com perguntas, não com respostas prontas', 'Manter a turma concentrada do começo ao fim'],
+  resumo: 'Os 7 passos da aula, o tempo de cada um e a postura do professor do começo ao fim.',
+  objetivos: ['Conhecer os 7 passos de uma aula de xadrez', 'Ajustar o tempo de cada passo à duração da aula', 'Conduzir com perguntas, não com respostas prontas'],
+  usar: [
+    ['#/planos', 'doc', 'Abrir os Planos de aula', 'Planos de 30 a 60 minutos, por série, com os 7 passos.'],
+    ['#/apostila/metodologia', 'book', 'Abrir a apostila: Metodologia', 'A sequência da aula e as regras de convivência.'],
+    ['#/aulas/e1-bispo/projetar', 'screen', 'Projetar a aula do bispo', 'A aula usada como exemplo nesta lição.'],
+  ],
   secoes: [
-    sec('As seis etapas',
-      p('Os planos de aula do site têm **50 minutos**, divididos em seis etapas. Os tempos mudam um pouco de aula para aula; este é o exemplo de uma aula de peça:'),
-      tabela(['Etapa', 'Tempo', 'O que acontece'], [
-        ['1. Aquecimento', '4 min', 'Uma pergunta ou posição que desperta o tema: “o que vocês sabem do bispo?”.'],
-        ['2. Explicação', '13 min', 'A projeção, na ordem: conheça a peça, movimento, captura e observações. Mostre e depois pergunte.'],
-        ['3. Prática em dupla', '18 min', 'A Guerra dos Peões com a peça nova, ou o exercício da aula, no tabuleiro.'],
-        ['4. Perguntas para a turma', '7 min', 'Você projeta as perguntas; a turma responde; você mostra a resposta.'],
-        ['5. Ficha', '5 min', 'Trabalho individual, no papel.'],
-        ['6. Fechamento', '3 min', 'Cada dupla diz o que aprendeu; guardar as peças.'],
+    sec('Os 7 passos',
+      p('Toda aula segue a mesma sequência, a da apostila ([Metodologia e dinâmica das aulas](#/apostila/metodologia)). A rotina dá segurança à turma e economiza tempo.'),
+      tabela(['Passo', 'O que acontece', 'O que você faz'], [
+        ['1. Preparação', 'Os alunos montam o tabuleiro só com as peças pedidas para a aula.', 'Diz quais peças entram (“hoje, peões e bispos”) e confere a casa branca à direita.'],
+        ['2. Chamada', 'Registro de presença, quando houver.', 'Faz a chamada enquanto as duplas terminam de montar.'],
+        ['3. Explicação', 'O conteúdo do dia, no projetor, no quadro ou num tabuleiro grande.', 'Mostra uma ideia por vez e pergunta para conferir.'],
+        ['4. Tira-dúvidas', 'Um momento curto para as perguntas da turma.', 'Responde antes dos jogos, para não interromper as partidas.'],
+        ['5. Prática', 'O reforço das 6 frases e as partidas (ou a Guerra dos Peões com a peça nova).', 'Circula pelas mesas, confere os mates e organiza o rodízio.'],
+        ['6. Organização', 'Os alunos guardam o material.', 'Conta as peças com a turma. Em aulas seguidas, só pede para arrumar a posição inicial.'],
+        ['7. Revisão final', 'Perguntas rápidas para fixar o conteúdo.', 'Faz 2 ou 3 perguntas e deixa a turma responder em voz alta.'],
       ]),
-      nota('**Dica:** abra a aula em **Aulas → Projetar** e passe as telas antes de ir para a turma. Assim você sabe onde estão as perguntas e quanto tempo cada parte leva.')),
+      nota('**Atenção:** a organização vem **antes** da revisão final. A turma responde às perguntas com as mãos livres, e a aula termina no horário.')),
+    sec('O tempo de cada passo',
+      p('Os [Planos de aula](#/planos) dividem o tempo para aulas de **30, 40, 50 e 60 minutos**, de acordo com a série. No plano, os 7 passos aparecem dentro das etapas: a preparação e a chamada abrem o aquecimento; o tira-dúvidas fecha a explicação; a organização e a revisão final formam o fechamento.'),
+      ul('**A prática é a parte mais longa.** É jogando que a turma fixa o conteúdo.',
+        '**A explicação vem em segundo:** curta e mostrada, uma ideia por vez.',
+        '**Os outros passos são curtos**, mas não somem: sem preparação, a aula começa bagunçada; sem revisão, a turma sai sem fixar.'),
+      p('Ensaie a aula com o cronômetro abaixo. Ele usa os tempos do plano da aula do bispo, para o 3º ano.'),
+      ensaio({ aula: 'e1-bispo', faixa: '3' })),
     sec('A sua postura',
       ul('**Fale com calma e mostre no tabuleiro:** uma ideia por vez. Primeiro mostre; depois pergunte.',
         '**Circule pela sala durante as partidas:** observe, mas não jogue pelos alunos.',
@@ -214,36 +267,49 @@ const aula = {
       ])),
     sec('Uma aula, passo a passo',
       p('Veja como fica a aula do **bispo**, do começo ao fim:'),
-      ol('**Aquecimento:** mostre o bispo e pergunte o que a turma já sabe dele.',
+      ol('**Preparação:** “Hoje, peões e bispos.” Cada dupla monta só essas peças.',
+        '**Chamada:** enquanto as duplas conferem a montagem.',
         '**Explicação:** o bispo sozinho no centro; a turma aponta as casas. Depois, peças no caminho e a captura. Observação: o bispo nunca muda de cor, e cada lado tem um de cada cor.',
-        '**Prática em dupla:** Guerra dos Peões com peões e bispos.',
-        '**Perguntas:** “Como o bispo anda?”, “O bispo muda de cor?”, “Quantos bispos cada lado tem?”.',
-        '**Ficha:** marcar com X todas as casas do bispo.',
-        '**Fechamento:** cada dupla conta os peões capturados e diz uma regra do bispo.'),
+        '**Tira-dúvidas:** “Alguma pergunta antes de jogar?”',
+        '**Prática:** relembre as 6 frases e comece a Guerra dos Peões com peões e bispos. Duas partidas, uma de cada cor, e troca de dupla.',
+        '**Organização:** a turma guarda as peças, contando cada caixa.',
+        '**Revisão final:** “Como o bispo anda?”, “O bispo muda de cor?”, “Quantos bispos cada lado tem?”.'),
       fala('Bispo na diagonal, sempre na mesma cor!'),
       casas({ titulo: 'Ensaie a demonstração do bispo', texto: 'É a posição que a turma vê na explicação. Toque em todas as casas aonde o bispo de d4 pode ir: ele captura o peão preto de g7, mas não passa pelo próprio peão de c3.', fen: '8/6p1/8/8/3B4/2P5/8/8', de: 'd4' })),
     sec('Quando a aula foge do plano',
       tabela(['Situação', 'O que fazer'], [
-        ['A explicação demorou e não sobrou tempo para a prática', 'Corte a ficha, nunca a prática: é jogando que a turma fixa. A ficha vai para a próxima aula.'],
+        ['A explicação demorou', 'Encurte o tira-dúvidas e a revisão, nunca a prática: é jogando que a turma fixa. A ficha, se houver, fica para a próxima aula.'],
         ['A turma não entendeu', 'Volte ao tabuleiro, com menos peças. Peça a um aluno que mostre.'],
-        ['A turma terminou antes', 'Uma nova rodada da Guerra, trocando as duplas, ou um desafio extra.'],
+        ['A turma terminou antes', 'Uma nova rodada, trocando as duplas, ou um desafio extra.'],
         ['Muita conversa', 'Use o sinal combinado e espere. Retome a frase 1 da conduta.'],
+        ['Outra turma vem logo depois', 'Peça só para arrumar as peças na posição inicial. Apenas a última turma do dia guarda tudo.'],
       ]),
       quiz(
         { q: 'Durante a prática, você vê que um aluno vai perder a dama. O que fazer?', op: ['Avisar: “cuidado com a dama!”', 'Perguntar: “depois do seu lance, o que o adversário pode capturar?”', 'Jogar por ele', 'Não dizer nada e nunca comentar'], a: 1,
+          nao: ['O aviso pronto é jogar por ele, e o adversário fica em desvantagem por causa de você.', 'Mexer a peça dele tira a partida das mãos do aluno.', 'Nunca comentar perde a chance de ensinar: a pergunta ajuda sem dar a resposta.'],
           ex: 'A pergunta faz o aluno pensar e descobrir sozinho. Dar o aviso pronto é jogar por ele, e o adversário também merece jogar sem interferência.' },
-        { q: 'Qual etapa NÃO deve ser cortada quando falta tempo?', op: ['A ficha', 'A prática em dupla', 'O aquecimento', 'As perguntas'], a: 1,
-          ex: 'É jogando e mexendo as peças que a turma fixa o conteúdo. A ficha pode ficar para o começo da próxima aula.' },
+        { q: 'Qual passo NÃO deve ser cortado quando falta tempo?', op: ['A ficha impressa', 'A prática em dupla', 'O tira-dúvidas', 'A chamada, quando o registro for feito em outro momento'], a: 1,
+          nao: ['A ficha é um apoio opcional: pode ficar para a próxima aula.', 'O tira-dúvidas pode ser mais curto; as dúvidas que sobrarem aparecem nas partidas.', 'Se a escola registra a presença de outro jeito, a chamada pode sair da aula.'],
+          ex: 'É jogando e mexendo as peças que a turma fixa o conteúdo. Os outros passos podem encolher; a prática, não.' },
+        { q: 'Em que momento os alunos guardam o material?', op: ['Logo depois da explicação', 'Antes da revisão final', 'Depois que a turma vai embora, com o professor', 'No começo da próxima aula'], a: 1,
+          nao: ['Depois da explicação vêm o tira-dúvidas e a prática: ainda precisam das peças.', 'Guardar sozinho tira da turma a responsabilidade pelo material.', 'Peças espalhadas até a próxima aula se perdem.'],
+          ex: 'Organização é o passo 6, antes da revisão final. A turma responde às perguntas com as mãos livres.' },
         { q: 'O que significa “primeiro mostre, depois pergunte”?', op: ['Explicar tudo e só depois deixar jogar', 'Mostrar uma ideia no tabuleiro e logo perguntar para conferir se a turma entendeu', 'Perguntar antes de mostrar qualquer coisa', 'Mostrar a resposta das perguntas'], a: 1,
+          nao: ['Explicar tudo de uma vez acumula ideias: você só descobre no fim o que ficou.', 'Perguntar sem ter mostrado deixa a turma no chute.', 'Mostrar a resposta não confere se a turma entendeu.'],
           ex: 'Uma ideia por vez: você mostra, a turma responde. Assim você sabe na hora se pode seguir.' })),
   ],
 };
 
-// ---------- 12. Como identificar dificuldades dos alunos ----------
+// ---------- Como identificar dificuldades dos alunos ----------
 const dificuldades = {
   id: 'dificuldades', titulo: 'Como identificar dificuldades dos alunos', icone: 'target',
   resumo: 'Sinais, erros comuns de cada assunto e como corrigir sem dar a resposta.',
   objetivos: ['Reconhecer os sinais de que um aluno não entendeu', 'Conhecer os erros mais comuns de cada assunto', 'Corrigir com perguntas e demonstrações'],
+  usar: [
+    ['#/atividades','users','Abrir Turmas','A revisão mostra quem errou o quê.'],
+    ['#/aprenda','next','Abrir Aprenda a Jogar','Para o aluno rever a regra com exercícios.'],
+    ['#/apostila','book','Abrir a apostila','Os erros comuns de cada assunto.'],
+  ],
   secoes: [
     sec('Os sinais',
       p('O aluno raramente diz “não entendi”. Fique atento aos sinais durante as partidas:'),
@@ -268,12 +334,16 @@ const dificuldades = {
       p('Treine o olhar. Em cada posição, a seta mostra o lance que um aluno fez. Qual é o erro?'),
       quiz(
         { q: 'O aluno jogou o peão de e4 para e5. Qual o erro?', fen: '8/8/8/4p3/4P3/8/8/8 w - - 0 1', arrows: [['e4', 'e5']], op: ['Nenhum', 'O peão capturou de frente: ele só captura na diagonal', 'O peão andou duas casas', 'O peão voltou'], a: 1,
+          nao: ['Há erro: o peão não captura de frente.','Ele andou uma casa só.','Ele avançou; o problema é a captura.'],
           ex: 'Peões frente a frente ficam travados. Pergunta para corrigir: “como o peão captura?”.' },
         { q: 'O aluno jogou o bispo de c1 para e4. Qual o erro?', fen: '8/8/8/8/8/8/8/2B5 w - - 0 1', arrows: [['c1', 'e4']], op: ['Nenhum', 'O bispo mudou de cor: c1 é escura e e4 é clara', 'O bispo andou demais', 'O bispo não pode sair de c1'], a: 1,
+          nao: ['Há erro: c1 e e4 têm cores diferentes.','O bispo anda quantas casas quiser; o problema é a cor.','O bispo pode sair de c1 quando o caminho está livre.'],
           ex: 'O bispo escorregou de diagonal. Pergunta para corrigir: “saiu da escura e chegou em qual cor?”.' },
         { q: 'O aluno jogou o rei de e2 para d2. Qual o erro?', fen: '8/8/8/8/3r4/8/4K3/8 w - - 0 1', arrows: [['e2', 'd2']], op: ['Nenhum', 'O rei foi para uma casa atacada pela torre preta', 'O rei andou duas casas', 'O rei não pode andar para o lado'], a: 1,
+          nao: ['Há erro: a torre de d4 ataca a casa d2.','Ele andou uma casa só.','O rei anda uma casa em qualquer direção, inclusive para o lado.'],
           ex: 'A torre de d4 ataca toda a coluna d. Pergunta para corrigir: “antes de soltar, alguém captura aqui?”.' },
         { q: 'O aluno jogou o cavalo de b1 para c4. Qual o erro?', fen: '8/8/8/8/8/8/8/1N6 w - - 0 1', arrows: [['b1', 'c4']], op: ['Nenhum', 'O “L” ficou grande demais: três casas e uma', 'O cavalo não pode pular', 'O cavalo só anda para frente'], a: 1,
+          nao: ['Há erro: o L foi grande demais.','O cavalo pula, sim; o problema é o tamanho do L.','O cavalo anda em todas as direções.'],
           ex: 'O cavalo anda duas casas e vira uma: de b1 vai para a3, c3 ou d2. Conte junto: “um, dois, vira”.' })),
     sec('Como corrigir sem dar a resposta',
       ol('**Pare e pergunte:** “como essa peça anda?”, “o que o adversário ameaça?”.',
@@ -283,17 +353,24 @@ const dificuldades = {
       evite('Corrigir o lance você mesmo, sem o aluno pensar.', 'Corrigir na frente da turma com ironia.', 'Interromper a partida para corrigir um erro que não é de regra (um lance ruim faz parte do jogo).'),
       quiz(
         { q: 'Um aluno joga um lance legal, mas ruim, e vai perder uma peça. Você deve corrigir?', op: ['Sim, sempre', 'Não durante a partida: lance ruim faz parte do jogo. Converse depois, analisando a partida', 'Sim, e anular o lance', 'Só se ele pedir'], a: 1,
+          nao: ['Corrigir lances ruins é jogar por ele, e o adversário fica em desvantagem.','Um lance legal não pode ser anulado.','Esperar o pedido deixa de aproveitar a análise depois da partida.'],
           ex: 'Durante a partida, corrija só o que é contra a regra. Lances ruins viram aprendizado na análise, depois do jogo.' },
         { q: 'Você percebe que metade das mesas erra a captura do peão. O que fazer?', op: ['Corrigir mesa por mesa', 'Parar a turma com o sinal e revisar a captura do peão para todos no tabuleiro', 'Esperar a próxima aula', 'Trocar para outro conteúdo'], a: 1,
+          nao: ['Mesa por mesa leva a aula inteira, e as outras continuam errando.','Até a próxima aula, o erro vira hábito.','Trocar de conteúdo deixa o erro sem correção.'],
           ex: 'Erro em muitas mesas é sinal de que a explicação precisa ser retomada com a turma toda.' })),
   ],
 };
 
-// ---------- 13. Como avaliar a aprendizagem ----------
+// ---------- Como avaliar a aprendizagem ----------
 const avaliar = {
   id: 'avaliar', titulo: 'Como avaliar a aprendizagem', icone: 'check',
   resumo: 'O que avaliar, com quais instrumentos e como dar retorno ao aluno.',
   objetivos: ['Saber o que avaliar no xadrez além do resultado da partida', 'Usar perguntas, fichas, observação, revisões e provas', 'Registrar o progresso e dar retorno ao aluno'],
+  usar: [
+    ['#/atividades','users','Abrir Turmas','Revisões, provas e acompanhamento por aluno.'],
+    ['#/atividades/anotacao','print','Imprimir a folha de anotação','Para registrar as partidas da turma.'],
+    ['#/planos','doc','Abrir os Planos de aula','A revisão final de cada aula.'],
+  ],
   secoes: [
     sec('O que avaliar',
       p('Ganhar ou perder uma partida **não é** a melhor medida do que o aluno aprendeu. Avalie quatro coisas:'),
@@ -329,10 +406,13 @@ const avaliar = {
       fala('Você pensou antes de jogar. Isso é o mais importante.', 'Da próxima vez, antes de soltar a peça, pergunte: o que o adversário pode capturar?', 'Lembra quando você errava isso? Agora acertou sozinho!'),
       quiz(
         { q: 'Qual a melhor forma de saber se um aluno aprendeu o xeque?', op: ['Ver se ele ganhou a partida', 'Observar se ele se defende do xeque na partida e pedir que explique as três defesas', 'Perguntar se ele gostou da aula', 'Contar quantos xeques ele deu'], a: 1,
+          nao: ['Ganhar depende também do adversário; não mostra o que ele sabe.','Gostar da aula é importante, mas não mede o que ele aprendeu.','Dar muitos xeques não mostra se ele sabe se defender.'],
           ex: 'Avalie a regra (as três defesas), a aplicação (ele se defende na partida) e o raciocínio (explica). O resultado da partida diz pouco.' },
         { q: 'Um aluno perdeu todas as partidas do mês, mas agora sempre confere se a casa está atacada antes de mover o rei. Como avaliar?', op: ['Ele não aprendeu nada', 'Ele avançou: passou a aplicar a regra sozinho. Reconheça o progresso', 'Avaliar só no fim do ano', 'Trocar o aluno de turma'], a: 1,
+          nao: ['Ele aprendeu: passou a aplicar a regra sozinho.','Esperar o fim do ano perde a chance de motivar agora.','Trocar de turma por perder confunde resultado com aprendizagem.'],
           ex: 'O progresso está nos hábitos e no raciocínio. Mostre a ele o que melhorou: isso motiva a continuar.' },
         { q: 'Onde você aplica uma revisão em que o aluno responde A, B, C ou D?', op: ['No Tabuleiro', 'Em Turmas, com a turma criada e as aulas dadas marcadas', 'Na Apostila', 'Só no papel'], a: 1,
+          nao: ['O Tabuleiro é para jogar e montar posições.','A Apostila é para o professor estudar.','No site, a revisão já sai pronta com o que a turma estudou.'],
           ex: 'Em Turmas: as revisões e as provas usam só o que a turma já estudou, e os resultados ficam no Acompanhamento.' })),
   ],
 };
