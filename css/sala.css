@@ -234,3 +234,8 @@ dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
 .free-palco.cheia .free-banco-dica, .free-palco.cheia .board-status, .free-palco.cheia .ab-count { color: var(--color-stage-ink, #fff); }
 .free-palco.cheia .free-sair { display: inline-flex; position: fixed; top: var(--sp-3); right: var(--sp-3); z-index: 1; }
 body.free-cheia { overflow: hidden; }
+
+/* passador de slides: o botão acionado pelo controle dá um pulso, para a sala ver o que aconteceu */
+.tecla { animation: tecla .45s var(--ease, ease-out); }
+@keyframes tecla { 0% { transform: scale(1); } 35% { transform: scale(1.08); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-highlight, #d9a520) 55%, transparent); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tecla { animation: none; } }

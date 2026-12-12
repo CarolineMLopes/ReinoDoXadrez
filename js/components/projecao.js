@@ -5,8 +5,8 @@ import { h, icon } from '../core/dom.js';
 const KEY = 'reino-xadrez-projecao';
 const LETRAS = [0.9, 1, 1.15, 1.3, 1.45];
 const ATALHOS = [
-  ['→  ou  PageDown  ou  Espaço', 'Avançar'],
-  ['←  ou  PageUp', 'Voltar'],
+  ['→  ou  PageDown  ou  Espaço', 'Próximo passo da demonstração; quando os passos acabam, avança a tela'],
+  ['←  ou  PageUp', 'Ver de novo a demonstração; no começo dela, volta a tela'],
   ['Home  /  End', 'Primeira / última tela'],
   ['R', 'Mostrar resposta'],
   ['F', 'Tela cheia'],
@@ -43,7 +43,7 @@ export function ajustesProjecao(player, acoes) {
           h('button', { class: 'btn plain small', type: 'button', 'aria-label': 'Letra maior', onclick: () => letra(1) }, 'A+')),
         h('div', { class: 'proj-ajuste' }, h('span', {}, 'Sala escura'), escuraBtn)),
       h('table', { class: 'proj-atalhos' }, h('tbody', {}, ATALHOS.map(([k, o]) => h('tr', {}, h('td', {}, h('kbd', {}, k)), h('td', {}, o))))),
-      h('p', { class: 'proj-dica' }, 'Passador de slides: avança e volta; o botão de tela preta do passador também funciona.')));
+      h('p', { class: 'proj-dica' }, 'Passador de slides: → mostra o próximo passo e depois avança; ← faz “Ver de novo” e depois volta. O botão de tela preta do passador também funciona.')));
   const botao = h('button', { class: 'tool', type: 'button', 'aria-label': 'Atalhos e ajustes', title: 'Atalhos e ajustes (?)', onclick: () => abrir(painel.hidden) }, icon('gear'), 'Ajustes');
 
   function pintar() {

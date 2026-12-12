@@ -1,6 +1,6 @@
 // Projeção para a sala: explicação visual e depois perguntas para a turma.
 // O professor coloca na tela as respostas que os alunos dizem.
-// Avança com os botões, as setas do teclado ou um passador de slides (PageUp/PageDown).
+// Avança com os botões, as setas do teclado ou um passador de slides (PageUp/PageDown): numa demonstração, → mostra o próximo passo e ← faz "Ver de novo"; sem passos, troca de tela.
 // Atalhos, tela preta, sala escura e letra maior ficam em components/projecao.js.
 import { h, icon, rich, pick } from '../core/dom.js';
 import { findAula, findLesson, aulaNumero } from '../content/levels.js';
@@ -181,8 +181,16 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
   const player = h('div', { class: 'player presenting' });
   const { deck, button: full } = makeDeck(player);
   // teclado e passador de slides, tela preta, sala escura e letra maior
+  // passador de slides (e setas/PageUp/PageDown/Espaço): numa demonstração, → mostra o próximo passo
+  // e ← faz "Ver de novo"; sem passo para mostrar (ou já no começo), troca de tela
+  const passador = d => {
+    const b = stage.querySelector(`[data-passo="${d > 0 ? 'proximo' : 'de-novo'}"]:not(:disabled)`);
+    if (!b) return move(d);
+    b.click();
+    reanimar(b, 'tecla', true);
+  };
   const { botao: ajustes, camadas } = ajustesProjecao(player, {
-    move, ir: goTo, revelar: () => built.get(index)?.reveal(), telaCheia: () => full.click(),
+    move: passador, ir: goTo, revelar: () => built.get(index)?.reveal(), telaCheia: () => full.click(),
   });
   show();
   // título da página para leitor de tela (a projeção não mostra um título fixo)

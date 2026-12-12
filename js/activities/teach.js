@@ -83,10 +83,12 @@ export function demo(step, ctx) {
     show(f);
     const end = i === step.frames.length - 1;
     nextBtn.disabled = end;
+    again.disabled = i === 0; // no primeiro passo não há o que rever (o passador volta de tela)
     if (end) ctx.ready();
   }
-  const nextBtn = h('button', { class: 'btn petrol small', type: 'button', onclick: advance }, step.nextLabel ?? 'Mostrar o próximo passo');
-  const again = h('button', { class: 'tool', type: 'button', onclick: () => { i = -1; clear(); board.load(step.fen); advance(); } }, icon('repeat'), 'Ver de novo');
+  // data-passo: o passador de slides usa estes botões (→ próximo passo, ← ver de novo)
+  const nextBtn = h('button', { class: 'btn petrol small', type: 'button', 'data-passo': 'proximo', onclick: advance }, step.nextLabel ?? 'Mostrar o próximo passo');
+  const again = h('button', { class: 'tool', type: 'button', 'data-passo': 'de-novo', onclick: () => { i = -1; clear(); board.load(step.fen); advance(); } }, icon('repeat'), 'Ver de novo');
   advance();
   return [board.el, text, h('div', { class: 'demo-bar' }, again, nextBtn)];
 }
