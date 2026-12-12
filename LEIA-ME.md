@@ -64,6 +64,7 @@ As folhas novas usam `js/materiais/papel.js` e podem ser impressas (rotas com `{
 | Cores, fontes, tamanhos | `css/tokens.css` |
 | Página inicial pública | `js/views/inicio.js` e `css/inicio.css` |
 | Visual das telas de dentro (palco, títulos) | `css/sala.css` |
+| Animações de slides, perguntas e tabuleiro | `css/movimento.css` |
 | Tela de entrar e criar conta | `js/views/entrar.js` e `css/teacher.css` (bloco "Acesso") |
 | Preços e tabela dos planos | `js/core/planos-dados.js` |
 | Mensagens | `js/core/messages.js` |

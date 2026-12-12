@@ -1,0 +1,59 @@
+/* Movimento: slides, perguntas e tabuleiro (direção "Sala de projeção").
+   Regras: cada animação explica algo (para onde a aula foi, o que acertou, que peça andou);
+   curtas (até 0,6 s), sem repetir para sempre (exceto o xeque e a dica, que pedem atenção);
+   sem deslocar o tabuleiro (a turma lê de longe). Movimento reduzido: tudo some (animations.css). */
+
+@keyframes mv-entra-dir { from { opacity: 0; transform: translateX(32px); } }
+@keyframes mv-entra-esq { from { opacity: 0; transform: translateX(-32px); } }
+@keyframes mv-sobe { from { opacity: 0; transform: translateY(12px); } }
+@keyframes mv-aparece { from { opacity: 0; transform: scale(.975); } }
+@keyframes mv-acende { from { opacity: 0; } }
+@keyframes mv-acerto { 0% { transform: scale(1); } 35% { transform: scale(1.035); } 100% { transform: scale(1); } }
+@keyframes mv-anel { from { box-shadow: 0 0 0 0 rgb(31 138 92 / .55); } to { box-shadow: 0 0 0 16px rgb(31 138 92 / 0); } }
+@keyframes mv-treme { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+@keyframes mv-convida { 0% { box-shadow: 0 0 0 0 rgb(229 173 50 / .75); } 70%, 100% { box-shadow: 0 0 0 18px rgb(229 173 50 / 0); } }
+@keyframes mv-seta { 0%, 100% { transform: none; } 50% { transform: translateX(5px); } }
+@keyframes mv-traco { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Slides: entram do lado para onde a aula andou ---------- */
+/* (mesma especificidade de ".presenting .enter" + 1 classe, para vencer o esmaecer antigo) */
+.presenting .stage > .teach.enter { animation: mv-entra-dir .5s var(--ease-out) both; }
+.presenting .stage[data-dir="prev"] > .teach.enter { animation-name: mv-entra-esq; }
+.presenting .stage > .task.enter { animation: mv-aparece .55s var(--ease-out) .08s both; }
+/* o texto chega em camadas: etapa → explicação → opções */
+.stage > .teach > * { animation: mv-sobe .45s var(--ease-out) both; }
+.stage > .teach > :nth-child(2) { animation-delay: .1s; }
+.stage > .teach > :nth-child(3) { animation-delay: .2s; }
+
+/* ---------- Perguntas: alternativas em sequência, acerto que "respira", erro que balança ---------- */
+/* cada alternativa (ou a linha que a contém, como na votação) entra em sequência */
+.options > * { animation: mv-sobe .4s var(--ease-out) both; }
+.options > :nth-child(2) { animation-delay: .06s; }
+.options > :nth-child(3) { animation-delay: .12s; }
+.options > :nth-child(4) { animation-delay: .18s; }
+.options > :nth-child(n+5) { animation-delay: .24s; }
+.option { transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur-fast) var(--ease); }
+.option:hover:not(:disabled) { transform: translateY(-2px); }
+.option:active:not(:disabled) { transform: scale(.98); }
+.options .option.good, .option.good { animation: mv-acerto .45s var(--ease-out), mv-anel .7s var(--ease-out); }
+.option.bad { animation: mv-treme .45s var(--ease); }
+
+/* rodapé da projeção: o retorno (acerto, dica) sobe ao aparecer */
+.feedback.novo > * { animation: mv-sobe .35s var(--ease-out) both; }
+.feedback.novo > .icon { animation: mv-acerto .5s var(--ease-out) .1s both; }
+
+/* CTA: depois do acerto, o Avançar chama para a próxima tela (2 vezes, sem insistir) */
+.btn.convida { animation: mv-convida 1.4s var(--ease-out) 2; }
+.btn.convida .icon { animation: mv-seta .7s var(--ease) 3; }
+
+/* ---------- Tabuleiro ---------- */
+/* a peça desliza com freio no fim; a capturada encolhe em vez de sumir de repente */
+.piece { transition: transform .38s cubic-bezier(.22, 1, .36, 1), opacity .22s; }
+.piece .piece-svg { transition: transform .22s var(--ease-out); }
+.piece.gone .piece-svg { transform: scale(.55); }
+/* marcas das casas acendem (último lance, seleção, resposta, acerto) */
+.sq.last::before, .sq.hl::before, .sq.selected::before, .sq.answer::before, .sq.good::before, .sq.ring::before, .sq.legal::after, .sq.legal-cap::after { animation: mv-acende .25s var(--ease-out); }
+.sq.bad::before { animation: mv-treme .45s var(--ease); }
+/* setas são desenhadas da origem ao destino; a ponta chega depois */
+.arrows line, .arrows polyline { stroke-dasharray: 12; animation: mv-traco .55s var(--ease-out) both; }
+.arrows polygon { animation: mv-acende .2s .4s both; }

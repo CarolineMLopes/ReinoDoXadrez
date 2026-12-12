@@ -165,6 +165,13 @@ Aulas (página inicial depois de entrar, `js/views/teacher.js`): palco com as bo
 
 Cartões de entrada (`.area-card`): numerados por contador CSS, ícone no palco, seta que avança; com 6 ou 9 cartões, 3 por linha no computador. Lista completa dos problemas encontrados e corrigidos: `AUDITORIA-VISUAL.md`.
 
+Movimento (`css/movimento.css`): cada animação explica algo e dura até 0,6 s.
+- **Slides:** o texto entra pelo lado para onde a aula andou (`.stage[data-dir="next|prev"]`, posto em `present.js`), em camadas (etapa → explicação → opções); o tabuleiro só aparece no lugar, sem deslizar, para a turma ler de longe.
+- **Perguntas:** alternativas entram em sequência; acerto (`.option.good`) "respira" com um anel verde; erro balança; o retorno do rodapé sobe (`.feedback.novo`).
+- **CTA:** depois do acerto, o botão Avançar pulsa em dourado 2 vezes (`.btn.convida`).
+- **Tabuleiro:** peça desliza com freio no fim; a capturada encolhe; as marcas das casas acendem; as setas são desenhadas da origem ao destino.
+- Com "reduzir movimento" no aparelho, nada disso roda (`animations.css`).
+
 Leitura longa (Apostila e Material de apoio): a partir de 1180px o sumário (`.apo-sumario`) vira uma coluna fixa ao lado do texto, e `js/components/sumario-ativo.js` marca com `aria-current` o assunto que está na tela (os botões levam `data-alvo` com o id da seção). Abaixo disso o sumário continua em botões no topo.
 
 A tela de entrar/criar conta (`js/views/entrar.js`, estilos em `css/teacher.css`, bloco "Acesso") tem duas metades: `.auth-palco` (marca, frase e três itens do que o site tem) e `.auth-lado` com o `.auth-card`. Até 860px o palco vira uma faixa curta só com a marca.

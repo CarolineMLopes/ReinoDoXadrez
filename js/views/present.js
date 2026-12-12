@@ -131,6 +131,16 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
     feedback.replaceChildren(...(screen.text ? [icon(screen.kind === 'good' ? 'check' : 'bulb'), h('span', {}, rich(screen.text))]
       : screen.cue ? [h('span', { class: 'cue' }, h('b', {}, 'Professor: '), screen.cue)] : []));
     revealBtn.hidden = !screen.solution || screen.finished;
+    reanimar(nextBtn, 'convida', screen.kind === 'good');
+    reanimar(feedback, 'novo', Boolean(screen.text));
+  }
+
+  // reinicia uma animação de CSS (tirar a classe, forçar o desenho, pôr de novo)
+  function reanimar(el, cls, ligar) {
+    el.classList.remove(cls);
+    if (!ligar) return;
+    void el.offsetWidth;
+    el.classList.add(cls);
   }
 
   function show() {
@@ -155,12 +165,15 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
     if (index + d >= slides.length) return leave();
     if (index + d < 0) return;
     index += d;
+    stage.dataset.dir = d > 0 ? 'next' : 'prev';
     show();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function goTo(i) {
-    index = i < 0 ? slides.length - 1 : i;
+    const alvo = i < 0 ? slides.length - 1 : i;
+    stage.dataset.dir = alvo >= index ? 'next' : 'prev';
+    index = alvo;
     show();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
