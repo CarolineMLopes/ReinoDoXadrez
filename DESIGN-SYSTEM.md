@@ -174,7 +174,7 @@ Movimento (`css/movimento.css`): cada animação explica algo e dura até 0,6 s.
 
 Aulas (início logado): uma grade só por nível, 3 colunas iguais no computador e no tablet (9, 9 e 12 cartões fecham linhas cheias), 1 coluna no celular; todos os cartões do nível têm a mesma altura. A cor acompanha o nível: Iniciantes verde (`.nivel-em1`), Intermediários verde-escuro do palco (`.nivel-em2`), Complementares dourado (`.nivel-comp`), na borda de cima do cartão, no número e no total. O assunto (O tabuleiro, As peças… ou Iniciantes/Intermediários) vai num selo dentro do cartão.
 
-Tela cheia do tabuleiro (`js/components/tela-cheia.js`): botão "Tela cheia" no cabeçalho do Tabuleiro livre, Jogar contra o computador, Aberturas e Xeque-mate (Pratique). O tabuleiro fica o maior possível no palco escuro e, ao lado (ou abaixo, em tela em pé), vão as mensagens e botões da página; Esc, "Sair da tela cheia" ou trocar de página fecham.
+Tela cheia do tabuleiro (`js/components/tela-cheia.js`): botão "Tela cheia" colado no tabuleiro (ponta direita da barra logo abaixo dele, estilo `tool`) no Tabuleiro livre, Jogar contra o computador, Aberturas e Xeque-mate (Pratique). O tabuleiro fica o maior possível no palco escuro e, ao lado (ou abaixo, em tela em pé), vão as mensagens e botões da página; Esc, "Sair da tela cheia" ou trocar de página fecham.
 
 Leitura longa (Apostila e Material de apoio): a partir de 1180px o sumário (`.apo-sumario`) vira uma coluna fixa ao lado do texto, e `js/components/sumario-ativo.js` marca com `aria-current` o assunto que está na tela (os botões levam `data-alvo` com o id da seção). Abaixo disso o sumário continua em botões no topo.
 

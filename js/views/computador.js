@@ -172,12 +172,14 @@ export function computadorView() {
 
   mostrarAcoes();
   motor.preparar().catch(e => say('bad', e.message));
-  const cheia = telaCheia(board.el, { levar: [status, acoes] });
+  const barra = h('div', { class: 'board-tools free-barra' });
+  const cheia = telaCheia(h('div', { class: 'free-tab' }, board.el, barra), { levar: [status, acoes] });
+  barra.append(cheia.botao);
   return h('div', { class: 'wrap free-page enter' },
     h('div', { class: 'free' }, cheia.palco,
       h('div', { class: 'free-side stack' },
         abasTabuleiro('tabuleiro/computador'),
-        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Jogar contra o computador'), h('p', {}, 'O computador usa o motor Stockfish. Escolha a sua cor e o nível de dificuldade.')), h('div', { class: 'cluster' }, cheia.botao)),
+        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Jogar contra o computador'), h('p', {}, 'O computador usa o motor Stockfish. Escolha a sua cor e o nível de dificuldade.'))),
         config,
         h('section', { class: 'panel' }, status, acoes,
           h('div', { class: 'section-head' }, h('h2', {}, 'Lances')), listaBox))));

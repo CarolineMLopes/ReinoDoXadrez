@@ -207,11 +207,18 @@ dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
 .free-banco-dica { margin: 0; min-height: 1.3em; color: var(--color-ink-soft); font-size: var(--fs-sm); }
 .board.armado .sq, .armado .sq { cursor: copy; }
 .free-sair { display: none; }
+/* botão "Tela cheia": colado no tabuleiro, na ponta direita da barra de baixo (onde os players de vídeo põem) */
+.free-entrar { margin-left: auto; }
+.free-tab { display: grid; gap: var(--sp-2); min-width: 0; width: 100%; justify-self: stretch; justify-items: center; }
+.free-palco:not(.cheia) .ab-board > .board-tools:last-child { width: 0; min-width: 100%; }
+.free-barra { justify-content: flex-end; width: 0; min-width: 100%; } /* não alarga a coluna: acompanha a largura do tabuleiro */
+.free-palco.cheia .free-entrar, .free-palco.cheia .free-barra:not(:has(> :not(.free-entrar))) { display: none; }
 /* tela cheia: palco escuro; tabuleiro o maior possível e, ao lado (ou abaixo, em tela em pé), peças, mensagens e botões */
 .free-palco.cheia { position: fixed; inset: 0; z-index: 200; display: flex; flex-wrap: wrap; align-items: center; justify-content: safe center; align-content: safe center; gap: var(--sp-5); padding: var(--sp-4); overflow: hidden auto; background: var(--stage-bg, var(--color-stage-deep)); }
 .free-palco.cheia > :first-child { flex: none; }
 .free-palco.cheia .board-wrap { width: min(94vw, calc(100vh - 110px)); }
 .free-palco.cheia .ab-board .board-wrap { width: min(94vw, calc(100vh - 190px)); }
+.free-palco.cheia .free-tab { width: auto; }
 .free-palco.cheia .free-palco-lado { width: min(94vw, 380px); align-content: start; }
 .free-palco.cheia .free-palco-extra { display: grid; gap: var(--sp-3); }
 .free-palco.cheia .free-banco { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }

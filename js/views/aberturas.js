@@ -72,7 +72,9 @@ export function aberturasView({ abertura: id }) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1); }
   };
   window.addEventListener('keydown', teclas);
-  const cheia = telaCheia(h('div', { class: 'ab-board' }, board.el, h('div', { class: 'board-tools ab-nav' }, nav.inicio, nav.voltar, contador, nav.avancar), h('div', { class: 'board-tools' }, lados)), { levar: [explica] });
+  const cheiaVaga = document.createComment('tela cheia');
+  const cheia = telaCheia(h('div', { class: 'ab-board' }, board.el, h('div', { class: 'board-tools ab-nav' }, nav.inicio, nav.voltar, contador, nav.avancar), h('div', { class: 'board-tools' }, lados, cheiaVaga)), { levar: [explica] });
+  cheiaVaga.replaceWith(cheia.botao);
   const el = h('div', { class: 'wrap free-page enter' },
   h('div', { class: 'free' },
     cheia.palco,
@@ -82,7 +84,7 @@ export function aberturasView({ abertura: id }) {
         h('h2', { class: 'group-title' }, 'Escolha uma abertura'),
         h('div', { class: 'cluster' }, ABERTURAS.map(a =>
           h('a', { class: 'tool', href: `#/tabuleiro/aberturas/${a.id}`, 'aria-current': a.id === ab.id ? 'page' : null, 'aria-pressed': String(a.id === ab.id) }, a.nome.replace(/ \(.*\)/, ''))))),
-      h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, ab.nome), h('p', {}, ab.eco)), h('div', { class: 'cluster' }, cheia.botao)),
+      h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, ab.nome), h('p', {}, ab.eco))),
       h('section', { class: 'panel' },
         h('div', { class: 'stack sm' }, h('h2', { class: 'group-title' }, `Quem usa: as ${COR[ab.cor]}`), h('p', {}, ab.vantagem)),
         h('div', { class: 'stack sm' }, h('h2', { class: 'group-title' }, 'Objetivo estratégico'), h('p', {}, ab.objetivo))),

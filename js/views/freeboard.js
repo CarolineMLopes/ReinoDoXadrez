@@ -49,6 +49,7 @@ export function freeBoardView() {
 
   // ---------- tela cheia: tabuleiro grande, com as peças de fora ao lado ----------
   const { palco, botao: cheiaBtn } = telaCheia(board.el, { lado: [h('div', { class: 'free-banco-box' }, banco, bancoDica)] });
+  board.el.querySelector('.board-tools').append(cheiaBtn);
   const dicaModo = h('p', { class: 'muted small' });
   const pintarModo = () => {
     modo.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === livre)));
@@ -83,7 +84,7 @@ export function freeBoardView() {
       h('div', { class: 'free-side stack' },
         abasTabuleiro('tabuleiro'),
         h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Tabuleiro livre'), h('p', {}, 'Monte posições movendo as peças livremente ou jogue com um colega no mesmo aparelho.')),
-          h('div', { class: 'cluster' }, cheiaBtn)),
+          ),
         h('section', { class: 'panel stack sm' }, modo, dicaModo),
         h('section', { class: 'panel' },
           h('label', { class: 'field' }, 'Escolha uma posição', select),

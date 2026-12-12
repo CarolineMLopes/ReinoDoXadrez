@@ -253,13 +253,15 @@ export function xequeMateView({ cat = 'mate1' }) {
   // o painel do exercício (vez, mensagem, botões) vai junto para a tela cheia
   const painel = h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg,
     h('div', { class: 'cluster', style: '--gap: var(--sp-2)' }, btnRetry, btnSol, !c.fen && btnNext));
-  const cheia = telaCheia(board.el, { levar: [painel] });
+  const barra = h('div', { class: 'board-tools free-barra' });
+  const cheia = telaCheia(h('div', { class: 'free-tab' }, board.el, barra), { levar: [painel] });
+  barra.append(cheia.botao);
   // montada com os componentes do design system (css/ds.css)
   const el = h('div', { class: 'wrap free-page enter' },
     h('div', { class: 'free' }, cheia.palco,
       h('div', { class: 'free-side stack' },
         h('a', { class: 'back', href: '#/pratique' }, icon('back'), 'Pratique Xadrez'),
-        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos, com o computador defendendo. Os lances são conferidos na hora.')), h('div', { class: 'cluster' }, cheia.botao)),
+        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos, com o computador defendendo. Os lances são conferidos na hora.'))),
         h('nav', { class: 'panel', 'aria-label': 'Categorias' },
           grupo('Mates básicos (apostila)', ['escadinha', 'dama', 'torre']),
           grupo('Complementar', ['mate1', 'mate2']),

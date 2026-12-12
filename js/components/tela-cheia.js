@@ -26,13 +26,15 @@ export function telaCheia(principal, { lado = [], levar = [] } = {}) {
       levar.forEach((el, i) => (marcas[i].isConnected ? marcas[i].replaceWith(el) : el.remove()));
       if (lugar.isConnected) lugar.replaceWith(palco); else palco.remove();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      botao.focus({ preventScroll: true });
     }
     palco.classList.toggle('cheia', on);
     document.body.classList.toggle('free-cheia', on);
+    // o foco volta ao botão depois que ele reaparece (fica escondido na tela cheia)
+    if (!on && botao.isConnected) botao.focus({ preventScroll: true });
   }
 
-  const botao = h('button', { class: 'btn small', type: 'button', onclick: () => set(true) }, icon('full'), 'Tela cheia');
+  // mesmo estilo dos botões do tabuleiro (Desfazer, Girar), na ponta direita da barra logo abaixo dele
+  const botao = h('button', { class: 'tool free-entrar', type: 'button', onclick: () => set(true) }, icon('full'), 'Tela cheia');
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && ligado) set(false); });
   // Esc fecha também quando o navegador não deu tela cheia de verdade (só a janela)
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && ligado) set(false); });
