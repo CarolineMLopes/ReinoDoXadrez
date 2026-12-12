@@ -370,12 +370,19 @@ const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
     { text: 'O rei está na 4ª fileira. A de baixo é a **3ª**.', marks: { ring: ['e4'], hl: rank(3) } },
     { move: 'a1a3', text: '**Ta3**: o rei **não desce mais**. 🚫', marks: { hl: rank(3) }, arrows: [['a1', 'a3']] },
   ]),
-  theory('3. Forme o “L” com os reis', '🐴 Aproxime o **seu rei** até formar um **“L”** (salto de cavalo) com o rei adversário.', '8/8/8/5k2/8/R3K3/8/8 b - - 0 1', { marks: { ring: ['e3', 'f5'], hl: rank(3) }, arrows: [['e3', 'e5', 'f5']] }),
-  demo('4. Espere a oposição', 'Agora é a vez do rei preto. Dois casos:', '8/8/8/5k2/R7/4K3/8/8 b - - 0 1', [
-    { text: 'A torre corta a 4ª fileira e os reis estão em **“L”**. Vez das pretas…', marks: { ring: ['e3', 'f5'], hl: rank(4) } },
-    { move: 'f5e5', text: '**Caso 1:** o rei entra na **oposição** (frente a frente). 👉 Hora do **xeque** (passo 5)!', marks: { ring: ['e3', 'e5'], hl: rank(4) } },
-    { fen: '8/8/5k2/R7/4K3/8/8/8 w - - 0 1', text: '**Caso 2:** o rei **fugiu para o lado** e os reis estão em **“L”**.', marks: { ring: ['e4', 'f6'], hl: rank(5) } },
-    { move: 'a5b5', text: '⏳ Dê um **tempo**: a torre anda **uma casa só** na mesma fileira. Agora o rei preto é que tem de se mexer.', marks: { hl: rank(5) }, arrows: [['a5', 'b5']] },
+  demo('3. Forme o “L” com os reis', '🐴 Aproxime o **seu rei** até formar um **“L”** (salto de cavalo) com o rei adversário.', '8/8/8/5k2/8/R3K3/8/8 w - - 0 1', [
+    { text: 'Reis em **“L”**: **e3** e **f5**. 🐴', marks: { ring: ['e3', 'f5'], hl: rank(3) }, arrows: [['e3', 'e5', 'f5']] },
+    { text: 'Rei branco na **3ª** fileira, rei preto na **5ª**. A fileira **entre os reis** é a **4ª**.', marks: { ring: ['e3', 'f5'], hl: rank(4) } },
+    { move: 'a3a4', text: '**Ta4**: a torre fica **entre os reis**. O rei preto **não desce mais**. 🚫', marks: { ring: ['e3', 'f5'], hl: rank(4) }, arrows: [['a3', 'a4']] },
+  ]),
+  demo('4. Espere a oposição', '⏳ Agora é a vez do rei preto. **Espere** ele se mexer.', '8/8/8/5k2/R7/4K3/8/8 b - - 0 1', [
+    { text: 'A torre corta a **4ª** fileira e os reis estão em **“L”**. Vez das pretas…', marks: { ring: ['e3', 'f5'], hl: rank(4) } },
+    { move: 'f5e5', text: 'O rei preto entrou na **oposição**: reis **frente a frente**. 👀', marks: { ring: ['e3', 'e5'], hl: rank(4) } },
+    { move: 'a4a5', text: '⚡ **Ta5+**: xeque na fileira do rei preto!', marks: { danger: ['e5'], hl: rank(5) }, arrows: [['a4', 'a5']] },
+    { move: 'e5e6', text: 'O rei preto **foge para cima**: 6ª fileira. ⬆️', marks: { hl: rank(5) } },
+    { move: 'e3e4', text: 'O **seu rei** sobe junto: **Re4**.', arrows: [['e3', 'e4']], marks: { hl: rank(5) } },
+    { move: 'e6f6', text: 'O rei preto **foge para o lado**: reis em **“L”** de novo (e4 e f6). 🐴', marks: { ring: ['e4', 'f6'], hl: rank(5) }, arrows: [['e4', 'e6', 'f6']] },
+    { move: 'a5b5', text: '⏳ **Reis em “L”: dê um tempo!** A torre anda **uma casa só** (Tb5). Agora o rei preto é que tem de se mexer.', marks: { hl: rank(5) }, arrows: [['a5', 'b5']] },
   ]),
   demo('5. Dê xeque e empurre', '⚡ Reis em **oposição**: xeque com a torre **na fileira do rei** adversário.', '8/8/8/8/4k3/R7/4K3/8 w - - 0 1', [
     { text: 'Reis **frente a frente**: e2 e e4.', marks: { ring: ['e2', 'e4'], hl: rank(3) } },
@@ -414,7 +421,10 @@ const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
     { move: 'a7a8', text: '**Ta8#**. Com a torre o mate é sempre **à distância**, na borda, com os reis em oposição.', arrows: [['a7', 'a8']], marks: { danger: ['e8'], hl: ['d7', 'e7', 'f7'] } },
   ]),
   theory('7. Atenção: torre não dá beijo fatal', '⚠️ Com a **dama** dá para ficar **na frente do rei** (beijo fatal), porque ela anda na **diagonal**. A **torre não anda na diagonal**: o rei **foge** (verde)! Com a torre, o mate é sempre **à distância**.', '4k3/4R3/4K3/8/8/8/8/8 b - - 0 1', { marks: { good: ['d8', 'f8'], ring: ['e7'] } }),
-  theory('Torre em risco', 'Se o rei ameaçar a torre, leve-a para **longe na mesma fileira** (a3 → h3). O risco de **afogamento é bem menor**: só não prenda o rei no canto antes da oposição.', '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', { arrows: [['a3', 'h3']], marks: { danger: ['a3'] } }),
+  demo('Torre em risco', '🏃 O rei ameaçou a torre? Ela vai o **mais longe possível**, na **mesma fileira**.', '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', [
+    { text: 'O rei preto encostou na torre: **a3 está em perigo**! ⚠️', marks: { danger: ['a3'], ring: ['b4'], hl: rank(3) }, arrows: [['b4', 'a3']] },
+    { move: 'a3h3', text: '**Th3**: a torre foge para **o outro lado** do tabuleiro e **continua cortando** a 3ª fileira. ✅', marks: { good: ['h3'], hl: rank(3) }, arrows: [['a3', 'h3']] },
+  ]),
   ask('Qual é o primeiro lance?', ['Torre vai para a fileira 3', 'Torre vai para a fileira 4', 'Torre vai para a fileira 5'], 0, 'A fileira logo abaixo do rei preto.', { board: { fen: MATES.torre, mode: 'match' } }),
   ask('Reis frente a frente (oposição). O que fazer?', ['Dar xeque com a Torre', 'Dar um tempo com a Torre', 'Afastar o rei'], 0, 'O rei preto recua uma fileira.', { board: { fen: OPOS_T, mode: 'match', marks: { ring: ['e3', 'e5'] } } }),
   ask('Qual lance dá o mate?', ['Torre na fileira 8', 'Torre na fileira 6', 'Rei branco na fileira 5'], 0, 'Os reis estão frente a frente.', { board: { fen: FIM_T, mode: 'match' } }),
