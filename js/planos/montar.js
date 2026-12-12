@@ -4,6 +4,8 @@
 import { levels, aulaNumero, findAula, RECOMENDADO } from '../content/levels.js';
 import { skillsOf, SKILLS } from '../gerador/conteudos.js';
 import { ADAPTA, familiaDe } from '../content/apostila/faixas.js';
+import { splitLesson, paraSerie } from '../core/lesson.js';
+import { gabarito } from './gabarito.js';
 
 export const DURACOES = [30, 40, 50, 60];
 
@@ -12,9 +14,9 @@ const rec = id => RECOMENDADO.find(r => r.id === id).aulas;
 
 /** Faixas etárias: aulas recomendadas, texto de adaptação (faixas.js) e o jeito de conduzir. */
 export const FAIXAS_PLANO = [
-  { id: 'infantil', label: 'Educação Infantil', idade: '4 e 5 anos', adapta: 'ano1', aulas: EI, pequenos: true, semFicha: true,
+  { id: 'infantil', label: 'Educação Infantil', idade: '4 e 5 anos', adapta: 'ano1', aulas: EI, pequenos: true, semFicha: true, perguntasCurtas: true,
     estilo: 'O xadrez entra como brincadeira: aulas curtas, com o corpo, o chão da sala e histórias. Uma ideia por aula e muita repetição. Não há ficha escrita; a avaliação é feita observando as crianças.' },
-  { id: '1', label: '1º ano', idade: '6 anos', adapta: 'ano1', aulas: rec('1'), pequenos: true,
+  { id: '1', label: '1º ano', idade: '6 anos', adapta: 'ano1', aulas: rec('1'), pequenos: true, perguntasCurtas: true,
     estilo: 'Frases curtas, uma regra por vez e respostas em voz alta. Na ficha, o professor lê cada pergunta e o aluno marca, pinta ou desenha.' },
   { id: '2', label: '2º ano', idade: '7 anos', adapta: 'ano2', aulas: rec('2'),
     pequenos: true,
@@ -25,12 +27,13 @@ export const FAIXAS_PLANO = [
     estilo: 'Cobre justificativas e registros curtos. Use o nome das casas nas respostas.' },
   { id: '5', label: '5º ano', idade: '10 anos', adapta: 'ano5', aulas: rec('3-5'), grandes: true,
     estilo: 'Trabalhe a decisão: qual lance é melhor e por quê. Comece a anotar os lances.' },
-  { id: '6-9', label: '6º ao 9º ano', idade: '11 a 14 anos', adapta: 'ano5', aulas: rec('6-em'), grandes: true,
-    estilo: 'Trabalhe com método: lances candidatos, resposta do adversário e avaliação. Use a notação nas respostas.' },
-  { id: 'em', label: 'Ensino Médio', idade: '15 a 17 anos', adapta: 'em', aulas: rec('6-em'), grandes: true,
-    estilo: 'Vá direto à regra e aos casos-limite. Exija cálculo e registro, e use partidas reais como exemplo.' },
+  // 6º ao 9º ano e Ensino Médio têm as mesmas aulas e as mesmas etapas: um plano só, com a adaptação de cada um
+  { id: '6-em', label: '6º ano ao Ensino Médio', idade: '11 a 17 anos', adapta: [['ano5', '6º ao 9º ano'], ['em', 'Ensino Médio']], aulas: rec('6-em'), grandes: true, adulto: true,
+    estilo: 'Trabalhe com método: lances candidatos, resposta do adversário e avaliação, com a notação nas respostas. No Ensino Médio, vá direto à regra e aos casos-limite, exija cálculo e registro e use partidas reais como exemplo.' },
 ];
-export const faixaPorId = id => FAIXAS_PLANO.find(f => f.id === id);
+// endereços e escolhas salvos antes da junção das duas faixas continuam valendo
+const ANTIGAS = { '6-9': '6-em', em: '6-em' };
+export const faixaPorId = id => FAIXAS_PLANO.find(f => f.id === (ANTIGAS[id] ?? id));
 
 // Nível: Iniciante = aulas 1 a 9 da apostila; Intermediário = aulas 10 a 18 e o Complementar para
 // Iniciantes; Avançado = o Complementar para Intermediários (táticas, aberturas e relógio).
@@ -64,14 +67,16 @@ const MATERIAL_DE = {
 
 const minusculo = s => s.charAt(0).toLowerCase() + s.slice(1);
 
-/** Redistribui os minutos das etapas para a duração pedida (soma exata, nenhuma etapa com menos de 2 min). */
+/** Redistribui os minutos das etapas para a duração pedida (soma exata, nenhuma etapa com menos de 2 min).
+ *  Etapas com "fixo" (o torneio da aula de 1 hora) mantêm o tempo; as outras dividem o resto. */
 function distribuir(fases, total) {
-  const soma = fases.reduce((n, f) => n + f.min, 0);
-  const mins = fases.map(f => Math.max(2, Math.round((f.min * total) / soma)));
+  const fixo = fases.reduce((n, f) => n + (f.fixo ? f.min : 0), 0);
+  const soma = fases.reduce((n, f) => n + (f.fixo ? 0 : f.min), 0);
+  const mins = fases.map(f => (f.fixo ? f.min : Math.max(2, Math.round((f.min * (total - fixo)) / soma))));
   let dif = total - mins.reduce((n, m) => n + m, 0);
   // ajusta na etapa mais longa (normalmente explicação ou prática)
   while (dif !== 0) {
-    const i = mins.indexOf(Math.max(...mins));
+    const i = mins.indexOf(Math.max(...mins.filter((m, k) => !fases[k].fixo)));
     const passo = dif > 0 ? 1 : -1;
     mins[i] += passo;
     dif -= passo;
@@ -79,6 +84,48 @@ function distribuir(fases, total) {
   let relogio = 0;
   return fases.map((f, i) => { const de = relogio; relogio += mins[i]; return { ...f, min: mins[i], de, ate: relogio }; });
 }
+
+/** Torneio relâmpago da aula de 1 hora: três rodadas de 5 minutos, trocando os pares. */
+function torneio(aula, faixa) {
+  const jogo = aula.etapa ? `Guerra dos Peões, etapa “${aula.etapa}”`
+    : /Batalha naval/.test(aula.game[0]) ? 'Batalha naval'
+    : null;
+  const rodada = jogo ? `Em cada rodada as duplas jogam ${jogo}.`
+    : 'Em cada rodada as duplas jogam uma partida rápida a partir da posição inicial, usando o que a aula ensinou.';
+  if (faixa.semFicha) return `Três rodadas de 5 minutos. ${rodada} Ao sinal, cada criança troca de par. Sem placar: todos jogam as três rodadas.`;
+  return `Três rodadas de 5 minutos. ${rodada} Ao sinal, troque os pares e as cores. Vitória vale 1 ponto e empate, meio; cada aluno anota os seus pontos e, no fim, a turma confere quem somou mais. Partida sem resultado em 5 minutos conta como empate.`;
+}
+
+// Frase-chave de cada aula para o 6º ano ao Ensino Médio, sem o tom das aulas infantis
+const FRASE_ADULTA = {
+  'e1-tabuleiro': 'Casa branca no canto da direita e dama na casa da sua cor; cada casa tem coluna e fileira.',
+  'e1-peao': 'O peão avança em linha reta, captura na diagonal e nunca recua.',
+  'e1-ptorre': 'A torre se move por colunas e fileiras, sem saltar peças.',
+  'e1-bispo': 'O bispo se move nas diagonais e nunca muda a cor da casa.',
+  'e1-pdama': 'A dama soma torre e bispo: linhas retas e diagonais, sem saltar.',
+  'e1-cavalo': 'O cavalo salta em L e sempre muda a cor da casa.',
+  'e1-rei': 'O rei anda uma casa, não entra em casa atacada e nunca fica ao lado do outro rei.',
+  'e1-xeque': 'Contra o xeque há três respostas: fugir, cobrir ou capturar a peça que ataca.',
+  'e1-promocao': 'Na última fileira, o peão é promovido a dama, torre, bispo ou cavalo.',
+  'e2-historia': 'O xadrez representa uma batalha: cada peça tem um papel no exército.',
+  'e1-escadinha': 'Uma torre corta a fuga do rei; a outra dá o xeque na fileira seguinte.',
+  'e1-dama': 'Antes de cada lance da dama, confira: o rei fica em xeque? Se não, ainda tem casa para onde ir?',
+  'e1-torre': 'Com os reis em oposição, a torre dá o xeque.',
+  'e1-roque': 'No roque, o rei anda duas casas em direção à torre, e a torre passa para o outro lado dele.',
+  'e1-abertura': 'Boa abertura é aquela cujas ideias você entende.',
+  'e1-enpassant': 'O en passant só vale no lance logo depois do avanço duplo.',
+  'e1-empates': 'Sem lance legal e sem estar em xeque: afogamento, e a partida está empatada.',
+  'e2-material': 'Valores de referência: peão 1, cavalo 3, bispo 3, torre 5, dama 10.',
+  'e2-ganho': 'Saldo de uma troca: material ganho menos material perdido.',
+  'e2-coordenadas': 'Coordenada: primeiro a coluna, depois a fileira.',
+  'e2-centro': 'Quem controla o centro tem mais espaço e mais mobilidade para as peças.',
+  'e2-mate1': 'Para confirmar o mate: depois do xeque, o rei não pode fugir, cobrir nem capturar.',
+  'e2-mate2': 'Calcule três lances: o seu, a melhor resposta do adversário e o mate.',
+  'e2-final-peoes': 'No final, o rei é peça de ataque: leve-o para o centro.',
+  'e2-relogio': 'As pretas acionam o relógio; depois de cada lance, aperte com a mesma mão que jogou.',
+  'e1-notacao': 'Notação: letra da peça e casa de destino.',
+  'e2-taticas': 'Método de busca: xeques, peças sem defesa e peças na mesma linha.',
+};
 
 /** Monta o plano de uma aula para a faixa e a duração. null se a combinação não existir. */
 export function montarPlano(aulaId, faixaId, minutos) {
@@ -91,7 +138,10 @@ export function montarPlano(aulaId, faixaId, minutos) {
   const skills = skillsOf(aulaId);
   const familias = [...new Set(skills.map(familiaDe).filter(Boolean))];
   if (!familias.length) familias.push('peca');
-  const adaptacao = [...new Set(familias.map(f => ADAPTA[f]?.[faixa.adapta]).filter(Boolean))];
+  // adaptação por faixa: [rótulo, textos]; a faixa do 6º ano ao Ensino Médio traz as duas
+  const adapta = Array.isArray(faixa.adapta) ? faixa.adapta : [[faixa.adapta, faixa.label]];
+  const adaptacao = adapta.map(([chave, rotulo]) => [rotulo, [...new Set(familias.map(f => ADAPTA[f]?.[chave]).filter(Boolean))]])
+    .filter(([, textos]) => textos.length);
   const curta = min === 30;
   // perguntas com resposta de verdade (as de aquecimento só "recolhem" o que a turma sabe)
   const perguntas = aula.plan.flatMap(x => x.ask ?? []).filter(([q, a], i, all) => !/^Recolha/.test(a) && all.findIndex(x => x[0] === q) === i);
@@ -100,24 +150,57 @@ export function montarPlano(aulaId, faixaId, minutos) {
   // a brincadeira da aula às vezes é a própria prática (Guerra dos Peões): aí não se repete;
   // na Educação Infantil entra uma brincadeira com o corpo, no tabuleiro do chão
   const repete = (pratica?.text ?? '').includes(jogo[0]);
+  // frase-chave da aula: com adolescentes, sem tom de criança
+  const frase = (faixa.adulto && FRASE_ADULTA[aulaId]) || aula.plan.find(x => x.say)?.say || '';
+  // roteiro da explicação: o que dizer em cada tela projetada, na ordem da aula
+  const serie = faixa.pequenos && faixa.id !== '2' ? '1' : undefined;
+  const roteiro = aula.lessons.flatMap(lid => {
+    const licao = achada.mod?.lessons.find(l => l.id === lid);
+    return licao ? splitLesson(paraSerie(licao, serie)).explain.map(s => [s.title, s.text]) : [];
+  });
+  const itensFicha = aula.sheet.map(q => [q.ask, gabarito(q)]);
   const CORPO = ['Tabuleiro no chão', 'Cada criança, na sua vez, faz o papel da peça estudada e anda pelas casas como ela. A turma confere em voz alta se o caminho está certo.'];
   const brincadeira = repete ? (faixa.semFicha ? CORPO : null) : jogo;
 
   // ---------- desenvolvimento: etapas do plano de 50 min, ajustadas ----------
   let fases = aula.plan.map(x => ({ ...x }));
   for (const f of fases) {
-    if (f.phase === 'Explicação') f.adapta = adaptacao;
+    if (f.say) f.say = frase;
+    if (f.phase === 'Explicação') {
+      f.adapta = adaptacao;
+      f.roteiro = roteiro;
+      if (/^Projete a explicação/.test(f.text ?? '')) f.text = roteiro.length ? 'Projete a aula e siga as telas abaixo, na ordem. Mostre cada ideia no tabuleiro antes de passar para a próxima tela.' : f.text;
+    }
     if (f.phase === 'Perguntas para a turma' && faixa.pequenos) {
       f.text = 'Faça as perguntas em voz alta, uma por vez. As crianças respondem apontando no tabuleiro ou com gestos; repita a resposta certa para todos.';
     }
+    // com 4 a 6 anos a turma responde em poucos minutos: o tempo que sobra vai para a prática
+    if (f.phase === 'Perguntas para a turma' && faixa.perguntasCurtas && f.min > 4) {
+      const pr = fases.find(x => x.phase === 'Prática em dupla');
+      if (pr) { pr.min += f.min - 4; f.min = 4; }
+    }
+    if (f.phase === 'Fechamento') {
+      // pergunta final: a mais completa da aula (pergunta e resposta mais longas)
+      const final = [...perguntas].sort((x, y) => (y[0].length + y[1].length) - (x[0].length + x[1].length))[0];
+      f.fecho = { pergunta: final, frase };
+      delete f.say;
+    }
     if (f.phase === 'Ficha') {
       if (faixa.semFicha) { const b = brincadeira ?? CORPO; Object.assign(f, { phase: 'Brincadeira', text: `${b[0]}${/[?!.]$/.test(b[0]) ? '' : '.'} ${b[1]}`, jogo: true }); }
-      else if (faixaId === '1') f.text = 'Ficha individual: leia cada pergunta em voz alta; o aluno marca, pinta ou desenha.';
+      else {
+        if (faixa.id === '1') f.text = 'Ficha individual: leia cada pergunta em voz alta; o aluno marca, pinta ou desenha.';
+        f.gabarito = itensFicha;
+      }
     }
+  }
+  // aula de 1 hora: 15 minutos de torneio relâmpago antes do fechamento, para a aula não se arrastar
+  if (min === 60) {
+    const i = fases.findIndex(f => f.phase === 'Fechamento');
+    fases.splice(i < 0 ? fases.length : i, 0, { phase: 'Torneio relâmpago', min: 15, fixo: true, text: torneio(aula, faixa) });
   }
   // na aula de 30 minutos a ficha sai da aula (vai para a próxima ou para casa)
   if (curta && !faixa.semFicha) fases = fases.filter(f => f.phase !== 'Ficha');
-  fases = distribuir(fases, min);
+  fases = distribuir(fases, min).map(({ fixo, ...f }) => f);
 
   // ---------- materiais ----------
   let materiais = [...aula.materials];
@@ -139,16 +222,16 @@ export function montarPlano(aulaId, faixaId, minutos) {
     modo: curta ? 'tarefa' : 'aula',
     texto: curta
       ? 'Não cabe na aula de 30 minutos: aplique a ficha no começo da próxima aula ou mande para casa.'
-      : faixaId === '1' ? 'Ficha individual, com as perguntas lidas pelo professor.' : 'Ficha individual, feita na própria aula.',
-    itens: aula.sheet.map(q => [q.ask, q.key ?? '']),
+      : faixa.id === '1' ? 'Ficha individual, com as perguntas lidas pelo professor.' : 'Ficha individual, feita na própria aula.',
+    itens: itensFicha,
   };
 
   // ---------- continuidade ----------
-  const lista = aulasDaFaixa(faixaId);
+  const lista = aulasDaFaixa(faixa.id);
   const prox = lista[lista.indexOf(aulaId) + 1];
   const proxAula = prox && findAula(prox).aula;
   const continuidade = [];
-  if (proxAula) continuidade.push({ texto: `Próxima aula: ${aulaNumero(prox) ? `Aula ${aulaNumero(prox)}: ` : ''}${proxAula.title}.`, href: `#/planos/${prox}/${faixaId}/${min}` });
+  if (proxAula) continuidade.push({ texto: `Próxima aula: ${aulaNumero(prox) ? `Aula ${aulaNumero(prox)}: ` : ''}${proxAula.title}.`, href: `#/planos/${prox}/${faixa.id}/${min}` });
   else continuidade.push({ texto: `Esta é a última aula recomendada para ${faixa.label}. Retome as aulas em que a turma teve mais dificuldade.` });
   continuidade.push({ texto: `Retome a brincadeira “${jogo[0].replace(/[?!.]$/, '')}” no começo da próxima aula, por 5 minutos.` });
   if (!faixa.grandes) continuidade.push({ texto: `Se a turma ainda tiver dificuldade: ${minusculo(aula.young)}` });
@@ -171,7 +254,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
     pratica: { texto: pratica?.text ?? '', jogo: brincadeira, ajustes },
     avaliacao: { criterios, perguntas, ficha },
     continuidade,
-    frases: [...new Set(aula.plan.map(x => x.say).filter(Boolean))],
+    frase,
     erros: aula.errors,
   };
 }

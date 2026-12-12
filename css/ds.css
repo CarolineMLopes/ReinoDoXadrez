@@ -746,6 +746,18 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .plano-diga .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--color-accent); }
 .plano .callout > strong { display: block; margin-bottom: 2px; }
 .plano .plano-frases > strong { display: inline; }
+.plano .callout > p + strong { margin-top: var(--sp-3); }
+.plano-sub { margin: 0; font: var(--fw-bold) var(--fs-xs) var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--color-accent); }
+.plano-roteiro { margin: 0; padding-left: 1.4em; display: grid; gap: var(--sp-2); }
+.plano-roteiro > li { padding-left: var(--sp-1); line-height: 1.5; }
+.plano-roteiro > li::marker { font: 700 .9rem var(--font-ui); color: var(--color-accent); }
+.plano-roteiro strong { color: var(--color-primary); }
+.plano-resp { color: var(--color-ink-soft); }
+.plano-gabarito { border: var(--border); border-left: 4px solid var(--color-highlight); border-radius: var(--radius-sm); padding: var(--sp-2) var(--sp-3); background: var(--color-surface-2, var(--color-surface)); }
+.plano-gabarito > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: var(--fw-bold) var(--fs-sm) var(--font-ui); color: var(--color-primary); }
+.plano-gabarito > summary:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
+.plano-gabarito ol { margin: var(--sp-2) 0 var(--sp-1); padding-left: 1.4em; display: grid; gap: var(--sp-2); }
+.plano-gabarito strong { color: var(--color-primary); }
 @media (max-width: 900px) { .plano-info { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .plano-fases > li { grid-template-columns: 1fr; gap: var(--sp-2); }

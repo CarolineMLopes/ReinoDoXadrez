@@ -10,7 +10,7 @@ import { rodapeFolha } from '../materiais/papel.js';
 
 const filtro = () => ({
   min: DURACOES.includes(store.settings.planoMin) ? store.settings.planoMin : 50,
-  faixa: faixaPorId(store.settings.planoFaixa) ? store.settings.planoFaixa : '1',
+  faixa: faixaPorId(store.settings.planoFaixa)?.id ?? '1', // 6-9 e em (antigas) viram 6-em
   nivel: [...NIVEIS.map(n => n.id), 'todos'].includes(store.settings.planoNivel) ? store.settings.planoNivel : 'todos',
 });
 const escolher = (k, v) => { store.setSetting(k, v); rerender(); };
@@ -77,6 +77,8 @@ const tabela = (head, rows) => h('div', { class: 'table-scroll' }, h('table', { 
 export function planoView({ aula: id, faixa: faixaId, min }) {
   const p = montarPlano(id, faixaId, min);
   if (!p) return null;
+  // com adolescentes, a frase da aula é uma ideia-chave, não um bordão para repetir
+  const rotuloFrase = p.faixa.adulto ? 'Ideia-chave' : 'Diga';
   const faixas = FAIXAS_PLANO.filter(x => x.aulas.includes(id));
   const trocar = (fx, m) => go(`planos/${id}/${fx}/${m}`);
   const selFaixa = h('select', { onchange: e => trocar(e.target.value, p.min) },
@@ -114,9 +116,17 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
         h('div', { class: 'stack sm' },
           h('h3', {}, f.phase, h('small', {}, ` · ${f.min} min`)),
           h('p', {}, rich(f.text ?? '')),
-          f.say && h('p', { class: 'plano-diga' }, icon('chat'), h('span', {}, 'Diga: ', h('strong', {}, `“${f.say}”`))),
+          f.roteiro?.length > 0 && h('div', { class: 'stack sm' },
+            h('h4', { class: 'plano-sub' }, 'O que dizer em cada tela'),
+            h('ol', { class: 'plano-roteiro' }, f.roteiro.map(([t, x]) => h('li', {}, h('strong', {}, `${t}. `), rich(x))))),
+          f.say && h('p', { class: 'plano-diga' }, icon('chat'), h('span', {}, `${rotuloFrase}: `, h('strong', {}, `“${f.say}”`))),
+          f.fecho && h('div', { class: 'stack sm' },
+            f.fecho.pergunta && h('p', {}, h('strong', {}, 'Pergunta final: '), `“${f.fecho.pergunta[0]}” `, h('span', { class: 'plano-resp' }, `(Resposta: ${f.fecho.pergunta[1].replace(/[.]$/, '')}.)`)),
+            f.fecho.frase && h('p', { class: 'plano-diga' }, icon('chat'), h('span', {}, p.faixa.adulto ? 'Ideia-chave para registrar: ' : 'A turma repete junto: ', h('strong', {}, `“${f.fecho.frase}”`)))),
+          f.gabarito?.length > 0 && h('details', { class: 'plano-gabarito', open: true }, h('summary', {}, 'Gabarito da ficha'),
+            h('ol', {}, f.gabarito.map(([q, k]) => h('li', {}, `${q} `, h('strong', {}, k || 'Resposta pessoal do aluno.'))))),
           f.ask?.length > 0 && f.phase !== 'Perguntas para a turma' && lista(f.ask.map(([q, a]) => (/^Recolha/.test(a) ? `Pergunte: “${q}” ${a}.` : `Pergunte: “${q}” (Resposta: ${a}.)`))),
-          f.adapta?.length > 0 && h('div', { class: 'callout tip' }, h('strong', {}, `Adaptação para ${p.faixa.label}`), ...f.adapta.map(t => h('p', {}, t))))))),
+          f.adapta?.length > 0 && h('div', { class: 'callout tip' }, ...f.adapta.flatMap(([rotulo, textos]) => [h('strong', {}, `Adaptação para ${rotulo}`), ...textos.map(t => h('p', {}, t))])))))),
       h('div', { class: 'callout danger' }, h('strong', {}, 'Dificuldades prováveis'),
         h('ul', { class: 't-bullets' }, p.erros.map(([e, o]) => h('li', {}, h('span', {}, h('strong', {}, `${e}: `), o)))))),
 
@@ -130,14 +140,14 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
       h('ul', { class: 'check-list' }, p.avaliacao.criterios.map(c => h('li', {}, icon('check'), h('span', {}, c)))),
       h('h3', {}, 'Perguntas para a turma'),
       tabela(['Pergunta', 'Resposta esperada'], p.avaliacao.perguntas),
-      h('h3', {}, p.avaliacao.ficha.modo === 'observacao' ? 'Registro' : 'Ficha individual'),
+      h('h3', {}, { observacao: 'Registro', tarefa: 'Ficha para a próxima aula ou para casa', aula: 'Ficha individual' }[p.avaliacao.ficha.modo]),
       h('p', {}, p.avaliacao.ficha.texto),
-      p.avaliacao.ficha.itens && tabela(['Questão da ficha', 'Gabarito'], p.avaliacao.ficha.itens.map(([q, k]) => [q, k || 'Confira no tabuleiro.'])),
+      p.avaliacao.ficha.itens && tabela(['Questão da ficha', 'Gabarito'], p.avaliacao.ficha.itens.map(([q, k]) => [q, k || 'Resposta pessoal do aluno.'])),
       p.avaliacao.ficha.modo === 'observacao' && h('p', {}, h('a', { href: '#/materiais/ficha-observacao' }, 'Abrir a ficha de observação para imprimir'))),
 
     secao('Sugestões para continuidade', 'next',
       h('ul', { class: 't-bullets' }, p.continuidade.map(c => h('li', {}, h('span', {}, c.href ? h('a', { href: c.href }, c.texto) : c.texto))))),
 
-    p.frases.length > 0 && h('p', { class: 'callout ok plano-frases' }, h('strong', {}, 'Frases para a turma repetir: '), p.frases.map(x => `“${x}”`).join(' ')),
+    p.frase && h('p', { class: 'callout ok plano-frases' }, h('strong', {}, p.faixa.adulto ? 'Ideia-chave da aula: ' : 'Frase para a turma repetir: '), `“${p.frase}”`),
     rodapeFolha('plano-marca'));
 }
