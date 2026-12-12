@@ -7,6 +7,7 @@ import { validateFen } from '../../vendor/chess.js';
 import { Board } from '../components/board.js';
 import { toast } from '../components/ui.js';
 import { abasTabuleiro } from '../components/abas.js';
+import { telaCheia } from '../components/tela-cheia.js';
 import { GUERRA, MATES } from '../content/oficial/licoes.js';
 
 // [nome, fen, modo]: 'guerra' para a Guerra dos Peões: não precisa de rei e brancas e pretas jogam alternadamente
@@ -46,24 +47,8 @@ export function freeBoardView() {
     bancoDica.textContent = board.armado ? 'Agora toque na casa onde a peça vai entrar.' : fora.length ? 'Toque numa peça e depois na casa para devolvê-la ao tabuleiro.' : '';
   }
 
-  // ---------- tela cheia: tabuleiro grande, com as peças de fora logo abaixo ----------
-  const sair = h('button', { class: 'btn small free-sair', type: 'button', onclick: () => telaCheia(false) }, icon('close'), 'Sair da tela cheia');
-  const palco = h('div', { class: 'free-palco' }, board.el, h('div', { class: 'free-banco-box' }, banco, bancoDica), sair);
-  // na tela cheia o palco vai para o <body>: a página tem animação de entrada (transform), que prenderia o position: fixed
-  const lugar = document.createComment('palco');
-  function telaCheia(on) {
-    if (on && !palco.classList.contains('cheia')) { palco.replaceWith(lugar); document.body.append(palco); }
-    if (!on && palco.classList.contains('cheia')) { if (lugar.isConnected) lugar.replaceWith(palco); else palco.remove(); }
-    palco.classList.toggle('cheia', on);
-    document.body.classList.toggle('free-cheia', on);
-    if (on) palco.requestFullscreen?.().catch(() => {});
-    else if (document.fullscreenElement) document.exitFullscreen();
-  }
-  const aoMudar = () => { if (!document.fullscreenElement && palco.classList.contains('cheia')) telaCheia(false); };
-  document.addEventListener('fullscreenchange', aoMudar);
-  // trocou de página com a tela cheia aberta: fecha
-  window.addEventListener('hashchange', () => telaCheia(false), { once: true });
-  const cheiaBtn = h('button', { class: 'btn small', type: 'button', onclick: () => telaCheia(true) }, icon('full'), 'Tela cheia');
+  // ---------- tela cheia: tabuleiro grande, com as peças de fora ao lado ----------
+  const { palco, botao: cheiaBtn } = telaCheia(board.el, { lado: [h('div', { class: 'free-banco-box' }, banco, bancoDica)] });
   const dicaModo = h('p', { class: 'muted small' });
   const pintarModo = () => {
     modo.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === livre)));

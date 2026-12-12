@@ -3,6 +3,7 @@ import { h, icon } from '../core/dom.js';
 import { Chess } from '../../vendor/chess.js';
 import { START } from '../core/game.js';
 import { Board } from '../components/board.js';
+import { telaCheia } from '../components/tela-cheia.js';
 import { abasTabuleiro } from '../components/abas.js';
 import { ABERTURAS } from '../content/aberturas.js';
 import { sanPt } from '../gerador/mates.js';
@@ -71,16 +72,17 @@ export function aberturasView({ abertura: id }) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1); }
   };
   window.addEventListener('keydown', teclas);
+  const cheia = telaCheia(h('div', { class: 'ab-board' }, board.el, h('div', { class: 'board-tools ab-nav' }, nav.inicio, nav.voltar, contador, nav.avancar), h('div', { class: 'board-tools' }, lados)), { levar: [explica] });
   const el = h('div', { class: 'wrap free-page enter' },
   h('div', { class: 'free' },
-    h('div', { class: 'ab-board' }, board.el, h('div', { class: 'board-tools ab-nav' }, nav.inicio, nav.voltar, contador, nav.avancar), h('div', { class: 'board-tools' }, lados)),
+    cheia.palco,
     h('div', { class: 'free-side stack' },
       abasTabuleiro('tabuleiro/aberturas'),
       h('nav', { class: 'panel', 'aria-label': 'Aberturas' },
         h('h2', { class: 'group-title' }, 'Escolha uma abertura'),
         h('div', { class: 'cluster' }, ABERTURAS.map(a =>
           h('a', { class: 'tool', href: `#/tabuleiro/aberturas/${a.id}`, 'aria-current': a.id === ab.id ? 'page' : null, 'aria-pressed': String(a.id === ab.id) }, a.nome.replace(/ \(.*\)/, ''))))),
-      h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, ab.nome), h('p', {}, ab.eco))),
+      h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, ab.nome), h('p', {}, ab.eco)), h('div', { class: 'cluster' }, cheia.botao)),
       h('section', { class: 'panel' },
         h('div', { class: 'stack sm' }, h('h2', { class: 'group-title' }, `Quem usa: as ${COR[ab.cor]}`), h('p', {}, ab.vantagem)),
         h('div', { class: 'stack sm' }, h('h2', { class: 'group-title' }, 'Objetivo estratégico'), h('p', {}, ab.objetivo))),

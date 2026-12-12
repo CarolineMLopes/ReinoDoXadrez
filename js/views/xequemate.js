@@ -2,6 +2,7 @@
 // a partir de posições fixas. Nos mates básicos o computador (Stockfish) defende com o rei preto
 // (modo “Contra o computador”) ou quem resolve move as duas cores (modo “Mover as duas cores”).
 // O motor também mostra a solução e defende no mate em 2.
+import { telaCheia } from '../components/tela-cheia.js';
 import { h, icon } from '../core/dom.js';
 import { db } from '../core/supa.js';
 import { Board } from '../components/board.js';
@@ -249,18 +250,21 @@ export function xequeMateView({ cat = 'mate1' }) {
     h('div', { class: 'cluster' }, CATS.filter(x => ids.includes(x.id)).map(x =>
       h('a', { class: 'tool', href: `#/xeque-mate/${x.id}`, 'aria-current': x.id === c.id ? 'page' : null, 'aria-pressed': String(x.id === c.id) }, !mateLiberado(x.id) && icon('lock'), x.nome.replace(' (complementar)', '')))));
 
+  // o painel do exercício (vez, mensagem, botões) vai junto para a tela cheia
+  const painel = h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg,
+    h('div', { class: 'cluster', style: '--gap: var(--sp-2)' }, btnRetry, btnSol, !c.fen && btnNext));
+  const cheia = telaCheia(board.el, { levar: [painel] });
   // montada com os componentes do design system (css/ds.css)
   const el = h('div', { class: 'wrap free-page enter' },
-    h('div', { class: 'free' }, board.el,
+    h('div', { class: 'free' }, cheia.palco,
       h('div', { class: 'free-side stack' },
         h('a', { class: 'back', href: '#/pratique' }, icon('back'), 'Pratique Xadrez'),
-        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos, com o computador defendendo. Os lances são conferidos na hora.'))),
+        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Xeque-mate'), h('p', {}, 'Mates em 1 e em 2 e os mates básicos, com o computador defendendo. Os lances são conferidos na hora.')), h('div', { class: 'cluster' }, cheia.botao)),
         h('nav', { class: 'panel', 'aria-label': 'Categorias' },
           grupo('Mates básicos (apostila)', ['escadinha', 'dama', 'torre']),
           grupo('Complementar', ['mate1', 'mate2']),
           fontes, modos),
-        h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg,
-          h('div', { class: 'cluster', style: '--gap: var(--sp-2)' }, btnRetry, btnSol, !c.fen && btnNext)))));
+        painel)));
   carregar();
   return el;
 }

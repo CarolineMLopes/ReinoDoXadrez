@@ -4,6 +4,7 @@ import { db } from '../core/supa.js';
 import { START } from '../core/game.js';
 import { Board } from '../components/board.js';
 import { openDialog } from '../components/ui.js';
+import { telaCheia } from '../components/tela-cheia.js';
 import { abasTabuleiro } from '../components/abas.js';
 import { motor, uci } from '../core/motor.js';
 import { sanPt } from '../gerador/mates.js';
@@ -171,11 +172,12 @@ export function computadorView() {
 
   mostrarAcoes();
   motor.preparar().catch(e => say('bad', e.message));
+  const cheia = telaCheia(board.el, { levar: [status, acoes] });
   return h('div', { class: 'wrap free-page enter' },
-    h('div', { class: 'free' }, board.el,
+    h('div', { class: 'free' }, cheia.palco,
       h('div', { class: 'free-side stack' },
         abasTabuleiro('tabuleiro/computador'),
-        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Jogar contra o computador'), h('p', {}, 'O computador usa o motor Stockfish. Escolha a sua cor e o nível de dificuldade.'))),
+        h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Jogar contra o computador'), h('p', {}, 'O computador usa o motor Stockfish. Escolha a sua cor e o nível de dificuldade.')), h('div', { class: 'cluster' }, cheia.botao)),
         config,
         h('section', { class: 'panel' }, status, acoes,
           h('div', { class: 'section-head' }, h('h2', {}, 'Lances')), listaBox))));
