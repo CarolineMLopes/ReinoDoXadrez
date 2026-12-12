@@ -1073,3 +1073,9 @@ body:not(.has-nav) #rodape:empty { display: none; }
 /* plano de aula: etapa opcional (a Ficha) */
 .plano-opcional { margin-left: var(--sp-2); vertical-align: middle; text-transform: uppercase; letter-spacing: .06em; }
 .plano-aviso { margin: 0; max-width: none; }
+/* área do professor: grupos, contagens e link para a apostila na lição */
+.area-grupo { display: grid; gap: var(--sp-3); }
+.area-meta { margin: 0; font-size: var(--fs-sm, .9rem); font-weight: var(--fw-semibold); color: var(--color-primary); }
+.learn-apostila { display: inline-flex; align-items: center; gap: var(--sp-2); align-self: flex-start; min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-primary); font-weight: var(--fw-semibold); text-decoration: none; }
+.learn-apostila:hover { background: var(--color-highlight-soft, var(--color-accent-soft)); }
+.learn-apostila:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }

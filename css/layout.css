@@ -132,3 +132,5 @@
   .feedback:empty { display: none; }
   .task .board-wrap { width: min(100%, 56cqh); }
 }
+/* rótulos longos do menu (ex.: "Área do professor" em negrito) quebram em duas linhas, sem vazar da caixa */
+.nav a { white-space: normal; text-align: center; line-height: 1.15; }

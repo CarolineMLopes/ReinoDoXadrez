@@ -9,6 +9,15 @@ const BIB = criarBiblioteca({
   PARTES, LICOES, licaoPorId, itensDaLicao,
   // no Gratuito, só as partes Começando e As regras do jogo
   liberada: licaoJogarLiberada, plano: 'essencial',
+  // cada lição aponta para a seção da apostila oficial que a explica (id da seção, título)
+  apostila: {
+    historia: ['historia', 'História do xadrez'], tabuleiro: ['tabuleiro', 'Material de ensino: o tabuleiro'],
+    pecas: ['pecas', 'Peças'], movimento: ['pecas', 'Peças'], capturas: ['pecas', 'Peças'],
+    xeque: ['xeque', 'Xeque e xeque-mate'], promocao: ['promocao', 'Promoção do peão'], roque: ['roque', 'Roque'],
+    enpassant: ['enpassant', 'En passant'], empates: ['empates', 'Tipos de empate'], regras: ['conduta', 'Conduta do jogador'],
+    abertura: ['centro', 'A importância do centro'], taticas: ['taticas', 'Garfo, espeto e cravada'],
+    estrategia: ['vantagem', 'Vantagem no tabuleiro'], finais: ['fpeoes', 'Final de peões'],
+  },
   hero: {
     eyebrow: 'Biblioteca do Reino do Xadrez',
     titulo: ['Aprenda a ', 'jogar'],
