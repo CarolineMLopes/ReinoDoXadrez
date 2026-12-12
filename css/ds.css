@@ -1070,3 +1070,6 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .gloss-tip { display: none; transform: translateX(calc(-50% + var(--dx, 0px))); }
 .gloss:hover .gloss-tip, .gloss:focus .gloss-tip { display: block; }
 @media (max-width: 640px) { .gloss-tip { transform: none; } }
+/* plano de aula: etapa opcional (a Ficha) */
+.plano-opcional { margin-left: var(--sp-2); vertical-align: middle; text-transform: uppercase; letter-spacing: .06em; }
+.plano-aviso { margin: 0; max-width: none; }

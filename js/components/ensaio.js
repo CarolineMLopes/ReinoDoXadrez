@@ -11,8 +11,8 @@ const PASSOS = {
   'Aquecimento': 'Começa com os passos 1 e 2: preparação e chamada',
   'Explicação': 'Passos 3 e 4: explicação e tira-dúvidas',
   'Prática em dupla': 'Passo 5: prática, com o rodízio e a mão levantada',
-  'Perguntas para a turma': 'Passo 5: prática, com perguntas para a turma toda',
-  'Ficha': 'Passo 5: prática individual, no papel',
+  'Perguntas para a turma': 'Fecha o passo 4: perguntas para a turma toda, antes de jogar',
+  'Ficha': 'Opcional: prática individual, no papel, se sobrar tempo',
   'Torneio relâmpago': 'Passo 5: prática, em torneio',
   'Fechamento': 'Passos 6 e 7: organização e revisão final',
 };
@@ -29,7 +29,7 @@ export function ensaioView({ aula, faixa }) {
   const montar = () => {
     fases = montarPlano(aula, faixa, min)?.fases ?? [];
     lista.replaceChildren(...fases.map(f => h('li', {},
-      h('div', { class: 'ensaio-fase-top' }, h('strong', {}, f.phase), h('span', {}, `${f.min} min`)),
+      h('div', { class: 'ensaio-fase-top' }, h('strong', {}, f.opcional ? `${f.phase} (opcional)` : f.phase), h('span', {}, `${f.min} min`)),
       h('small', {}, passos(f)),
       h('i', { class: 'ensaio-barra', 'aria-hidden': 'true' }, h('b')))));
     parar(); decorrido = 0; pintar();

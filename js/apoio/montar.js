@@ -140,7 +140,7 @@ function montarOficial(found, aulaId) {
   add('Exercícios de fixação', [
     per(t => [ul(t.exercicios)]),
     h3('Atividade sem tela'), p(`**${aula.game[0]}.** ${aula.game[1]}`),
-    h3('Ficha da aula'), ul(aula.sheet.map(q => (q.key ? `${q.ask} (Gabarito: ${q.key}.)` : q.ask))),
+    h3('Ficha da aula (opcional)'), ul(aula.sheet.map(q => (q.key ? `${q.ask} (Gabarito: ${q.key}.)` : q.ask))),
     h3('Perguntas para verificar a compreensão'),
     table(['Pergunta', 'Resposta esperada'], [...aula.plan.flatMap(x => x.ask ?? []), ...temas.flatMap(([, t]) => t.perguntas)].filter(([q], i, all) => all.findIndex(x => x[0] === q) === i)),
   ]);
@@ -154,7 +154,7 @@ function montarOficial(found, aulaId) {
   let clock = 0;
   add('Sugestão de condução da aula', [
     p('Leia este material e refaça no tabuleiro os exemplos da parte 4. Separe os materiais: ' + `${aula.materials.join('; ')}.`),
-    ul(aula.plan.map(x => { const from = clock; clock += x.min; return `**${x.phase}** (${from} a ${clock} min). ${x.text}`; })),
+    ul(aula.plan.map(x => { const from = clock; clock += x.min; return `**${x.phase}${x.opcional ? ' (opcional)' : ''}** (${from} a ${clock} min). ${x.text}`; })),
   ]);
   if (notas.length) add('Atenção', [box('info', 'Dicas e pontos de atenção', notas)]);
 
@@ -265,7 +265,7 @@ export function montarApostila(aulaId) {
     const from = clock;
     clock += x.min;
     const [name] = PHASES.find(([, test]) => test(i, x, aula.plan.length));
-    buckets.get(name).push(`**${x.phase}** (${from} a ${clock} min). ${x.text}`);
+    buckets.get(name).push(`**${x.phase}${x.opcional ? ' (opcional)' : ''}** (${from} a ${clock} min). ${x.text}`);
   });
   const stage = (title, items) => [h3(title), ul(items)];
   add('Sugestão de condução da aula', [

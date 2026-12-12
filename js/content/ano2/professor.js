@@ -13,9 +13,11 @@ export const aula = ({ id, mod, title, lesson, goals, warm, explain, say, practi
   plan: [
     { min: times[0], phase: 'Aquecimento', ...warm },
     { min: times[1], phase: 'Explicação', text: explain, say },
-    { min: times[2], phase: 'Prática em dupla', text: practice },
+    // perguntas logo depois da explicação: a turma confere o que entendeu antes de jogar
     { min: times[3], phase: 'Perguntas para a turma', text: 'Projete as perguntas. Os alunos respondem e você coloca as respostas na tela.', ask: asks },
-    { min: times[4], phase: 'Ficha', text: 'Ficha individual.' },
+    { min: times[2], phase: 'Prática em dupla', text: practice },
+    // a ficha é opcional: sem tempo, fica para a próxima aula ou para casa
+    { min: times[4], phase: 'Ficha', opcional: true, text: 'Ficha individual.' },
     { min: times[5], phase: 'Fechamento', text: close },
   ],
   game, errors, young, old, sheet,

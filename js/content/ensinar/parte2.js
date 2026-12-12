@@ -384,7 +384,7 @@ const avaliar = {
     sec('Os instrumentos',
       tabela(['Instrumento', 'Quando', 'O que mostra'], [
         ['Perguntas para a turma', 'Toda aula', 'Se a turma entendeu a explicação.'],
-        ['Ficha individual', 'Toda aula', 'O que cada aluno faz sozinho, no papel.'],
+        ['Ficha individual', 'Opcional, quando sobrar tempo', 'O que cada aluno faz sozinho, no papel.'],
         ['Observação das partidas', 'Toda aula', 'Se o aluno aplica a regra no jogo de verdade.'],
         ['Revisão', 'A cada bloco de aulas', 'O que ficou depois de alguns dias. Você pergunta e o aluno responde A, B, C ou D.'],
         ['Prova', 'No fim de um bloco ou do bimestre', 'Questões de múltipla escolha e dissertativas, dos temas que você escolher.'],
