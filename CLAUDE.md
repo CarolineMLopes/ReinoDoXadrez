@@ -19,7 +19,7 @@ A aba Aulas é projetada para crianças. Todo conteúdo novo ou alterado nos sli
 
 - **Curto:** frases curtas, uma ideia por tela; tópicos diretos em vez de parágrafos.
 - **Com destaques em negrito** nas palavras-chave (no texto das telas, `**assim**` vira negrito).
-- **Com ícones ou emojis** que ajudem a entender (peça, alvo, alerta, troféu), sem exagero: no máximo 1 ou 2 por tela.
+- **Sem emojis:** a professora acha artificial. Não colocar emojis nos slides; para destacar, usar negrito e o próprio tabuleiro (casas marcadas, setas).
 - **Visual:** sempre que der, mostrar no tabuleiro (casas marcadas, setas, demonstração do lance) em vez de só explicar com palavras.
 - **Legível de longe:** o texto precisa ser lido no projetor, do fundo da sala.
 
