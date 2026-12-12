@@ -79,7 +79,6 @@ export const centro = {
 
 // ---------- tática: mate em 1 e mate em 2 ----------
 const CORRIDOR = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1';
-const HELP = '6k1/5ppp/8/8/8/2B5/6Q1/6K1 w - - 0 1';
 // mates em 1 mais famosos (conferidos no motor: cada lance dá mate)
 const FAMOSOS = {
   corredor: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1', // Ta8#
@@ -111,7 +110,6 @@ export const tatica = {
         { fen: FAMOSOS.sufocado, text: '**3. Mate sufocado** (ou abafado): o rei está no **canto**, cercado pelas **próprias peças**.', marks: { ring: ['h8'], hl: ['g8', 'g7', 'h7'] } },
         { move: 'g5f7', text: '**Cf7#**: o rei não captura o cavalo, e **g8, g7 e h7** estão ocupadas. A torre não alcança f7. **O cavalo sufoca o rei, porque pula por cima das peças.**', marks: { danger: ['h8'], hl: ['g8', 'g7', 'h7'] }, arrows: [['g5', 'f7']] },
       ]),
-      theory('Mate com apoio', 'Muitas vezes a dama dá o xeque **colada** ao rei e outra peça a **protege**. Aqui o bispo apoia **Dxg7**.', HELP, { arrows: [['g2', 'g7'], ['c3', 'g7']] }),
       ask('Por onde começar a procurar o mate?', ['Pelos xeques', 'Pelas capturas de peão', 'Pelo rei branco'], 0, 'Lances que obrigam o adversário.'),
       ask('Qual é o nome deste mate?', ['Mate do corredor', 'Mate sufocado', 'Mate com apoio'], 0, 'O rei está preso pelos próprios peões na última fileira.', { board: { fen: 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 1 1', marks: { danger: ['g8'] } } }),
       ask('Qual é o nome deste mate?', ['Mate sufocado', 'Mate do corredor', 'Mate com apoio'], 0, 'Quem pula por cima das peças?', { board: { fen: '6rk/5Npp/8/8/8/8/8/6K1 b - - 1 1', marks: { danger: ['h8'] } } }),
