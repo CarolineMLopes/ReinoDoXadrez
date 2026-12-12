@@ -370,10 +370,10 @@ const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
     { text: 'O rei está na 4ª fileira. A de baixo é a **3ª**.', marks: { ring: ['e4'], hl: rank(3) } },
     { move: 'a1a3', text: '**Ta3**: o rei **não desce mais**.', marks: { hl: rank(3) }, arrows: [['a1', 'a3']] },
   ]),
-  demo('3. Forme o “L” com os reis', 'Aproxime o **seu rei** até formar um **“L”** (salto de cavalo) com o rei adversário.', '8/8/8/5k2/8/R3K3/8/8 w - - 0 1', [
-    { text: 'Reis em **“L”**: **e3** e **f5**.', marks: { ring: ['e3', 'f5'], hl: rank(3) }, arrows: [['e3', 'e5', 'f5']] },
-    { text: 'Rei branco na **3ª** fileira, rei preto na **5ª**. A fileira **entre os reis** é a **4ª**.', marks: { ring: ['e3', 'f5'], hl: rank(4) } },
-    { move: 'a3a4', text: '**Ta4**: a torre fica **entre os reis**. O rei preto **não desce mais**.', marks: { ring: ['e3', 'f5'], hl: rank(4) }, arrows: [['a3', 'a4']] },
+  demo('3. Forme o “L” com os reis', 'Aproxime o **seu rei** até formar um **“L”** (salto de cavalo) com o rei adversário.', '8/8/8/5k2/R7/3K4/8/8 w - - 0 1', [
+    { text: 'A torre já está em **a4**: corta a **4ª** fileira, **entre os reis**.', marks: { hl: rank(4) } },
+    { text: 'O **seu rei** está em **d3**. Com o rei preto em **f5**, ainda **não** forma o “L”.', marks: { ring: ['d3', 'f5'], hl: rank(4) } },
+    { move: 'd3e3', text: '**Re3**: agora os reis estão em **“L”** (e3 e f5).', marks: { ring: ['e3', 'f5'], hl: rank(4) }, arrows: [['d3', 'e3'], ['e3', 'e5', 'f5']] },
   ]),
   demo('4. Espere a oposição', 'Agora é a vez do rei preto. **Espere** ele se mexer.', '8/8/8/5k2/R7/4K3/8/8 b - - 0 1', [
     { text: 'A torre corta a **4ª** fileira e os reis estão em **“L”**. Vez das pretas…', marks: { ring: ['e3', 'f5'], hl: rank(4) } },
