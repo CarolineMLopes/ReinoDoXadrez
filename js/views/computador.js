@@ -173,7 +173,7 @@ export function computadorView() {
   mostrarAcoes();
   motor.preparar().catch(e => say('bad', e.message));
   const barra = h('div', { class: 'board-tools free-barra' });
-  const cheia = telaCheia(h('div', { class: 'free-tab' }, board.el, barra), { levar: [status, acoes] });
+  const cheia = telaCheia(h('div', { class: 'free-tab' }, board.el, barra), { levar: [acoes] });
   barra.append(cheia.botao);
   return h('div', { class: 'wrap free-page enter' },
     h('div', { class: 'free' }, cheia.palco,

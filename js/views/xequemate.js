@@ -250,11 +250,11 @@ export function xequeMateView({ cat = 'mate1' }) {
     h('div', { class: 'cluster' }, CATS.filter(x => ids.includes(x.id)).map(x =>
       h('a', { class: 'tool', href: `#/xeque-mate/${x.id}`, 'aria-current': x.id === c.id ? 'page' : null, 'aria-pressed': String(x.id === c.id) }, !mateLiberado(x.id) && icon('lock'), x.nome.replace(' (complementar)', '')))));
 
-  // o painel do exercício (vez, mensagem, botões) vai junto para a tela cheia
-  const painel = h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg,
-    h('div', { class: 'cluster', style: '--gap: var(--sp-2)' }, btnRetry, btnSol, !c.fen && btnNext));
+  // na tela cheia vão só os botões do exercício (tela limpa); textos ficam na página
+  const botoes = h('div', { class: 'cluster', style: '--gap: var(--sp-2)' }, btnRetry, btnSol, !c.fen && btnNext);
+  const painel = h('section', { class: 'panel' }, h('div', { class: 'stack sm' }, titulo, vez), origem, msg, botoes);
   const barra = h('div', { class: 'board-tools free-barra' });
-  const cheia = telaCheia(h('div', { class: 'free-tab' }, board.el, barra), { levar: [painel] });
+  const cheia = telaCheia(h('div', { class: 'free-tab' }, board.el, barra), { levar: [botoes] });
   barra.append(cheia.botao);
   // montada com os componentes do design system (css/ds.css)
   const el = h('div', { class: 'wrap free-page enter' },

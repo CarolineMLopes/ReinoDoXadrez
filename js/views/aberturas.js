@@ -73,7 +73,7 @@ export function aberturasView({ abertura: id }) {
   };
   window.addEventListener('keydown', teclas);
   const cheiaVaga = document.createComment('tela cheia');
-  const cheia = telaCheia(h('div', { class: 'ab-board' }, board.el, h('div', { class: 'board-tools ab-nav' }, nav.inicio, nav.voltar, contador, nav.avancar), h('div', { class: 'board-tools' }, lados, cheiaVaga)), { levar: [explica] });
+  const cheia = telaCheia(h('div', { class: 'ab-board' }, board.el, h('div', { class: 'board-tools ab-nav' }, nav.inicio, nav.voltar, contador, nav.avancar), h('div', { class: 'board-tools' }, lados, cheiaVaga)));
   cheiaVaga.replaceWith(cheia.botao);
   const el = h('div', { class: 'wrap free-page enter' },
   h('div', { class: 'free' },

@@ -213,27 +213,24 @@ dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
 .free-palco:not(.cheia) .ab-board > .board-tools:last-child { width: 0; min-width: 100%; }
 .free-barra { justify-content: flex-end; width: 0; min-width: 100%; } /* não alarga a coluna: acompanha a largura do tabuleiro */
 .free-palco.cheia .free-entrar, .free-palco.cheia .free-barra:not(:has(> :not(.free-entrar))) { display: none; }
-/* tela cheia: palco escuro; tabuleiro o maior possível e, ao lado (ou abaixo, em tela em pé), peças, mensagens e botões */
-.free-palco.cheia { position: fixed; inset: 0; z-index: 200; display: flex; flex-wrap: wrap; align-items: center; justify-content: safe center; align-content: safe center; gap: var(--sp-5); padding: var(--sp-4); overflow: hidden auto; background: var(--stage-bg, var(--color-stage-deep)); }
-.free-palco.cheia > :first-child { flex: none; }
-.free-palco.cheia .board-wrap { width: min(calc(100vw - 2 * var(--sp-4)), calc(100vh - 110px)); }
-.free-palco.cheia .ab-board .board-wrap { width: min(calc(100vw - 2 * var(--sp-4)), calc(100vh - 190px)); }
+/* tela cheia limpa: só o tabuleiro, no centro, e os botões dele logo abaixo; "Sair" no canto de cima.
+   --reserva é a altura dos botões abaixo do tabuleiro, para o tabuleiro ser o maior que cabe na tela. */
+.free-palco.cheia { --reserva: 115px; position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: var(--sp-3); padding: var(--sp-4); overflow: hidden auto; background: var(--stage-bg, var(--color-stage-deep)); }
+.free-palco.cheia:has(.board-bar) { --reserva: 140px; }
+.free-palco.cheia:has(.free-banco .free-peca) { --reserva: 200px; }
+.free-palco.cheia:has(.ab-board) { --reserva: 190px; }
+.free-palco.cheia > :first-child { flex: none; max-width: 100%; }
+.free-palco.cheia .board-wrap { width: min(calc(100vw - 2 * var(--sp-4)), calc(100vh - var(--reserva))); }
 .free-palco.cheia .free-tab { width: auto; }
-.free-palco.cheia > :first-child { max-width: calc(100vw - 2 * var(--sp-4)); }
-.free-palco.cheia .free-palco-lado { width: min(calc(100vw - 2 * var(--sp-4)), 380px); align-content: start; }
-.free-palco.cheia .free-palco-extra { display: grid; gap: var(--sp-3); }
+.free-palco.cheia .ab-board { display: grid; justify-items: center; gap: var(--sp-2); }
+.free-palco.cheia .ab-nav, .free-palco.cheia .ab-board > .board-tools { justify-content: center; }
+.free-palco.cheia .free-palco-lado { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); width: auto; max-width: 100%; }
+.free-palco.cheia .free-palco-extra { display: contents; }
+.free-palco.cheia .free-palco-extra .cluster { justify-content: center; }
+/* peças fora do tabuleiro: só aparecem se houver alguma; sem textos de ajuda */
+.free-palco.cheia .free-banco-box:not(:has(.free-peca)), .free-palco.cheia .free-banco-dica { display: none; }
+.free-palco.cheia .free-banco-box { width: auto; }
 .free-palco.cheia .free-banco { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
 .free-palco.cheia .free-banco-dica, .free-palco.cheia .board-status, .free-palco.cheia .ab-count { color: var(--color-stage-ink, #fff); }
-.free-palco.cheia .free-sair { display: inline-flex; justify-self: start; }
-/* projetor e telas deitadas: tabuleiro no centro exato da tela; painel na coluna da direita,
-   com uma coluna vazia do mesmo tamanho à esquerda para o tabuleiro ficar no meio */
-@media (orientation: landscape) and (min-width: 900px) {
-  .free-palco.cheia { --lado: clamp(240px, 24vw, 340px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; align-content: center; column-gap: var(--sp-5); }
-  .free-palco.cheia > :first-child { grid-column: 2; grid-row: 1; }
-  .free-palco.cheia { overflow: hidden; }
-  /* painel comprido rola por dentro: o tabuleiro não sai do centro */
-  .free-palco.cheia .free-palco-lado { grid-column: 3; grid-row: 1; justify-self: start; width: min(100%, var(--lado)); max-height: calc(100vh - 2 * var(--sp-4)); overflow: hidden auto; }
-  .free-palco.cheia .board-wrap { width: min(calc(100vw - 2 * var(--lado) - 2 * var(--sp-5) - 2 * var(--sp-4)), calc(100vh - 110px)); }
-  .free-palco.cheia .ab-board .board-wrap { width: min(calc(100vw - 2 * var(--lado) - 2 * var(--sp-5) - 2 * var(--sp-4)), calc(100vh - 190px)); }
-}
+.free-palco.cheia .free-sair { display: inline-flex; position: fixed; top: var(--sp-3); right: var(--sp-3); z-index: 1; }
 body.free-cheia { overflow: hidden; }
