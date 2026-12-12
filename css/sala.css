@@ -216,13 +216,24 @@ dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
 /* tela cheia: palco escuro; tabuleiro o maior possível e, ao lado (ou abaixo, em tela em pé), peças, mensagens e botões */
 .free-palco.cheia { position: fixed; inset: 0; z-index: 200; display: flex; flex-wrap: wrap; align-items: center; justify-content: safe center; align-content: safe center; gap: var(--sp-5); padding: var(--sp-4); overflow: hidden auto; background: var(--stage-bg, var(--color-stage-deep)); }
 .free-palco.cheia > :first-child { flex: none; }
-.free-palco.cheia .board-wrap { width: min(94vw, calc(100vh - 110px)); }
-.free-palco.cheia .ab-board .board-wrap { width: min(94vw, calc(100vh - 190px)); }
+.free-palco.cheia .board-wrap { width: min(calc(100vw - 2 * var(--sp-4)), calc(100vh - 110px)); }
+.free-palco.cheia .ab-board .board-wrap { width: min(calc(100vw - 2 * var(--sp-4)), calc(100vh - 190px)); }
 .free-palco.cheia .free-tab { width: auto; }
-.free-palco.cheia .free-palco-lado { width: min(94vw, 380px); align-content: start; }
+.free-palco.cheia > :first-child { max-width: calc(100vw - 2 * var(--sp-4)); }
+.free-palco.cheia .free-palco-lado { width: min(calc(100vw - 2 * var(--sp-4)), 380px); align-content: start; }
 .free-palco.cheia .free-palco-extra { display: grid; gap: var(--sp-3); }
 .free-palco.cheia .free-banco { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
 .free-palco.cheia .free-banco-dica, .free-palco.cheia .board-status, .free-palco.cheia .ab-count { color: var(--color-stage-ink, #fff); }
 .free-palco.cheia .free-sair { display: inline-flex; justify-self: start; }
-@media (orientation: landscape) and (min-width: 900px) { .free-palco.cheia .board-wrap { width: min(calc(100vw - 460px), calc(100vh - 110px)); } .free-palco.cheia .ab-board .board-wrap { width: min(calc(100vw - 460px), calc(100vh - 190px)); } }
+/* projetor e telas deitadas: tabuleiro no centro exato da tela; painel na coluna da direita,
+   com uma coluna vazia do mesmo tamanho à esquerda para o tabuleiro ficar no meio */
+@media (orientation: landscape) and (min-width: 900px) {
+  .free-palco.cheia { --lado: clamp(240px, 24vw, 340px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; align-content: center; column-gap: var(--sp-5); }
+  .free-palco.cheia > :first-child { grid-column: 2; grid-row: 1; }
+  .free-palco.cheia { overflow: hidden; }
+  /* painel comprido rola por dentro: o tabuleiro não sai do centro */
+  .free-palco.cheia .free-palco-lado { grid-column: 3; grid-row: 1; justify-self: start; width: min(100%, var(--lado)); max-height: calc(100vh - 2 * var(--sp-4)); overflow: hidden auto; }
+  .free-palco.cheia .board-wrap { width: min(calc(100vw - 2 * var(--lado) - 2 * var(--sp-5) - 2 * var(--sp-4)), calc(100vh - 110px)); }
+  .free-palco.cheia .ab-board .board-wrap { width: min(calc(100vw - 2 * var(--lado) - 2 * var(--sp-5) - 2 * var(--sp-4)), calc(100vh - 190px)); }
+}
 body.free-cheia { overflow: hidden; }

@@ -8,7 +8,7 @@ import { h, icon } from '../core/dom.js';
 export function telaCheia(principal, { lado = [], levar = [] } = {}) {
   const extra = h('div', { class: 'free-palco-extra' });
   const sair = h('button', { class: 'btn small free-sair', type: 'button', onclick: () => set(false) }, icon('close'), 'Sair da tela cheia');
-  const palco = h('div', { class: 'free-palco' }, principal, h('div', { class: 'free-palco-lado' }, ...lado, extra, sair));
+  const palco = h('div', { class: 'free-palco' }, principal, h('div', { class: 'free-palco-lado' }, sair, ...lado, extra));
   const lugar = document.createComment('palco');
   const marcas = levar.map(() => document.createComment('levar'));
   let ligado = false;
