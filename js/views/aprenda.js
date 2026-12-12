@@ -10,6 +10,7 @@ const BIB = criarBiblioteca({
   // no Gratuito, só as partes Começando e As regras do jogo
   liberada: licaoJogarLiberada, plano: 'essencial',
   // cada lição aponta para a seção da apostila oficial que a explica (id da seção, título)
+  projetar: true,
   apostila: {
     historia: ['historia', 'História do xadrez'], tabuleiro: ['tabuleiro', 'Material de ensino: o tabuleiro'],
     pecas: ['pecas', 'Peças'], movimento: ['pecas', 'Peças'], capturas: ['pecas', 'Peças'],

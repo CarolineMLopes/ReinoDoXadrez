@@ -1079,3 +1079,27 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .learn-apostila { display: inline-flex; align-items: center; gap: var(--sp-2); align-self: flex-start; min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-primary); font-weight: var(--fw-semibold); text-decoration: none; }
 .learn-apostila:hover { background: var(--color-highlight-soft, var(--color-accent-soft)); }
 .learn-apostila:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
+/* projeção de lição (Aprenda a jogar): texto grande, diagramas centralizados, respostas reveladas com R */
+.proj-lesson { max-width: 64ch; margin-inline: auto; font-size: calc(1.15rem * var(--proj-letra, 1)); line-height: 1.5; }
+.proj-lesson .proj-titulo { font-size: calc(2.2rem * var(--proj-letra, 1)); line-height: 1.15; margin: 0 0 var(--sp-3); }
+.proj-eyebrow { margin: 0 0 var(--sp-2); font-size: calc(1rem * var(--proj-letra, 1)); color: var(--color-highlight); font-weight: var(--fw-semibold); }
+.proj-resumo { font-size: calc(1.3rem * var(--proj-letra, 1)); }
+.proj-sub { margin-top: var(--sp-5); font-size: calc(1.2rem * var(--proj-letra, 1)); }
+.proj-lesson ul.proj-lista, .proj-lesson ol.proj-lista { padding-left: 1.2em; }
+.proj-lesson .proj-fig { margin: var(--sp-3) auto; max-width: min(420px, 100%); }
+.proj-lesson .proj-exemplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-3); }
+.proj-lesson .proj-nota { padding: var(--sp-3); border-left: 4px solid var(--color-highlight); background: var(--color-accent-soft); border-radius: var(--radius-sm); }
+.proj-lesson .proj-fala, .proj-lesson .proj-evite { padding: var(--sp-3); border-radius: var(--radius-sm); }
+.proj-lesson .proj-fala { background: var(--color-success-soft); }
+.proj-lesson .proj-evite { background: var(--color-danger-soft); }
+.proj-lesson .proj-tabela { width: 100%; border-collapse: collapse; }
+.proj-lesson .proj-tabela th, .proj-lesson .proj-tabela td { padding: var(--sp-2); border-bottom: 1px solid var(--color-line, #ddd); text-align: left; vertical-align: top; }
+.proj-lesson .proj-pergunta { margin: var(--sp-3) 0; }
+.proj-lesson .proj-ops { list-style: none; padding: 0; display: grid; gap: var(--sp-1); }
+.proj-lesson .proj-op { padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: var(--color-surface-2, rgb(0 0 0 / .04)); }
+.proj-lesson .proj-op.certa { background: var(--color-success-soft); font-weight: var(--fw-bold); }
+.learn-acoes { gap: var(--sp-2); }
+.learn-projetar { min-height: 44px; }
+/* a projeção de lição usa uma coluna só (texto e diagramas), e não a grade de tabuleiro + texto */
+.presenting .stage.proj-stage { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.presenting .stage.proj-stage .proj-lesson { width: min(860px, 100%); margin-inline: auto; }

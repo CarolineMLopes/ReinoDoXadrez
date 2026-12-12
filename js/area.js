@@ -12,6 +12,7 @@ import { ensinarView, ensinarLicaoView, ensinarColaView, ensinarComprovanteView 
 import { materiaisView, materialView } from './views/materiais.js';
 import { planosView, planoView } from './views/planos.js';
 import { presentView } from './views/present.js';
+import { projetarLicaoView } from './views/projetar-licao.js';
 import { apoioView } from './views/apoio.js';
 import { freeBoardView } from './views/freeboard.js';
 import { turmasView, turmaView, acompanhamentoView } from './views/atividades.js';
@@ -90,6 +91,7 @@ const routes = [
   ['aulas/:aula/apoio', apoioView],
   ['aulas/:aula/projetar', presentView, { bare: true }],
   ['projetar/:year/:mod/:lesson', presentView, { bare: true }],
+  ['projetar/aprenda/:licao', projetarLicaoView, { bare: true }],
   ['admin', adminView],
   // catálogo do design system (fora do menu)
   ['design', designView],
