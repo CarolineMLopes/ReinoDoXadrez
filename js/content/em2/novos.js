@@ -80,6 +80,14 @@ export const centro = {
 // ---------- tática: mate em 1 e mate em 2 ----------
 const CORRIDOR = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1';
 const HELP = '6k1/5ppp/8/8/8/2B5/6Q1/6K1 w - - 0 1';
+// mates em 1 mais famosos (conferidos no motor: cada lance dá mate)
+const FAMOSOS = {
+  corredor: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1', // Ta8#
+  apoio: '7k/6pp/4Q3/3B4/8/8/8/6K1 w - - 0 1', // Dg8#, protegida pelo bispo de d5
+  sufocado: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1', // Cf7#
+};
+// mate em 2: Dc7 ameaça e deixa g8; Dc4?? afoga
+const AFOGA = '7k/8/6K1/8/8/8/8/2Q5 w - - 0 1';
 export const tatica = {
   id: 'tatica',
   title: 'Tática: mate em 1 e em 2',
@@ -95,8 +103,21 @@ export const tatica = {
         { text: 'O xeque candidato: a torre vai a **d8**.', arrows: [['d1', 'd8']] },
         { move: 'd1d8', text: 'Fugir? Os próprios peões prendem o rei. Bloquear? Não há casa entre eles. Capturar? Ninguém alcança d8. **Mate!**' },
       ]),
+      demo('Mates em 1 mais famosos', 'Três mates que aparecem **muito**: **corredor**, **com apoio** e **sufocado**.', FAMOSOS.corredor, [
+        { text: '**1. Mate do corredor** (ou da última fileira): o rei está na **última fileira**, atrás dos **próprios peões**.', marks: { ring: ['g8'], hl: ['f7', 'g7', 'h7'] } },
+        { move: 'a1a8', text: '**Ta8#**: o rei não vai para **f8** nem **h8** (a torre ataca) e os **peões** trancam a fuga. **O rei fica trancado no corredor pelos próprios amigos.**', marks: { danger: ['g8'], hl: ['f8', 'h8'] }, arrows: [['a1', 'a8']] },
+        { fen: FAMOSOS.apoio, text: '**2. Mate com apoio**: uma peça dá xeque **protegida** por outra. Assim o rei **não pode capturá-la**.', marks: { ring: ['h8'] } },
+        { move: 'e6g8', text: '**Dg8#**: o bispo de **d5** protege a dama (d5-e6-f7-g8). Fugir? **g7** e **h7** são peões pretos. **O bispo é o apoio.**', marks: { danger: ['h8'], ring: ['d5'] }, arrows: [['d5', 'g8']] },
+        { fen: FAMOSOS.sufocado, text: '**3. Mate sufocado** (ou abafado): o rei está no **canto**, cercado pelas **próprias peças**.', marks: { ring: ['h8'], hl: ['g8', 'g7', 'h7'] } },
+        { move: 'g5f7', text: '**Cf7#**: o rei não captura o cavalo, e **g8, g7 e h7** estão ocupadas. A torre não alcança f7. **O cavalo sufoca o rei, porque pula por cima das peças.**', marks: { danger: ['h8'], hl: ['g8', 'g7', 'h7'] }, arrows: [['g5', 'f7']] },
+      ]),
       theory('Mate com apoio', 'Muitas vezes a dama dá o xeque **colada** ao rei e outra peça a **protege**. Aqui o bispo apoia **Dxg7**.', HELP, { arrows: [['g2', 'g7'], ['c3', 'g7']] }),
       ask('Por onde começar a procurar o mate?', ['Pelos xeques', 'Pelas capturas de peão', 'Pelo rei branco'], 0, 'Lances que obrigam o adversário.'),
+      ask('Qual é o nome deste mate?', ['Mate do corredor', 'Mate sufocado', 'Mate com apoio'], 0, 'O rei está preso pelos próprios peões na última fileira.', { board: { fen: 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 1 1', marks: { danger: ['g8'] } } }),
+      ask('Qual é o nome deste mate?', ['Mate sufocado', 'Mate do corredor', 'Mate com apoio'], 0, 'Quem pula por cima das peças?', { board: { fen: '6rk/5Npp/8/8/8/8/8/6K1 b - - 1 1', marks: { danger: ['h8'] } } }),
+      ask('Qual é o nome deste mate?', ['Mate com apoio', 'Mate sufocado', 'Mate do corredor'], 0, 'Quem protege a dama?', { board: { fen: '6Qk/6pp/8/3B4/8/8/8/6K1 b - - 1 1', marks: { danger: ['h8'] }, arrows: [['d5', 'g8']] } }),
+      ask('No mate com apoio, por que o rei não captura a dama?', ['Ela está protegida por outra peça', 'O rei nunca captura a dama', 'A dama está longe do rei'], 0, 'Olhem o bispo de d5.'),
+      ask('Qual peça dá o mate sufocado?', ['O cavalo', 'A torre', 'O bispo'], 0, 'Ela pula por cima das peças.'),
       mate('1k6/ppp5/8/8/8/5B2/1Q6/1K6 w - - 0 1', 'A dama precisa de apoio.', 'Com apoio'),
       mate('6k1/5ppp/8/8/8/8/1Q4PP/6K1 w - - 0 1', 'O rei está preso pelos próprios peões.', 'Corredor com a dama'),
       mate('kr6/pp6/8/3N4/8/8/8/6K1 w - - 0 1', 'O rei está cercado pelas próprias peças.', 'Só o cavalo alcança'),
@@ -112,8 +133,19 @@ export const tatica = {
         { move: 'g8f8', text: 'As pretas jogam **1… Rf8** (ou Rh8: dá no mesmo).' },
         { move: 'a2a8', text: '**2. Ta8#**: mate!' },
       ]),
-      t('Lances que obrigam', 'O primeiro lance costuma ser **forçante**: um xeque, uma captura ou uma **ameaça** de mate que o adversário não consegue parar. Às vezes é um lance tranquilo do **rei**.', { fen: '7k/8/8/6K1/8/8/8/1Q6' }),
-      t('Cuidado com o afogamento', 'Se o primeiro lance tirar **todos os lances** do adversário **sem dar xeque**, é **empate**. Confira sempre: ele ainda tem um lance?', { fen: '7k/8/6K1/8/8/8/8/6Q1' }),
+      demo('Lances que obrigam', 'O primeiro lance pode ser uma **ameaça** de mate que o adversário **não consegue parar**.', 'k7/7Q/8/2K5/8/8/8/8 w - - 0 1', [
+        { text: 'Vez das brancas. Ainda não há mate: o rei preto escapa por **b8**.', marks: { ring: ['a8'], hl: ['b8'] } },
+        { move: 'c5b6', text: '**1. Rb6!** Não é xeque, mas **ameaça** **Db7#**.', marks: { hl: ['b7'] }, arrows: [['c5', 'b6'], ['h7', 'b7']] },
+        { move: 'a8b8', text: '1… Rb8: é o **único lance** das pretas.', marks: { ring: ['b8'] } },
+        { move: 'h7b7', text: '**2. Db7#**: a dama está **protegida pelo rei**. Mate em 2!', marks: { danger: ['b8'], ring: ['b6'] }, arrows: [['h7', 'b7']] },
+      ]),
+      demo('Cuidado com o afogamento', 'Dois lances da dama: um **ameaça**, o outro **afoga**.', AFOGA, [
+        { text: 'Vez das brancas. Vamos comparar **dois lances** da dama.', marks: { ring: ['h8'] } },
+        { move: 'c1c7', text: '**1. Dc7**: ameaça **Dg7#**. O rei preto ainda tem **um lance**: **g8**.', marks: { good: ['g8'] }, arrows: [['c1', 'c7'], ['c7', 'g7']] },
+        { move: 'h8g8', text: '1… Rg8: o único lance.' },
+        { move: 'c7g7', text: '**2. Dg7#**: mate!', marks: { danger: ['g8'] }, arrows: [['c7', 'g7']] },
+        { fen: AFOGA, move: 'c1c4', text: 'Agora o erro: **1. Dc4??** O rei **não está em xeque** e **não tem lance**: **afogamento, empate!**', marks: { danger: ['g8', 'g7', 'h7'] }, arrows: [['c1', 'c4'], ['c4', 'g8']] },
+      ]),
       ask('No mate em 2, quem escolhe a resposta?', ['O adversário, por isso o lance precisa funcionar contra todas', 'Você', 'Ninguém: é sempre a mesma'], 0, 'Ele vai escolher a melhor defesa.'),
       ask('Que tipo de lance costuma começar um mate em 2?', ['Um lance forçante: xeque, captura ou ameaça', 'Um lance de peão na outra ala', 'Qualquer lance'], 0, 'Lances que obrigam.'),
       solve('play', '1k6/8/8/8/8/8/7R/K5R1 w - - 0 1', 'Primeiro lance', 'Mate em 2. Qual é o primeiro lance?', 'Uma torre corta a 7ª fileira.', { accept: ['h2h7', 'g1g7'] }),

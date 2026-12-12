@@ -10,7 +10,7 @@ export const SKILLS = {
   pastor: 'Pastorzinho', escadinha: 'Mate escadinha', mdama: 'Mate com dama', mtorre: 'Mate com torre',
   roque: 'Roque', abertura: 'Abertura', empates: 'Tipos de empate', enpassant: 'En passant',
   taticas: 'Garfo, espeto e cravada', notacao: 'Notação algébrica', descoberto: 'Xeque descoberto', duplo: 'Xeque duplo',
-  fpeoes: 'Final de peões', material: 'Vantagem no tabuleiro', ganho: 'Ganho de material', centro: 'O centro', mate1: 'Mate em 1', mate2: 'Mate em 2', ftorres: 'Final de torres', inglesa: 'Abertura Inglesa', italiana: 'Abertura Italiana', siciliana: 'Abertura Siciliana',
+  fpeoes: 'Final de peões', material: 'Vantagem no tabuleiro', ganho: 'Ganho de material', centro: 'O centro', mate1: 'Mate em 1', mate2: 'Mate em 2', ftorres: 'Final de torres', inglesa: 'Abertura Inglesa', italiana: 'Abertura Italiana', siciliana: 'Defesa Siciliana',
   relogio: 'O relógio de xadrez', historia: 'História do xadrez',
 };
 

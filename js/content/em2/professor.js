@@ -213,7 +213,7 @@ const ALL = [
     ],
   }),
   aberturaAula({
-    id: 'e2-siciliana', mod: 'siciliana', title: 'Abertura Siciliana', n: 7, idea: 'Assimetria: cada lado com o seu plano.',
+    id: 'e2-siciliana', mod: 'siciliana', title: 'Defesa Siciliana', n: 7, idea: 'Assimetria: cada lado com o seu plano.',
     warm: { text: 'Pergunte: copiar o adversário é sempre seguro?', ask: [['O que muda sem simetria?', 'Planos diferentes']] },
     asks: [['Quem joga a Siciliana?', 'As pretas'], ['O que c5 controla?', 'A casa d4'], ['Plano das pretas?', 'Tb8, b5 e b4']],
     errors: [['Copiar 1. e4 com 1… e5', 'Aí não é Siciliana: o lance é c5.'], ['Esquecer o plano na ala da dama', 'Torre b8 e b5.']],

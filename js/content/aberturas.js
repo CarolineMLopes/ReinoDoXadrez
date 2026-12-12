@@ -56,7 +56,7 @@ export const ABERTURAS = [
     id: 'italiana',
     nome: 'Abertura Italiana',
     cor: 'w',
-    eco: 'Italiana dos Quatro Cavalos',
+    eco: 'Giuoco Piano',
     vantagem: 'Abertura das brancas. O bispo italiano (Bc4) sai antes e mira f7, o ponto mais fraco das pretas no começo; as pretas copiam e miram f2.',
     objetivo: 'Desenvolver as peças rapidamente, mirar o ponto f7 com o bispo e cravar o cavalo de f6 com o outro bispo. Depois do roque, as brancas podem jogar h3 para expulsar o bispo de g4 e preparar c3 e d4.',
     lances: [
@@ -81,8 +81,8 @@ export const ABERTURAS = [
     nome: 'Defesa Siciliana',
     cor: 'b',
     eco: 'Siciliana Fechada',
-    vantagem: 'Defesa das pretas. Depois de 1. e4, as pretas escolhem 1… c5 e não copiam as brancas: a posição fica desequilibrada, com chances para as pretas. Daí em diante, as brancas copiam o que dá.',
-    objetivo: 'As pretas controlam a casa d4 pelo lado (c5), colocam o bispo em g7 para dominar a grande diagonal e preparam o avanço dos peões da ala da dama (b5). As brancas copiam o fianqueto e costumam atacar depois com f4.',
+    vantagem: 'Defesa das pretas. Depois de 1. e4, as pretas escolhem 1… c5 e não copiam as brancas: a posição fica desequilibrada, com chances para as pretas. Daí em diante, as pretas copiam o desenvolvimento das brancas.',
+    objetivo: 'As pretas controlam a casa d4 pelo lado (c5), colocam o bispo em g7 para dominar a grande diagonal e preparam o avanço dos peões da ala da dama (b5). Os dois lados fazem o fianqueto; as brancas costumam atacar depois com f4.',
     lances: [
       ['e4', 'As brancas ocupam o centro.'],
       ['c5', 'O lance da Siciliana: as pretas controlam a casa d4 pelo lado, sem copiar e5.'],

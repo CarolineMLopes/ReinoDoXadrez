@@ -664,7 +664,7 @@ const notacao = modulo('notacao', 'Notação algébrica', 'wN', '#0f6a50', 'Regi
       ask('O que significa exd5?', ['O peão da coluna e captura em d5', 'O rei captura em d5', 'O peão vai de e5 para d5'], 0, 'x = captura.'),
       ask('Cf7# significa…', ['O cavalo vai a f7 e dá xeque-mate', 'O cavalo captura em f7', 'O cavalo dá xeque'], 0, '# ou ++.'),
       ask('Torres em a1 e f1; a de a1 vai para d1. Como escrever?', ['Tad1', 'Td1', 'Tfd1'], 0, 'Indique a coluna de origem.'),
-      ask('Como se escreve: o bispo vai para c4?', ['Bc4', 'c4', 'B4c'], 0, 'Letra da peça + casa.', { board: { fen: START, arrows: [['f1', 'c4']] } }),
+      ask('Como se escreve: o bispo vai para c4?', ['Bc4', 'c4', 'B4c'], 0, 'Letra da peça + casa.', { board: { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1', arrows: [['f1', 'c4']] } }),
       ask('A torre vai de a1 para a8 e dá xeque-mate. Como escrever?', ['Ta8#', 'Ta8+', 'Txa8'], 0, '# ou ++ no fim.', { board: { fen: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1', arrows: [['a1', 'a8']] } }),
       ask('Na Ruy Lopes, o 7º lance das brancas é o roque menor. Como escrever?', ['O-O', 'O-O-O', 'Rg1'], 0, 'Dois zeros.'),
     ]),

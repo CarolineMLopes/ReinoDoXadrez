@@ -17,7 +17,7 @@ const TEMAS = [
   ['ruylopes', 'Abertura Ruy Lopes', 'abertura', 'e1-abertura'],
   ['inglesa', 'Abertura Inglesa', 'inglesa', 'e2-inglesa'],
   ['italiana', 'Abertura Italiana', 'italiana', 'e2-italiana'],
-  ['siciliana', 'Abertura Siciliana', 'siciliana', 'e2-siciliana'],
+  ['siciliana', 'Defesa Siciliana', 'siciliana', 'e2-siciliana'],
   ['fpeoes', 'Final de peões', 'fpeoes', 'e2-final-peoes'],
   ['relogio', 'O relógio de xadrez', 'relogio', 'e2-relogio'],
 ];
