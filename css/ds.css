@@ -753,6 +753,8 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .plano-roteiro > li::marker { font: 700 .9rem var(--font-ui); color: var(--color-accent); }
 .plano-roteiro strong { color: var(--color-primary); }
 .plano-resp { color: var(--color-ink-soft); }
+.plano-dinamica { padding-left: var(--sp-3); border-left: 3px solid var(--color-highlight); color: var(--color-ink-soft); }
+.plano-dinamica strong { color: var(--color-primary); }
 .plano-gabarito { border: var(--border); border-left: 4px solid var(--color-highlight); border-radius: var(--radius-sm); padding: var(--sp-2) var(--sp-3); background: var(--color-surface-2, var(--color-surface)); }
 .plano-gabarito > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: var(--fw-bold) var(--fs-sm) var(--font-ui); color: var(--color-primary); }
 .plano-gabarito > summary:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }

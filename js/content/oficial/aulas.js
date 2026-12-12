@@ -8,7 +8,8 @@ const MATE = ['check', 'mate', 'stalemate'];
 const aula = ({ pag, ...x }) => ({ ...base(x), pag });
 
 /** Aula de peça: explicação, desafios e a etapa da Guerra dos Peões com a peça nova. */
-const peca = ({ id, lesson, title, pag, nome, etapa, fen, movesOf, sheetFen, ask, key, say, asks, errors }) => aula({
+// etapa da Guerra dos Peões fica guardada na aula: o plano usa na preparação e no torneio
+const peca = ({ id, lesson, title, pag, nome, etapa, fen, movesOf, sheetFen, ask, key, say, asks, errors }) => ({ etapa, ...aula({
   id, mod: 'pecas', title, lesson, pag, times: [4, 13, 18, 7, 5, 3],
   goals: [`Mover e capturar com ${nome}`, 'Conhecer as regras e observações da apostila sobre a peça', `Jogar a Guerra dos Peões: ${etapa}`],
   warm: { text: `Mostre ${nome} no tabuleiro e pergunte o que a turma já sabe dela.`, ask: [[`Como ${nome} se move?`, 'Recolha as respostas e confira na explicação']] },
@@ -24,7 +25,7 @@ const peca = ({ id, lesson, title, pag, nome, etapa, fen, movesOf, sheetFen, ask
     { ask, fen: sheetFen, lines: 2, key },
     { ask: `Desenhe a montagem da Guerra dos Peões: ${etapa}.`, fen: GUERRA.peoes, key: 'Peões na 2ª e na 7ª fileira e só a peça nova nas casas iniciais' },
   ],
-});
+}) });
 
 export const aulasEm1 = [
   aula({

@@ -26,7 +26,7 @@ export const aulaLiberada = id => !gratuito() || AULAS_GRATIS.has(id);
 // Materiais para imprimir: as folhas de MATERIAIS_GRATIS (planos-dados.js).
 export const materialLiberado = id => !gratuito() || MATERIAIS_GRATIS.has(id);
 // Apostila: os assuntos das aulas de Iniciantes (e as orientações ao professor).
-const APOSTILA_GRATIS = new Set(['comecar', 'sobre', 'sala', 'conduta', 'tabuleiro', 'pecas', 'guerra', 'xeque', 'promocao']);
+const APOSTILA_GRATIS = new Set(['comecar', 'sobre', 'sala', 'metodologia', 'conduta', 'tabuleiro', 'pecas', 'guerra', 'xeque', 'promocao']);
 export const secaoApostilaLiberada = id => !gratuito() || APOSTILA_GRATIS.has(id);
 // Exercícios e banco de perguntas: os temas das aulas de Iniciantes.
 const TEMAS_GRATIS = new Set(['cores', 'linhas', 'montagem', 'valor', 'peao', 'guerra', 'torre', 'bispo', 'dama', 'cavalo', 'rei', 'xeque', 'mate', 'promocao']);

@@ -166,6 +166,11 @@ export function montarPlano(aulaId, faixaId, minutos) {
   let fases = aula.plan.map(x => ({ ...x }));
   for (const f of fases) {
     if (f.say) f.say = frase;
+    // dinâmica da aula (apostila, Metodologia): preparação e chamada, tira-dúvidas, 6 frases, organização e revisão
+    if (f.phase === 'Aquecimento') f.antes = `**Preparação e chamada:** os alunos montam o tabuleiro só com ${aula.etapa ? `as peças da etapa “${aula.etapa}”` : 'as peças que você pedir para esta aula'}, e você faz a chamada, se houver.`;
+    if (f.phase === 'Explicação') f.depois = '**Tira-dúvidas:** no fim, um momento breve para as perguntas da turma, antes dos jogos.';
+    if (f.phase === 'Prática em dupla') f.depois = '**Antes das partidas,** reforce as 6 frases. Cada dupla joga duas partidas, uma de cada cor, e avisa você para trocar de dupla. Quem achar que deu xeque-mate levanta a mão e espera no lugar.';
+    if (f.phase === 'Fechamento') f.antes = '**Organização:** os alunos guardam o material; se outra turma vier em seguida, só arrumam as peças na posição inicial. Depois, a **revisão final**.';
     if (f.phase === 'Explicação') {
       f.adapta = adaptacao;
       f.roteiro = roteiro;
