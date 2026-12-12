@@ -18,7 +18,7 @@ export const familiaDe = skill => FAMILIA[skill];
 
 export const ADAPTA = {
   tabuleiro: {
-    ano1: 'Use o chão da sala como tabuleiro, com fita. A criança anda pelas linhas, conta em voz alta e pinta. Uma informação por vez, com muita repetição.',
+    ano1: 'Na mesa, a criança percorre as linhas com o dedo no tabuleiro, conta em voz alta e pinta na ficha. Uma informação por vez, com muita repetição.',
     ano2: 'Além de reconhecer, peça que expliquem com uma frase. Proponha desafios curtos: achar três casas da mesma cor, completar uma linha.',
     ano3: 'Peça que descubram o padrão antes de ouvi-lo: “o que acontece com a cor quando ando de lado? E pelo canto?”. Cobre a justificativa.',
     ano5: 'Trabalhe sem olhar o tabuleiro: de que cor é f6? Ela está na mesma diagonal que c3? Mostre que enxergar isso acelera o cálculo.',
@@ -39,7 +39,7 @@ export const ADAPTA = {
     em: 'Use a definição exata e casos-limite. Peça a verificação completa, lance a lance, e a consequência da decisão na partida.',
   },
   mates: {
-    ano1: 'Só com peças grandes, no chão, e sempre com o professor conduzindo.',
+    ano1: 'No tabuleiro da mesa, com poucas peças e sempre com o professor conduzindo.',
     ano2: 'Ensine um passo por vez e repita muito. Comece perto do final e vá recuando. Desafio básico: o mate em um lance.',
     ano3: 'Peça o motivo de cada lance e conte os lances até o mate. Compare dois caminhos e escolha o mais seguro.',
     ano5: 'Trabalhe o plano: qual é o objetivo de cada fase? O que o defensor quer? Jogue contra resistência.',

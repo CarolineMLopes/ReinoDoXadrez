@@ -177,7 +177,7 @@ export const aulasEm2 = [
     practice: 'Rei e torre contra rei, a partir da posição da apostila.',
     asks: [['Primeiro lance?', 'Torre na fileira 3'], ['Reis em oposição?', 'Dar xeque com a Torre'], ['Lance do mate?', 'Torre na fileira 8'], ['Torre ameaçada?', 'Ir o mais longe possível com a Torre'], ['Existe beijo fatal?', 'Não: a torre não anda na diagonal']],
     close: 'A turma explica o que é oposição.',
-    game: ['Frente a frente', 'Duas crianças-rei ficam em oposição; a turma diz quando a torre dá o xeque.'],
+    game: ['Frente a frente', 'Na mesa, um da dupla move o rei preto e o outro leva o rei branco e a torre; quando os reis ficam frente a frente, a dupla diz: é a hora do xeque da torre.'],
     errors: [['Xeque sem oposição', 'Espere os reis frente a frente.'], ['Torre perto do rei preto', 'Leve-a para longe na mesma fileira.']],
     young: 'Só o mate final na borda.', old: 'Faça o mate com as pretas.',
     sheet: [

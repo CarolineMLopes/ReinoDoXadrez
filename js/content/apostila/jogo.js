@@ -154,7 +154,7 @@ export const JOGO = {
     errors: [['Mover a torre que corta', 'Não distingue as funções.', 'Nomeie cada uma: cortadora e atacante.'], ['Deixar a torre ser capturada', 'Não olha o rei.', 'Antes de cada lance, verifique se o rei encosta.'], ['Dar xeques sem cortar', 'Pensa que xeque basta.', 'Mostre que o rei volta ao centro.']],
     never: ['Dizer que é preciso o rei para este mate.'],
     say: ['Uma corta, a outra dá xeque.'],
-    demos: ['Rei e duas torres contra rei, contando lances.', 'Represente com alunos no chão quadriculado.'],
+    demos: ['Rei e duas torres contra rei, contando lances.', 'Cada dupla repete o mate no tabuleiro da mesa, contando os degraus.'],
     ask: [['Qual torre se move?', 'A que não está cortando'], ['E se for atacada?', 'Vai para o outro lado']],
     summary: ['Corte + xeque alternados.', 'Sem ajuda do rei.', 'Torre longe do rei inimigo.'],
     gloss: ['corte', 'xeque-mate', 'peças pesadas'],

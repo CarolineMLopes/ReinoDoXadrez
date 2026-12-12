@@ -48,7 +48,7 @@ export const BASE = {
     errors: [['Trocar vertical e horizontal', 'São palavras novas e abstratas.', 'Ligue horizontal a horizonte (deitado) e use gestos com os braços.'], ['Fazer uma escada em vez da diagonal', 'A criança passa pelos lados das casas.', 'Peça para andar só pelos cantos e conferir se a cor continua a mesma.'], ['Aceitar só uma inclinação', 'Viu exemplos apenas para um lado.', 'Mostre sempre as duas inclinações a partir da mesma casa.']],
     never: ['Dizer que todas as diagonais têm 8 casas.', 'Chamar de diagonal um caminho que muda de cor.'],
     say: ['Em pé, deitada ou inclinada?', 'Na diagonal, a cor nunca muda.'],
-    demos: ['Estique um barbante sobre cada tipo de linha.', 'Cole fita no chão e peça que caminhem pela linha anunciada.'],
+    demos: ['Estique um barbante sobre cada tipo de linha.', 'Peça que cada aluno percorra com o dedo, no tabuleiro da mesa, a linha anunciada.'],
     ask: [['Em que sentido vai a vertical?', 'De baixo para cima'], ['E a horizontal?', 'De um lado ao outro'], ['Quantas cores tem a diagonal?', 'Uma']],
     summary: ['Vertical: em pé, 8 casas.', 'Horizontal: deitada, 8 casas.', 'Diagonal: inclinada, 2 a 8 casas, uma cor.'],
     gloss: ['vertical', 'horizontal', 'diagonal'],

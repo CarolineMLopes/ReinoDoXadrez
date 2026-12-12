@@ -15,7 +15,7 @@ const rec = id => RECOMENDADO.find(r => r.id === id).aulas;
 /** Faixas etárias: aulas recomendadas, texto de adaptação (faixas.js) e o jeito de conduzir. */
 export const FAIXAS_PLANO = [
   { id: 'infantil', label: 'Educação Infantil', idade: '4 e 5 anos', adapta: 'ano1', aulas: EI, pequenos: true, semFicha: true, perguntasCurtas: true,
-    estilo: 'O xadrez entra como brincadeira: aulas curtas, com o corpo, o chão da sala e histórias. Uma ideia por aula e muita repetição. Não há ficha escrita; a avaliação é feita observando as crianças.' },
+    estilo: 'O xadrez entra como brincadeira: aulas curtas, na mesa, com tabuleiro e peças, e com histórias. Uma ideia por aula e muita repetição. Não há ficha escrita; a avaliação é feita observando as crianças.' },
   { id: '1', label: '1º ano', idade: '6 anos', adapta: 'ano1', aulas: rec('1'), pequenos: true, perguntasCurtas: true,
     estilo: 'Frases curtas, uma regra por vez e respostas em voz alta. Na ficha, o professor lê cada pergunta e o aluno marca, pinta ou desenha.' },
   { id: '2', label: '2º ano', idade: '7 anos', adapta: 'ano2', aulas: rec('2'),
@@ -148,7 +148,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
   const jogo = aula.game;
   const pratica = aula.plan.find(x => x.phase === 'Prática em dupla');
   // a brincadeira da aula às vezes é a própria prática (Guerra dos Peões): aí não se repete;
-  // na Educação Infantil entra uma brincadeira com o corpo, no tabuleiro do chão
+  // na Educação Infantil entra uma brincadeira com a peça estudada, no tabuleiro da mesa
   const repete = (pratica?.text ?? '').includes(jogo[0]);
   // frase-chave da aula: com adolescentes, sem tom de criança
   const frase = (faixa.adulto && FRASE_ADULTA[aulaId]) || aula.plan.find(x => x.say)?.say || '';
@@ -159,7 +159,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
     return licao ? splitLesson(paraSerie(licao, serie)).explain.map(s => [s.title, s.text]) : [];
   });
   const itensFicha = aula.sheet.map(q => [q.ask, gabarito(q)]);
-  const CORPO = ['Tabuleiro no chão', 'Cada criança, na sua vez, faz o papel da peça estudada e anda pelas casas como ela. A turma confere em voz alta se o caminho está certo.'];
+  const CORPO = ['O caminho da peça', 'Na mesa, cada criança, na sua vez, leva a peça estudada pelas casas do tabuleiro, dizendo o caminho em voz alta. O colega da dupla confere se o caminho está certo.'];
   const brincadeira = repete ? (faixa.semFicha ? CORPO : null) : jogo;
 
   // ---------- desenvolvimento: etapas do plano de 50 min, ajustadas ----------
@@ -203,11 +203,13 @@ export function montarPlano(aulaId, faixaId, minutos) {
   fases = distribuir(fases, min).map(({ fixo, ...f }) => f);
 
   // ---------- materiais ----------
-  let materiais = [...aula.materials];
-  if (faixa.semFicha) materiais = materiais.filter(m => !/Ficha/.test(m)).concat('Fita crepe para marcar um tabuleiro no chão (opcional)', 'Peças grandes ou de brinquedo, se houver');
-  else if (curta) materiais = materiais.map(m => (/Ficha/.test(m) ? 'Ficha impressa (para a próxima aula ou para casa)' : m));
-  if (familias.includes('relogio')) materiais.push('Relógios de xadrez (um por dupla, ou os que houver)');
-  if (aula.plan.some(x => /súmula|anot/i.test(x.text ?? '')) || aulaId === 'e1-notacao') materiais.push('Folha de anotação (Turmas › Folha de anotação)');
+  // a aula é sempre na mesa, com tabuleiro e peças, como num torneio; o resto é apoio, usado se o professor quiser
+  const mesa = ['Mesas com um jogo de xadrez (tabuleiro e peças) para cada dupla'];
+  if (familias.includes('relogio')) mesa.push('Relógios de xadrez (um por dupla, ou os que houver)');
+  let apoio = aula.materials.filter(m => !/jogo de xadrez/i.test(m)).map(m => (/Projetor/.test(m) ? 'Projetor ou TV, para projetar a aula' : m));
+  if (faixa.semFicha) apoio = apoio.filter(m => !/Ficha/.test(m));
+  else if (curta) apoio = apoio.map(m => (/Ficha/.test(m) ? 'Ficha impressa (para a próxima aula ou para casa)' : m));
+  if (aula.plan.some(x => /súmula|anot/i.test(x.text ?? '')) || aulaId === 'e1-notacao') apoio.push('Folha de anotação (Turmas › Folha de anotação)');
 
   // ---------- atividade prática ----------
   const ajustes = [];
@@ -237,6 +239,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
   if (!faixa.grandes) continuidade.push({ texto: `Se a turma ainda tiver dificuldade: ${minusculo(aula.young)}` });
   else continuidade.push({ texto: `Para a turma que já domina: ${minusculo(aula.old)}` });
   const mats = [...new Map(familias.flatMap(f => MATERIAL_DE[f] ?? []).map(m => [m[0], m])).values()];
+  const didaticos = mats.map(([id, nome]) => ({ nome, href: `#/materiais/${id}` }));
   for (const [id, nome] of mats.slice(0, 2)) continuidade.push({ texto: `Material para imprimir: ${nome}.`, href: `#/materiais/${id}` });
   if (familias.some(f => ['mates', 'rei', 'tatica'].includes(f)) && !faixa.semFicha) continuidade.push({ texto: 'Treino no site: Xeque-mate, com mates para resolver no tabuleiro.', href: '#/xeque-mate' });
   if (faixa.grandes) continuidade.push({ texto: 'Partida livre com anotação dos lances, para a turma rever depois.', href: '#/atividades/anotacao' });
@@ -249,7 +252,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
     nivel: NIVEIS.find(n => n.id === nivelDe(aulaId)),
     faixa, min, curta,
     objetivos: aula.goals,
-    materiais,
+    materiais: { mesa, apoio, didaticos },
     fases,
     pratica: { texto: pratica?.text ?? '', jogo: brincadeira, ajustes },
     avaliacao: { criterios, perguntas, ficha },

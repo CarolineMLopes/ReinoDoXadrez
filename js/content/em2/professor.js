@@ -119,7 +119,7 @@ const ALL = [
     practice: 'Montar uma posição com descoberto que ganhe material.',
     asks: [['Quem dá o xeque?', 'A peça de trás'], ['O que faz a da frente?', 'Lance livre'], ['Como prevenir?', 'Tirar o rei da linha']],
     close: 'Descrever a estrutura em uma frase.',
-    game: ['Moinho humano', 'Representar torre, bispo e rei no chão.'],
+    game: ['Moinho no tabuleiro', 'Cada dupla monta torre, bispo e rei na mesa e repete o moinho, lance a lance.'],
     errors: [['Mover sem aproveitar', 'Procure captura ou ataque.'], ['Não ver a linha', 'Trace de trás para a frente.']],
     young: 'Só capturas diretas.', old: 'Compor um moinho.',
     sheet: [

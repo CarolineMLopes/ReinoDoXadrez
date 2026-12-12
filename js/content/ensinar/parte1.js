@@ -67,7 +67,7 @@ const comecar = {
         ['**Damas extras**', 'Para a promoção do peão. Deixe-as separadas, ao lado do tabuleiro.'],
         ['Projetor ou TV (ou um tabuleiro grande na parede)', 'Para a turma inteira ver a explicação ao mesmo tempo.'],
         ['Fichas impressas', 'Para o trabalho individual no fim da aula.'],
-        ['Feijões, tampinhas, barbante, fita', 'Para marcar casas, mostrar linhas e montar o tabuleiro no chão com os pequenos.'],
+        ['Feijões, tampinhas, barbante (opcional)', 'Para marcar casas e mostrar linhas no tabuleiro da mesa, com os pequenos.'],
       ]),
       nota('**Dica:** antes da primeira aula, conte as peças de cada caixa. Peça faltando atrapalha a aula inteira, e a turma aprende desde o início a guardar tudo contado.')),
     sec('Antes de entrar na sala',
@@ -157,8 +157,8 @@ const tabuleiro = {
           ex: 'Faça a pergunta e deixe a própria dupla consertar. Assim ela aprende a conferir sozinha na próxima vez. E muda, sim: com o tabuleiro virado, dama e rei ficam trocados.' },
         { q: 'Um aluno diz que a casa se chama “4e”. Qual a melhor correção?', op: ['“Está errado.”', '“Primeiro a rua, depois o número: primeiro a letra, depois o número. Como fica?”', '“Tanto faz a ordem.”', '“Decore até a próxima aula.”'], a: 1,
           ex: 'A comparação com o endereço dá ao aluno um jeito de lembrar, e a pergunta no fim faz ele mesmo corrigir.' },
-        { q: 'Para alunos de 6 anos, qual é a melhor forma de ensinar as linhas do tabuleiro?', op: ['Explicar a definição de coluna, fileira e diagonal', 'Usar o chão da sala como tabuleiro, com fita, e andar pelas linhas', 'Passar uma ficha para casa', 'Pular essa parte'], a: 1,
-          ex: 'Com os menores, o corpo ensina: a criança anda pela linha, conta em voz alta e repete. Uma informação por vez, com muita repetição.' })),
+        { q: 'Para alunos de 6 anos, qual é a melhor forma de ensinar as linhas do tabuleiro?', op: ['Explicar a definição de coluna, fileira e diagonal', 'Percorrer as linhas com o dedo no tabuleiro da mesa, contando em voz alta', 'Passar uma ficha para casa', 'Pular essa parte'], a: 1,
+          ex: 'Com os menores, a mão ensina: a criança percorre a linha com o dedo, conta em voz alta e repete. Uma informação por vez, com muita repetição.' })),
   ],
 };
 
