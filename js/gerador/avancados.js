@@ -230,8 +230,8 @@ const empates = [
     ['O que zera a contagem dos 50 lances?', 'Captura ou lance de peão', ['Xeque', 'Roque'], 'São dois acontecimentos.', 'Captura ou movimento de peão.'],
     ['Quantas vezes a posição deve se repetir?', 'Três', ['Duas', 'Cinquenta'], 'Conte também a primeira.', 'Três vezes, com o mesmo lado a jogar.'],
     ['A repetição precisa ser em lances seguidos?', 'Não', ['Sim'], 'O que vale é a posição.', 'Importa quantas vezes a posição apareceu.'],
-    ['A partir de quando se pode propor o empate por acordo?', 'Depois de 15 lances de cada lado', ['A qualquer momento', 'Depois de 5 lances de cada lado'], 'Conte os lances das brancas e das pretas.', 'Só depois de 15 lances das brancas e 15 das pretas.'],
-    ['Depois de 15 lances de cada lado, quando se propõe o empate por acordo?', 'Depois de fazer o próprio lance e antes de apertar o relógio', ['Na vez do adversário', 'Antes de fazer o lance'], 'Primeiro jogue.', 'Propõe-se depois de jogar e antes de apertar o relógio.'],
+    ['No empate por acordo, quantos pontos cada jogador recebe?', 'Meio ponto (0,5)', ['Um ponto', 'Nenhum ponto'], 'Ninguém vence.', 'Os dois concordam e dividem o ponto: 0,5 para cada.'],
+    ['Quando se propõe o empate por acordo?', 'Depois de fazer o próprio lance e antes de apertar o relógio', ['Na vez do adversário', 'Antes de fazer o lance'], 'Primeiro jogue.', 'Propõe-se depois de jogar e antes de apertar o relógio.'],
     ['Você está perdendo. Que empate pode buscar sem depender do outro?', 'Xeque perpétuo ou afogamento', ['Acordo', 'Falta de material com muitas peças'], 'Acordo depende do outro.', 'Perpétuo e afogamento são recursos de defesa.'],
   ]),
 ];

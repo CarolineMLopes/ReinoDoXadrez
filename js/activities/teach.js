@@ -6,7 +6,7 @@ import { relogio } from '../components/relogio.js';
 import { figuraMedieval } from '../components/medieval.js';
 import { desenhoVariacao } from '../components/variacoes.js';
 
-/** board: {fen, marks, arrows, mode} — ou roster: [[código, nome, quantidade]] */
+/** board: {fen, marks, arrows, labels, mode} — ou roster: [[código, nome, quantidade]] */
 export function theory(step, ctx) {
   ctx.ready();
   if (step.clock) return relogio(step.clock);
@@ -51,11 +51,12 @@ export function theory(step, ctx) {
   const board = new Board({ interact: 'none', ...step.board });
   board.marks(step.board?.marks);
   board.arrows(step.board?.arrows);
+  board.labels(step.board?.labels);
   return board.el;
 }
 
 /**
- * frames: [{move:'e2e4' | fen, text, marks, arrows, pop:['b8','+1']}]
+ * frames: [{move:'e2e4' | fen, text, marks, arrows, labels:{a1:'1'}, pop:['b8','+1']}]
  * ou choices: [{label, frames}] — um botão por escolha e Reverter; cada escolha
  * volta à posição inicial e mostra os seus passos, um depois do outro.
  */
@@ -70,6 +71,7 @@ export function demo(step, ctx) {
     if (f.move) board.play(f.move.slice(0, 2), f.move.slice(2, 4), f.move[4]);
     board.marks(f.marks);
     board.arrows(f.arrows);
+    board.labels(f.labels);
     if (f.pop) board.pop(...f.pop);
     if (f.text) text.replaceChildren(...rich(ctx.byBand(f.text)));
   };

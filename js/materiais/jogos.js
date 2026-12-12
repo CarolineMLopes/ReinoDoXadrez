@@ -106,8 +106,7 @@ export function montarCruzada(lista) {
   };
   const por = (it, x, y, dx, dy) => { [...it.w].forEach((c, i) => grid.set(key(x + dx * i, y + dy * i), c)); pos.push({ ...it, x, y, dir: dx ? 'H' : 'V' }); };
   por(ws[0], 0, 0, 1, 0);
-  const sobra = [];
-  for (const it of ws.slice(1)) {
+  const colocar = it => {
     let melhor = null;
     for (const p0 of pos) {
       for (let i = 0; i < p0.w.length; i++) {
@@ -124,8 +123,14 @@ export function montarCruzada(lista) {
         }
       }
     }
-    if (melhor) por(it, melhor.x, melhor.y, melhor.dx, melhor.dy); else sobra.push(it.orig);
-  }
+    if (!melhor) return false;
+    por(it, melhor.x, melhor.y, melhor.dx, melhor.dy);
+    return true;
+  };
+  // a palavra que não coube tenta de novo depois das outras (mais letras para cruzar), até não caber mais nenhuma
+  let fila = ws.slice(1).filter(it => !colocar(it));
+  for (let antes = -1; fila.length && fila.length !== antes;) { antes = fila.length; fila = fila.filter(it => !colocar(it)); }
+  const sobra = fila.map(it => it.orig);
   const xs = [...grid.keys()].map(k => +k.split(',')[0]), ys = [...grid.keys()].map(k => +k.split(',')[1]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys);
   const largura = Math.max(...xs) - x0 + 1, altura = Math.max(...ys) - y0 + 1;
@@ -140,7 +145,7 @@ export function montarCruzada(lista) {
 const gradeCruzada = ({ cels, itens }, resposta = false) => {
   const num = new Map(itens.map(it => [`${it.x},${it.y}`, it.n]));
   return h('table', { class: 'mat-cruz' }, h('tbody', {}, cels.map((row, y) => h('tr', {}, row.map((c, x) => (c
-    ? h('td', { class: 'on' }, num.has(`${x},${y}`) && h('small', {}, num.get(`${x},${y}`)), resposta && h('b', {}, c))
+    ? h('td', { class: 'on' }, h('span', {}, num.has(`${x},${y}`) && h('small', {}, num.get(`${x},${y}`)), resposta && h('b', {}, c)))
     : h('td')))))));
 };
 

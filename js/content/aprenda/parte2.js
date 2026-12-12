@@ -170,14 +170,14 @@ const empates = {
     sec('4. Regra dos 50 lances',
       p('Se passarem **50 lances de cada lado** sem nenhum peão se mexer e sem nenhuma captura, qualquer jogador pode pedir o empate. Quando um peão anda ou uma peça é capturada, a contagem **volta do zero**.')),
     sec('5. Acordo',
-      p('Os dois jogadores podem **combinar** o empate, mas só **depois de 15 lances de cada lado** (15 das brancas e 15 das pretas). Um propõe, o outro aceita ou recusa. Empatar por acordo não é desistir.'),
+      p('Os dois jogadores podem **combinar** o empate, dividindo o ponto (**0,5 para cada**). Um propõe depois de fazer o seu lance, o outro aceita ou recusa. Empatar por acordo não é desistir: na desistência, o outro leva o ponto inteiro. Restrições como “só após 15 lances” valem quando o regulamento do torneio prevê.'),
       nota('**Dica:** proponha o empate com educação, **depois de fazer o seu lance**.'),
       tabela(['Empate', 'Quando acontece'], [
         ['Afogamento', 'Sem lances permitidos e o rei fora de xeque'],
         ['Falta de material', 'Nenhum lado consegue dar mate com as peças que restam'],
         ['Repetição', 'A mesma posição aparece três vezes'],
         ['50 lances', '50 lances de cada lado sem mexer peão e sem captura'],
-        ['Acordo', 'Depois de 15 lances de cada lado, os dois jogadores aceitam o empate'],
+        ['Acordo', 'Os dois jogadores aceitam o empate (0,5 para cada)'],
       ]),
       quiz(
         { q: 'Rei sem xeque e sem nenhum lance: o que acontece?', op: ['Xeque-mate', 'Afogamento: empate', 'O jogador passa a vez'], a: 1, ex: 'Sem xeque e sem lance é afogamento.' },

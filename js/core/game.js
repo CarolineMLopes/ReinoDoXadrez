@@ -47,6 +47,7 @@ export class Game {
     try { mv = this.chess.move({ from, to, promotion }); } catch { return null; }
     this.history.push({ fen: before, last: this.last });
     this.last = { from, to };
+    // 'guerra': como o treino (não precisa de rei), mas brancas e pretas jogam alternadamente
     if (this.mode === 'training') {
       // devolve a vez para o mesmo lado
       const parts = this.fen.split(' ');
@@ -74,6 +75,18 @@ export class Game {
     this.#load(parts.join(' '));
     this.last = to ? { from, to } : null;
     return { from, to, color: p.color, piece: p.type, captured: captured?.type, free: true };
+  }
+
+  /** Põe uma peça ({type, color}) numa casa (Tabuleiro livre: devolver peça tirada). Não muda a vez. */
+  add(sq, p) {
+    this.history.push({ fen: this.fen, last: this.last });
+    this.chess.remove(sq);
+    this.chess.put(p, sq);
+    const parts = this.fen.split(' ');
+    parts[3] = '-';
+    this.#load(parts.join(' '));
+    this.last = null;
+    return true;
   }
 
   undo() {

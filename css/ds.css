@@ -642,10 +642,12 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .mat-banco { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 5mm; }
 .mat-banco li { display: flex; align-items: center; gap: 2mm; font-weight: 600; }
 .mat-banco .mat-box { border-radius: 1mm; }
-.mat-cruz { margin: 2mm auto; border-collapse: collapse; }
-.mat-cruz td { position: relative; width: 8mm; height: 8mm; padding: 0; text-align: center; }
-.mat-cruz td.on { border: 1px solid #222; background: #fff; }
-.mat-cruz small { position: absolute; top: .3mm; left: .6mm; font-size: 6pt; font-weight: 700; line-height: 1; }
+/* bordas separadas e sem position no td: com "collapse" + td posicionado, o Chrome some com linhas na impressão.
+   Cada quadrado desenha o contorno em cima da própria borda: dois vizinhos dividem a mesma linha de 1 px. */
+.mat-cruz { margin: 2mm auto; border-collapse: separate; border-spacing: 0; break-inside: avoid; }
+.mat-cruz td { width: 8mm; height: 8mm; padding: 0; text-align: center; vertical-align: middle; }
+.mat-cruz td > span { position: relative; display: flex; align-items: center; justify-content: center; width: 8mm; height: 8mm; outline: 1px solid #222; outline-offset: -.5px; background: #fff; }
+.mat-cruz small { position: absolute; top: .4mm; left: .7mm; font-size: 6pt; font-weight: 700; line-height: 1; }
 .mat-cruz b { font-size: 12pt; }
 .mat-pistas { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; font-size: 10.5pt; }
 .mat-pistas ol { display: grid; gap: 1.5mm; padding-left: 7mm; }
@@ -709,7 +711,7 @@ body:not(.has-nav) #rodape:empty { display: none; }
   .mat-caca { width: 100%; table-layout: fixed; }
   .mat-caca td { width: auto; height: 6.5mm; font-size: 9pt; }
   .mat-banco { grid-template-columns: 1fr 1fr; }
-  .mat-cruz td { width: 6mm; height: 6mm; }
+  .mat-cruz td, .mat-cruz td > span { width: 6mm; height: 6mm; }
   .mat-ligar { padding: 0; }
 }
 

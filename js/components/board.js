@@ -135,6 +135,14 @@ export class Board {
     this.pieceEls = keep;
     keep.forEach(p => this.#place(p));
     this.#refresh();
+    this.o.onSync?.(this);
+  }
+
+  /** Tabuleiro livre: escolhe uma peça (ex.: 'bQ') para pôr na próxima casa tocada; null cancela. */
+  armar(code) {
+    this.armado = code || null;
+    this.root.classList.toggle('armado', Boolean(this.armado));
+    this.#deselect();
   }
 
   #refresh() {
@@ -151,7 +159,7 @@ export class Board {
     if (this.o.showStatus) {
       const side = this.game.turn === 'w' ? 'brancas' : 'pretas';
       this.statusEl.textContent = this.o.free ? 'Movimento livre: qualquer peça, qualquer casa.'
-        : STATUS_TEXT[st]?.(side) ?? (this.o.mode === 'match' ? `Vez das ${side}` : '');
+        : STATUS_TEXT[st]?.(side) ?? (this.o.mode === 'match' || this.o.mode === 'guerra' ? `Vez das ${side}` : '');
     }
     if (this.tools.undo) this.tools.undo.disabled = this.game.history.length === 0;
   }
@@ -248,6 +256,15 @@ export class Board {
 
   #onSquare(sq) {
     if (this.locked) return;
+    if (this.armado) {
+      const code = this.armado;
+      this.armar(null);
+      this.game.add(sq, { color: code[0], type: code[1].toLowerCase() });
+      this.sync();
+      play('move');
+      this.o.onArmado?.(null, this);
+      return;
+    }
     if (this.o.interact === 'tap') { this.o.onTap?.(sq, this); return; }
     if (this.o.interact !== 'move' || this.promoEl) return;
     if (this.selected === sq) return this.#deselect();
@@ -344,7 +361,7 @@ export class Board {
   #dragStart(e) {
     if (this.o.interact !== 'move' || this.locked || this.promoEl || e.button > 0) return;
     const sq = this.#at(e.clientX, e.clientY);
-    if (!sq || !this.#canPick(sq)) return;
+    if (!sq || this.armado || !this.#canPick(sq)) return;
     this.drag = { sq, x: e.clientX, y: e.clientY, id: e.pointerId, p: this.pieceEls.find(p => p.square === sq), on: false };
   }
   #dragMove(e) {

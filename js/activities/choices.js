@@ -69,6 +69,7 @@ export function quiz(step, ctx) {
     const b = new Board({ interact: 'none', ...step.board });
     b.marks(step.board.marks);
     b.arrows(step.board.arrows);
+    b.labels(step.board.labels);
     out.push(b.el);
   } else if (step.clock) {
     out.push(relogio(step.clock));

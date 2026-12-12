@@ -190,3 +190,25 @@ dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
 @media (min-width: 980px) {
   .grid-auto:has(> .area-card:nth-child(6):last-child), .grid-auto:has(> .area-card:nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Tabuleiro livre: peças fora do tabuleiro e tela cheia ---------- */
+.free-palco { display: grid; gap: var(--sp-3); justify-items: center; min-width: 0; }
+.free-banco-box { display: grid; gap: var(--sp-1); width: 100%; }
+.free-banco { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-height: 52px; padding: var(--sp-2); border: 2px dashed var(--color-line, var(--line)); border-radius: var(--radius-md); background: var(--color-surface); }
+.free-peca { position: relative; display: grid; place-items: center; width: 48px; height: 48px; padding: 4px; border: 2px solid transparent; border-radius: var(--radius-sm); background: var(--color-bg, #fff); cursor: pointer; transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast); }
+.free-peca:hover { transform: translateY(-2px); border-color: var(--color-line, var(--line)); }
+.free-peca[aria-pressed="true"] { border-color: var(--color-highlight); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-highlight) 35%, transparent); }
+.free-peca .piece-svg, .free-peca svg { width: 100%; height: 100%; }
+.free-peca small { position: absolute; right: -6px; top: -6px; min-width: 20px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--color-primary); color: #fff; font: var(--fw-bold) 11px/18px var(--font-ui); }
+.free-banco-vazio { align-self: center; color: var(--color-ink-soft); font-size: var(--fs-sm); }
+.free-banco-dica { margin: 0; min-height: 1.3em; color: var(--color-ink-soft); font-size: var(--fs-sm); }
+.board.armado .sq, .armado .sq { cursor: copy; }
+.free-sair { display: none; }
+.free-palco.cheia { position: fixed; inset: 0; z-index: 200; grid-template-rows: auto auto auto; align-content: center; overflow: hidden auto; padding: var(--sp-4); background: var(--stage-bg, var(--color-stage-deep)); }
+.free-palco.cheia .board-wrap { width: min(94vw, calc(100vh - 250px)); }
+.free-palco.cheia .free-banco-box { width: min(94vw, 900px); }
+.free-palco.cheia .free-banco { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
+.free-palco.cheia .free-banco-dica { color: var(--color-stage-ink, #fff); text-align: center; }
+.free-palco.cheia .free-sair { display: inline-flex; }
+.free-palco.cheia .board-status { color: var(--color-stage-ink, #fff); }
+body.free-cheia { overflow: hidden; }

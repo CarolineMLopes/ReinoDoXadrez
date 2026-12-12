@@ -247,7 +247,7 @@ export const JOGO = {
     intro: ['Nem toda partida tem vencedor. O empate dá meio ponto a cada um e pode ocorrer de várias maneiras previstas nas regras. Conhecê-las evita discussões e oferece recursos a quem está em desvantagem.'],
     why: 'O aluno que conhece os empates defende melhor e não desperdiça vitórias.',
     concepts: [
-      ['Acordo', 'Só depois de 15 lances de cada lado (15 das brancas e 15 das pretas). Um jogador propõe depois de fazer seu lance; o outro aceita, recusa ou simplesmente joga, o que equivale a recusar.'],
+      ['Acordo', 'Os dois concordam com o empate (0,5 para cada). Restrições como “só após 15 lances” valem quando o regulamento do torneio prevê. Um jogador propõe depois de fazer seu lance; o outro aceita, recusa ou simplesmente joga, o que equivale a recusar.'],
       ['Afogamento', 'Quem tem a vez não está em xeque e não tem lance legal.'],
       ['Repetição de diagrama', 'A mesma posição aparece pela terceira vez, com o mesmo jogador a mover e as mesmas possibilidades de lance. Não precisa ser em lances seguidos. O empate deve ser reivindicado; na quinta repetição é automático.'],
       ['Falta de material', 'Nenhuma sequência de lances legais leva ao mate: rei contra rei, rei e bispo contra rei, rei e cavalo contra rei. É a chamada posição morta, e a partida termina na hora.'],

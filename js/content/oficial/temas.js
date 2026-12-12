@@ -266,7 +266,7 @@ export const OFICIAL = {
       '2. Falta de material: nenhum lado consegue dar mate por nenhuma sequência legal (rei contra rei; rei e bispo contra rei; rei e cavalo contra rei). Com peão no tabuleiro não é automático.',
       '3. Tripla repetição: a mesma posição três vezes (seguidas ou não), com as mesmas peças nas mesmas casas, a mesma vez de jogar e os mesmos direitos (roque, en passant). O xeque perpétuo costuma levar a ela.',
       '4. Regra dos 50 lances: 50 lances seguidos de cada lado sem lance de peão e sem captura; qualquer jogador pode reivindicar; a contagem recomeça. Raro entre iniciantes.',
-      '5. Acordo: só depois de 15 lances de cada lado (15 das brancas e 15 das pretas); propor com educação depois de fazer o lance e antes de apertar o relógio. Não é desistência.',
+      '5. Acordo: os dois concordam com o empate (0,5 para cada); propor com educação depois de fazer o lance e antes de apertar o relógio. Não é desistência. Restrições como “só após 15 lances” valem quando o regulamento do torneio prevê.',
       'Quando termina: afogamento, imediatamente; falta de material, quando constatada; repetição, ao ser reivindicada/aplicada; 50 lances, ao ser reivindicada; acordo, após aceitação mútua.',
     ],
     professor: ['A diferença entre mate e afogamento.', 'Que a repetição não precisa ser seguida.', 'Como e quando propor empate.'],

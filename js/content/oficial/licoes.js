@@ -264,6 +264,8 @@ export const MATES = {
   torre: '8/8/8/8/4k3/8/4K3/R7 w - - 0 1',
 };
 
+const RISCO = '8/8/8/8/1k6/R7/4K3/6R1 w - - 0 1';
+const MESMA_COLUNA = '8/8/8/8/4k3/8/R3K3/R7 w - - 0 1';
 const escadinha = lesson('escadinha', 'Mate escadinha (duas torres)', 'wR', [
   theory('Posição de referência', 'Rei preto **e4**; rei branco **e2**; torres em **a1** e **b1**. As torres se **alternam em fileiras vizinhas** e empurram o rei até a borda.', MATES.escadinha),
   demo('Passo a passo', 'Uma torre **bloqueia** a fileira; a outra dá **xeque** na fileira seguinte. O amarelo mostra as fileiras que o rei preto não pode usar.', MATES.escadinha, [
@@ -279,12 +281,20 @@ const escadinha = lesson('escadinha', 'Mate escadinha (duas torres)', 'wR', [
     { move: 'e7d8', text: 'Chegou à 8ª fileira: a última.', marks: { hl: rank(7) } },
     { move: 'b6b8', text: '**6. Tb8#**: xeque-mate na 8ª fileira. A torre de a7 tira a 7ª; a de b8 dá o xeque.', marks: { hl: [...rank(7), ...rank(8)], danger: ['d8'] }, arrows: [['b6', 'b8']] },
   ]),
-  theory('Torre em risco', 'Se o rei ameaçar uma torre, afaste-a **o máximo possível na mesma fileira** (coluna **a** ou **h**), mantendo o bloqueio.', '8/8/8/8/1k6/R7/4K3/7R w - - 0 1', { arrows: [['a3', 'h3']], marks: { danger: ['a3'] } }),
-  theory('Cuidados', 'Evite as duas torres **na mesma coluna**. Não deixe o **seu rei** no caminho das torres. Confira que o último lance é **xeque**: rei sem lances e sem xeque é **afogamento** (empate).', MATES.escadinha),
+  demo('Torre em risco', 'O rei chegou perto de uma torre? 🏃 Ela **foge para longe**, sem sair da fileira.', RISCO, [
+    { text: '⚠️ O rei preto **ameaça a torre** de a3 (vermelho).', marks: { danger: ['a3'], ring: ['b4'], hl: rank(3) } },
+    { move: 'a3h3', text: '✅ A torre vai **o mais longe possível** na mesma fileira (**a3 → h3**). Fica **longe do rei** e continua **bloqueando a 3ª fileira**.', marks: { hl: rank(3), good: ['h3'] }, arrows: [['a3', 'h3']] },
+  ]),
+  demo('Cuidados', 'Três cuidados para a escadinha dar certo:', MESMA_COLUNA, [
+    { text: '**1. Torres na mesma coluna** (a1 e a2): a **Torre 1** quer subir…', labels: { a1: '1', a2: '2' }, arrows: [['a1', 'a4']] },
+    { text: '…mas a **Torre 2** está no caminho! 🚫 **Torre não pula peça**: uma atrapalha a outra.', labels: { a1: '1', a2: '2' }, marks: { danger: ['a2'] }, arrows: [['a1', 'a4']] },
+    { fen: MATES.escadinha, text: '✅ Por isso, deixe as torres em **colunas diferentes** (a e b): cada uma sobe livre.', labels: { a1: '1', b1: '2' }, marks: { hl: [...file('a'), ...file('b')] } },
+    { text: '**2.** Não deixe o **seu rei** no caminho das torres. **3.** O último lance tem de ser **xeque**: rei sem lance e sem xeque é **afogamento** (empate).', marks: { ring: ['e2'] } },
+  ]),
   ask('O que cada torre faz na escadinha?', ['Uma bloqueia a fileira, a outra dá xeque', 'As duas dão xeque juntas', 'Uma protege a outra'], 0, 'Degraus alternados.', { board: { fen: '8/8/8/8/3k4/R7/4K3/1R6 b - - 0 1', marks: { hl: rank(3) } } }),
-  ask('Qual é o primeiro degrau?', ['A torre de a1 vai para a3', 'A torre de a1 vai para a4', 'O rei branco vai para d2'], 0, 'Bloqueiem a fileira logo abaixo do rei.', { board: { fen: MATES.escadinha, mode: 'match' } }),
-  ask('Qual lance dá o mate?', ['A torre de b2 vai para b8', 'A torre de a7 vai para a8', 'O rei branco vai para e3'], 0, 'A outra torre sobe para a 8ª.', { board: { fen: '3k4/R7/8/8/8/8/1R2K3/8 w - - 0 1', mode: 'match' } }),
-  ask('O rei preto ameaça a torre. O que fazer?', ['Afastá-la ao máximo na mesma fileira', 'Trocar as torres de coluna', 'Dar xeque com o rei'], 0, 'Mantenha o bloqueio.'),
+  ask('Qual lance das brancas para fazer o mate escadinha?', ['Torre 1 na fileira 3, para bloquear a passagem do rei', 'Torre 2 na fileira 4, para dar xeque', 'Rei branco em d2, para se aproximar'], 0, 'Bloqueiem a fileira logo abaixo do rei.', { board: { fen: MATES.escadinha, mode: 'match', labels: { a1: '1', b1: '2' } } }),
+  ask('Qual lance dá o mate?', ['A Torre 2 (b2) vai para b8', 'A Torre 1 (a7) vai para a8', 'O rei branco vai para e3'], 0, 'A outra torre sobe para a 8ª.', { board: { fen: '3k4/R7/8/8/8/8/1R2K3/8 w - - 0 1', mode: 'match', labels: { a7: '1', b2: '2' } } }),
+  ask('O rei preto ameaça a torre. O que fazer?', ['Afastá-la ao máximo na mesma fileira', 'Trocar as torres de coluna', 'Dar xeque com o rei'], 0, 'Mantenha o bloqueio.', { board: { fen: RISCO, mode: 'match', marks: { danger: ['a3'], hl: rank(3) } } }),
   yesNo('É bom deixar as duas torres na mesma coluna?', false, 'Evitem.'),
   ask('O rei preto ficou sem lances e não está em xeque. É…', ['Afogamento: empate', 'Xeque-mate', 'Xeque'], 0, 'Confiram que o último lance é xeque.'),
 ]);
@@ -298,48 +308,56 @@ const mateDama = lesson('dama', 'Mate com dama', 'wQ', [
     { text: 'O rei preto está na 4ª fileira.', marks: { hl: rank(3) } },
     { move: 'a1a3', text: '**Da3**: o rei preto não desce mais; só pode subir.', marks: { hl: rank(3) } },
   ]),
-  theory('3. Reis em “L”', 'Traga o seu rei (**Re3** ou **Rd3**) até ficar a uma **distância de cavalo** (em “L”) do rei preto. Assim ele controla casas de fuga sem atrapalhar a dama.', LQ, { marks: { ring: ['d5', 'e7'] } }),
-  theory('4. Dar um tempo', 'Reis em “L” e é a sua vez: mova a dama **uma casa só** na mesma fileira, mantendo o corte. O rei preto é que precisa se mexer e acaba **na frente** do seu.', LQ, { arrows: [['a6', 'b6']] }),
+  theory('3. Reis em “L”', 'Traga o seu rei (**Re3** ou **Rd3**) até ficar a uma **distância de cavalo** 🐴 (em **“L”**) do rei preto. Assim ele controla casas de fuga sem atrapalhar a dama.', LQ, { marks: { ring: ['d5', 'e7'] }, arrows: [['d5', 'd7', 'e7']] }),
+  demo('4. Dar um tempo', '📌 **Regra:** reis em **“L”** e é a sua vez? **Dê um tempo com a dama.**', LQ, [
+    { text: 'Reis em **“L”** e é a vez das brancas.', marks: { ring: ['d5', 'e7'] }, arrows: [['d5', 'd7', 'e7']] },
+    { move: 'a6b6', text: '⏳ A dama anda **uma casa só** (a6 → b6) e **continua cortando** a 6ª fileira.', marks: { hl: rank(6) }, arrows: [['a6', 'b6']] },
+    { text: '⚠️ **Cuidado para não afogar:** o rei preto ainda tem casas para andar (verde). Agora **ele** é que tem de se mexer e cai **na frente** do seu rei.', marks: { good: ['d7', 'e8', 'f8', 'f7'], hl: rank(6) } },
+  ]),
   demo('5. Xeque na oposição', 'Reis **frente a frente**, com uma casa entre eles: xeque da dama **na fileira do rei preto**.', OPOS_D, [
     { text: 'Oposição: rei branco **e3**, rei preto **e5**.', marks: { ring: ['e3', 'e5'] } },
     { move: 'a3a5', text: '**Da5+**: o rei branco segura d4, e4 e f4; o rei preto **recua uma fileira**.' },
     { move: 'e5e6', text: 'Repita o ciclo até a 8ª fileira.' },
   ]),
-  demo('A partida inteira, lance a lance', 'Da posição de referência até o mate: **cortar**, **aproximar o rei**, **dar um tempo** e **xeque na oposição**. O amarelo é a fileira que o rei preto não pode usar.', MATES.dama, [
-    { move: 'a1a3', text: '**1. Da3**: corta a 3ª fileira.', marks: { hl: rank(3) }, arrows: [['a1', 'a3']] },
-    { move: 'e4e5', text: '1… Re5: o rei preto só pode subir.', marks: { hl: rank(3) } },
-    { move: 'e2e3', text: '**2. Re3**: o rei branco se aproxima.', arrows: [['e2', 'e3']], marks: { hl: rank(3) } },
-    { move: 'e5f5', text: '2… Rf5: reis em **“L”**.', marks: { ring: ['e3', 'f5'] } },
-    { move: 'a3a4', text: '**3. Da4**: a dama corta a 4ª fileira, logo abaixo do rei.', marks: { hl: rank(4) }, arrows: [['a3', 'a4']] },
-    { move: 'f5e5', text: '3… Re5: reis **frente a frente** (oposição).', marks: { ring: ['e3', 'e5'], hl: rank(4) } },
-    { move: 'a4a5', text: '**4. Da5+**: xeque na oposição. O rei preto recua uma fileira.', marks: { hl: [...rank(4), ...rank(5)], danger: ['e5'] }, arrows: [['a4', 'a5']] },
-    { move: 'e5e6', text: '4… Re6.', marks: { hl: rank(5) } },
-    { move: 'e3e4', text: '**5. Re4**: o rei branco sobe junto.', arrows: [['e3', 'e4']], marks: { hl: rank(5) } },
-    { move: 'e6f6', text: '5… Rf6: reis em “L” de novo.', marks: { ring: ['e4', 'f6'], hl: rank(5) } },
-    { move: 'a5b5', text: '**6. Db5**: **dar um tempo**: a dama anda uma casa na mesma fileira e mantém o corte.', marks: { hl: rank(5) }, arrows: [['a5', 'b5']] },
-    { move: 'f6e6', text: '6… Re6: o rei preto teve de se mexer e caiu na oposição.', marks: { ring: ['e4', 'e6'], hl: rank(5) } },
-    { move: 'b5b6', text: '**7. Db6+**: xeque na oposição.', marks: { hl: [...rank(5), ...rank(6)], danger: ['e6'] }, arrows: [['b5', 'b6']] },
-    { move: 'e6e7', text: '7… Re7.', marks: { hl: rank(6) } },
-    { move: 'e4e5', text: '**8. Re5**.', arrows: [['e4', 'e5']], marks: { hl: rank(6) } },
-    { move: 'e7f7', text: '8… Rf7: reis em “L”.', marks: { ring: ['e5', 'f7'], hl: rank(6) } },
-    { move: 'b6c6', text: '**9. Dc6**: mais um tempo.', marks: { hl: rank(6) }, arrows: [['b6', 'c6']] },
-    { move: 'f7e7', text: '9… Re7: oposição.', marks: { ring: ['e5', 'e7'], hl: rank(6) } },
-    { move: 'c6c7', text: '**10. Dc7+**: o rei vai para a borda.', marks: { hl: [...rank(6), ...rank(7)], danger: ['e7'] }, arrows: [['c6', 'c7']] },
-    { move: 'e7e8', text: '10… Re8.', marks: { hl: rank(7) } },
-    { move: 'e5e6', text: '**11. Re6**.', arrows: [['e5', 'e6']], marks: { hl: rank(7) } },
-    { move: 'e8f8', text: '11… Rf8.', marks: { hl: rank(7) } },
-    { move: 'c7f7', text: '**12. Df7#**: **beijo fatal**. A dama encosta no rei, protegida pelo rei branco.', marks: { danger: ['f8'], ring: ['e6'] }, arrows: [['c7', 'f7']] },
+  demo('A partida inteira, lance a lance', 'Da posição de referência até o mate: a dama **corta**, o **rei se aproxima** e a dama dá **xeque na oposição**.', MATES.dama, [
+    { move: 'a1c3', text: '**1. Dc3**: a dama corta a passagem do rei preto.', arrows: [['a1', 'c3']] },
+    { move: 'e4f4', text: '1… Rf4.' },
+    { move: 'c3d3', text: '**2. Dd3**: a dama corta a **3ª fileira** e a **coluna d**.', marks: { hl: [...rank(3), ...file('d')] }, arrows: [['c3', 'd3']] },
+    { move: 'f4g4', text: '2… Rg4.' },
+    { move: 'e2f2', text: '**3. Rf2**: o rei branco se aproxima.', arrows: [['e2', 'f2']] },
+    { move: 'g4h4', text: '3… Rh4.' },
+    { move: 'f2g2', text: '**4. Rg2**: mais perto.', arrows: [['f2', 'g2']] },
+    { move: 'h4g4', text: '4… Rg4: reis **frente a frente** (oposição).', marks: { ring: ['g2', 'g4'] } },
+    { move: 'd3d4', text: '**5. Dd4+**: **xeque na oposição**. O rei preto recua.', marks: { danger: ['g4'], hl: rank(4) }, arrows: [['d3', 'd4']] },
+    { move: 'g4f5', text: '5… Rf5.' },
+    { move: 'g2g3', text: '**6. Rg3**: o rei branco sobe junto.', arrows: [['g2', 'g3']] },
+    { move: 'f5g5', text: '6… Rg5: oposição de novo.', marks: { ring: ['g3', 'g5'] } },
+    { move: 'd4d5', text: '**7. Dd5+**: xeque na oposição.', marks: { danger: ['g5'], hl: rank(5) }, arrows: [['d4', 'd5']] },
+    { move: 'g5g6', text: '7… Rg6.' },
+    { move: 'g3h4', text: '**8. Rh4**: o rei branco se aproxima.', arrows: [['g3', 'h4']] },
+    { move: 'g6f6', text: '8… Rf6.' },
+    { move: 'h4g4', text: '**9. Rg4**.', arrows: [['h4', 'g4']] },
+    { move: 'f6g6', text: '9… Rg6: oposição.', marks: { ring: ['g4', 'g6'] } },
+    { move: 'd5d6', text: '**10. Dd6+**: xeque na oposição.', marks: { danger: ['g6'], hl: rank(6) }, arrows: [['d5', 'd6']] },
+    { move: 'g6h7', text: '10… Rh7.' },
+    { move: 'g4g5', text: '**11. Rg5**.', arrows: [['g4', 'g5']] },
+    { move: 'h7g7', text: '11… Rg7: oposição.', marks: { ring: ['g5', 'g7'] } },
+    { move: 'd6d7', text: '**12. Dd7+**: o rei vai para a borda.', marks: { danger: ['g7'], hl: rank(7) }, arrows: [['d6', 'd7']] },
+    { move: 'g7f8', text: '12… Rf8.' },
+    { move: 'g5g6', text: '**13. Rg6**.', arrows: [['g5', 'g6']] },
+    { move: 'f8g8', text: '13… Rg8.' },
+    { move: 'd7g7', text: '**14. Dg7#**: **beijo fatal**! 💋 A dama na frente do rei, protegida pelo rei branco. (Também dava **Dd8#**, mate no fundo.)', marks: { danger: ['g8'], ring: ['g6'] }, arrows: [['d7', 'g7']] },
   ]),
   demo('Os dois mates finais', 'Rei preto **e8**, rei branco **e6**.', FIM_D, [
     { move: 'a7e7', text: '**Beijo fatal: De7#**. A dama encosta no rei, protegida pelo rei branco.', arrows: [['a7', 'e7']], marks: { danger: ['e8'], ring: ['e6'] } },
     { fen: FIM_D, move: 'a7a8', text: '**Mate no fundo: Da8#**. O rei branco tira a 7ª fileira.', arrows: [['a7', 'a8']], marks: { danger: ['e8'], hl: ['d7', 'e7', 'f7'] } },
   ]),
   theory('Alerta: afogamento!', 'Rei preto em **h8** e dama em **g6** ou **f7** sem dar xeque: o rei não tem lance e **não está em xeque** — **empate**. **Regra de ouro**: “Se eu jogar a dama aqui, o rei adversário está em xeque? Se não estiver, ele tem alguma casa para mexer?”', STALE, { marks: { hl: ['g8', 'g7', 'h7'] } }),
-  ask('Por que a dama não persegue o rei sozinha?', ['Ela corre o risco de ser capturada; precisa do rei', 'Porque anda pouco', 'Porque é proibido'], 0, 'Apostila, p.5.'),
-  ask('Qual é o primeiro lance?', ['A dama vai para a3 e corta a fileira', 'A dama dá xeque em a4', 'O rei branco vai para d2'], 0, 'A fileira logo abaixo do rei preto.', { board: { fen: MATES.dama, mode: 'match' } }),
-  ask('Reis em “L” e é a sua vez. O que fazer?', ['Mover a dama uma casa na mesma fileira', 'Dar xeque', 'Afastar o rei'], 0, 'Dar um tempo.', { board: { fen: LQ, mode: 'match', marks: { ring: ['d5', 'e7'] } } }),
-  ask('Reis frente a frente (oposição). O que fazer?', ['Xeque da dama na fileira do rei preto (a5)', 'Dar um tempo', 'Afastar o rei'], 0, 'O rei preto recua uma fileira.', { board: { fen: OPOS_D, mode: 'match', marks: { ring: ['e3', 'e5'] } } }),
-  ask('Qual lance é o beijo fatal?', ['A dama encosta no rei em e7', 'A dama vai para a6', 'O rei branco vai para d6'], 0, 'A dama protegida pelo rei.', { board: { fen: FIM_D, mode: 'match' } }),
+  ask('Quais são os tipos de mate que a Dama pode fazer?', ['Beijo fatal ou mate no fundo', 'Só o mate escadinha', 'Afogamento ou xeque'], 0, 'Os dois mates finais.'),
+  ask('Qual é o primeiro lance?', ['Dama vai para a fileira 3', 'Dama vai para a fileira 4', 'Dama vai para a fileira 5'], 0, 'A fileira logo abaixo do rei preto.', { board: { fen: MATES.dama, mode: 'match' } }),
+  ask('Reis em “L” e é a sua vez. O que fazer?', ['Dar um tempo com a Dama', 'Dar xeque', 'Afastar o rei'], 0, 'Dar um tempo.', { board: { fen: LQ, mode: 'match', marks: { ring: ['d5', 'e7'] } } }),
+  ask('Reis frente a frente (oposição). O que fazer?', ['Dar xeque com a Dama', 'Dar um tempo', 'Afastar o rei'], 0, 'O rei preto recua uma fileira.', { board: { fen: OPOS_D, mode: 'match', marks: { ring: ['e3', 'e5'] } } }),
+  ask('Qual lance é o beijo fatal?', ['Dama na frente do Rei', 'A dama vai para a6', 'O rei branco vai para d6'], 0, 'A dama protegida pelo rei.', { board: { fen: FIM_D, mode: 'match' } }),
   classify('7k/8/6Q1/8/8/8/8/4K3 b - - 0 1', ['check', 'mate', 'stalemate'], 'O rei preto está em xeque? Tem lance?', 'Xeque, xeque-mate ou afogamento?'),
 ]);
 
@@ -347,12 +365,24 @@ const OPOS_T = '8/8/8/4k3/8/R3K3/8/8 w - - 0 1';
 const FIM_T = '4k3/R7/4K3/8/8/8/8/8 w - - 0 1';
 const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
   theory('Posição de referência', 'Rei preto **e4**; rei branco **e2**; torre em **a1**. Mesma lógica do mate de dama: **corte de fileira**, reis em **“L”** e **oposição**.', MATES.torre),
-  demo('Passo a passo', 'A torre corta; o rei se aproxima; xeque na oposição.', MATES.torre, [
-    { move: 'a1a3', text: '**Ta3**: corta a 3ª fileira.', marks: { hl: rank(3) } },
-    { fen: OPOS_T, text: 'Reis em **oposição**: e3 contra e5.', marks: { ring: ['e3', 'e5'] } },
-    { move: 'a3a5', text: '**Ta5+**: o rei preto recua uma fileira.' },
-    { move: 'e5e6', text: 'Repita: reis em “L” → **tempo** de uma casa com a torre; reis em oposição → xeque.' },
+  theory('1. Ache o rei adversário', '👀 Em qual **fileira** está o rei preto? Rei em **e4** → **4ª fileira**.', MATES.torre, { marks: { ring: ['e4'], hl: rank(4) } }),
+  demo('2. Corte a passagem', '✂️ Coloque a torre na fileira **logo abaixo** do rei (a **3ª**).', MATES.torre, [
+    { text: 'O rei está na 4ª fileira. A de baixo é a **3ª**.', marks: { ring: ['e4'], hl: rank(3) } },
+    { move: 'a1a3', text: '**Ta3**: o rei **não desce mais**. 🚫', marks: { hl: rank(3) }, arrows: [['a1', 'a3']] },
   ]),
+  theory('3. Forme o “L” com os reis', '🐴 Aproxime o **seu rei** até formar um **“L”** (salto de cavalo) com o rei adversário.', '8/8/8/5k2/8/R3K3/8/8 b - - 0 1', { marks: { ring: ['e3', 'f5'], hl: rank(3) }, arrows: [['e3', 'e5', 'f5']] }),
+  demo('4. Espere a oposição', 'Agora é a vez do rei preto. Dois casos:', '8/8/8/5k2/R7/4K3/8/8 b - - 0 1', [
+    { text: 'A torre corta a 4ª fileira e os reis estão em **“L”**. Vez das pretas…', marks: { ring: ['e3', 'f5'], hl: rank(4) } },
+    { move: 'f5e5', text: '**Caso 1:** o rei entra na **oposição** (frente a frente). 👉 Hora do **xeque** (passo 5)!', marks: { ring: ['e3', 'e5'], hl: rank(4) } },
+    { fen: '8/8/5k2/R7/4K3/8/8/8 w - - 0 1', text: '**Caso 2:** o rei **fugiu para o lado** e os reis estão em **“L”**.', marks: { ring: ['e4', 'f6'], hl: rank(5) } },
+    { move: 'a5b5', text: '⏳ Dê um **tempo**: a torre anda **uma casa só** na mesma fileira. Agora o rei preto é que tem de se mexer.', marks: { hl: rank(5) }, arrows: [['a5', 'b5']] },
+  ]),
+  demo('5. Dê xeque e empurre', '⚡ Reis em **oposição**: xeque com a torre **na fileira do rei** adversário.', '8/8/8/8/4k3/R7/4K3/8 w - - 0 1', [
+    { text: 'Reis **frente a frente**: e2 e e4.', marks: { ring: ['e2', 'e4'], hl: rank(3) } },
+    { move: 'a3a4', text: '**Ta4+**: xeque! O seu rei segura as casas de baixo.', marks: { danger: ['e4'], hl: rank(4) }, arrows: [['a3', 'a4']] },
+    { move: 'e4e5', text: 'O rei preto **recua** para a **5ª fileira**. ⬆️', marks: { hl: rank(4) } },
+  ]),
+  theory('6. Repita até a borda', '🔁 Repita o ciclo: **corta → “L” → tempo → oposição → xeque**, até encostar o rei na **8ª fileira** e dar **xeque-mate**!', FIM_T, { marks: { ring: ['e6', 'e8'], hl: rank(7) } }),
   demo('A partida inteira, lance a lance', 'Da posição de referência até o mate. Mesmo método da dama; o amarelo é a fileira cortada pela torre.', MATES.torre, [
     { move: 'a1a3', text: '**1. Ta3**: corta a 3ª fileira.', marks: { hl: rank(3) }, arrows: [['a1', 'a3']] },
     { move: 'e4e5', text: '1… Re5.', marks: { hl: rank(3) } },
@@ -383,12 +413,13 @@ const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
   demo('Mate final', 'Reis em **oposição** na borda: rei preto **e8**, rei branco **e6**.', FIM_T, [
     { move: 'a7a8', text: '**Ta8#**. Com a torre o mate é sempre **à distância**, na borda, com os reis em oposição.', arrows: [['a7', 'a8']], marks: { danger: ['e8'], hl: ['d7', 'e7', 'f7'] } },
   ]),
-  theory('Diferenças para o mate de dama', 'Não existe **beijo fatal** com a torre. Se o rei ameaçar a torre, leve-a para **longe na mesma fileira** (a3 → h3). O risco de **afogamento é bem menor**: só não prenda o rei no canto antes da oposição.', '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', { arrows: [['a3', 'h3']], marks: { danger: ['a3'] } }),
-  ask('Qual é o primeiro lance?', ['A torre vai para a3 e corta a fileira', 'A torre dá xeque em a4', 'O rei branco vai para d2'], 0, 'A fileira logo abaixo do rei preto.', { board: { fen: MATES.torre, mode: 'match' } }),
-  ask('Reis frente a frente (oposição). O que fazer?', ['Xeque da torre na fileira do rei preto (a5)', 'Dar um tempo', 'Afastar o rei'], 0, 'O rei preto recua uma fileira.', { board: { fen: OPOS_T, mode: 'match', marks: { ring: ['e3', 'e5'] } } }),
-  ask('Qual lance dá o mate?', ['A torre vai para a8', 'A torre vai para e7', 'O rei branco vai para d6'], 0, 'Os reis estão frente a frente.', { board: { fen: FIM_T, mode: 'match' } }),
+  theory('7. Atenção: torre não dá beijo fatal', '⚠️ Com a **dama** dá para ficar **na frente do rei** (beijo fatal), porque ela anda na **diagonal**. A **torre não anda na diagonal**: o rei **foge** (verde)! Com a torre, o mate é sempre **à distância**.', '4k3/4R3/4K3/8/8/8/8/8 b - - 0 1', { marks: { good: ['d8', 'f8'], ring: ['e7'] } }),
+  theory('Torre em risco', 'Se o rei ameaçar a torre, leve-a para **longe na mesma fileira** (a3 → h3). O risco de **afogamento é bem menor**: só não prenda o rei no canto antes da oposição.', '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', { arrows: [['a3', 'h3']], marks: { danger: ['a3'] } }),
+  ask('Qual é o primeiro lance?', ['Torre vai para a fileira 3', 'Torre vai para a fileira 4', 'Torre vai para a fileira 5'], 0, 'A fileira logo abaixo do rei preto.', { board: { fen: MATES.torre, mode: 'match' } }),
+  ask('Reis frente a frente (oposição). O que fazer?', ['Dar xeque com a Torre', 'Dar um tempo com a Torre', 'Afastar o rei'], 0, 'O rei preto recua uma fileira.', { board: { fen: OPOS_T, mode: 'match', marks: { ring: ['e3', 'e5'] } } }),
+  ask('Qual lance dá o mate?', ['Torre na fileira 8', 'Torre na fileira 6', 'Rei branco na fileira 5'], 0, 'Os reis estão frente a frente.', { board: { fen: FIM_T, mode: 'match' } }),
   ask('Com a torre existe beijo fatal?', ['Não: o mate é sempre à distância', 'Sim, como com a dama'], 0, 'O rei preto capturaria a torre?', { keep: true }),
-  ask('O rei preto ameaça a torre. O que fazer?', ['Levar a torre para longe na mesma fileira (h3)', 'Mudar a torre de fileira', 'Deixar a torre onde está'], 0, 'Mantenham o corte.', { board: { fen: '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', mode: 'match', marks: { danger: ['a3'] } } }),
+  ask('O rei preto ameaça a torre. O que fazer?', ['Ir o mais longe possível com a Torre', 'Ficar parada com a Torre', 'Subir uma fileira com a Torre'], 0, 'Mantenham o corte.', { board: { fen: '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', mode: 'match', marks: { danger: ['a3'] } } }),
 ]);
 
 const mates = modulo('mates', 'Mates básicos', 'wQ', '#3d2a6b', 'Escadinha, dama e torre, com as posições da apostila.',
@@ -413,17 +444,28 @@ const roque = modulo('roque', 'Roque', 'wK', '#6a3fa5', 'O único lance em que d
         { text: 'Rei **e1 → c1**; torre **a1 → d1**.', arrows: [['e1', 'c1'], ['a1', 'd1']] },
         { move: 'e1c1', text: '**O-O-O**. Pretas: rei e8 → c8 e torre a8 → d8.' },
       ]),
+      demo('O rei que saiu e voltou', '❌ Se o rei **já se mexeu**, **não tem mais roque**, mesmo voltando para o lugar.', CASTLE, [
+        { text: 'Rei em **e1**: ainda pode rocar.', marks: { ring: ['e1'], good: ['g1', 'c1'] } },
+        { move: 'e1e2', text: 'O rei branco **anda** (e1 → e2)…', arrows: [['e1', 'e2']] },
+        { move: 'e8e7', text: '(as pretas jogam)' },
+        { move: 'e2e1', text: '…e **volta** para e1.', arrows: [['e2', 'e1']] },
+        { move: 'e7e8', text: '(as pretas jogam)' },
+        { text: 'Está no mesmo lugar, mas **já se mexeu**: 🚫 **não pode mais fazer o roque!**', marks: { ring: ['e1'], danger: ['g1', 'c1'] } },
+      ]),
       theory('Condições', '**1.** Rei e torre **nunca se moveram** (o rei que saiu e voltou perde o direito). **2.** Caminho **livre** entre eles (no O-O-O, b1/b8 também). **3.** O rei **não está em xeque**. **4.** O rei **não passa nem chega** a casa atacada.', CASTLE),
-      theory('b1 pode estar atacada', 'No roque maior, **b1** pode estar atacada: só a torre passa por ela. A restrição vale para as casas do **rei**: f1 e g1 (menor), d1 e c1 (maior).', 'r3k3/8/8/8/4b3/8/8/R3K3 w Q - 0 1', { arrows: [['e4', 'b1']] }),
+      theory('b1 pode estar atacada', 'No roque maior, **b1** pode estar atacada: só a torre passa por ela. A restrição vale para as casas do **rei**: f1 e g1 (menor), d1 e c1 (maior).', 'r3k3/8/8/8/4b3/8/8/R3K3 w Q - 0 1', { arrows: [['e4', 'b1']], marks: { danger: ['b1'], good: ['c1', 'd1'] } }),
       theory('Direito temporário', 'Com **f1 atacada**, não dá para fazer o roque menor **agora**, mas o direito **não se perde**. O roque maior continua possível.', '4kr2/8/8/8/8/8/8/R3K2R w KQ - 0 1', { arrows: [['f8', 'f1']], marks: { danger: ['f1'] } }),
-      theory('Em aula', 'Toque **primeiro no rei**, com **uma só mão**.', CASTLE, { marks: { ring: ['e1'] } }),
+      demo('Em aula: primeiro o rei', '✋ Com **uma só mão**: **primeiro o rei**, depois a torre.', CASTLE, [
+        { text: 'Toque **primeiro no rei**.', marks: { ring: ['e1'] } },
+        { fen: 'r3k2r/8/8/8/8/8/8/R5KR w kq - 0 1', text: '**1º** O **rei** anda **sozinho** duas casas (e1 → g1).', arrows: [['e1', 'g1']], marks: { ring: ['g1'] } },
+        { fen: 'r3k2r/8/8/8/8/8/8/R4RK1 b kq - 0 1', text: '**2º** Só depois a **torre pula o rei** e para do lado dele (h1 → f1). ✅', arrows: [['h1', 'f1']], marks: { ring: ['f1'] } },
+      ]),
       ask('O que é o roque?', ['O único lance em que duas peças se movem: rei e torre', 'Uma captura especial do peão', 'A promoção do rei'], 0, 'Protege o rei e ativa a torre.'),
-      ask('No roque menor das brancas, onde terminam rei e torre?', ['Rei g1, torre f1', 'Rei f1, torre g1', 'Rei c1, torre d1'], 0, 'Duas casas para o rei.', { board: { fen: CASTLE } }),
-      ask('No roque maior das brancas, onde terminam rei e torre?', ['Rei c1, torre d1', 'Rei b1, torre c1', 'Rei g1, torre f1'], 0, 'Duas casas para o rei.', { board: { fen: CASTLE } }),
-      yesNo('A torre de h1 já se moveu. Ainda dá para fazer O-O-O?', true, 'O direito do outro lado continua.'),
-      yesNo('O rei em xeque pode rocar?', false, 'Condição 3.'),
-      yesNo('b1 está atacada. O roque maior é permitido?', true, 'Só a torre passa por b1.', { board: { fen: 'r3k3/8/8/8/4b3/8/8/R3K3 w Q - 0 1', mode: 'match', arrows: [['e4', 'b1']] } }),
-      ask('f1 está atacada. O que acontece?', ['Não posso rocar menor agora, mas não perco o direito', 'Perco o roque para sempre', 'Posso rocar normalmente'], 0, 'Direito temporário.'),
+      ask('O roque menor é feito com qual torre?', ['Torre do rei', 'Torre da dama', 'As duas torres'], 0, 'O lado do rei.', { board: { fen: CASTLE } }),
+      ask('O roque maior é feito com qual torre?', ['Torre da dama', 'Torre do rei', 'As duas torres'], 0, 'O lado da dama.', { board: { fen: CASTLE } }),
+      yesNo('As duas torres já se moveram. Ainda dá para fazer o roque?', false, 'Sem torre que nunca se mexeu, não tem roque.'),
+      yesNo('A casa entre o rei e a torre está sob ataque. Posso fazer o roque?', false, 'O rei não passa por casa atacada.', { board: { fen: '4kr2/8/8/8/8/8/8/4K2R w K - 0 1', mode: 'match', arrows: [['f8', 'f1']], marks: { danger: ['f1'] } } }),
+      yesNo('O rei está em xeque. Posso fazer o roque para fugir do xeque?', false, 'Rei em xeque não faz roque.', { board: { fen: '4r1k1/8/8/8/8/8/8/4K2R w K - 0 1', mode: 'match', arrows: [['e8', 'e1']], marks: { danger: ['e1'] } } }),
       ask('Ao rocar, qual peça se toca primeiro?', ['O rei', 'A torre', 'Tanto faz'], 0, 'Com uma só mão.'),
     ]),
   ]);
@@ -433,7 +475,7 @@ const EP = '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1';
 const enpassant = modulo('enpassant', 'En passant', 'wP', '#5b6b1e', 'A captura “de passagem”.',
   'Reconhecer as condições do en passant e executá-lo com segurança.', [
     lesson('enpassant', 'En passant', 'wP', [
-      theory('Origem', '“**De passagem**”. Existe para que o **avanço de duas casas** não deixe o peão escapar do ataque de um peão adversário.', EP_ANTES, { marks: { hl: ['d6'] } }),
+      theory('Origem', '🇫🇷 “**En passant**” vem do **francês** e significa “**de passagem**”. Existe para que o **avanço de duas casas** não deixe o peão adversário **escapar do ataque** de um peão.', EP_ANTES, { marks: { hl: ['d6'] } }),
       demo('Como acontece', 'Peão branco na **5ª fileira**; peão preto da **coluna vizinha** avança duas casas.', EP_ANTES, [
         { move: 'd7d5', text: 'd7 → d5: passou por d6, a **casa fantasma**.' },
         { text: 'Se tivesse parado em d6, seria capturado normalmente.', marks: { hl: ['d6'] } },
@@ -454,6 +496,7 @@ const enpassant = modulo('enpassant', 'En passant', 'wP', '#5b6b1e', 'A captura 
   ]);
 
 const AFOGA = '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1';
+const OUTRA_PECA = '7k/5Q2/8/8/p7/8/8/4K3 b - - 0 1';
 const REPETE = '6k1/5p2/6p1/8/8/8/5PPP/3Q2K1 w - - 0 1';
 const CINQUENTA = '8/8/4k3/8/8/2K5/P7/R6r w - - 0 1';
 const empates = modulo('empates', 'Tipos de empate', 'wK', '#4b5563', 'Cinco formas de a partida terminar empatada.',
@@ -467,13 +510,20 @@ const empates = modulo('empates', 'Tipos de empate', 'wK', '#4b5563', 'Cinco for
         { fen: AFOGA, text: 'Compare com o **mate**: a dama vai para **g7**, protegida pelo rei.', arrows: [['g1', 'g7']] },
         { move: 'g1g7', text: '**Dg7#**: agora o rei **está em xeque** e não tem fuga. No mate o rei está **ameaçado**; no afogamento, “tranquilo”, mas preso.', marks: { danger: ['h8'] } },
       ], { mode: 'match' }),
+      demo('Regra da outra peça', '☝️ Só é afogamento quando **nenhuma peça** tem lance.', OUTRA_PECA, [
+        { text: 'O rei preto **não tem casa segura** (vermelho) e **não está em xeque**…', marks: { ring: ['h8'], danger: ['g8', 'g7', 'h7'] } },
+        { text: '…mas o **peão** de a4 ainda pode andar! 👉 **Não é afogamento.**', marks: { ring: ['a4'], good: ['a3'] }, arrows: [['a4', 'a3']] },
+        { move: 'a4a3', text: 'As pretas jogam o peão e **o jogo continua**.' },
+        { fen: STALE, text: 'Sem o peão, **nenhuma peça** tem lance: agora **é afogamento** (empate). 🤝', marks: { ring: ['h8'], danger: ['g8', 'g7', 'h7'] } },
+      ], { mode: 'match' }),
       demo('2. Falta de material', 'Nenhum lado consegue dar mate **de jeito nenhum**: a partida acaba empatada.', '8/8/4k3/8/8/3K4/8/8 w - - 0 1', [
         { text: '**Rei contra rei**: um rei nunca dá mate no outro.', marks: { ring: ['d3', 'e6'] } },
         { fen: '8/8/4k3/8/8/3KB3/8/8 w - - 0 1', text: '**Rei e bispo** contra rei: o bispo sozinho não consegue.', marks: { ring: ['e3'] } },
         { fen: '8/8/4k3/8/8/3KN3/8/8 w - - 0 1', text: '**Rei e cavalo** contra rei: o cavalo sozinho também não.', marks: { ring: ['e3'] } },
         { fen: '8/8/4k3/8/8/3K4/4P3/8 w - - 0 1', text: 'Com um **peão**, **não** é empate: ele pode virar dama!', arrows: [['e2', 'e8']], marks: { good: ['e8'] } },
       ], { mode: 'match' }),
-      demo('3. Tripla repetição', 'A **mesma posição** aparece **três vezes**. Aqui as brancas repetem **o mesmo xeque**, **Dd8+**, três vezes seguidas (**xeque perpétuo**).', REPETE, [
+      theory('3. Tripla repetição', '🔁 A **mesma posição exata** aparece **3 vezes** (seguidas ou não), com a **mesma vez de jogar** e os **mesmos direitos** (roque, en passant): **empate**. Muitas vezes acontece no **xeque perpétuo**: xeques seguidos que repetem a posição 3 vezes. ⚠️ Xeques em posições **diferentes** **não** dão empate automático.', '3Q2k1/5p2/6p1/8/8/8/5PPP/6K1 b - - 0 1', { marks: { ring: ['d8'], danger: ['g8'] } }),
+      demo('Xeque perpétuo, lance a lance', 'As brancas repetem **o mesmo xeque**, **Dd8+**, e a posição se repete **3 vezes**.', REPETE, [
         { move: 'd1d8', text: '**1º xeque: Dd8+.** Guarde esta posição: é a **1ª vez**.', arrows: [['d1', 'd8']], marks: { danger: ['g8'], ring: ['d8'] } },
         { move: 'g8g7', text: '1… Rg7: o rei foge.' },
         { move: 'd8d4', text: '2. Dd4+: a dama volta dando xeque pela diagonal.', arrows: [['d8', 'd4']] },
@@ -491,11 +541,11 @@ const empates = modulo('empates', 'Tipos de empate', 'wK', '#4b5563', 'Cinco for
         { text: '…e assim por diante. Se chegar a **50 lances de cada lado**, pode-se pedir o **empate**.' },
         { move: 'a2a3', text: '**Um peão andou: o contador volta a 0!** Uma **captura** também zera a contagem.', arrows: [['a2', 'a3']], marks: { good: ['a3'] } },
       ], { mode: 'match' }),
-      demo('5. Acordo', 'Os dois combinam o empate, mas só **depois de 15 lances de cada lado** (15 das brancas e 15 das pretas). Empate por acordo **não é desistência**. Veja a ordem certa:', START, [
-        { text: '**Antes:** confira se já foram **15 lances das brancas** e **15 lances das pretas**. Antes disso, ninguém pode propor o empate.' },
+      demo('5. Acordo', '🤝 Os dois **concordam** em empatar: **meio ponto (0,5) para cada**. Não é **desistência**: na desistência, um admite a derrota e o outro leva o **ponto inteiro**. Veja a ordem certa:', START, [
         { move: 'e2e4', text: '**1º** Faça o **seu lance**.', arrows: [['e2', 'e4']] },
         { text: '**2º** Diga com educação: **“Proponho empate.”**' },
         { text: '**3º** Só então **aperte o relógio**. O adversário aceita ou recusa e, se recusar, o jogo continua.' },
+        { text: '📋 Regras como “só depois de 15 lances” valem **quando o regulamento do torneio** pedir.' },
       ]),
       { type: 'theory', title: 'Acordo: antes de apertar o relógio', text: 'Jogou, propôs e **só depois** apertou. Nunca proponha **antes** de fazer o lance nem na vez do adversário.', clock: { w: '06:40', b: '07:15', ativo: 'w', legenda: 'As brancas jogaram e propuseram o empate: agora apertam o relógio.' } },
       demo('Resumo: os cinco empates', 'Aperte **Conferir** e diga o nome de cada empate antes de ler.', '7k/8/5KQ1/8/8/8/8/8 b - - 0 1', [
@@ -508,14 +558,16 @@ const empates = modulo('empates', 'Tipos de empate', 'wK', '#4b5563', 'Cinco for
         { fen: '8/8/3k4/8/8/P1K5/8/1R5r w - - 0 1', text: 'E 50 lances de cada lado sem peão e sem captura?' },
         { text: '**Regra dos 50 lances**: termina **ao ser reivindicada**.' },
         { fen: START, text: 'E quando os dois combinam?' },
-        { text: '**Acordo**: depois de **15 lances de cada lado**; termina **quando os dois aceitam**.' },
+        { text: '**Acordo**: os dois aceitam, **0,5 ponto para cada**; termina **quando os dois aceitam**.' },
       ], { mode: 'match', nextLabel: 'Conferir' }),
       ask('No empate, cada jogador recebe…', ['Meio ponto', 'Um ponto', 'Nada'], 0, 'Ninguém vence.'),
-      ask('A partir de quando pode propor o empate por acordo?', ['Depois de 15 lances de cada lado', 'A qualquer momento', 'Depois de 5 lances'], 0, '15 lances das brancas e 15 das pretas.'),
+      ask('Qual a diferença entre acordo e desistência?', ['No acordo os dois aceitam o empate; na desistência um admite a derrota', 'São a mesma coisa', 'No acordo, quem propôs perde'], 0, 'No acordo, os dois concordam.'),
+      yesNo('O rei não tem casa e não está em xeque, mas um peão ainda pode andar. É afogamento?', false, 'Regra da outra peça.', { board: { fen: OUTRA_PECA, mode: 'match', marks: { ring: ['a4'] } } }),
       classify(STALE, ['check', 'mate', 'stalemate'], 'O rei preto está em xeque?', 'Xeque, xeque-mate ou afogamento?'),
       ask('Rei e cavalo contra rei. Resultado?', ['Empate por falta de material', 'Vitória do cavalo', 'A partida continua'], 0, 'Dá para dar mate?', { board: { fen: '8/8/4k3/8/8/3KN3/8/8 w - - 0 1' } }),
       ask('A dama deu o mesmo xeque, Dd8+, três vezes, e a posição se repetiu 3 vezes. Resultado?', ['Empate por repetição', 'Vitória das brancas', 'A partida continua para sempre'], 0, 'Xeque perpétuo.', { board: { fen: '3Q2k1/5p2/6p1/8/8/8/5PPP/6K1 b - - 0 1', marks: { ring: ['d8'] } } }),
       yesNo('A repetição precisa ser em lances seguidos?', false, 'Seguidas ou não.'),
+      yesNo('Xeques seguidos em posições diferentes dão empate automático?', false, 'Só a mesma posição 3 vezes.'),
       ask('Na regra dos 50 lances, o que zera a contagem?', ['Lance de peão ou captura', 'Um xeque', 'Um roque'], 0, 'Apostila, p.8.', { board: { fen: CINQUENTA, arrows: [['a2', 'a3']] } }),
       ask('Quando se propõe empate?', ['Depois de fazer o lance e antes de apertar o relógio', 'Antes de fazer o lance', 'Na vez do adversário'], 0, 'Apostila, p.8.'),
       ask('O afogamento termina a partida…', ['Na hora', 'Só se alguém reivindicar', 'Depois de 50 lances'], 0, 'Quando a partida termina.'),
