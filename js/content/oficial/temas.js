@@ -323,7 +323,7 @@ export const OFICIAL = {
       'Avalie o saldo líquido de toda a sequência. Regra de ouro: Saldo da jogada = Valor ganho − Valor perdido. Pergunte sempre: “O que o adversário pode capturar de volta?”',
       'Troca ruim: ganhar um peão (1) e perder uma torre (5) = −4; evitar, a não ser num sacrifício calculado.',
       'Troca igual: bispo (3) por cavalo (3) = 0; ainda pode mudar a posição.',
-      'Troca boa: dama (9 na teoria, 10 na aula) por cavalo (3) = +6 (ou +7).',
+      'Troca boa: dama (10) por cavalo (3) = +7.',
       'Atenção: recapturas em cadeia e lances intermediários (um xeque); não conte só pontos — ativação, segurança do rei e peão passado também contam.',
     ],
     professor: ['A regra de ouro do saldo.', 'A tabela: ruim (negativo) evitar; igual (0) avaliar; boa (positivo) vantajosa.'],
@@ -332,9 +332,9 @@ export const OFICIAL = {
     demonstracao: ['As três trocas, com a recaptura.'],
     exercicios: ['Calcular saldos.', 'Classificar trocas em ruim, igual ou boa.'],
     atencao: ['Esquecer a recaptura.', 'Contar só pontos.'],
-    revisao: ['Saldo = ganho − perdido.', 'Ruim −4, igual 0, boa +6 (ou +7).'],
+    revisao: ['Saldo = ganho − perdido.', 'Ruim −4, igual 0, boa +7.'],
     perguntas: [['Qual é a regra de ouro do ganho de material?', 'Saldo da jogada = valor ganho − valor perdido; perguntar o que o adversário pode capturar de volta.'], ['Ganhar um peão e perder uma torre: qual o saldo?', '1 − 5 = −4: troca ruim.'], ['Ganhar a dama e perder um cavalo: qual o saldo?', '9 − 3 = +6 (ou 10 − 3 = +7 na tabela da aula): troca boa.']],
-    notas: ['A apostila apresenta a troca boa como +6 (dama 9) e usa 10 na tabela da aula; o site mostra os dois valores (+6 / +7) para não haver contradição.'],
+    notas: ['A aula usa a dama valendo 10 (troca boa +7); a apostila cita também a referência clássica 9 (+6) só para o professor.'],
   },
 };
 

@@ -512,7 +512,7 @@ export const SECOES = [
       { k: 'ul', items: [
         '**Troca ruim (desfavorável):** captura-se uma peça de menor valor e perde-se outra de maior valor. Exemplo: ganhar 1 peão (1 ponto) e perder 1 torre (5 pontos) resulta em um saldo de 1 − 5 = **−4 pontos**. Em regra, deve-se evitar esse tipo de troca, salvo quando houver um sacrifício tático calculado que leve a mate ou a um ganho maior adiante.',
         '**Troca igual (neutra):** trocam-se peças de valor equivalente, alterando a configuração do tabuleiro sem mudar a balança material. Exemplo: ganhar 1 bispo (3 pontos) e perder 1 cavalo (3 pontos) resulta em um saldo de 3 − 3 = **0 ponto**. Embora o saldo seja zero, a troca pode beneficiar quem prefere bispos a cavalos, aliviar a pressão ou abrir/fechar linhas.',
-        '**Troca boa (favorável):** captura-se uma peça de maior valor entregando uma de menor valor. Exemplo: ganhar 1 dama (9 pontos na referência clássica, ou 10 na tabela simplificada para a sala de aula) por 1 cavalo (3 pontos) gera saldo positivo: **+6 pontos** usando o valor 9, ou **+7 pontos** usando o valor 10.',
+        '**Troca boa (favorável):** captura-se uma peça de maior valor entregando uma de menor valor. Exemplo: ganhar 1 dama (10 pontos) por 1 cavalo (3 pontos) gera saldo positivo: **10 − 3 = +7 pontos**. (Na referência clássica a dama vale 9, o que daria +6; com a turma, use a tabela da aula: +7.)',
       ] },
       { k: 'nota', text: '**Atenção:** nas aulas e atividades usa-se a tabela da sala de aula (Dama = 10). Por isso, nesse exemplo, o saldo considerado é **+7**.' },
       { k: 'h4', text: 'Os três exemplos no tabuleiro' },
@@ -523,7 +523,7 @@ export const SECOES = [
       { k: 'table', head: ['Tipo de troca', 'O que acontece', 'Saldo material', 'Orientação ao aluno'], rows: [
         ['Troca ruim', 'Perde-se uma peça mais valiosa do que a peça ganha', 'Negativo (ex.: −4)', 'Evitar, a menos que haja compensação clara, como um mate'],
         ['Troca igual', 'Ganha-se e perde-se peças de mesmo valor', 'Zero (0)', 'Avaliar se a posição fica mais confortável ou simples'],
-        ['Troca boa', 'Ganha-se uma peça mais valiosa do que a peça entregue', 'Positivo (ex.: +6)', 'Costuma ser vantajosa, desde que não abra brechas graves'],
+        ['Troca boa', 'Ganha-se uma peça mais valiosa do que a peça entregue', 'Positivo (ex.: +7)', 'Costuma ser vantajosa, desde que não abra brechas graves'],
       ] },
       { k: 'h4', text: 'Pontos de atenção para não errar na contagem' },
       { k: 'ul', items: [

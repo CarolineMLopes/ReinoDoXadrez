@@ -578,8 +578,8 @@ const empates = modulo('empates', 'Tipos de empate', 'wK', '#4b5563', 'Cinco for
       ask('A dama deu o mesmo xeque, Dd8+, três vezes, e a posição se repetiu 3 vezes. Resultado?', ['Empate por repetição', 'Vitória das brancas', 'A partida continua para sempre'], 0, 'Xeque perpétuo.', { board: { fen: '3Q2k1/5p2/6p1/8/8/8/5PPP/6K1 b - - 0 1', marks: { ring: ['d8'] } } }),
       yesNo('A repetição precisa ser em lances seguidos?', false, 'Seguidas ou não.'),
       yesNo('Xeques seguidos em posições diferentes dão empate automático?', false, 'Só a mesma posição 3 vezes.'),
-      ask('Na regra dos 50 lances, o que zera a contagem?', ['Lance de peão ou captura', 'Um xeque', 'Um roque'], 0, 'Apostila, p.8.', { board: { fen: CINQUENTA, arrows: [['a2', 'a3']] } }),
-      ask('Quando se propõe empate?', ['Depois de fazer o lance e antes de apertar o relógio', 'Antes de fazer o lance', 'Na vez do adversário'], 0, 'Apostila, p.8.'),
+      ask('Na regra dos 50 lances, o que zera a contagem?', ['Lance de peão ou captura', 'Um xeque', 'Um roque'], 0, 'Pense no lance que não tem volta.', { board: { fen: CINQUENTA, arrows: [['a2', 'a3']] } }),
+      ask('Quando se propõe empate?', ['Depois de fazer o lance e antes de apertar o relógio', 'Antes de fazer o lance', 'Na vez do adversário'], 0, 'A proposta vem junto com o seu lance.'),
       ask('O afogamento termina a partida…', ['Na hora', 'Só se alguém reivindicar', 'Depois de 50 lances'], 0, 'Quando a partida termina.'),
     ]),
   ]);
@@ -651,6 +651,10 @@ const ILUSTRA = 'r4rk1/pp3ppp/8/8/8/5N2/5PPP/R4RK1 w - - 0 1';
 const TROCA_RUIM = '4k3/8/2p5/3p4/8/8/8/3RK3 w - - 0 1';
 const TROCA_IGUAL = '4k3/8/2p5/3n4/8/8/6B1/4K3 w - - 0 1';
 const TROCA_BOA = '4k3/8/2p5/3q4/8/4N3/8/4K3 w - - 0 1';
+// Resumo: posições de jogo, para a turma descobrir sozinha quem defende a peça capturada.
+const RESUMO_RUIM = '5kb1/4p2p/8/3r4/1p6/1P4P1/5P2/3QK3 w - - 0 1';
+const RESUMO_IGUAL = '8/2k5/2p5/3P4/8/4KN2/8/8 w - - 0 1';
+const RESUMO_BOA = '3r1rk1/p1pnb1pp/1p1qpn2/3p4/1B1P2P1/N1PBNQ2/PP2PP1P/3R1RK1 w - - 0 1';
 const vantagem = modulo('vantagem', 'Vantagem e ganho de material', 'wQ', '#7a4a12', 'Valor das peças e saldo das trocas.',
   'Contar o material e calcular o saldo de uma troca.', [
     lesson('material', 'Vantagem no tabuleiro', 'wQ', [
@@ -665,8 +669,8 @@ const vantagem = modulo('vantagem', 'Vantagem e ganho de material', 'wQ', '#7a4a
         { text: '**Compare:** brancas **16**, pretas **15**. Vantagem de **+1** para as brancas. (Os reis não entram na conta.)' },
       ]),
       theory('Material não é tudo', 'Avalie as trocas: dar uma torre (5) por um bispo (3) costuma ser ruim. Considere também a **posição**: atividade das peças, **segurança do rei** e estrutura de peões.', ILUSTRA),
-      ask('Quanto vale a torre?', ['5', '3', '10'], 0, 'Tabela da apostila.'),
-      ask('Na tabela da apostila, a dama vale…', ['10 (cerca de 9 na teoria)', '5', '3'], 0, 'Duas torres.'),
+      ask('Quanto vale a torre?', ['5', '3', '10'], 0, 'Vale mais que o bispo.'),
+      ask('A dama vale…', ['10 (cerca de 9 na teoria)', '5', '3'], 0, 'Duas torres.'),
       ask('Brancas: 3 peões, 1 cavalo e 2 torres. Pretas: 5 peões e 2 torres. Quem tem vantagem?', ['Brancas, +1', 'Pretas, +2', 'Ninguém'], 0, '16 contra 15.'),
       yesNo('Material é a única coisa que importa?', false, 'Pense na segurança do rei.'),
     ]),
@@ -688,21 +692,24 @@ const vantagem = modulo('vantagem', 'Vantagem e ganho de material', 'wQ', '#7a4a
         { text: 'O cavalo de e3 pode capturar a dama de d5, protegida pelo peão de c6.', arrows: [['e3', 'd5']], marks: { ring: ['d5'], danger: ['c6'] } },
         { move: 'e3d5', text: '**Cxd5**: as brancas ganham **10** (a dama).', marks: { good: ['d5'] } },
         { move: 'c6d5', text: '**cxd5**: as brancas perdem **3** (o cavalo).', arrows: [['c6', 'd5']], marks: { danger: ['d5'] } },
-        { text: 'Saldo: **10 − 3 = +7** (ou 9 − 3 = +6). Troca **boa**: vantajosa.' },
+        { text: 'Saldo: **10 − 3 = +7**. Troca **boa**: vantajosa.' },
       ], { mode: 'match' }),
-      { type: 'demo', title: 'Resumo: confira as trocas', text: 'Pergunte à turma se a troca é **ruim**, **igual** ou **boa** e só depois aperte **Conferir**.', fen: TROCA_RUIM, mode: 'match', nextLabel: 'Conferir', frames: [
-        { text: '**Txd5 cxd5**: torre por peão. Ruim, igual ou boa?', arrows: [['d1', 'd5'], ['c6', 'd5']] },
-        { text: '**Ruim**: 1 − 5 = **−4** → evitar.', arrows: [['d1', 'd5'], ['c6', 'd5']], marks: { danger: ['d1'] } },
-        { fen: TROCA_IGUAL, text: '**Bxd5 cxd5**: bispo por cavalo. Ruim, igual ou boa?', arrows: [['g2', 'd5'], ['c6', 'd5']] },
-        { text: '**Igual**: 3 − 3 = **0** → avaliar.', arrows: [['g2', 'd5'], ['c6', 'd5']], marks: { ring: ['g2', 'd5'] } },
-        { fen: TROCA_BOA, text: '**Cxd5 cxd5**: cavalo por dama. Ruim, igual ou boa?', arrows: [['e3', 'd5'], ['c6', 'd5']] },
-        { text: '**Boa**: 10 − 3 = **+7** (ou +6) → vantajosa.', arrows: [['e3', 'd5'], ['c6', 'd5']], marks: { good: ['d5'] } },
+      { type: 'demo', title: 'Resumo: confira as trocas', text: 'Pergunte à turma se a troca é **ruim**, **igual** ou **boa** e só depois aperte **Conferir**.', fen: RESUMO_RUIM, mode: 'match', nextLabel: 'Conferir', frames: [
+        { text: '**Exemplo 1.** A **dama** branca captura a **torre** de d5. Ruim, igual ou boa?', marks: { ring: ['d1', 'd5'] } },
+        { text: '**Ruim**: 5 − 10 = **−5** → evitar. O **bispo** de g8 defende a torre e captura a dama de volta.', arrows: [['d1', 'd5'], ['g8', 'd5']], marks: { danger: ['d5'] } },
+        { fen: RESUMO_IGUAL, text: '**Exemplo 2.** O **peão** de d5 captura o **peão** de c6. Ruim, igual ou boa?', marks: { ring: ['d5', 'c6'] } },
+        { text: '**Igual**: 1 − 1 = **0** → avaliar. O rei preto captura de volta.', arrows: [['d5', 'c6'], ['c7', 'c6']], marks: { danger: ['c6'] } },
+        { move: 'd5c6', text: '**dxc6**: o peão branco captura.', arrows: [['d5', 'c6']] },
+        { move: 'c7c6', text: '**Rxc6**: o rei preto captura de volta.', arrows: [['c7', 'c6']] },
+        { text: 'Sobrou só o **cavalo** branco. Rei e cavalo **não dão mate**: **empate** por falta de material.', marks: { ring: ['f3'] } },
+        { fen: RESUMO_BOA, text: '**Exemplo 3.** O **bispo** de b4 captura a **dama** de d6. Ruim, igual ou boa?', marks: { ring: ['b4', 'd6'] } },
+        { text: '**Boa**: 10 − 3 = **+7** → vantajosa. O **bispo** de e7 ou o **peão** de c7 capturam de volta, mas a dama já foi.', arrows: [['b4', 'd6'], ['e7', 'd6'], ['c7', 'd6']], marks: { danger: ['d6'] } },
         { text: 'Atenção às **recapturas em cadeia** e a lances intermediários (um xeque). Não conte só pontos: atividade, segurança do rei e **peão passado** também contam.' },
       ] },
       ask('Qual pergunta fazer antes de capturar?', ['O que o adversário pode capturar de volta?', 'Qual peça é mais bonita?', 'Quantos lances faltam?'], 0, 'Regra de ouro.'),
       ask('Ganhar um peão e perder uma torre dá saldo…', ['−4', '+4', '0'], 0, '1 − 5.'),
       ask('Trocar bispo por cavalo dá saldo…', ['0', '+3', '−3'], 0, '3 − 3.'),
-      ask('Ganhar a dama e perder um cavalo dá saldo…', ['+7 (ou +6)', '−7', '+3'], 0, '10 − 3.'),
+      ask('Ganhar a dama e perder um cavalo dá saldo…', ['+7', '−7', '+3'], 0, '10 − 3.'),
       yesNo('A dama branca deve capturar o peão de d6?', false, 'Quem recaptura?', { board: { fen: '4k3/2p5/3p4/8/8/8/8/3QK3' }, explain: 'O peão de c7 recaptura: 1 − 10 = −9.' }),
     ]),
   ]);
