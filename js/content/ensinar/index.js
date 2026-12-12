@@ -11,7 +11,7 @@ export const PARTES = [
   { id: 'ensinando-o-jogo', titulo: 'Ensinando o jogo', texto: 'As peças, as regras, o xeque e o xeque-mate: o que mostrar, em que ordem e com quais frases.', licoes: PARTE2 },
   { id: 'os-alunos', titulo: 'Conhecendo os alunos', texto: 'Crianças, idades diferentes e níveis diferentes na mesma turma.', licoes: PARTE3 },
   { id: 'a-aula', titulo: 'A aula na prática', texto: 'Organizar a turma, conduzir a aula, perceber as dificuldades e avaliar.', licoes: PARTE4 },
-  { id: 'na-escola', titulo: 'O xadrez na escola', texto: 'O raciocínio lógico e o xadrez nas aulas de Educação Física.', licoes: PARTE5 },
+  { id: 'na-escola', titulo: 'O xadrez na escola', texto: 'O raciocínio lógico e revezamentos de Educação Física que levam ao tabuleiro da mesa.', licoes: PARTE5 },
 ];
 
 /**
