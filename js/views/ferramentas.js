@@ -56,7 +56,7 @@ const imprimir = () => h('button', { class: 'btn', type: 'button', onclick: () =
 
 // ---------- painel das ferramentas ----------
 const FERRAMENTAS = [
-  ['Planejador de aulas', 'doc', 'Planos prontos de 30, 40 ou 50 minutos, por faixa de série e nível.', '#/planos', 'completo'],
+  ['Planejador de aulas', 'doc', 'Planos prontos de 30, 40, 50 ou 60 minutos, por faixa de série e nível.', '#/planos', 'completo'],
   ['Gerador de exercícios', 'plus', 'Monte uma folha de exercícios com os temas e o nível que quiser, com gabarito.', `#/${BASE}/exercicios`],
   ['Organizador de turmas', 'users', 'Todas as turmas numa tabela: aulas dadas, próxima aula, aproveitamento e atalhos.', `#/${BASE}/turmas`, 'completo'],
   ['Banco de questões', 'book', 'Procure questões por tema e nível, escolha as que quiser e imprima um caderno.', `#/${BASE}/banco`],

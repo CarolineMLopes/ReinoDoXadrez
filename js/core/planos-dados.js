@@ -47,7 +47,7 @@ export const COMPARACAO = [
   ['Aprenda a Jogar', 'Começando + As regras do jogo', 'Completo', 'Completo'],
   ['Aprenda a Ensinar', 'Primeiros passos', 'Completo', 'Completo'],
   ['Turmas, alunos, atividades e provas', false, false, true],
-  ['Planos de aula (30, 40 ou 50 min)', false, false, true],
+  ['Planos de aula (30, 40, 50 ou 60 min)', false, false, true],
   ['Organizador de turmas e sequência didática', false, false, true],
   ['Campeonato da sala', false, false, true],
 ];

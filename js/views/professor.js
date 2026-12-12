@@ -6,7 +6,7 @@ import { temPlano, etiquetaPlano } from '../core/planos.js';
 
 const ITENS = [
   ['atividades', 'users', 'Turmas', 'Suas turmas: aulas dadas, alunos, atividades, provas, acompanhamento e as ferramentas do professor (organizador de turmas, gerador de exercícios, sequência didática).', 'completo'],
-  ['planos', 'doc', 'Planos de aula', 'Planos prontos de 30, 40 ou 50 minutos, por faixa de série e nível: objetivos, desenvolvimento, atividade prática e avaliação.', 'completo'],
+  ['planos', 'doc', 'Planos de aula', 'Planos prontos de 30, 40, 50 ou 60 minutos, por faixa de série e nível: objetivos, desenvolvimento, atividade prática e avaliação.', 'completo'],
   ['materiais', 'print', 'Materiais didáticos', 'Exercícios, jogos, avaliações e folhas para imprimir e usar na sala.'],
   ['ensinar', 'bulb', 'Aprenda a Ensinar', 'Lições para quem sabe jogar e vai ensinar: como explicar, o que dizer e o que evitar.'],
   ['aprenda', 'map', 'Aprenda a Jogar', 'Lições para quem nunca jogou: as regras do zero, com prática no tabuleiro.'],

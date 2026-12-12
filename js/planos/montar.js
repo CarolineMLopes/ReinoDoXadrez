@@ -1,11 +1,11 @@
-// Planos de aula: cada aula do site vira um plano para a duração (30, 40 ou 50 min) e a faixa etária
+// Planos de aula: cada aula do site vira um plano para a duração (30, 40, 50 ou 60 min) e a faixa etária
 // escolhidas. A base é o plano de 50 minutos da aula (js/content/oficial/aulas.js e em2/professor.js),
 // fiel à apostila; a duração redistribui o tempo e a faixa ajusta linguagem, materiais e avaliação.
 import { levels, aulaNumero, findAula, RECOMENDADO } from '../content/levels.js';
 import { skillsOf, SKILLS } from '../gerador/conteudos.js';
 import { ADAPTA, familiaDe } from '../content/apostila/faixas.js';
 
-export const DURACOES = [30, 40, 50];
+export const DURACOES = [30, 40, 50, 60];
 
 const EI = ['e1-tabuleiro', 'e1-peao', 'e1-ptorre', 'e1-bispo', 'e1-pdama', 'e1-cavalo', 'e1-rei'];
 const rec = id => RECOMENDADO.find(r => r.id === id).aulas;
