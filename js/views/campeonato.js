@@ -7,6 +7,7 @@ import { folha, tabela, lista } from '../materiais/papel.js';
 import { toast } from '../components/ui.js';
 
 const KEY = 'reino-xadrez-campeonato';
+const maiuscula = s => s ? s[0].toLocaleUpperCase('pt-BR') + s.slice(1) : s;
 const vazio = () => ({ nome: 'Campeonato da sala', alunos: [], rodadas: [] });
 const ler = () => { try { return { ...vazio(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return vazio(); } };
 const gravar = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch { /* modo privado */ } };
@@ -72,6 +73,8 @@ const RES = [['b', 'Brancas venceram'], ['e', 'Empate'], ['p', 'Pretas venceram'
 
 export function campeonatoView() {
   const c = ler();
+  // nome com a primeira letra maiúscula ("ana" vira "Ana"), na lista e na classificação
+  c.alunos = c.alunos.map(maiuscula);
   const el = h('div', { class: 'wrap enter stack mat-page' });
   const doc = h('div', { class: 'mat-doc' });
   const nomeDe = i => c.alunos[i];
@@ -91,7 +94,7 @@ export function campeonatoView() {
     const nomes = h('textarea', { rows: 10, placeholder: 'Um aluno por linha\nAna\nBruno\nCarla' });
     nomes.value = c.alunos.join('\n');
     const comecar = () => {
-      const alunos = [...new Set(nomes.value.split('\n').map(s => s.trim()).filter(Boolean))];
+      const alunos = [...new Set(nomes.value.split('\n').map(s => maiuscula(s.trim())).filter(Boolean))];
       if (alunos.length < 2) return toast('Escreva pelo menos dois nomes.');
       c.nome = nome.value.trim() || 'Campeonato da sala';
       c.alunos = alunos; c.rodadas = [];
@@ -128,7 +131,7 @@ export function campeonatoView() {
       h('div', { class: 'cluster' },
         h('button', { class: 'btn', type: 'button', disabled: faltam > 0, onclick: () => { c.rodadas.push(sortearRodada(c)); salvar(); } }, icon('next'), 'Sortear a próxima rodada'),
         h('button', { class: 'btn plain small', type: 'button', onclick: () => imprimir(folhaRodada(n)) }, icon('print'), 'Imprimir os jogos'),
-        h('button', { class: 'btn plain small', type: 'button', onclick: () => { if (confirm(`Desfazer a ${n + 1}ª rodada? Os resultados dela serão apagados.`)) { c.rodadas.pop(); if (!c.rodadas.length) c.alunos.length && c.rodadas.push(sortearRodada(c)); salvar(); } } }, icon('reset'), 'Sortear de novo')));
+        h('button', { class: 'btn plain small', type: 'button', onclick: () => { if (jogos.every(m => !m.r) || confirm(`Sortear de novo a ${n + 1}ª rodada? As mesas mudam e os resultados já marcados nela serão apagados.`)) { c.rodadas.pop(); if (!c.rodadas.length) c.alunos.length && c.rodadas.push(sortearRodada(c)); salvar(); } } }, icon('reset'), 'Sortear de novo')));
   }
 
   function classificacao() {

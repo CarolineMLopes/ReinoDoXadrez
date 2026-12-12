@@ -1103,3 +1103,9 @@ body:not(.has-nav) #rodape:empty { display: none; }
 /* a projeção de lição usa uma coluna só (texto e diagramas), e não a grade de tabuleiro + texto */
 .presenting .stage.proj-stage { grid-template-columns: minmax(0, 1fr); align-items: start; }
 .presenting .stage.proj-stage .proj-lesson { width: min(860px, 100%); margin-inline: auto; }
+
+/* ===== Ferramentas do professor ===== */
+.ferr-ajuda { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-4); }
+.ferr-ajuda a { min-height: 44px; display: inline-flex; align-items: center; font-weight: var(--fw-bold); color: var(--color-primary); }
+.ferr-busca { max-width: 420px; }
+.org-dadas { display: inline-flex; flex-direction: column; gap: 4px; }

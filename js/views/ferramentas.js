@@ -55,30 +55,39 @@ const cabeca = (titulo, texto) => h('header', { class: 'page-header no-print' },
 const imprimir = () => h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, icon('print'), 'Imprimir ou salvar em PDF');
 
 // ---------- painel das ferramentas ----------
-const FERRAMENTAS = [
-  ['Planejador de aulas', 'doc', 'Planos prontos de 30, 40, 50 ou 60 minutos, por faixa de série e nível.', '#/planos', 'completo'],
-  ['Gerador de exercícios', 'plus', 'Monte uma folha de exercícios com os temas e o nível que quiser, com gabarito.', `#/${BASE}/exercicios`],
-  ['Organizador de turmas', 'users', 'Todas as turmas numa tabela: aulas dadas, próxima aula, aproveitamento e atalhos.', `#/${BASE}/turmas`, 'completo'],
-  ['Banco de questões', 'book', 'Procure questões por tema e nível, escolha as que quiser e imprima um caderno.', `#/${BASE}/banco`],
-  ['Modelos de avaliações', 'medal', 'Avaliações prontas nos Materiais didáticos e provas montadas para cada turma.', '#/materiais'],
-  ['Gerador de certificados', 'crown', 'Certificado de participação com o nome de cada aluno, um por folha.', '#/materiais/certificado', 'essencial'],
-  ['Sequência didática', 'map', 'Distribua as aulas da turma pelas datas do calendário e imprima o planejamento.', `#/${BASE}/sequencia`, 'completo'],
-  ['Campeonato da sala', 'medal', 'Um campeonato simples para a sala de aula: sorteio das mesas, resultados e classificação.', `#/${BASE}/campeonato`, 'completo'],
-  ['Exportação em PDF', 'print', 'Como salvar em PDF as folhas, os planos, as provas e os materiais.', `#/${BASE}/pdf`],
+// Em grupos, pelo que o professor quer fazer. Os Planos de aula e os Materiais didáticos ficam
+// só na Área do professor; aqui o Planejamento leva à Sequência, e as avaliações ao Banco e ao Gerador.
+const GRUPOS_FERRAMENTAS = [
+  ['Planejar e montar atividades', 'O calendário da turma e as folhas para imprimir, com gabarito.', [
+    ['Sequência didática', 'map', 'Distribua as aulas da turma pelas datas do calendário, com os objetivos de cada uma, e imprima o planejamento.', `#/${BASE}/sequencia`, 'completo'],
+    ['Gerador de exercícios', 'plus', 'Monte uma folha de exercícios com os temas e o nível que quiser, com gabarito.', `#/${BASE}/exercicios`],
+    ['Banco de questões', 'book', 'Procure questões por tema e nível, escolha as que quiser e imprima um caderno.', `#/${BASE}/banco`],
+  ]],
+  ['Turmas e campeonato', 'Acompanhar as turmas e premiar os alunos.', [
+    ['Organizador de turmas', 'users', 'Todas as turmas numa tabela: aulas dadas, próxima aula, aproveitamento e atalhos.', `#/${BASE}/turmas`, 'completo'],
+    ['Campeonato da sala', 'medal', 'Um campeonato simples para a sala de aula: sorteio das mesas, resultados e classificação.', `#/${BASE}/campeonato`, 'completo'],
+    ['Gerador de certificados', 'crown', 'Certificado de participação com o nome de cada aluno, um por folha.', '#/materiais/certificado', 'essencial'],
+  ]],
 ];
+
+const cartaoFerramenta = ([t, ic, txt, href, min]) =>
+  h('a', { class: 'card card-link area-card', href },
+    h('span', { class: 'area-ic', 'aria-hidden': 'true' }, icon(ic)), h('h3', {}, t), h('p', { class: 'muted' }, txt),
+    min && !temPlano(min) && h('span', { class: 'cluster' }, etiquetaPlano(min)),
+    h('span', { class: 'card-go' }, 'Abrir', icon('next')));
 
 export function ferramentasView() {
   lembrarOrigem();
   const t = turmaDeOrigem();
   return h('div', { class: 'wrap enter stack' },
-    t ? voltarTurma(t) : temPlano('completo') ? h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Turmas') : h('a', { class: 'back', href: '#/professor' }, icon('back'), 'Área do professor'),
+    t ? voltarTurma(t) : h('a', { class: 'back', href: '#/professor' }, icon('back'), 'Área do professor'),
     h('div', { class: 'page-header' }, h('div', {}, h('h1', {}, 'Ferramentas do professor'),
-      h('p', {}, 'Para planejar, montar exercícios e avaliações, organizar as turmas e imprimir ou salvar em PDF. O gerador de atividades fica dentro de cada turma, em “Gerar atividade”.'))),
-    h('div', { class: 'grid-auto', style: '--min: 260px; --gap: var(--sp-3)' }, FERRAMENTAS.map(([t, ic, txt, href, min]) =>
-      h('a', { class: 'card card-link area-card', href },
-        h('span', { class: 'area-ic', 'aria-hidden': 'true' }, icon(ic)), h('h2', {}, t), h('p', { class: 'muted' }, txt),
-        min && !temPlano(min) && h('span', { class: 'cluster' }, etiquetaPlano(min)),
-        h('span', { class: 'card-go' }, 'Abrir', icon('next'))))));
+      h('p', {}, 'Para planejar o semestre, montar exercícios e avaliações, acompanhar as turmas e fazer o campeonato da sala. O gerador de atividades de cada turma fica dentro dela, em “Gerar atividade”.'))),
+    GRUPOS_FERRAMENTAS.map(([titulo, sub, itens]) => h('section', { class: 'area-grupo' },
+      h('div', { class: 'section-head' }, h('h2', {}, titulo), h('p', { class: 'muted' }, sub)),
+      h('div', { class: 'grid-auto', style: '--min: 260px; --gap: var(--sp-3)' }, itens.map(cartaoFerramenta)))),
+    h('p', { class: 'ferr-ajuda muted' }, icon('print'), 'Todas as folhas podem ser impressas ou salvas em PDF. ',
+      h('a', { href: `#/${BASE}/pdf` }, 'Veja como salvar em PDF')));
 }
 
 // ---------- organizador de turmas ----------
@@ -93,9 +102,9 @@ export function organizadorView() {
       h('a', { href: `#/atividades/${t.id}` }, h('strong', {}, t.name)),
       [levels.find(l => l.id === t.year)?.title, serieName(t.serie)].filter(Boolean).join(' · '),
       String(t.alunos),
-      pctMeter(aulas.length ? dadas / aulas.length : null),
+      h('span', { class: 'org-dadas' }, h('strong', { class: 'num' }, `${dadas} de ${aulas.length}`), pctMeter(aulas.length ? dadas / aulas.length : null)),
       prox ? `Aula ${aulaNumero(prox.id)}: ${prox.title}` : 'Todas dadas',
-      pctMeter(s.pct),
+      s.total ? pctMeter(s.pct) : h('span', { class: 'muted small' }, 'Sem atividades ainda'),
       h('div', { class: 'cluster', style: '--gap: 6px' },
         h('a', { class: 'tool', href: `#/atividades/${t.id}` }, icon('target'), 'Gerar atividade'),
         h('a', { class: 'tool', href: `#/atividades/${t.id}/provas` }, icon('print'), 'Provas'),
@@ -107,11 +116,13 @@ export function organizadorView() {
     voltar(),
     cabeca('Organizador de turmas', 'Todas as suas turmas numa tabela. Para criar ou apagar uma turma, use a página Turmas.'),
     lista.length
-      ? h('section', { class: 'panel' }, table(['Turma', 'Categoria e série', 'Alunos', 'Aulas dadas', 'Próxima aula', 'Aproveitamento', 'Atalhos'], lista.map(linha)))
+      ? h('section', { class: 'panel stack' }, table(['Turma', 'Categoria e série', 'Alunos', 'Aulas dadas', 'Próxima aula', 'Aproveitamento', 'Atalhos'], lista.map(linha)),
+        h('p', { class: 'muted small' }, h('strong', {}, 'Aproveitamento: '), 'quanto a turma acertou nas atividades geradas para ela, em “Gerar atividade”. Verde a partir de 70%, amarelo de 50% a 69%, vermelho abaixo de 50%.'))
       : h('div', { class: 'callout plain' }, h('p', {}, 'Você ainda não tem turmas. Crie a primeira na página Turmas.'), h('a', { class: 'btn small', href: '#/atividades' }, 'Ir para Turmas')));
 }
-const table = (head, rows) => h('div', { class: 'table-scroll' }, h('table', { class: 'table' },
-  h('thead', {}, h('tr', {}, head.map(x => h('th', {}, x)))), h('tbody', {}, rows.map(r => h('tr', {}, r.map(x => h('td', {}, x)))))));
+// no celular vira cartões (.table-cards): cada célula leva o nome da coluna em data-label
+const table = (head, rows) => h('div', { class: 'table-scroll' }, h('table', { class: 'table table-cards' },
+  h('thead', {}, h('tr', {}, head.map(x => h('th', {}, x)))), h('tbody', {}, rows.map(r => h('tr', {}, r.map((x, i) => h('td', { 'data-label': head[i] }, x)))))));
 
 // ---------- exercício gerado -> questão impressa ----------
 const NOMES_PECA = { p: 'peão', n: 'cavalo', b: 'bispo', r: 'torre', q: 'dama', k: 'rei' };
@@ -154,6 +165,9 @@ export function geradorView() {
   const gab = h('input', { type: 'checkbox', checked: true });
   const doc = h('div', { class: 'mat-doc' });
   const info = h('small', { class: 'mat-contagem' });
+  const nada = h('p', { class: 'muted', role: 'status', hidden: true }, 'Nenhum tema com esse nome.');
+  const busca = h('input', { type: 'search', placeholder: 'Ex.: roque, garfo, cavalo', autocomplete: 'off',
+    oninput: () => { nada.hidden = ap.filtrar(busca.value) + co.filtrar(busca.value) > 0; } });
 
   function gerar() {
     const temas = [...ap.value(), ...co.value()];
@@ -181,7 +195,9 @@ export function geradorView() {
   return h('div', { class: 'wrap enter stack mat-page' },
     voltar(),
     cabeca('Gerador de exercícios', 'Escolha os temas, o nível e a quantidade. Cada vez sai uma folha diferente; as respostas do gabarito são calculadas pelas regras.'),
-    h('section', { class: 'panel no-print stack' }, ap.el, temasCompl().length > 0 && co.el,
+    h('section', { class: 'panel no-print stack' },
+      h('label', { class: 'field ferr-busca' }, 'Procurar tema', busca), nada,
+      ap.el, temasCompl().length > 0 && co.el,
       h('div', { class: 'grid-auto', style: '--min: 200px; --gap: var(--sp-3)' },
         h('label', { class: 'field' }, 'Título da folha', titulo), h('label', { class: 'field' }, 'Quantidade', qtd), h('label', { class: 'field' }, 'Nível', nivel)),
       h('div', { class: 'mat-opcoes-in' },
@@ -227,8 +243,8 @@ export function bancoView() {
   const caderno = new Set(p.caderno);
   const tema = h('select', {},
     h('optgroup', { label: 'Apostila' }, temasApostila().map(s => h('option', { value: `g:${s}` }, SKILLS[s]))),
-    temasCompl().length > 0 && h('optgroup', { label: 'Complementar' }, temasCompl().map(s => h('option', { value: `g:${s}` }, `${SKILLS[s]} (complementar)`))),
-    h('optgroup', { label: 'Perguntas das lições de Aprenda a Jogar' }, LICOES_Q.filter(x => licaoJogarLiberada(x.l)).map(x => h('option', { value: `l:${x.l.id}` }, x.l.titulo))));
+    temasCompl().length > 0 && h('optgroup', { label: 'Complementar' }, temasCompl().map(s => h('option', { value: `g:${s}` }, SKILLS[s]))),
+    h('optgroup', { label: 'Perguntas das lições de Aprenda a jogar' }, LICOES_Q.filter(x => licaoJogarLiberada(x.l)).map(x => h('option', { value: `l:${x.l.id}` }, `Lição ${x.l.n}: ${x.l.titulo}`))));
   const nivel = h('select', {}, LEVELS.map((l, i) => h('option', { value: i }, l)));
   const lista = h('div', { class: 'banco-lista' });
   const contagem = h('strong', {});
@@ -249,7 +265,7 @@ export function bancoView() {
       const { q, r } = paraPapel(ex);
       const box = h('input', { type: 'checkbox', checked: caderno.has(ref), onchange: e => { e.target.checked ? caderno.add(ref) : caderno.delete(ref); salvar(); } });
       return h('label', { class: 'banco-item' }, box,
-        h('div', { class: 'banco-q' }, questoes([q], 1), h('p', { class: 'muted small' }, h('b', {}, 'Resposta: '), r)));
+        h('div', { class: 'banco-q' }, questoes([q], 1), h('p', { class: 'muted small' }, h('b', {}, 'Gabarito: '), r)));
     }) : [h('p', { class: 'muted' }, 'Nenhuma questão neste nível. Escolha outro nível.')]));
   }
   function montar() {
@@ -265,7 +281,7 @@ export function bancoView() {
 
   return h('div', { class: 'wrap enter stack mat-page' },
     voltar(),
-    cabeca('Banco de questões', 'Escolha o tema e o nível, marque as questões que quiser e monte um caderno para imprimir com gabarito. As questões marcadas ficam guardadas neste aparelho.'),
+    cabeca('Banco de questões', 'Escolha o tema e o nível, marque as questões que quiser e monte um caderno para imprimir com gabarito. O gabarito aparece aqui só para você; no caderno, ele sai numa folha separada, no fim. As questões marcadas ficam salvas só neste aparelho.'),
     h('section', { class: 'panel no-print stack' },
       h('div', { class: 'grid-auto', style: '--min: 220px; --gap: var(--sp-3)' }, h('label', { class: 'field' }, 'Tema', tema), h('label', { class: 'field' }, 'Nível', nivel)),
       lista),
@@ -359,11 +375,18 @@ export function pdfView() {
     cabeca('Exportação em PDF', 'O PDF é feito pelo próprio navegador, sem instalar nada.'),
     h('section', { class: 'panel stack' },
       h('h2', {}, 'Como salvar em PDF'),
-      h('ol', { class: 't-bullets' },
-        h('li', {}, 'Abra a folha que quer salvar (veja a lista abaixo) e monte do jeito que quiser.'),
-        h('li', {}, 'Toque em “Imprimir ou salvar em PDF” (ou aperte Ctrl+P).'),
-        h('li', {}, 'Em “Destino” (ou “Impressora”), escolha “Salvar como PDF”.'),
-        h('li', {}, 'Confira se o papel está em A4 e toque em Salvar.')),
+      h('p', {}, 'Abra a folha que quer salvar (veja a lista abaixo), monte do jeito que quiser e siga os passos do seu aparelho.'),
+      h('div', { class: 'grid-auto', style: '--min: 240px; --gap: var(--sp-3)' },
+        h('div', { class: 'card stack' }, h('h3', {}, 'No computador'),
+          h('ol', { class: 't-bullets' },
+            h('li', {}, 'Clique em “Imprimir ou salvar em PDF” ou aperte Ctrl+P.'),
+            h('li', {}, 'Em “Destino”, escolha “Salvar como PDF”.'),
+            h('li', {}, 'Confira se o papel está em A4 e clique em Salvar.'))),
+        h('div', { class: 'card stack' }, h('h3', {}, 'No celular ou tablet'),
+          h('ol', { class: 't-bullets' },
+            h('li', {}, 'Toque em “Imprimir ou salvar em PDF”.'),
+            h('li', {}, 'Na impressora, escolha “Salvar como PDF”.'),
+            h('li', {}, 'Confira se o papel está em A4 e toque no botão de baixar (PDF).')))),
       h('p', { class: 'muted small' }, 'A apostila oficial não pode ser salva nem impressa: ela é só para leitura no site.')),
     h('section', { class: 'panel' }, h('h2', {}, 'O que pode ser salvo em PDF'),
       h('ul', { class: 'list' }, itens.map(([t, href]) => h('li', { class: 'list-row' }, h('a', { class: 'list-main', href }, h('strong', {}, t)), h('span', { class: 'list-acts' }, h('a', { class: 'tool', href }, icon('next'), 'Abrir')))))));

@@ -26,5 +26,14 @@ export function themePicker(skills, { weak = [], initial = skills, title = 'Tema
       weak.length > 0 && h('button', { class: 'btn plain small', type: 'button', onclick: () => set(s => weak.includes(s)) }, icon('repeat'), 'Só o que precisa de revisão'),
       count),
     h('div', { class: 'tp-list' }, skills.map((s, i) => h('label', { class: `tp-item${weak.includes(s) ? ' weak' : ''}` }, boxes[i], h('span', {}, SKILLS[s])))));
-  return { el, value };
+  const sem = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  /** Mostra só os temas cujo nome contém o texto; devolve quantos ficaram visíveis. */
+  const filtrar = q => {
+    const alvo = sem(q.trim());
+    let n = 0;
+    boxes.forEach((b, i) => { const ok = !alvo || sem(SKILLS[skills[i]]).includes(alvo); b.closest('label').hidden = !ok; n += ok; });
+    el.hidden = n === 0;
+    return n;
+  };
+  return { el, value, filtrar };
 }
