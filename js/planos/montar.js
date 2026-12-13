@@ -153,7 +153,8 @@ export function montarPlano(aulaId, faixaId, minutos) {
   // frase-chave da aula: com adolescentes, sem tom de criança
   const frase = (faixa.adulto && FRASE_ADULTA[aulaId]) || aula.plan.find(x => x.say)?.say || '';
   // roteiro da explicação: o que dizer em cada tela projetada, na ordem da aula
-  const serie = faixa.pequenos && faixa.id !== '2' ? '1' : undefined;
+  // roteiro igual ao da projeção: pequenos sem nome de casa; do 3º ano em diante, com
+  const serie = faixa.pequenos ? '1' : '3-5';
   const roteiro = aula.lessons.flatMap(lid => {
     const licao = achada.mod?.lessons.find(l => l.id === lid);
     return licao ? splitLesson(paraSerie(licao, serie)).explain.map(s => [s.title, s.text]) : [];

@@ -191,7 +191,7 @@ export const SECOES = [
         '**Montagem:** monte peça por peça junto com a turma, das torres para o centro; a dama fica na casa da sua cor.',
       ] },
       { k: 'nota', text: '**Dica:** antes de cada partida, peça que as duplas confiram o tabuleiro uma da outra: casa branca à direita e dama na sua cor. É o erro mais comum.' },
-      { k: 'nota', text: '**Dica:** no 1º ano, o nome das casas pode ficar para depois: na projeção da aula, com a turma do 1º ano escolhida, a tela e a pergunta do nome da casa não aparecem. Para treinar bem as coordenadas, use a aula “Coordenadas do tabuleiro”.' },
+      { k: 'nota', text: '**Dica:** no 1º e no 2º ano, o nome das casas pode ficar para depois. Na projeção da aula, com o 1º ano, o 2º ano ou “Todas” escolhido, os slides não usam o nome das casas: falam em **fileira** (“a torre sobe para a fileira 3”) e, quando há duas peças iguais, numeram as peças no tabuleiro e no texto (Torre 1, Torre 2), com as respostas das perguntas no mesmo jeito. Do 3º ano em diante, os slides mostram o nome das casas e a notação (Ta3, O-O). Para treinar bem as coordenadas, use a aula “Coordenadas do tabuleiro”.' },
     ],
   },
   {

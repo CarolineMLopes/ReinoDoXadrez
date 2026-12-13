@@ -4,22 +4,22 @@ import { theory, demo, ask, solve } from './passos.js';
 
 export const NAME = 'Abertura Ruy Lopes';
 
-// [lance, notação, explicação]
+// [lance, notação, explicação, frase sem nome de casa (1º e 2º ano), [casa, número] da peça repetida que andou]
 export const LINE = [
-  ['e2e4', '1. e4', 'o peão ocupa o **centro**.'],
-  ['e7e5', '1… e5', 'as pretas também ocupam o centro.'],
-  ['g1f3', '2. Cf3', 'o cavalo se desenvolve e ataca e5.'],
-  ['b8c6', '2… Cc6', 'o cavalo preto protege e5.'],
-  ['b1c3', '3. Cc3', 'o outro cavalo se desenvolve e protege e4.'],
-  ['g8f6', '3… Cf6', 'o cavalo preto ataca e4.'],
-  ['f1c4', '4. Bc4', 'o bispo sai e mira f7.'],
-  ['f8c5', '4… Bc5', 'o bispo preto mira f2.'],
-  ['d2d3', '5. d3', 'protege e4 e abre caminho para o outro bispo.'],
-  ['d7d6', '5… d6', 'as pretas fazem o mesmo.'],
-  ['h2h3', '6. h3', 'impede que uma peça preta chegue a g4.'],
-  ['h7h6', '6… h6', 'impede que uma peça branca chegue a g5.'],
-  ['e1g1', '7. O-O', 'as brancas fazem o **roque** pequeno.'],
-  ['e8g8', '7… O-O', 'as pretas também. Reis protegidos!'],
+  ['e2e4', '1. e4', 'o peão ocupa o **centro**.', 'O **peão do rei** anda duas casas e ocupa o **centro**.'],
+  ['e7e5', '1… e5', 'as pretas também ocupam o centro.', 'As pretas também: o **peão do rei** ocupa o centro.'],
+  ['g1f3', '2. Cf3', 'o cavalo se desenvolve e ataca e5.', 'O **Cavalo 2** sai e ataca o peão preto do centro.', ['f3', '2']],
+  ['b8c6', '2… Cc6', 'o cavalo preto protege e5.', 'O **Cavalo 1** preto sai e protege o peão do centro.', ['c6', '1']],
+  ['b1c3', '3. Cc3', 'o outro cavalo se desenvolve e protege e4.', 'O **Cavalo 1** sai e protege o peão do centro.', ['c3', '1']],
+  ['g8f6', '3… Cf6', 'o cavalo preto ataca e4.', 'O **Cavalo 2** preto sai e ataca o peão branco do centro.', ['f6', '2']],
+  ['f1c4', '4. Bc4', 'o bispo sai e mira f7.', 'O **Bispo 2** sai e mira o peão que fica ao lado do rei preto.', ['c4', '2']],
+  ['f8c5', '4… Bc5', 'o bispo preto mira f2.', 'O **Bispo 2** preto mira o peão que fica ao lado do rei branco.', ['c5', '2']],
+  ['d2d3', '5. d3', 'protege e4 e abre caminho para o outro bispo.', 'O **peão da dama** anda uma casa: protege o peão do centro e abre caminho para o **Bispo 1**.'],
+  ['d7d6', '5… d6', 'as pretas fazem o mesmo.', 'As pretas fazem o mesmo.'],
+  ['h2h3', '6. h3', 'impede que uma peça preta chegue a g4.', 'O **peão da torre** anda uma casa: impede que uma peça preta chegue perto do rei branco.'],
+  ['h7h6', '6… h6', 'impede que uma peça branca chegue a g5.', 'As pretas fazem o mesmo, do lado delas.'],
+  ['e1g1', '7. O-O', 'as brancas fazem o **roque** pequeno.', 'As brancas fazem o **roque** pequeno.'],
+  ['e8g8', '7… O-O', 'as pretas também. Reis protegidos!', 'As pretas também. Reis protegidos!'],
 ];
 
 /** Posição depois de n lances da sequência. */
@@ -28,11 +28,14 @@ export function after(n) {
   LINE.slice(0, n).forEach(([m]) => g.move(m.slice(0, 2), m.slice(2, 4)));
   return g.fen;
 }
-/** Pergunta: qual é o lance de número n (a partir de 0)? */
-export const next = (n, hint) => {
-  const [move, san] = LINE[n];
+/** Tela da sequência: com a notação (3º ano em diante) e a versão sem nome de casa (1º e 2º ano). */
+export const telaDoLance = ([move, san, why, sem, num]) => ({ move, text: `**${san}**: ${why}`, semCasas: num ? { text: sem, labels: { [num[0]]: num[1] } } : sem });
+
+/** Pergunta: qual é o lance de número n (a partir de 0)? semDica: a dica sem nome de casa. */
+export const next = (n, hint, semDica) => {
+  const [move, san, , sem] = LINE[n];
   const black = n % 2 === 1;
-  return solve('play', after(n), `Lance ${Math.floor(n / 2) + 1} das ${black ? 'pretas' : 'brancas'}`, 'Qual é o próximo lance da abertura?', hint, { accept: [move], explain: `**${san}**`, orientation: black ? 'b' : undefined });
+  return solve('play', after(n), `Lance ${Math.floor(n / 2) + 1} das ${black ? 'pretas' : 'brancas'}`, 'Qual é o próximo lance da abertura?', hint, { accept: [move], explain: `**${san}**`, orientation: black ? 'b' : undefined, semCasas: { explain: sem, hint: semDica ?? hint } });
 };
 
 export const abertura = {
@@ -49,7 +52,7 @@ export const abertura = {
         theory('O começo da partida', 'Na abertura temos **três objetivos**: ocupar o **centro**, **desenvolver** as peças e **proteger o rei** com o roque.', START, { marks: { hl: ['d4', 'e4', 'd5', 'e5'] } }),
         demo('Lance por lance', 'Acompanhem a sequência e a ideia de cada lance.', START, [
           { text: 'Posição inicial.' },
-          ...LINE.map(([move, san, why]) => ({ move, text: `**${san}**: ${why}` })),
+          ...LINE.map(telaDoLance),
         ]),
         theory('A posição final', 'Os dois lados ocuparam o centro, saíram com cavalos e bispos e fizeram o roque.', after(14)),
         theory('Quem usa', 'A Ruy Lopes é uma abertura das **brancas**: elas jogam primeiro e escolhem o caminho. As pretas **copiam** cada lance, para os dois lados treinarem a abertura.', after(2), { marks: { hl: ['e4', 'e5'] } }),

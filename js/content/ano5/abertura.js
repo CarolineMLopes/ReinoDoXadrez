@@ -2,7 +2,7 @@
 import { START } from '../../core/game.js';
 import { theory, demo, ask, yesNo, solve } from '../ano2/passos.js';
 import { can } from '../ano2/roque.js';
-import { NAME, LINE, after, next } from '../ano2/abertura.js';
+import { NAME, LINE, after, next, telaDoLance } from '../ano2/abertura.js';
 
 const FREE = 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1';
 const CHECKED = '4r1k1/8/8/8/8/8/8/R3K2R w KQ - 0 1';
@@ -69,23 +69,24 @@ export const abertura = {
         theory('Princípios', '**Centro**, **desenvolvimento**, **segurança do rei** e **economia de tempos**. Toda abertura pode ser avaliada por esses quatro critérios.', START, { marks: { hl: ['d4', 'e4', 'd5', 'e5'] } }),
         demo('A sequência', 'Anotem os lances enquanto acompanham.', START, [
           { text: 'Posição inicial.' },
-          ...LINE.map(([move, san, why]) => ({ move, text: `**${san}**: ${why}` })),
+          ...LINE.map(telaDoLance),
         ]),
-        theory('E agora?', 'A abertura termina, o **meio-jogo** começa. Planos: ligar as torres, melhorar o bispo de **c1** e preparar **d4**.', after(14), { marks: { ring: ['c1', 'd3'] }, arrows: [['d3', 'd4'], ['c1', 'e3']] }),
+        { ...theory('E agora?', 'A abertura termina, o **meio-jogo** começa. Planos: ligar as torres, melhorar o bispo de **c1** e preparar **d4**.', after(14), { marks: { ring: ['c1', 'd3'] }, arrows: [['d3', 'd4'], ['c1', 'e3']] }),
+          semCasas: 'A abertura termina, o **meio-jogo** começa. Planos: ligar as torres, tirar o **Bispo 1** de casa e avançar o **peão da dama**.' },
         theory('Quem usa', 'A Ruy Lopes é uma abertura das **brancas**: elas jogam primeiro e escolhem o caminho. As pretas **copiam** cada lance, para os dois lados treinarem a abertura.', after(2), { marks: { hl: ['e4', 'e5'] } }),
         ask('Quais são os quatro critérios para avaliar uma abertura?', ['Centro, desenvolvimento, rei e tempos', 'Xeques, capturas, peões e relógio', 'Cor, ala, fileira e coluna'], 0, 'Os princípios.'),
         ask('Quem escolhe a Abertura Ruy Lopes?', ['As brancas', 'As pretas', 'Ninguém'], 0, 'Quem joga primeiro?'),
-        next(2, 'Ataca e5 desenvolvendo.'),
-        next(3, 'Defende e5 desenvolvendo.'),
-        next(4, 'Protege e4 desenvolvendo.'),
-        next(7, 'Simétrico: mira f2.'),
-        next(8, 'Protege e4 e abre a diagonal.'),
-        next(10, 'Controla g4.'),
+        next(2, 'Ataca e5 desenvolvendo.', 'Ataca o peão do centro.'),
+        next(3, 'Defende e5 desenvolvendo.', 'Protege o peão do centro.'),
+        next(4, 'Protege e4 desenvolvendo.', 'Protege o peão do centro.'),
+        next(7, 'Simétrico: mira f2.', 'Igual às brancas: mira o peão ao lado do rei branco.'),
+        next(8, 'Protege e4 e abre a diagonal.', 'Protege o peão do centro e abre caminho para o bispo.'),
+        next(10, 'Controla g4.', 'Impede uma peça preta perto do rei branco.'),
         next(13, 'Segurança do rei.'),
         yesNo('Na posição final, a estrutura é simétrica?', true, 'Comparem os dois lados.', { board: { fen: after(14) } }),
         ask('Em uma posição simétrica, quem costuma ter a iniciativa?', ['As brancas, por jogarem primeiro', 'As pretas, por responderem', 'Ninguém joga'], 0, 'Quem tem a vez?'),
-        ask('Qual plano faz sentido para as brancas agora?', ['Desenvolver o bispo de c1 e preparar d4', 'Mover o rei de volta', 'Avançar o peão h3 até h8'], 0, 'Quem ainda não jogou?', { board: { fen: after(14) } }),
-        ask('Desafio: qual é um possível defeito de h3 e h6?', ['Gastam um tempo e enfraquecem um pouco o roque', 'Perdem um peão na hora', 'Impedem o roque'], 0, 'Todo lance de peão deixa casas fracas.'),
+        ask('Qual plano faz sentido para as brancas agora?', ['Desenvolver o bispo de c1 e preparar d4', 'Mover o rei de volta', 'Avançar o peão h3 até h8'], 0, 'Quem ainda não jogou?', { board: { fen: after(14) }, semCasas: { options: ['Tirar o Bispo 1 de casa e avançar o peão da dama', 'Mover o rei de volta', 'Avançar o peão da torre até o fim'] } }),
+        ask('Desafio: qual é um possível defeito de h3 e h6?', ['Gastam um tempo e enfraquecem um pouco o roque', 'Perdem um peão na hora', 'Impedem o roque'], 0, 'Todo lance de peão deixa casas fracas.', { semCasas: { title: 'Desafio: qual é um possível defeito dos lances do peão da torre?' } }),
       ],
     },
   ],

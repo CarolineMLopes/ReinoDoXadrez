@@ -34,7 +34,7 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
   const lessonIds = id ? found.aula.lessons : [lid];
   const exit = id ? '' : 'exercicios'; // projeção de aula volta para a lista de aulas
   // pela aba Perguntas, só as perguntas da aula (sem as telas de explicação)
-  // série escolhida na aba Aulas: no 1º ano, sai o que é do 2º ano em diante (nome das casas)
+  // série escolhida na aba Aulas: no 1º e no 2º ano (e em "Todas") os slides não usam o nome das casas
   const all = lessonIds.flatMap(x => lessonSlides(paraSerie(mod.lessons.find(l => l.id === x), store.settings.rec)));
   const slides = id || !all.some(s => s.question) ? all : all.filter(s => s.question);
   const band = found.year.band; // linguagem e visual da idade do ano

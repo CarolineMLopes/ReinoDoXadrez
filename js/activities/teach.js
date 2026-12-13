@@ -99,7 +99,7 @@ function choiceDemo(step, ctx, board, text, show) {
   let timers = [];
   const stop = () => { timers.forEach(clearTimeout); timers = []; };
   const press = btn => buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-  const reset = () => { stop(); press(null); show({ fen: step.fen, text: start.text ?? 'Toque num botão para ver o movimento.', marks: start.marks, arrows: start.arrows }); };
+  const reset = () => { stop(); press(null); show({ fen: step.fen, text: start.text ?? 'Toque num botão para ver o movimento.', marks: start.marks, arrows: start.arrows, labels: start.labels }); };
   const run = (choice, btn) => {
     reset();
     press(btn);

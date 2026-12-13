@@ -2,15 +2,14 @@
 // Uma fonte só: viram as perguntas da projeção (licoes.js) e as "Perguntas para a turma" do plano (aulas.js).
 // Cada pergunta: [pergunta, resposta certa, [alternativas erradas], dica, extras].
 // Resposta Sim/Não: [pergunta, true | false, explicação, extras] (vira pergunta de Sim ou Não).
-// extras.desde2: não aparece quando o professor escolheu o 1º ano na aba Aulas
-// (o nome das casas é reforçado do 2º ano em diante).
+// extras.comCasas: só aparece do 3º ano em diante (no 1º e no 2º ano, os slides não usam o nome das casas).
 import { ask, yesNo } from '../ano2/passos.js';
 
 export const PERGUNTAS = {
   'e1-tabuleiro': [
     ['Quantas casas tem o tabuleiro de xadrez?', '64 casas', ['32 casas', '100 casas'], 'Conte 8 × 8.'],
     ['Como eu sei que o tabuleiro está do lado certo?', 'A última casa do lado direito tem que ser branca', ['A última casa do lado direito tem que ser preta', 'A primeira casa da esquerda tem que ser branca'], 'Olhe o canto da direita.'],
-    ['Como identificar o nome da casa no tabuleiro?', 'Juntando a vertical (a até h) com a horizontal (1 até 8)', ['Contando as casas de 1 até 64', 'Pela cor da casa'], 'Primeiro a letra, depois o número.', { desde2: true }],
+    ['Como identificar o nome da casa no tabuleiro?', 'Juntando a vertical (a até h) com a horizontal (1 até 8)', ['Contando as casas de 1 até 64', 'Pela cor da casa'], 'Primeiro a letra, depois o número.', { comCasas: true }],
     ['O tabuleiro de xadrez tem quantas partes?', '3 partes', ['2 partes', '4 partes'], 'Lembrem das linhas do tabuleiro.'],
     ['Quais são as 3 partes do tabuleiro?', 'Vertical, horizontal e diagonal', ['Frente, meio e fundo', 'Casas brancas, casas pretas e bordas'], 'Pra cima, para os lados e o “X”.'],
     ['Em que fileiras se posicionam as peças brancas?', 'Fileiras 1 e 2', ['Fileiras 7 e 8', 'Fileiras 4 e 5'], 'Do lado de quem joga com as brancas.'],
