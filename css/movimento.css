@@ -57,3 +57,23 @@
 /* setas são desenhadas da origem ao destino; a ponta chega depois */
 .arrows line, .arrows polyline { stroke-dasharray: 12; animation: mv-traco .55s var(--ease-out) both; }
 .arrows polygon { animation: mv-acende .2s .4s both; }
+
+/* Projeção: alternativas entram uma a uma, depois da pergunta (a turma lê antes de ver as opções) */
+.presenting .task.enter .options > .vote-row { animation: mv-sobe .4s var(--ease-out) both; }
+.presenting .task.enter .options > .vote-row:nth-child(1) { animation-delay: .25s; }
+.presenting .task.enter .options > .vote-row:nth-child(2) { animation-delay: .38s; }
+.presenting .task.enter .options > .vote-row:nth-child(3) { animation-delay: .51s; }
+.presenting .task.enter .options > .vote-row:nth-child(4) { animation-delay: .64s; }
+.presenting .task.enter .options > .vote-row:nth-child(n+5) { animation-delay: .77s; }
+/* selo do acerto: aparece com um pulo curto e some */
+@keyframes mv-selo { 0% { opacity: 0; scale: .6; } 18% { opacity: 1; scale: 1.08; } 30% { scale: 1; } 80% { opacity: 1; } 100% { opacity: 0; scale: .96; } }
+.acerto-selo { animation: mv-selo 1.8s var(--ease-out) both; }
+/* capítulo e fim: a sala troca de cor sem susto */
+.presenting { transition: background-color .45s var(--ease); }
+.fim-aula > * { animation: mv-sobe .45s var(--ease-out) both; }
+.fim-aula > :nth-child(2) { animation-delay: .08s; }
+.fim-aula > :nth-child(3) { animation-delay: .16s; }
+.fim-aula > :nth-child(4) { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  .acerto-selo { animation: none; }
+}

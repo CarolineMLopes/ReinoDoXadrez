@@ -40,10 +40,16 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
   const band = found.year.band; // linguagem e visual da idade do ano
   document.documentElement.dataset.band = band;
   let index = 0;
+  let noFim = false;       // tela final (Aula concluída) aberta
+  let observador = null;   // acompanha o fim da demonstração para chamar o Avançar
+  const placar = { certas: new Set(), respondidas: new Set() }; // perguntas certas de primeira e respondidas
+  const proxima = id ? found.year.aulas[found.year.aulas.findIndex(a => a.id === id) + 1] ?? null : null;
   const built = new Map(); // telas já abertas: ao voltar, as respostas da turma continuam lá
   const byBand = t => (t && typeof t === 'object' ? t[band] : t);
 
   const progress = bar(0, 'Progresso da projeção');
+  const inicioPerguntas = slides.findIndex(s => s.question || s.step.type === 'turma');
+  if (id && inicioPerguntas > 0) progress.append(h('span', { class: 'bar-marca', style: `left: ${(inicioPerguntas / slides.length) * 100}%`, title: 'Começam as perguntas', 'aria-hidden': 'true' }));
   const stage = h('div', { class: 'stage' });
   const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
   const count = h('span', { class: 'counter' });
@@ -78,7 +84,10 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
       correct(extra) {
         if (screen.finished) return;
         finish();
-        say('good', [pick(PRAISE[found.year.tone ?? band]), byBand(extra)].filter(Boolean).join(' '));
+        const elogio = pick(PRAISE[found.year.tone ?? band]);
+        if (question) { placar.respondidas.add(i); if (wrongs === 0) placar.certas.add(i); }
+        seloAcerto(screen, elogio);
+        say('good', [elogio, byBand(extra)].filter(Boolean).join(' '));
         face?.setMood('wow', true);
         play('good');
       },
@@ -88,6 +97,7 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
         play('soft');
         if (wrongs >= 3 && solution) {
           finish();
+          if (question) placar.respondidas.add(i);
           solution();
           say('warm', `Vamos ver juntos! ${byBand(step.explain) ?? byBand(step.hint) ?? ''}`);
           return;
@@ -99,6 +109,7 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
     screen.reveal = () => {
       if (screen.finished || !screen.solution) return;
       finish();
+      if (question) placar.respondidas.add(i);
       screen.solution();
       say('warm', `Resposta na tela. ${byBand(step.explain) ?? byBand(step.hint) ?? ''}`);
     };
@@ -125,6 +136,51 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
     return screen;
   }
 
+  // acerto comemorado em grande, sobre a área da atividade, visível do fundo da sala
+  function seloAcerto(screen, texto) {
+    const area = screen.nodes?.[1];
+    if (!area) return;
+    area.querySelector(':scope > .acerto-selo')?.remove();
+    const selo = h('div', { class: 'acerto-selo', 'aria-hidden': 'true' }, icon('check'), h('span', {}, texto.replace(/[!.]+$/, '') + '!'));
+    area.append(selo);
+    setTimeout(() => selo.remove(), 1900);
+  }
+
+  // fim da aula: resumo da turma e o que fazer a seguir
+  function telaFinal() {
+    hush();
+    noFim = true;
+    observador?.disconnect();
+    const perguntas = slides.filter(s => s.question).length;
+    const resumo = perguntas && placar.respondidas.size
+      ? [h('li', {}, h('strong', {}, String(placar.respondidas.size)), h('span', {}, placar.respondidas.size === 1 ? 'pergunta respondida' : 'perguntas respondidas')),
+        h('li', {}, h('strong', {}, String(placar.certas.size)), h('span', {}, 'certas de primeira'))]
+      : [];
+    const acoes = id
+      ? [proxima && h('a', { class: 'btn', href: `#/aulas/${proxima.id}/projetar` }, `Projetar a próxima aula: ${proxima.title}`, icon('next')),
+        h('a', { class: 'btn plain', href: `#/aulas/${id}/apoio` }, icon('doc'), 'Material de apoio e ficha'),
+        h('button', { class: 'btn plain', type: 'button', onclick: leave }, icon('back'), 'Voltar às aulas')]
+      : [h('button', { class: 'btn', type: 'button', onclick: leave }, 'Escolher outras perguntas', icon('next')),
+        h('a', { class: 'btn plain', href: '#/pratique' }, icon('crown'), 'Praticar no Pratique')];
+    stage.classList.remove('with-board', 'e-pergunta');
+    stage.dataset.tipo = 'fim';
+    stage.dataset.dir = 'next';
+    player.classList.remove('capitulo');
+    stage.replaceChildren(h('section', { class: 'fim-aula enter', 'aria-labelledby': 'fim-titulo' },
+      h('p', { class: 'fim-selo' }, id ? 'Aula concluída' : 'Perguntas concluídas'),
+      h('h2', { id: 'fim-titulo' }, id ? found.aula.title : slides[slides.length - 1].lesson.title),
+      resumo.length > 0 && h('ul', { class: 'fim-resumo' }, resumo),
+      h('div', { class: 'fim-acoes' }, acoes.filter(Boolean))));
+    foot.className = 'player-foot';
+    feedback.replaceChildren(h('span', { class: 'cue' }, h('b', {}, 'Professor: '), 'marque a aula como dada na página da turma.'));
+    revealBtn.hidden = true;
+    prevBtn.disabled = false;
+    nextBtn.replaceChildren('Sair', icon('close'));
+    progress.set(1);
+    count.textContent = 'Fim';
+    stage.querySelector('.fim-acoes > *')?.focus({ preventScroll: true });
+  }
+
   function paintFoot(screen) {
     foot.className = `player-foot ${screen.kind}`;
     // sem mensagem, o rodapé mostra o lembrete do professor
@@ -145,16 +201,27 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
 
   function show() {
     hush();
+    noFim = false;
     if (!built.has(index)) built.set(index, build(index));
     const screen = built.get(index);
     stage.classList.toggle('with-board', screen.hasBoard);
+    stage.dataset.tipo = slides[index].step.type;
+    stage.classList.toggle('e-pergunta', Boolean(slides[index].question));
+    player.classList.toggle('capitulo', slides[index].step.type === 'turma');
     stage.replaceChildren(...screen.nodes);
+    // demonstração: quando o último passo é mostrado, o Avançar chama
+    observador?.disconnect();
+    const proximoPasso = stage.querySelector('[data-passo="proximo"]');
+    if (proximoPasso) {
+      observador = new MutationObserver(() => reanimar(nextBtn, 'convida', proximoPasso.disabled));
+      observador.observe(proximoPasso, { attributes: true, attributeFilter: ['disabled'] });
+    }
     paintFoot(screen);
     progress.set((index + 1) / slides.length);
     count.textContent = `${index + 1}/${slides.length}`;
     jump.value = slides[index].lesson.id;
     prevBtn.disabled = index === 0;
-    nextBtn.replaceChildren(index === slides.length - 1 ? 'Encerrar' : 'Avançar', icon('next'));
+    nextBtn.replaceChildren(index === slides.length - 1 ? 'Concluir' : 'Avançar', icon('next'));
   }
 
   function leave() {
@@ -162,7 +229,8 @@ export function presentView({ aula: id, year, mod: mid, lesson: lid }) {
     go(exit);
   }
   function move(d) {
-    if (index + d >= slides.length) return leave();
+    if (noFim) { if (d > 0) return leave(); stage.dataset.dir = 'prev'; show(); return; }
+    if (index + d >= slides.length) return telaFinal();
     if (index + d < 0) return;
     index += d;
     stage.dataset.dir = d > 0 ? 'next' : 'prev';

@@ -239,3 +239,66 @@ body.free-cheia { overflow: hidden; }
 .tecla { animation: tecla .45s var(--ease, ease-out); }
 @keyframes tecla { 0% { transform: scale(1); } 35% { transform: scale(1.08); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-highlight, #d9a520) 55%, transparent); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .tecla { animation: none; } }
+
+/* ===== Projeção (Aulas e Perguntas): leitura de longe, capítulo e fim da aula ===== */
+/* selo da fase ("PERGUNTA 1 DE 17 PARA A TURMA"), legível do fundo da sala */
+.presenting .teach .phase { display: inline-grid; gap: 4px; justify-items: start; color: var(--color-primary); font: var(--fw-bold) clamp(1rem, 1.5cqw, 1.3rem) var(--font-ui); text-transform: uppercase; letter-spacing: .06em; }
+.presenting .teach .phase::before { content: ""; width: 44px; height: 4px; border-radius: 2px; background: var(--color-highlight); }
+.presenting .teach .phase small { font: var(--fw-semibold) clamp(.95rem, 1.2cqw, 1.1rem) var(--font-text); text-transform: none; letter-spacing: 0; color: var(--color-ink-soft); }
+
+/* pergunta sem tabuleiro: a pergunta vira manchete e as alternativas ocupam a coluna inteira */
+.presenting .stage.e-pergunta:not(.with-board) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.presenting .stage.e-pergunta:not(.with-board) .teach-text h2 { font-size: clamp(1.9rem, 3.6cqw, 3.2rem); line-height: 1.12; }
+.presenting .task .options { width: 100%; }
+
+/* alternativas com letra: a turma responde "letra B" */
+.presenting .options:not(.match) { counter-reset: alternativa; }
+.presenting .options:not(.match) > .vote-row { counter-increment: alternativa; }
+.presenting .options:not(.match) > .vote-row > .option::before {
+  content: counter(alternativa, upper-alpha); flex: none; display: grid; place-items: center;
+  width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--color-primary); color: var(--color-highlight);
+  font: var(--fw-bold) .95em/1 var(--font-title);
+}
+.presenting .options:not(.match) > .vote-row > .option.good::before { background: var(--color-success, #1f7a4d); color: #fff; }
+
+/* acerto comemorado em grande, sobre a atividade (some sozinho) */
+.presenting .task { position: relative; }
+.acerto-selo {
+  position: absolute; left: 50%; top: 50%; z-index: 5; translate: -50% -50%; pointer-events: none;
+  display: inline-flex; align-items: center; gap: .4em; padding: .45em .9em; border-radius: 999px;
+  background: var(--color-primary); color: var(--color-highlight); box-shadow: var(--shadow-md);
+  font: var(--fw-bold) clamp(1.8rem, 4cqw, 3.2rem) var(--font-title); white-space: nowrap;
+}
+.acerto-selo .icon { width: 1em; height: 1em; stroke-width: 3; }
+
+/* progresso: marca de onde começam as perguntas */
+.presenting .player-top .bar { position: relative; }
+.bar-marca { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--color-primary); opacity: .55; }
+
+/* capítulo "Agora é com a turma!": a sala muda de cor para marcar a passagem */
+.presenting.capitulo, .slide .player.presenting.capitulo { background: var(--color-stage); }
+.presenting.capitulo .stage { color: #fff; }
+.presenting.capitulo .teach .phase, .presenting.capitulo .teach .phase small { color: var(--color-highlight); }
+.presenting.capitulo .bubble { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .18); color: #fff; }
+.presenting.capitulo .bubble::after { display: none; }
+.presenting.capitulo .teach-text h2 { color: #fff; }
+.presenting.capitulo .turma { color: var(--color-highlight); }
+.presenting.capitulo .listen, .presenting.capitulo .phase-row .btn { color: #fff; border-color: rgb(255 255 255 / .35); background: transparent; }
+.presenting.capitulo .player-top { color: #fff; }
+.presenting.capitulo .player-top .counter { color: #fff; }
+
+/* fim da aula: resumo e próximos passos */
+.presenting .stage[data-tipo="fim"], .slide .player .stage[data-tipo="fim"] { grid-template-columns: minmax(0, 1fr); }
+.fim-aula { display: grid; justify-items: center; gap: var(--sp-4); width: min(820px, 100%); margin-inline: auto; text-align: center; }
+.fim-selo { margin: 0; padding: 6px 16px; border-radius: 999px; background: var(--color-highlight); color: var(--color-primary); font: var(--fw-bold) clamp(.95rem, 1.4cqw, 1.2rem) var(--font-ui); text-transform: uppercase; letter-spacing: .08em; }
+.fim-aula h2 { margin: 0; font: 700 clamp(2.2rem, 5cqw, 4rem)/1.08 var(--font-title); color: var(--color-primary); }
+.fim-resumo { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.fim-resumo li { display: grid; justify-items: center; min-width: 180px; padding: var(--sp-4) var(--sp-5); border: var(--border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.fim-resumo strong { font: 700 clamp(2.6rem, 6cqw, 4.4rem)/1 var(--font-title); color: var(--color-primary); }
+.fim-resumo span { color: var(--color-ink-soft); font-weight: var(--fw-semibold); }
+.fim-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
+.fim-acoes .btn { min-height: 52px; }
+@media (max-width: 760px) {
+  .presenting .stage.e-pergunta:not(.with-board) { grid-template-columns: minmax(0, 1fr); }
+  .fim-acoes { flex-direction: column; align-items: stretch; }
+}
