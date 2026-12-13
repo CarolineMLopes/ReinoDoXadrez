@@ -7,6 +7,7 @@ import { pieceEl } from '../components/pieces.js';
 import { levels, aulaNumero, aulasDaTurma, RECOMENDADO } from '../content/levels.js';
 import { SECAO_DA_AULA } from '../content/oficial/apostila-texto.js';
 import { store } from '../core/store.js';
+import { semCasas } from '../core/lesson.js';
 import { rerender } from '../router.js';
 import { conta } from '../core/conta.js';
 import { turmas } from '../core/turmas.js';
@@ -115,9 +116,25 @@ export function teacherView() {
       h('strong', { class: 'aulas-nivel-total' }, year.aulas.length, h('small', {}, 'aulas'))),
     h('ul', { class: 'aulas-grade' }, aulasDoNivel(year).map(([x, assunto]) => cartao(x, assunto))));
 
+  // Nota: no 1º e no 2º ano os slides não usam o nome das casas; do 3º ano em diante, usam.
+  const sem = semCasas(rec?.id ?? null);
+  const escolhida = rec ? `o ${rec.label}` : '“Todas”';
+  const lado = (on, titulo, series, exemplo) => h('div', { class: `nota-casas-lado${on ? ' on' : ''}` },
+    h('strong', {}, titulo, on && h('span', { class: 'nota-casas-agora' }, 'série escolhida')),
+    h('span', { class: 'nota-casas-series' }, series),
+    h('span', { class: 'nota-casas-ex' }, exemplo));
+  const notaCasas = h('aside', { class: 'nota-casas', 'aria-labelledby': 'nota-casas-t' },
+    h('div', { class: 'nota-casas-cab' },
+      h('h2', { id: 'nota-casas-t' }, 'Nome das casas nos slides'),
+      h('p', { 'aria-live': 'polite' }, `Com ${escolhida}, os slides aparecem `, h('b', {}, sem ? 'sem o nome das casas' : 'com o nome das casas'), '. Escolha a série antes de projetar: no Mate escadinha, por exemplo, o 2º ano vê “fileira 3” e o 3º ano vê “Ta3”.')),
+    h('div', { class: 'nota-casas-lados' },
+      lado(sem, 'Sem o nome das casas', '1º ano · 2º ano · Todas', '“A Torre 1 sobe para a fileira 3”'),
+      lado(!sem, 'Com o nome das casas', '3º, 4º e 5º ano · 6º ano ao Ensino Médio', '“1. Ta3: bloqueia a 3ª fileira”')));
+
   return h('div', { class: 'wrap enter stack aulas-home' },
     palco(),
     barra,
+    notaCasas,
     rec && h('p', { class: 'callout tip', role: 'status' }, `Recomendado para o ${rec.label}: ${rec.aulas.length} aulas, com destaque abaixo. As outras ficam mais claras, mas continuam disponíveis.`),
     levels.map(parte));
 }

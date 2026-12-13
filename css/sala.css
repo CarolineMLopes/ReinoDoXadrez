@@ -302,3 +302,20 @@ body.free-cheia { overflow: hidden; }
   .presenting .stage.e-pergunta:not(.with-board) { grid-template-columns: minmax(0, 1fr); }
   .fim-acoes { flex-direction: column; align-items: stretch; }
 }
+
+/* Nota da página Aulas: nome das casas por série (1º e 2º ano sem; 3º ano em diante com) */
+.nota-casas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--sp-3) var(--sp-6); align-items: center; padding: var(--sp-4) var(--sp-5); border-radius: var(--radius-sm); border: var(--border); border-left: 4px solid var(--color-highlight); background: var(--color-surface); }
+.nota-casas-cab h2 { margin: 0 0 var(--sp-1); font-family: var(--font-title); font-size: var(--fs-lg); line-height: 1.2; }
+.nota-casas-cab p { margin: 0; color: var(--color-ink-soft); }
+.nota-casas-cab b { color: var(--color-ink); }
+.nota-casas-lados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.nota-casas-lado { display: grid; gap: 2px; align-content: start; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-xs); border: 1px solid var(--color-line); background: var(--color-bg); transition: background-color .2s ease, border-color .2s ease; }
+.nota-casas-lado strong { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); }
+.nota-casas-series { font-size: var(--fs-sm); color: var(--color-ink-soft); }
+.nota-casas-ex { font-size: var(--fs-sm); font-style: italic; }
+.nota-casas-lado.on { border-color: var(--color-highlight); background: var(--color-highlight-wash); }
+.nota-casas-agora { padding: 1px 8px; border-radius: 999px; background: var(--color-highlight); color: var(--color-ink); font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+@media (max-width: 900px) { .nota-casas { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .nota-casas { padding: var(--sp-4); } .nota-casas-lados { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .nota-casas-lado { transition: none; } }
+@media print { .nota-casas { display: none; } }

@@ -43,7 +43,7 @@ const introducao = {
         ['Intermediários', 'Do mate escadinha até o ganho de material.', 'p.4 a 10'],
         ['Complementar', 'Centro, táticas, aberturas, final de peões e relógio, para usar depois.', 'parte Complementar'],
       ]),
-      nota('**Dica:** na página **Aulas**, escolha a série da turma para ver as aulas recomendadas. Para o 1º ano, o recomendado vai do tabuleiro até a promoção.')),
+      nota('**Dica:** na página **Aulas**, escolha a série da turma para ver as aulas recomendadas. Para o 1º ano, o recomendado vai do tabuleiro até a promoção. A série também muda os slides: no **1º e no 2º ano** (e em “Todas”) eles não usam o nome das casas (“a Torre 1 sobe para a fileira 3”); do **3º ano ao Ensino Médio**, usam (“Ta3”). Escolha a série antes de projetar.')),
     sec('Como estudar cada assunto',
       p('Antes de ensinar um assunto, passe por quatro etapas. Elas valem para qualquer aula do curso:'),
       ol('**Entenda o jogo:** leia a regra (o que é, como funciona, o que pode e o que não pode). A biblioteca **Aprenda a Jogar** explica tudo do zero.',
