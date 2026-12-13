@@ -20,7 +20,7 @@ const somarAcerto = cat => { const a = lerAcertos(); a[cat] = (a[cat] ?? 0) + 1;
 // Posições fixas pedidas pela coordenação. Não alterar as casas.
 // intro: o que é, em linguagem de criança (vira o subtítulo da página).
 // passos: o método da apostila em frases curtas, com as mesmas palavras dela (“corta”, “L”,
-// “tempo”, “oposição”). seta: o primeiro lance, mostrado no tabuleiro. apostila: [seção, nome].
+// “tempo”, “oposição”). apostila: [seção, nome]. Sem seta do primeiro lance: o aluno descobre como começar.
 export const CATS = [
   { id: 'mate1', nome: 'Mate em 1 (complementar)', n: 1, apostila: ['mate1', 'Mate em 1'],
     intro: 'Um lance só: procure o xeque que deixa o rei sem nenhuma casa para fugir.',
@@ -28,21 +28,34 @@ export const CATS = [
   { id: 'mate2', nome: 'Mate em 2 (complementar)', n: 2, apostila: ['mate2', 'Mate em 2'],
     intro: 'Dois lances seus: o primeiro prepara, o segundo dá o mate, seja qual for a defesa.',
     passos: ['**Procure o mate que quase funciona:** o que está faltando? Uma casa de fuga? Uma peça no caminho?', '**O primeiro lance resolve isso:** muitas vezes é um xeque ou um lance que tira a última casa do rei.', '**Confira a defesa:** depois do seu lance, o computador escolhe a melhor resposta. Aí é a sua vez de dar o mate.'] },
-  { id: 'escadinha', nome: 'Escadinha', fen: '8/8/8/8/4k3/8/4K3/RR6 w - - 0 1', seta: ['a1', 'a3'], apostila: ['escadinha', 'Mate escadinha'],
+  { id: 'escadinha', nome: 'Escadinha', fen: '8/8/8/8/4k3/8/4K3/RR6 w - - 0 1', apostila: ['escadinha', 'Mate escadinha'],
     casas: 'Rei preto em e4. Brancas: rei em e2 e torres em a1 e b1.',
     intro: 'As duas torres sobem como uma escada: uma fecha a fileira e a outra dá xeque. O rei preto é empurrado até a borda.',
-    passos: ['**Feche a porta:** leve uma torre para a fileira de baixo do rei preto (Ta3, a seta no tabuleiro).', '**Xeque com a outra torre** na fileira do rei (Tb4+): ele tem que subir.', '**Suba um degrau de cada vez,** alternando as torres (Ta5+, Tb6+, Ta7+).', '**Último degrau:** o xeque na 8ª fileira é mate (Tb8#).', '**Torre ameaçada?** Leve-a para longe, na mesma fileira.'] },
-  { id: 'dama', nome: 'Mate com dama', fen: '8/8/8/8/4k3/8/4K3/Q7 w - - 0 1', seta: ['a1', 'a3'], apostila: ['mdama', 'Mate com dama'],
+    passos: ['**Feche a porta:** leve uma torre para a fileira de baixo do rei preto.', '**Xeque com a outra torre** na fileira do rei (Tb4+): ele tem que subir.', '**Suba um degrau de cada vez,** alternando as torres (Ta5+, Tb6+, Ta7+).', '**Último degrau:** o xeque na 8ª fileira é mate (Tb8#).', '**Torre ameaçada?** Leve-a para longe, na mesma fileira.'] },
+  { id: 'dama', nome: 'Mate com dama', fen: '8/8/8/8/4k3/8/4K3/Q7 w - - 0 1', apostila: ['mdama', 'Mate com dama'],
     casas: 'Rei preto em e4. Brancas: rei em e2 e dama em a1.',
     intro: 'A dama sozinha não basta: ela fecha o caminho e o seu rei vem ajudar. Juntos, empurram o rei preto até a borda.',
-    passos: ['**Corte a fileira:** a dama fica na fileira de baixo do rei preto (Da3, a seta no tabuleiro).', '**Traga o seu rei** até ficar em “L” com o rei preto, como o pulo do cavalo.', '**Reis em “L” e é a sua vez?** Mexa a dama uma casa só. Esse lance de espera é o “tempo”.', '**Reis frente a frente (oposição)?** Xeque com a dama na fileira do rei preto: ele sobe.', '**Antes do último lance, pergunte:** está em xeque? Tem casa para fugir? Sem xeque e sem casa é **afogamento**, e a partida empata.'] },
-  { id: 'torre', nome: 'Mate com torre', fen: '8/8/8/8/4k3/8/4K3/R7 w - - 0 1', seta: ['a1', 'a3'], apostila: ['mtorre', 'Mate com torre'],
+    passos: ['**Corte a fileira:** a dama fica na fileira de baixo do rei preto.', '**Traga o seu rei** até ficar em “L” com o rei preto, como o pulo do cavalo.', '**Reis em “L” e é a sua vez?** Mexa a dama uma casa só. Esse lance de espera é o “tempo”.', '**Reis frente a frente (oposição)?** Xeque com a dama na fileira do rei preto: ele sobe.', '**Antes do último lance, pergunte:** está em xeque? Tem casa para fugir? Sem xeque e sem casa é **afogamento**, e a partida empata.'] },
+  { id: 'torre', nome: 'Mate com torre', fen: '8/8/8/8/4k3/8/4K3/R7 w - - 0 1', apostila: ['mtorre', 'Mate com torre'],
     casas: 'Rei preto em e4. Brancas: rei em e2 e torre em a1.',
     intro: 'É o mesmo jeito do mate com dama, agora com uma torre. Ela não anda na diagonal: cuide para o rei preto não capturá-la.',
-    passos: ['**Corte a fileira:** a torre fica na fileira de baixo do rei preto (Ta3, a seta no tabuleiro).', '**Traga o seu rei** até ficar em “L” com o rei preto.', '**Reis em “L” e é a sua vez?** Mexa a torre para o lado, na mesma fileira. Esse lance de espera é o “tempo”.', '**Reis frente a frente (oposição)?** Xeque com a torre na fileira do rei preto (Ta5+): ele sobe.', '**O mate é de longe,** na borda, com os reis frente a frente (por exemplo, Ta8#).'] },
+    passos: ['**Corte a fileira:** a torre fica na fileira de baixo do rei preto.', '**Traga o seu rei** até ficar em “L” com o rei preto.', '**Reis em “L” e é a sua vez?** Mexa a torre para o lado, na mesma fileira. Esse lance de espera é o “tempo”.', '**Reis frente a frente (oposição)?** Xeque com a torre na fileira do rei preto (Ta5+): ele sobe.', '**O mate é de longe,** na borda, com os reis frente a frente (por exemplo, Ta8#).'] },
 ];
 const COR = { w: 'brancas', b: 'pretas' };
 const PROF = 30; // profundidade que encontra o mate de rei e torre (cerca de 1 s)
+const DEFESA = 22; // profundidade da defesa do rei preto nos mates básicos (nível difícil), com até 1,5 s por lance
+
+/**
+ * Nível difícil: o rei preto faz o caminho mais longo até o mate.
+ * Entre as respostas avaliadas, fica com a que não leva mate (ou leva mais tarde);
+ * no empate de nota, a que deixa o rei mais perto do centro, longe da borda.
+ */
+function defesaMaisLonga(linhas) {
+  if (!linhas.length) return null;
+  const centro = m => { const f = m.charCodeAt(2) - 97, r = Number(m[3]) - 1; return Math.max(Math.abs(f - 3.5), Math.abs(r - 3.5)); };
+  const nota = l => (l.mate == null ? 1e6 + (l.cp ?? 0) : l.mate < 0 ? -l.mate * 1000 : 2e6);
+  return [...linhas].sort((a, b) => nota(b) - nota(a) || centro(a.move) - centro(b.move))[0].move;
+}
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
 // ids dos exercícios de partidas reais, embaralhados, para não repetir na mesma visita
@@ -145,13 +158,13 @@ export function xequeMateView({ cat = 'mate1' }) {
 
   function iniciar() {
     tok++;
-    board.reset(); board.arrows(c.seta ? [c.seta] : []);
+    board.reset(); board.arrows();
     lances = 0; fase = 1; registrado = false;
     atualizarVez();
     busy(false);
     board.lock(false);
     say('info', c.fen
-      ? (contraIA() ? 'Você joga com as brancas; o computador defende com o rei preto, sempre fugindo do mate. Comece pela seta.' : 'Mova as brancas e depois o rei preto, um lance de cada vez, procurando a melhor defesa. Comece pela seta.')
+      ? (contraIA() ? 'Você joga com as brancas; o computador defende com o rei preto, sempre pelo caminho mais longo até o mate. Qual é o seu primeiro lance?' : 'Mova as brancas e depois o rei preto, um lance de cada vez, procurando a melhor defesa. Qual é o seu primeiro lance?')
       : c.n === 1 ? 'Encontre o lance que dá xeque-mate.' : 'Encontre o primeiro lance: depois dele, qualquer defesa leva mate.');
   }
   const recomecar = () => { if (ex) iniciar(); };
@@ -168,7 +181,6 @@ export function xequeMateView({ cat = 'mate1' }) {
     const t = tok;
     lances++;
     board.lock();
-    if (c.fen) board.arrows(); // a seta do primeiro lance some depois que o aluno joga
     atualizarVez();
     const st = board.game.status();
     if (st === 'mate') return fim(true, c.fen ? `Xeque-mate em ${lances} lances! Muito bem.` : 'Xeque-mate! Resposta certa.');
@@ -205,9 +217,9 @@ export function xequeMateView({ cat = 'mate1' }) {
   async function defesaIA(t, st) {
     say('wait', st === 'check' ? 'Xeque! O computador procura uma fuga para o rei preto…' : 'O computador procura a melhor defesa…');
     await espera(350);
-    const r = await motor.analisar(board.game.fen, { depth: 14 });
-    if (t !== tok || !vivo() || !r.best) return;
-    const { from, to, promotion } = uci(r.best);
+    const best = defesaMaisLonga(await motor.analisarTodos(board.game.fen, { depth: DEFESA, movetime: 1500 }));
+    if (t !== tok || !vivo() || !best) return;
+    const { from, to, promotion } = uci(best);
     const mv = board.play(from, to, promotion);
     board.arrows([[from, to]]);
     atualizarVez();
