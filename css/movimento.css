@@ -14,6 +14,7 @@
 @keyframes mv-convida { 0% { box-shadow: 0 0 0 0 rgb(229 173 50 / .75); } 70%, 100% { box-shadow: 0 0 0 18px rgb(229 173 50 / 0); } }
 @keyframes mv-seta { 0%, 100% { transform: none; } 50% { transform: translateX(5px); } }
 @keyframes mv-traco { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+@keyframes mv-soma { 0% { transform: scale(.7); opacity: .3; } 55% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
 
 /* ---------- Slides: entram do lado para onde a aula andou ---------- */
 /* (mesma especificidade de ".presenting .enter" + 1 classe, para vencer o esmaecer antigo) */

@@ -56,13 +56,15 @@ export function theory(step, ctx) {
 }
 
 /**
- * frames: [{move:'e2e4' | fen, text, marks, arrows, labels:{a1:'1'}, pop:['b8','+1']}]
+ * frames: [{move:'e2e4' | fen, text, marks, arrows, labels:{a1:'1'}, pop:['b8','+1'], placar:{w, b, conta, vence}}]
  * ou choices: [{label, frames}] — um botão por escolha e Reverter; cada escolha
  * volta à posição inicial e mostra os seus passos, um depois do outro.
  */
 export function demo(step, ctx) {
   const board = new Board({ fen: step.fen, mode: step.mode ?? 'training', interact: 'none', coords: step.coords, showStatus: step.mode === 'match', orientation: step.orientation ?? 'w' });
   const text = h('p', { class: 'frame-text', 'aria-live': 'polite' });
+  // placar de pontos (contagem do material): aparece quando algum passo traz placar
+  const placar = step.frames?.some(f => f.placar) ? placarDePontos() : null;
   let i = -1;
   const clear = () => { ['hl', 'ring', 'danger', 'good', 'target'].forEach(c => board.mark(c)); board.arrows(); };
   const show = f => {
@@ -74,6 +76,7 @@ export function demo(step, ctx) {
     board.labels(f.labels);
     if (f.pop) board.pop(...f.pop);
     if (f.text) text.replaceChildren(...rich(ctx.byBand(f.text)));
+    if (placar) placar.mostrar(f.placar);
   };
   if (step.choices) return choiceDemo(step, ctx, board, text, show);
 
@@ -90,7 +93,40 @@ export function demo(step, ctx) {
   const nextBtn = h('button', { class: 'btn petrol small', type: 'button', 'data-passo': 'proximo', onclick: advance }, step.nextLabel ?? 'Mostrar o próximo passo');
   const again = h('button', { class: 'tool', type: 'button', 'data-passo': 'de-novo', onclick: () => { i = -1; clear(); board.load(step.fen); advance(); } }, icon('repeat'), 'Ver de novo');
   advance();
-  return [board.el, text, h('div', { class: 'demo-bar' }, again, nextBtn)];
+  return [board.el, text, placar?.el, h('div', { class: 'demo-bar' }, again, nextBtn)];
+}
+
+/**
+ * Placar das brancas e das pretas: o número vai somando (3 → 6 → 16) a cada passo.
+ * mostrar({ w, b, conta: 'w' | 'b', vence: 'w' | 'b' }): null deixa o lado em branco.
+ */
+function placarDePontos() {
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lado = (nome, cor) => {
+    const num = h('strong', { class: 'placar-num' }, '–');
+    return { el: h('div', { class: `placar-lado ${cor}` }, h('span', { class: 'placar-nome' }, nome), num), num, valor: null, raf: 0 };
+  };
+  const w = lado('Brancas', 'w'), b = lado('Pretas', 'b');
+  const por = (l, valor, conta, vence) => {
+    l.el.classList.toggle('conta', conta);
+    l.el.classList.toggle('vence', vence);
+    cancelAnimationFrame(l.raf);
+    if (valor == null) { l.valor = null; l.num.textContent = '–'; return; }
+    const de = l.valor ?? 0;
+    l.valor = valor;
+    if (de === valor) { l.num.textContent = valor; return; }
+    l.num.classList.remove('soma'); void l.num.offsetWidth; l.num.classList.add('soma');
+    if (reduz) { l.num.textContent = valor; return; }
+    const t0 = performance.now(), dur = 700;
+    const passo = t => {
+      const k = Math.min(1, (t - t0) / dur);
+      l.num.textContent = Math.round(de + (valor - de) * (1 - (1 - k) ** 3));
+      if (k < 1) l.raf = requestAnimationFrame(passo);
+    };
+    l.raf = requestAnimationFrame(passo);
+  };
+  const el = h('div', { class: 'placar-pontos', role: 'status', 'aria-label': 'Pontos de cada cor' }, w.el, b.el);
+  return { el, mostrar: ({ w: vw = null, b: vb = null, conta, vence } = {}) => { por(w, vw, conta === 'w', vence === 'w'); por(b, vb, conta === 'b', vence === 'b'); } };
 }
 
 /** Botões de escolha (Andar, Capturar…) e Reverter, que volta à posição inicial. */

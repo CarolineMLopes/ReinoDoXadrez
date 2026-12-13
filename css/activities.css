@@ -67,3 +67,15 @@
 .pair-eq { font-family: var(--font-title); font-size: clamp(2rem, 5cqw, 4rem); color: var(--color-action-strong); }
 .figura-variacao { display: grid; place-items: center; width: 100%; padding: 12px; background: var(--surface); border-radius: var(--radius-sm); }
 .figura-variacao svg { width: auto; height: clamp(220px, 44cqh, 460px); max-width: 100%; }
+
+/* Contando o material: placar que soma os pontos de cada cor (3 → 6 → 16) */
+.placar-pontos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); width: 100%; max-width: 46ch; }
+.placar-lado { display: grid; justify-items: center; gap: 2px; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm); border: 2px solid var(--color-line); background: var(--color-surface); transition: border-color .25s ease, background-color .25s ease, opacity .25s ease; }
+.placar-lado.b { background: var(--color-ink); color: var(--color-ink-inverse); border-color: var(--color-ink); }
+.placar-nome { font-size: var(--fs-sm); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: .1em; }
+.placar-num { display: block; font-family: var(--font-title); font-size: clamp(2.4rem, 5cqw, 4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.placar-lado.conta, .placar-lado.vence { border-color: var(--color-highlight); box-shadow: 0 0 0 3px var(--color-highlight-soft); }
+.placar-lado.vence .placar-num::after { content: ' +1'; font-size: .45em; color: var(--color-warning-ink); }
+.placar-num.soma { animation: mv-soma .7s cubic-bezier(.2, .8, .2, 1); }
+.presenting .placar-pontos { max-width: none; zoom: var(--proj-letra, 1); }
+@media (prefers-reduced-motion: reduce) { .placar-lado { transition: none; } .placar-num.soma { animation: none; } }

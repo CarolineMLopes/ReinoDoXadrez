@@ -191,7 +191,7 @@ export const SECOES = [
         '**Montagem:** monte peça por peça junto com a turma, das torres para o centro; a dama fica na casa da sua cor.',
       ] },
       { k: 'nota', text: '**Dica:** antes de cada partida, peça que as duplas confiram o tabuleiro uma da outra: casa branca à direita e dama na sua cor. É o erro mais comum.' },
-      { k: 'nota', text: '**Dica:** no 1º e no 2º ano, o nome das casas pode ficar para depois. Na projeção da aula, com o 1º ano, o 2º ano ou “Todas” escolhido, os slides não usam o nome das casas: falam em **fileira** (“a torre sobe para a fileira 3”) e, quando há duas peças iguais, numeram as peças no tabuleiro e no texto (Torre 1, Torre 2), com as respostas das perguntas no mesmo jeito. Do 3º ano em diante, os slides mostram o nome das casas e a notação (Ta3, O-O). Para treinar bem as coordenadas, use a aula “Coordenadas do tabuleiro”.' },
+      { k: 'nota', text: '**Dica:** no 1º e no 2º ano, o nome das casas pode ficar para depois. Na projeção da aula, com o 1º ano, o 2º ano ou “Todas” escolhido, os slides não usam o nome das casas: falam em **fileira** (“a torre sobe para a fileira 3”) e, quando há duas peças iguais, numeram as peças no tabuleiro e no texto (Torre 1, Torre 2), com as respostas das perguntas no mesmo jeito. Na posição inicial, o **cavalo, o bispo e a torre do lado do rei** são o número **1**, e os do lado da **dama** são o número **2** (é assim na Abertura Ruy Lopes). Do 3º ano em diante, os slides mostram o nome das casas e a notação (Ta3, O-O). Para treinar bem as coordenadas, use a aula “Coordenadas do tabuleiro”.' },
     ],
   },
   {
@@ -369,6 +369,7 @@ export const SECOES = [
         '**Formar o “L” com os Reis:** com a Torre na fileira que fica entre os dois Reis (ex.: Torre em a4), aproxime o seu Rei até formar um “L” (salto de cavalo) em relação ao Rei adversário (ex.: Rei preto em f5 — o Rei branco vai de d3 para e3).',
         '**Esperar a oposição:** se o Rei adversário entrar na oposição (ficar de frente para o seu Rei), dê xeque com a Torre (ex.: Ta5+) e ele recua uma fileira; suba com o seu Rei formando o “L” de novo (ex.: Rei branco de e3 para d4, contra o Rei preto em e6). Observação: se o Rei adversário fugir, mantenha o “L” com o seu Rei; se ele entrar em oposição, dê xeque com a Torre.',
         '**Dar xeque e empurrar:** com os Reis em oposição, dê xeque com a Torre na fileira do Rei adversário, obrigando-o a recuar (para a 5ª fileira).',
+        '**Torre em risco:** se o Rei adversário se aproximar e ameaçar a Torre, leve-a **o mais longe possível na mesma fileira** (ex.: de a3 para h3), sem perder o corte, e só então continue o ciclo.',
         '**Repetir até a borda:** continue esse ciclo até encostar o Rei na 8ª fileira e aplicar o xeque-mate (Ta8#)!',
         '**Atenção:** no mate com Dama, podemos pôr a Dama na frente do Rei (beijo fatal), pois a Dama pode andar na diagonal. Com a Torre não podemos fazer isso: a Torre não anda na diagonal, e o Rei teria como fugir.',
       ] },

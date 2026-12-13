@@ -76,8 +76,10 @@ const ROOK = '8/8/8/3p4/3R2P1/8/8/8';
 const BISHOP = '8/6p1/8/8/3B4/2P5/8/8';
 const QUEEN = '8/8/8/3P4/1p1Q4/8/5n2/8';
 const KNIGHT = '8/8/2P1p3/5n2/3N4/8/4P3/8';
+const KNIGHT_CAPTURA = '8/8/2P1p3/5n2/3Np3/8/4P3/8'; // peão preto em e4: o cavalo pula e não captura
 const THREAT = '4r2k/8/8/8/3K4/8/8/8 w - - 0 1';
 const KINGS = '8/8/8/3k4/8/3K4/8/8 w - - 0 1';
+const REI_SO = '8/8/8/8/3K4/8/8/8 w - - 0 1'; // rei branco sozinho no meio
 const SO = piece => `8/8/8/8/3${piece}4/8/8/8`; // peça sozinha em d4
 const minus = (list, sq) => list.filter(s => s !== sq);
 
@@ -140,9 +142,9 @@ const bispo = lesson('bispo', 'Bispo', 'wB', [
   { ...t('O bispo não pula', 'Se tem uma peça no caminho, o bispo **para antes**. Ele **não pula** ninguém. Aqui o peão branco de c3 fecha uma diagonal.', { fen: BISHOP, marks: { hl: reach(BISHOP, 'd4'), danger: ['b2', 'a1'] } }),
     semCasas: 'Se tem uma peça no caminho, o bispo **para antes**. Ele **não pula** ninguém. Aqui o **peão branco** fecha uma diagonal.' },
   escolhas('2. Captura: do mesmo jeito que anda', 'O bispo captura **do mesmo jeito que anda**: na diagonal da cor dele.', '8/8/8/1p4p1/8/8/8/2B2B2',
-    { marks: { ring: ['c1', 'f1'] }, arrows: [['f1', 'b5'], ['c1', 'g5']], semCasas: { labels: { c1: '1', f1: '2' } } }, [
-      { ...so('Bispo de casa branca', 'f1b5', 'O **bispo de casa branca** capturou pela diagonal **branca**.', { semCasas: { text: 'O **Bispo 2** capturou pela diagonal **branca**.', labels: { c1: '1', b5: '2' } } }), semCasas: { label: 'Bispo 2 (casa branca)' } },
-      { ...so('Bispo de casa preta', 'c1g5', 'O **bispo de casa preta** capturou pela diagonal **preta**.', { semCasas: { text: 'O **Bispo 1** capturou pela diagonal **preta**.', labels: { g5: '1', f1: '2' } } }), semCasas: { label: 'Bispo 1 (casa preta)' } },
+    { marks: { ring: ['c1', 'f1'] }, arrows: [['f1', 'b5'], ['c1', 'g5']], semCasas: { labels: { f1: '1', c1: '2' } } }, [
+      { ...so('Bispo de casa branca', 'f1b5', 'O **bispo de casa branca** capturou pela diagonal **branca**.', { semCasas: { text: 'O **Bispo 1** capturou pela diagonal **branca**.', labels: { b5: '1', c1: '2' } } }), semCasas: { label: 'Bispo 1 (casa branca)' } },
+      { ...so('Bispo de casa preta', 'c1g5', 'O **bispo de casa preta** capturou pela diagonal **preta**.', { semCasas: { text: 'O **Bispo 2** capturou pela diagonal **preta**.', labels: { f1: '1', g5: '2' } } }), semCasas: { label: 'Bispo 2 (casa preta)' } },
     ]),
   { type: 'explore', title: '3. Observação: cada bispo na sua cor', text: 'Um bispo anda **só nas casas brancas** e o outro **só nas casas pretas**. Eles **nunca trocam de cor**, por isso um nunca encontra o outro! Mexam os dois bispos e confiram.', fen: '8/8/8/8/8/8/8/2B2B2', moves: 0, tip: 'Toque num bispo e depois na casa para onde ele vai.' },
   guerra('bispos', GUERRA.bispos, 'As torres saem: entram **só os bispos**.'),
@@ -183,9 +185,12 @@ const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
     { move: 'd4e6', text: '**Pulou!** Passou por cima dos peões e caiu do outro lado.' },
     { move: 'e6d4', text: 'E pula **de volta** para o meio, por cima dos peões outra vez!' },
   ]),
-  d('2. Captura: na casa onde o L termina', 'O cavalo captura a peça que está **na casa onde o L termina**. As peças que ele **pula não** são capturadas.', KNIGHT, [
-    { text: 'O cavalo preto está no fim de um **L**.', arrows: [['d4', 'f4', 'f5']] },
-    { move: 'd4f5', text: 'Capturou! O cavalo pulou e caiu na casa do cavalo preto.' },
+  d('2. Captura: na casa onde o L termina', 'O cavalo captura a peça que está **na casa onde o L termina**. As peças que ele **pula não** são capturadas.', KNIGHT_CAPTURA, [
+    { text: 'O cavalo branco quer capturar o **cavalo preto**. No caminho tem um **peão preto**.', marks: { ring: ['d4'], danger: ['f5'] } },
+    { text: '**Ca**: a primeira casa… passa por cima do **peão**.', marks: { ring: ['d4'], hl: ['e4'] }, arrows: [['d4', 'e4']] },
+    { text: '**Va**: a segunda casa, na mesma direção.', marks: { ring: ['d4'], hl: ['e4', 'f4'] }, arrows: [['d4', 'f4']] },
+    { text: '**Lo**: vira e chega no **cavalo preto**. Fez o **L**!', marks: { ring: ['d4'], hl: ['e4', 'f4'], danger: ['f5'] }, arrows: [['d4', 'f4', 'f5']] },
+    { move: 'd4f5', text: '**Capturou o cavalo preto!** O **peão** que ele pulou **continua** no tabuleiro.', marks: { ring: ['f5'], good: ['e4'] } },
   ]),
   { type: 'explore', title: '3. Observação: o cavalo troca de cor', text: 'A cada pulo o cavalo **muda a cor da casa**: se está numa casa **preta**, vai para uma **branca**, e se está numa **branca**, vai para uma **preta**. Mexam o cavalo e confiram a cor da casa a cada pulo!', fen: SO('N', 'd4'), moves: 0, tip: 'Toque no cavalo e depois na casa para onde ele vai.' },
   guerra('cavalos', GUERRA.cavalos, 'A dama sai: entram **só os cavalos**.'),
@@ -195,7 +200,12 @@ const cavalo = lesson('cavalo', 'Cavalo', 'wN', [
 const rei = lesson('rei', 'Rei', 'wK', [
   { ...t('Conheça o rei', 'O rei tem uma **cruz na coroa**. Cada jogador tem **um só**, e ele começa ao lado da dama: e1 (brancas) e e8 (pretas). O rei **não tem preço**: vale **infinito** (∞), porque sem ele não tem jogo.', { fen: START, mode: 'match', marks: { ring: ['e1', 'e8'] } }),
     semCasas: 'O rei tem uma **cruz na coroa**. Cada jogador tem **um só**, e ele começa **ao lado da dama**. O rei **não tem preço**: vale **infinito** (∞), porque sem ele não tem jogo.' },
-  t('1. Movimento: uma casa por vez', 'O rei anda **só uma casa por vez**, em **qualquer direção**: pra cima, pra baixo, para os lados e na diagonal. Ele **não pula** peças.', { fen: KINGS, mode: 'match', marks: { hl: reach(KINGS, 'd3', 'match') } }),
+  d('1. Movimento: uma casa por vez', 'O rei anda **só uma casa por vez**, em **qualquer direção**. Ele **não pula** peças.', REI_SO, [
+    { text: 'Na **vertical**: uma casa pra **cima** ou pra **baixo**.', marks: { ring: ['d4'], hl: ['d5', 'd3'] }, arrows: [['d4', 'd5'], ['d4', 'd3']] },
+    { text: 'Na **horizontal**: uma casa para os **lados**.', marks: { ring: ['d4'], hl: ['c4', 'e4'] }, arrows: [['d4', 'c4'], ['d4', 'e4']] },
+    { text: 'Na **diagonal**: uma casa **inclinada**.', marks: { ring: ['d4'], hl: ['c5', 'e5', 'c3', 'e3'] }, arrows: [['d4', 'c5'], ['d4', 'e5'], ['d4', 'c3'], ['d4', 'e3']] },
+    { text: 'Juntando tudo: **8 casas** em volta dele, uma de cada vez.', marks: { ring: ['d4'], hl: ['c3', 'c4', 'c5', 'd3', 'd5', 'e3', 'e4', 'e5'] } },
+  ]),
   escolhas('2. Captura: do mesmo jeito que anda', 'O rei captura **do mesmo jeito que anda**: **uma casa**, na **vertical**, na **horizontal** ou na **diagonal**.', '8/8/8/8/3Kn3/3pp3/8/8',
     { arrows: [['d4', 'd3'], ['d4', 'e4'], ['d4', 'e3']] }, [
       so('Vertical', 'd4d3', 'Na **vertical**: o rei capturou o peão da casa de baixo.'),
@@ -215,22 +225,19 @@ const pecas = modulo('pecas', 'As peças', 'wN', '#a8480f', 'Peão, torre, bispo
 
 // ---------- Xeque e xeque-mate (p.3–4) ----------
 const FLEE = '4k3/8/8/8/8/8/8/r3K3 w - - 0 1';
-const COVER = '3r3k/8/8/8/8/8/4B3/3K4 w - - 0 1';
-const TAKE = '3r3k/7p/8/6B1/8/8/8/3K4 w - - 0 1';
+// Fugir, cobrir e capturar na mesma posição: a torre preta de e8 dá xeque no rei de e1
+const TRES_SAIDAS = 'R3r3/8/6k1/8/2B5/8/8/4K3 w - - 0 1';
 const STALE = '7k/5Q2/8/8/8/8/8/4K3 b - - 0 1';
 const xeque = modulo('xeque', 'Xeque e xeque-mate', 'wQ', '#7a1f2b', 'O rei atacado e as três respostas.',
   'Reconhecer o xeque, responder com fugir, cobrir ou capturar e diferenciar xeque, xeque-mate e afogamento.', [
     lesson('xeque', 'Xeque e xeque-mate', 'wQ', [
       theory('Xeque', 'O rei está sob **ataque direto**. Quem leva xeque **precisa responder já**.', FLEE, { marks: { danger: ['e1'] }, arrows: [['a1', 'e1']] }),
-      escolhas('1. Fugir', 'O rei vai para uma **casa segura**.', FLEE, { marks: { danger: ['e1'] }, arrows: [['a1', 'e1']] }, [
-        so('Fugir', 'e1e2', 'O rei **fugiu** para uma casa segura: saiu do xeque!'),
-      ], { mode: 'match' }),
-      escolhas('2. Cobrir', 'Uma peça se coloca **entre** o atacante e o rei.', COVER, { marks: { danger: ['d1'] }, arrows: [['d8', 'd1']] }, [
-        so('Cobrir', 'e2d3', 'O bispo **entrou na frente** da torre: o ataque foi coberto e o rei está protegido.'),
-      ], { mode: 'match' }),
-      escolhas('3. Capturar', 'Captura-se a peça que dá xeque: com o rei, se a casa for segura, ou com outra peça.', TAKE, { marks: { danger: ['d1'] }, arrows: [['d8', 'd1']] }, [
-        so('Capturar', 'g5d8', 'O bispo **capturou a torre** que atacava o rei!'),
-      ], { mode: 'match' }),
+      escolhas('Fugir, cobrir ou capturar', 'Três jeitos de sair do xeque: **fugir** com o rei, **cobrir** com outra peça ou **capturar** quem dá o xeque.', TRES_SAIDAS,
+        { text: 'A **torre preta** dá xeque no rei branco. Como sair?', marks: { danger: ['e1'], ring: ['e8'] }, arrows: [['e8', 'e1']] }, [
+          so('Fugir', 'e1d2', '**Fugir:** o rei foi para uma **casa segura**, fora da linha da torre.', { marks: { good: ['d2'] } }),
+          so('Cobrir', 'c4e2', '**Cobrir:** o bispo **entrou na frente** da torre e protegeu o rei.', { marks: { good: ['e2'] } }),
+          so('Capturar', 'a8e8', '**Capturar:** a torre branca **capturou a torre preta** que dava xeque!', { marks: { good: ['e8'] } }),
+        ], { mode: 'match' }),
       theory('Quando cobrir não funciona', 'Não dá para cobrir o xeque do **cavalo** (ele pula) nem o de uma peça **colada** ao rei, como o **peão**. Aí só resta fugir ou capturar.', '4k3/8/8/8/8/5n2/8/4K3 w - - 0 1', { arrows: [['f3', 'e1']] }),
       theory('Xeque-mate', 'O rei está em xeque e **não dá** para fugir, cobrir nem capturar. A partida **termina na hora**.', 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1', { marks: { danger: ['g8'] }, arrows: [['a8', 'g8']] }),
       theory('Regras que não podem faltar', 'O rei **nunca é capturado**. Ninguém pode **deixar o próprio rei em xeque** (nem mexendo uma peça cravada). **Todo mate é xeque**, mas nem todo xeque é mate.', 'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1'),
@@ -250,13 +257,16 @@ const promocao = modulo('promocao', 'Promoção', 'wP', '#5b6b1e', 'O peão que 
           { fen: '1P6/8/8/8/8/k7/8/4K3 w - - 0 1', text: 'O peão chegou na **última casa**…', marks: { hl: ['b8'] } },
           { fen: `1${p}6/8/8/8/8/k7/8/4K3 w - - 0 1`, text: `…e virou **${nome}**!`, marks: { ring: ['b8'] } },
         ] }))),
-      theory('Não depende das peças capturadas', 'Pode escolher dama **mesmo com a dama original no tabuleiro**: é possível ter duas damas (ou três torres, bispos ou cavalos).', '3Q4/1P6/8/8/8/k7/8/4K3 w - - 0 1', { marks: { ring: ['d8'] } }),
+      demo('Não depende das peças capturadas', 'Pode escolher dama **mesmo com a dama original no tabuleiro**.', '3Q4/1P6/8/8/8/k7/8/4K3 w - - 0 1', [
+        { text: 'A **dama branca** ainda está no tabuleiro. E o peão vai andar…', marks: { ring: ['d8'] }, arrows: [['b7', 'b8']] },
+        { move: 'b7b8q', text: 'O peão chegou na **última casa** e virou a **segunda dama branca**!', marks: { ring: ['b8', 'd8'] } },
+        { text: 'Dá para ter **quantas damas conseguir**: cada peão que chega ao fim pode virar dama (ou torre, bispo, cavalo).', marks: { ring: ['b8', 'd8'] } },
+      ]),
       demo('Efeito imediato', 'A peça nova já age no mesmo lance e pode dar **xeque** ou **mate**.', '8/3P1k2/8/8/8/8/8/4K3 w - - 0 1', [
         { text: 'Subpromoção: o peão vira **cavalo** para dar um **xeque imediato** que a dama não daria.', arrows: [['d7', 'd8']] },
         { move: 'd7d8n', text: 'd8=C+: o cavalo ataca o rei em f7.', semCasas: 'O peão virou **cavalo**: xeque! O cavalo ataca o rei preto.' },
       ]),
       theory('Subpromoção', 'Quase sempre a dama é a melhor escolha. Às vezes escolhe-se **cavalo** (xeque imediato) ou **torre/bispo** (para **não afogar** o rei adversário).', '8/3P1k2/8/8/8/8/8/4K3 w - - 0 1'),
-      theory('Com relógio', 'Troque o peão pela peça **antes** de apertar o relógio. Sem dama extra ao lado do tabuleiro: **pause o relógio** e chame o árbitro/professor. **Torre de cabeça para baixo vale torre**, não dama. Deixe peças reservas perto do tabuleiro e troque **com uma só mão**.', START),
       theory('Na sala: chame o professor', 'Seu peão chegou à última fileira? **Levante a mão e chame o professor.** Ele ajuda a tirar o peão e colocar a peça que você escolheu, na mesma casa. Ninguém pega peça do jogo do colega. Combinado da sala: **torre de cabeça para baixo é uma dama** (em torneio oficial, ela vale torre).', '8/1P6/8/8/8/k7/8/4K3 w - - 0 1', { marks: { hl: ['b8'] } }),
       ...perguntasDaAula('e1-promocao'),
     ]),
@@ -270,6 +280,30 @@ export const MATES = {
 };
 
 const RISCO = '8/8/8/8/1k6/R7/4K3/6R1 w - - 0 1';
+
+// Partida inteira dos mates de dama e de torre: quando os reis ficam em “L” (salto de cavalo),
+// aparece uma seta em “L” do rei branco até o rei preto.
+const casaDoRei = (fen, rei) => {
+  const linhas = fen.split(' ')[0].split('/');
+  for (let r = 0; r < 8; r++) {
+    let c = 0;
+    for (const ch of linhas[r]) { if (/\d/.test(ch)) c += Number(ch); else { if (ch === rei) return FILES[c] + (8 - r); c++; } }
+  }
+  return null;
+};
+const emL = (a, b) => { const dx = Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), dy = Math.abs(a[1] - b[1]); return dx * dy === 2; };
+const setaL = (a, b) => {
+  const dy = b[1] - a[1];
+  const canto = Math.abs(dy) === 2 ? a[0] + b[1] : b[0] + a[1]; // anda 2 no sentido mais longo e vira
+  return [a, canto, b];
+};
+const comSetaL = (fen, frames) => {
+  let w = casaDoRei(fen, 'K'), b = casaDoRei(fen, 'k');
+  return frames.map(f => {
+    if (f.move) { const de = f.move.slice(0, 2), para = f.move.slice(2, 4); if (de === w) w = para; else if (de === b) b = para; }
+    return emL(w, b) ? { ...f, arrows: [...(f.arrows ?? []), setaL(w, b)] } : f;
+  });
+};
 const MESMA_COLUNA = '8/8/8/8/4k3/8/R3K3/R7 w - - 0 1';
 const escadinha = lesson('escadinha', 'Mate escadinha (duas torres)', 'wR', [
   { ...theory('Posição de referência', 'Rei preto **e4**; rei branco **e2**; torres em **a1** e **b1**. As torres se **alternam em fileiras vizinhas** e empurram o rei até a borda.', MATES.escadinha),
@@ -330,7 +364,7 @@ const mateDama = lesson('dama', 'Mate com dama', 'wQ', [
     { move: 'a3a5', text: '**Da5+**: o rei branco segura d4, e4 e f4; o rei preto **recua uma fileira**.', semCasas: '**A dama sobe para a fileira 5**: xeque! O rei branco segura as casas de baixo; o rei preto **recua uma fileira**.' },
     { move: 'e5e6', text: 'Repita o ciclo até a 8ª fileira.' },
   ]),
-  demo('A partida inteira, lance a lance', 'Da posição de referência até o mate: a dama **corta**, o **rei se aproxima** e a dama dá **xeque na oposição**.', MATES.dama, [
+  demo('A partida inteira, lance a lance', 'Da posição de referência até o mate: a dama **corta**, o **rei se aproxima** e a dama dá **xeque na oposição**. A **seta em “L”** mostra quando os reis estão em “L”.', MATES.dama, comSetaL(MATES.dama, [
     { move: 'a1c3', text: '**1. Dc3**: a dama corta a passagem do rei preto.', semCasas: '**1. A dama vai para a fileira 3**: corta a passagem do rei preto.', arrows: [['a1', 'c3']] },
     { move: 'e4f4', text: '1… Rf4.', semCasas: 'O rei preto vai para o lado.' },
     { move: 'c3d3', text: '**2. Dd3**: a dama corta a **3ª fileira** e a **coluna d**.', semCasas: '**2. A dama anda uma casa para o lado**: corta a **fileira 3** e a coluna onde está.', marks: { hl: [...rank(3), ...file('d')] }, arrows: [['c3', 'd3']] },
@@ -358,7 +392,7 @@ const mateDama = lesson('dama', 'Mate com dama', 'wQ', [
     { move: 'g5g6', text: '**13. Rg6**.', semCasas: '**13. O rei branco sobe.**', arrows: [['g5', 'g6']] },
     { move: 'f8g8', text: '13… Rg8.', semCasas: 'O rei preto vai para o lado.' },
     { move: 'd7g7', text: '**14. Dg7#**: **beijo fatal**! A dama na frente do rei, protegida pelo rei branco. (Também dava **Dd8#**, mate no fundo.)', semCasas: '**14. A dama encosta no rei preto: xeque-mate!** É o **beijo fatal**: a dama na frente do rei, protegida pelo rei branco. (Também dava mate com a dama na fileira 8: o **mate no fundo**.)', marks: { danger: ['g8'], ring: ['g6'] }, arrows: [['d7', 'g7']] },
-  ]),
+  ])),
   { ...demo('Os dois mates finais', 'Rei preto **e8**, rei branco **e6**.', FIM_D, [
     { move: 'a7e7', text: '**Beijo fatal: De7#**. A dama encosta no rei, protegida pelo rei branco.', semCasas: '**Beijo fatal**: a dama encosta no rei preto, protegida pelo rei branco.', arrows: [['a7', 'e7']], marks: { danger: ['e8'], ring: ['e6'] } },
     { fen: FIM_D, move: 'a7a8', text: '**Mate no fundo: Da8#**. O rei branco tira a 7ª fileira.', semCasas: '**Mate no fundo**: a dama vai para a **fileira 8**. O rei branco tira a fileira 7.', arrows: [['a7', 'a8']], marks: { danger: ['e8'], hl: ['d7', 'e7', 'f7'] } },
@@ -402,8 +436,12 @@ const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
     { move: 'a3a4', text: '**Ta4+**: xeque! O seu rei segura as casas de baixo.', semCasas: '**A torre sobe para a fileira 4**: xeque! O seu rei segura as casas de baixo.', marks: { danger: ['e4'], hl: rank(4) }, arrows: [['a3', 'a4']] },
     { move: 'e4e5', text: 'O rei preto **recua** para a **5ª fileira**.', marks: { hl: rank(4) } },
   ]),
+  demo('Torre em risco', 'O rei ameaçou a torre? Ela vai o **mais longe possível**, na **mesma fileira**.', '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', [
+    { text: 'O rei preto encostou na torre: **a3 está em perigo**!', semCasas: 'O rei preto encostou na torre: **ela está em perigo**!', marks: { danger: ['a3'], ring: ['b4'], hl: rank(3) }, arrows: [['b4', 'a3']] },
+    { move: 'a3h3', text: '**Th3**: a torre foge para **o outro lado** do tabuleiro e **continua cortando** a 3ª fileira.', semCasas: 'A torre foge para **o outro lado** do tabuleiro e **continua cortando** a fileira 3.', marks: { good: ['h3'], hl: rank(3) }, arrows: [['a3', 'h3']] },
+  ]),
   theory('6. Repita até a borda', 'Repita o ciclo: **corta → “L” → tempo → oposição → xeque**, até encostar o rei na **8ª fileira** e dar **xeque-mate**!', FIM_T, { marks: { ring: ['e6', 'e8'], hl: rank(7) } }),
-  demo('A partida inteira, lance a lance', 'Da posição de referência até o mate: a torre **corta**, o **rei se aproxima** e a torre dá **xeque na oposição**.', MATES.torre, [
+  demo('A partida inteira, lance a lance', 'Da posição de referência até o mate: a torre **corta**, o **rei se aproxima** e a torre dá **xeque na oposição**. A **seta em “L”** mostra quando os reis estão em “L”.', MATES.torre, comSetaL(MATES.torre, [
     { move: 'a1a3', text: '**1. Ta3**: corta a **3ª fileira**.', semCasas: '**1. A torre sobe para a fileira 3**: corta a passagem.', marks: { hl: rank(3) }, arrows: [['a1', 'a3']] },
     { move: 'e4d4', text: '1… Rd4.', semCasas: 'O rei preto vai para o lado.', marks: { hl: rank(3) } },
     { move: 'a3b3', text: '**2. Tb3**: a torre continua cortando a 3ª fileira.', semCasas: '**2. A torre anda uma casa para o lado**: continua cortando a fileira 3.', marks: { hl: rank(3) }, arrows: [['a3', 'b3']] },
@@ -453,15 +491,11 @@ const mateTorre = lesson('torre', 'Mate com torre', 'wR', [
     { move: 'f6e6', text: '**24. Re6**: o rei se aproxima.', semCasas: '**24. O rei branco vai para o lado.**', marks: { hl: rank(7) }, arrows: [['f6', 'e6']] },
     { move: 'd8e8', text: '24… Re8: **oposição** na borda.', semCasas: 'O rei preto volta: **oposição** na borda.', marks: { hl: rank(7), ring: ['e6', 'e8'] } },
     { move: 'g7g8', text: '**25. Tg8#**: **xeque-mate** à distância, com os reis em oposição!', semCasas: '**25. A torre sobe para a fileira 8: xeque-mate** à distância, com os reis em oposição!', marks: { hl: [...rank(7), ...rank(8)], danger: ['e8'] }, arrows: [['g7', 'g8']] },
-  ]),
+  ])),
   { ...demo('Mate final', 'Reis em **oposição** na borda: rei preto **e8**, rei branco **e6**.', FIM_T, [
     { move: 'a7a8', text: '**Ta8#**. Com a torre o mate é sempre **à distância**, na borda, com os reis em oposição.', semCasas: '**A torre sobe para a fileira 8: xeque-mate!** Com a torre o mate é sempre **à distância**, na borda, com os reis em oposição.', arrows: [['a7', 'a8']], marks: { danger: ['e8'], hl: ['d7', 'e7', 'f7'] } },
   ]), semCasas: 'Reis em **oposição** na borda: o rei preto na **fileira 8** e o rei branco na **fileira 6**.' },
   theory('7. Atenção: torre não dá beijo fatal', 'Com a **dama** dá para ficar **na frente do rei** (beijo fatal), porque ela anda na **diagonal**. A **torre não anda na diagonal**: o rei **foge** (verde)! Com a torre, o mate é sempre **à distância**.', '4k3/4R3/4K3/8/8/8/8/8 b - - 0 1', { marks: { good: ['d8', 'f8'], ring: ['e7'] } }),
-  demo('Torre em risco', 'O rei ameaçou a torre? Ela vai o **mais longe possível**, na **mesma fileira**.', '8/8/8/8/1k6/R7/4K3/8 w - - 0 1', [
-    { text: 'O rei preto encostou na torre: **a3 está em perigo**!', semCasas: 'O rei preto encostou na torre: **ela está em perigo**!', marks: { danger: ['a3'], ring: ['b4'], hl: rank(3) }, arrows: [['b4', 'a3']] },
-    { move: 'a3h3', text: '**Th3**: a torre foge para **o outro lado** do tabuleiro e **continua cortando** a 3ª fileira.', semCasas: 'A torre foge para **o outro lado** do tabuleiro e **continua cortando** a fileira 3.', marks: { good: ['h3'], hl: rank(3) }, arrows: [['a3', 'h3']] },
-  ]),
   ask('Qual é o primeiro lance?', ['Torre vai para a fileira 3', 'Torre vai para a fileira 4', 'Torre vai para a fileira 5'], 0, 'A fileira logo abaixo do rei preto.', { board: { fen: MATES.torre, mode: 'match' } }),
   ask('Reis frente a frente (oposição). O que fazer?', ['Dar xeque com a Torre', 'Dar um tempo com a Torre', 'Afastar o rei'], 0, 'O rei preto recua uma fileira.', { board: { fen: OPOS_T, mode: 'match', marks: { ring: ['e3', 'e5'] } } }),
   ask('Qual lance dá o mate?', ['Torre na fileira 8', 'Torre na fileira 6', 'Rei branco na fileira 5'], 0, 'Os reis estão frente a frente.', { board: { fen: FIM_T, mode: 'match' } }),
@@ -688,6 +722,9 @@ const notacao = modulo('notacao', 'Notação algébrica', 'wN', '#0f6a50', 'Regi
   ]);
 
 const ILUSTRA = 'r4rk1/pp3ppp/8/8/8/5N2/5PPP/R4RK1 w - - 0 1';
+// Contando o material: o valor de cada peça aparece em cima dela enquanto a turma soma
+const PONTOS_B = { peoes: { f2: '1', g2: '1', h2: '1' }, cavalo: { f3: '3' }, torres: { a1: '5', f1: '5' } };
+const PONTOS_P = { peoes: { a7: '1', b7: '1', f7: '1', g7: '1', h7: '1' }, torres: { a8: '5', f8: '5' } };
 const TROCA_RUIM = '4k3/8/2p5/3p4/8/8/8/3RK3 w - - 0 1';
 const TROCA_IGUAL = '4k3/8/2p5/3n4/8/8/6B1/4K3 w - - 0 1';
 const TROCA_BOA = '4k3/8/2p5/3q4/8/4N3/8/4K3 w - - 0 1';
@@ -701,12 +738,12 @@ const vantagem = modulo('vantagem', 'Vantagem e ganho de material', 'wQ', '#7a4a
       { type: 'theory', title: 'Valor das peças', text: 'Decore só os números. (Na teoria tradicional a dama vale **cerca de 9**.)',
         roster: [['wP', 'Peão', '1'], ['wN', 'Cavalo', '3'], ['wB', 'Bispo', '3'], ['wR', 'Torre', '5'], ['wQ', 'Dama', '10'], ['wK', 'Rei', '∞ (infinito)']] },
       demo('Contando o material', 'Conte junto com a turma: **primeiro as brancas**, depois **as pretas**, e só então compare.', ILUSTRA, [
-        { text: '**Brancas.** Peões: 1 + 1 + 1 = **3**.', marks: { ring: ['f2', 'g2', 'h2'] } },
-        { text: 'Brancas. Cavalo: 3 + **3** = **6**.', marks: { ring: ['f3'], hl: ['f2', 'g2', 'h2'] } },
-        { text: 'Brancas. Torres: 6 + 5 + 5 = **16**.', marks: { ring: ['a1', 'f1'], hl: ['f2', 'g2', 'h2', 'f3'] } },
-        { text: '**Pretas.** Peões: 1 + 1 + 1 + 1 + 1 = **5**.', marks: { ring: ['a7', 'b7', 'f7', 'g7', 'h7'] } },
-        { text: 'Pretas. Torres: 5 + 5 + 5 = **15**.', marks: { ring: ['a8', 'f8'], hl: ['a7', 'b7', 'f7', 'g7', 'h7'] } },
-        { text: '**Compare:** brancas **16**, pretas **15**. Vantagem de **+1** para as brancas. (Os reis não entram na conta.)' },
+        { text: '**Brancas.** Peões: 1 + 1 + 1 = **3**.', marks: { ring: ['f2', 'g2', 'h2'] }, labels: PONTOS_B.peoes, placar: { w: 3, conta: 'w' } },
+        { text: 'Brancas. Cavalo: 3 + **3** = **6**.', marks: { ring: ['f3'], hl: ['f2', 'g2', 'h2'] }, labels: { ...PONTOS_B.peoes, ...PONTOS_B.cavalo }, placar: { w: 6, conta: 'w' } },
+        { text: 'Brancas. Torres: 6 + 5 + 5 = **16**.', marks: { ring: ['a1', 'f1'], hl: ['f2', 'g2', 'h2', 'f3'] }, labels: { ...PONTOS_B.peoes, ...PONTOS_B.cavalo, ...PONTOS_B.torres }, placar: { w: 16, conta: 'w' } },
+        { text: '**Pretas.** Peões: 1 + 1 + 1 + 1 + 1 = **5**.', marks: { ring: ['a7', 'b7', 'f7', 'g7', 'h7'] }, labels: PONTOS_P.peoes, placar: { w: 16, b: 5, conta: 'b' } },
+        { text: 'Pretas. Torres: 5 + 5 + 5 = **15**.', marks: { ring: ['a8', 'f8'], hl: ['a7', 'b7', 'f7', 'g7', 'h7'] }, labels: { ...PONTOS_P.peoes, ...PONTOS_P.torres }, placar: { w: 16, b: 15, conta: 'b' } },
+        { text: '**Compare:** brancas **16**, pretas **15**. Vantagem de **+1** para as brancas. (Os reis não entram na conta.)', placar: { w: 16, b: 15, vence: 'w' } },
       ]),
       theory('Material não é tudo', 'Avalie as trocas: dar uma torre (5) por um bispo (3) costuma ser ruim. Considere também a **posição**: atividade das peças, **segurança do rei** e estrutura de peões.', ILUSTRA),
       ask('Quanto vale a torre?', ['5', '3', '10'], 0, 'Vale mais que o bispo.'),
