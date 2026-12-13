@@ -151,10 +151,10 @@ dialog::backdrop { background: rgb(3 31 20 / .6); backdrop-filter: blur(4px); }
 /* grade simétrica: 3 colunas iguais (9, 9 e 12 aulas fecham linhas cheias), todos os cartões da mesma altura */
 .aulas-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--sp-4); }
 /* tablet: continua em 3 colunas (linhas cheias); os botões ficam um embaixo do outro */
-@media (max-width: 1000px) { .aulas-grade { gap: var(--sp-3); } .aula-card { padding: var(--sp-4); } .aula-acoes { flex-direction: column; } .aula-acoes .btn { flex: none; } .aula-assunto { max-width: 100%; } .aula-topo { flex-direction: column; } }
-@media (max-width: 680px) { .aulas-grade { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .aula-acoes { flex-direction: row; } .aula-acoes .btn { flex: 1 1 0; } .aula-topo { flex-direction: row; } }
+@media (max-width: 1000px) { .aulas-grade { gap: var(--sp-3); } .aula-card { padding: var(--sp-4); } .aula-acoes { flex-direction: column; } .aula-acoes .btn { flex: none; } .aula-assunto { max-width: 100%; } .aula-topo { flex-wrap: wrap; } }
+@media (max-width: 680px) { .aulas-grade { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .aula-acoes { flex-direction: row; } .aula-acoes .btn { flex: 1 1 0; } .aula-topo { flex-wrap: nowrap; } }
 .aula-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); }
-.aula-assunto { display: inline-flex; align-items: center; gap: 4px; max-width: 65%; padding: 2px 10px 2px 4px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--nivel) 12%, var(--color-surface)); color: var(--color-primary); font-size: var(--fs-xs); font-weight: var(--fw-semibold); line-height: 1.3; }
+.aula-assunto { display: inline-flex; align-items: center; gap: 4px; max-width: 65%; padding: 3px 10px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--nivel) 12%, var(--color-surface)); color: var(--color-primary); font-size: var(--fs-xs); font-weight: var(--fw-semibold); line-height: 1.3; }
 .aula-assunto .piece-svg { width: 22px; height: 22px; flex: none; }
 .aula-card { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-5); padding-top: var(--sp-4); background: var(--color-surface); border: var(--border); border-top: 4px solid var(--nivel, var(--color-primary)); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: box-shadow var(--dur), transform var(--dur) var(--ease), opacity var(--dur); }
 .aula-card:hover, .aula-card:focus-within { box-shadow: var(--shadow-md); transform: translateY(-2px); }

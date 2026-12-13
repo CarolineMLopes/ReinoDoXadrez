@@ -94,7 +94,7 @@ export function teacherView() {
         h('a', { class: 'btn plain small', href: material(a), 'aria-label': `Material: ${titulo}` }, icon('doc'), 'Material')));
   };
 
-  // Todas as aulas do nível numa grade só (3 colunas iguais no computador); o assunto vai no cartão.
+  // Todas as aulas do nível numa grade só (3 colunas iguais no computador); o público (nível) vai no cartão.
   const aulasDoNivel = year => year.grupos
     // Complementar: na ordem dos grupos "para Iniciantes" e "para Intermediários"
     // (uma aula que está nos dois grupos, como O relógio de xadrez, aparece uma vez só, com os dois públicos)
@@ -103,7 +103,8 @@ export function teacherView() {
       g.aulas.forEach(id => { const x = year.aulas.find(y => y.id === id); if (!x) return; const atual = mapa.get(id); mapa.set(id, [x, { nome: atual ? `${atual[1].nome} e ${publico}` : publico }]); });
       return mapa;
     }, new Map()).values()]
-    : year.aulas.map(x => { const m = year.modules.find(mm => mm.id === x.mod); return [x, m && { nome: m.title, peca: m.piece }]; });
+    // Iniciantes e Intermediários: o selo mostra o nível, como nas Complementares
+    : year.aulas.map(x => [x, { nome: year.title }]);
 
   const parte = year => h('section', { class: `aulas-nivel-secao nivel-${year.complementar ? 'comp' : year.id}`, id: `nivel-${year.id}`, 'aria-labelledby': `nivel-${year.id}-t` },
     h('header', { class: 'aulas-nivel-cab' },
