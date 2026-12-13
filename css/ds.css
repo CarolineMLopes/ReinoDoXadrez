@@ -1121,3 +1121,15 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .xm-apostila:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: var(--radius-sm); }
 .xm-lista { padding-left: 1.4em; }
 .xm-lista li::marker { color: var(--color-accent); font-weight: var(--fw-bold); }
+
+/* ---------- Planos: valor anual e o que é exclusivo do Completo ---------- */
+.plan-corpo { display: grid; align-content: start; gap: var(--sp-3); }
+.plan-corpo > p { color: var(--color-ink-soft); }
+/* o anual fica colado no mensal, em duas linhas: o valor e o gancho em selo */
+.plan-anual { display: grid; justify-items: start; gap: 6px; margin-top: var(--sp-2); font: 400 var(--fs-sm) var(--font-text); }
+.plan-anual-valor { font: var(--fw-bold) var(--fs-md) var(--font-ui); color: var(--color-primary); }
+.plan-anual .plan-economia { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--color-highlight-wash); border: 1px solid var(--color-highlight); color: var(--color-primary); font: var(--fw-bold) var(--fs-xs) var(--font-ui); line-height: 1.3; }
+.plan-exclusivos { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.plan-exclusivos li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-highlight); font-weight: var(--fw-semibold); color: var(--color-primary); }
+.plan-exclusivo { padding: 3px 8px; border-radius: 4px; background: var(--color-primary); color: var(--color-highlight); font: var(--fw-bold) .7rem var(--font-ui); text-transform: uppercase; letter-spacing: .1em; }
+.plan-anual .plan-economia { white-space: nowrap; }

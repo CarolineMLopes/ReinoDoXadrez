@@ -7,7 +7,7 @@ import { h, icon } from '../core/dom.js';
 import { pieceEl } from '../components/pieces.js';
 import { NUMEROS } from '../content/numeros.js';
 import { siteFooter } from './rodape.js';
-import { PLANOS, textoAnual, COMPARACAO } from '../core/planos-dados.js';
+import { PLANOS, textoAnual, COMPARACAO, exclusivosCompleto } from '../core/planos-dados.js';
 
 // contato para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
 // WHATSAPP: só números, com 55 e o DDD (ex.: '5511912345678'). Preenchido, o link abre o WhatsApp;
@@ -203,7 +203,9 @@ export function landingView({ onLogin }) {
           pl.destaque && h('span', { class: 'plan-tag' }, pl.destaque),
           h('h3', { id: `plano-${pl.id}` }, pl.nome),
           h('p', { class: 'plan-price' }, pl.preco ?? 'Valor em breve', pl.mes && h('span', { class: 'plan-per' }, '/mês'), textoAnual(pl)),
-          h('p', {}, pl.texto),
+          h('div', { class: 'plan-corpo' }, h('p', {}, pl.texto),
+            pl.id === 'completo' && h('ul', { class: 'plan-exclusivos' }, exclusivosCompleto().map(x =>
+              h('li', {}, h('span', { class: 'plan-exclusivo' }, 'Exclusivo'), h('span', {}, x))))),
           h('button', { class: pl.destaque ? 'btn' : 'btn petrol', type: 'button', onclick: cadastro(pl.id) }, CTA_PLANO[pl.id] ?? 'Criar conta')))),
       h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },
         h('caption', { class: 'sr-only' }, 'Comparação dos planos: o que entra em cada um'),

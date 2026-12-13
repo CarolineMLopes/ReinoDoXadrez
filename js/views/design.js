@@ -130,10 +130,10 @@ export function designView() {
         h('thead', {}, h('tr', {}, ['Conteúdo', 'Respostas', 'Aproveitamento'].map(x => h('th', {}, x)))),
         h('tbody', {}, [['Peão', 12, '92%'], ['Torre', 8, '75%']].map(r => h('tr', {}, r.map(x => h('td', {}, x)))))))),
 
-    secao('Planos', 'Página inicial: cartão de plano ("destaque" para o recomendado, com a etiqueta dourada), a tabela de comparação e a linha discreta abaixo dela (.plan-escola).',
+    secao('Planos', 'Página inicial: cartão de plano ("destaque" para o recomendado, com a etiqueta dourada), a tabela de comparação e a linha discreta abaixo dela (.plan-escola). O preço anual fica logo abaixo do mensal (.plan-anual), e o que só o plano tem vem com a etiqueta Exclusivo (.plan-exclusivos).',
       h('div', { class: 'plans' },
-        h('article', { class: 'plan-card' }, h('h3', {}, 'Gratuito'), h('p', { class: 'plan-price' }, 'Valor em breve'), h('p', {}, 'Texto curto do plano.'), h('button', { class: 'btn petrol', type: 'button' }, 'Criar conta')),
-        h('article', { class: 'plan-card destaque' }, h('span', { class: 'plan-tag' }, 'Mais completo'), h('h3', {}, 'Completo'), h('p', { class: 'plan-price' }, 'R$ 29,90', h('span', { class: 'plan-per' }, '/mês'), h('small', {}, 'ou R$ 299,00 por ano ', h('span', { class: 'plan-economia' }, 'Economize R$ 59,80 (2 meses grátis)'))), h('p', {}, 'Texto curto do plano.'), h('button', { class: 'btn', type: 'button' }, 'Criar conta'))),
+        h('article', { class: 'plan-card' }, h('h3', {}, 'Gratuito'), h('p', { class: 'plan-price' }, 'Valor em breve'), h('div', { class: 'plan-corpo' }, h('p', {}, 'Texto curto do plano.')), h('button', { class: 'btn petrol', type: 'button' }, 'Criar conta')),
+        h('article', { class: 'plan-card destaque' }, h('span', { class: 'plan-tag' }, 'Mais completo'), h('h3', {}, 'Completo'), h('p', { class: 'plan-price' }, 'R$ 29,90', h('span', { class: 'plan-per' }, '/mês'), h('span', { class: 'plan-anual' }, h('span', { class: 'plan-anual-valor' }, 'ou R$ 299,00/ano'), h('span', { class: 'plan-economia' }, 'Leve 12 meses e pague 10'))), h('div', { class: 'plan-corpo' }, h('p', {}, 'Texto curto do plano.'), h('ul', { class: 'plan-exclusivos' }, h('li', {}, h('span', { class: 'plan-exclusivo' }, 'Exclusivo'), h('span', {}, 'Recurso que só este plano tem')))), h('button', { class: 'btn', type: 'button' }, 'Criar conta'))),
       h('div', { class: 'table-scroll' }, h('table', { class: 'plan-table' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Recursos'), h('th', {}, 'Gratuito'), h('th', { class: 'destaque' }, 'Completo'))),
         h('tbody', {}, h('tr', {}, h('th', {}, 'Regras do xadrez'), h('td', {}, icon('check')), h('td', { class: 'destaque' }, icon('check'))),
