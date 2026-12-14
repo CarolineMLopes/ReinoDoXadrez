@@ -6,7 +6,7 @@
 import { h, icon } from '../core/dom.js';
 import { diagram } from '../components/diagram.js';
 import { inline } from '../components/praticar.js';
-import { sumarioAtivo } from '../components/sumario-ativo.js';
+import { sumarioAtivo, irPara } from '../components/sumario-ativo.js';
 import { aplicarGlossario, botaoOuvir, limpo, normal, observarLeitura } from '../components/leitura.js';
 import { TITULO, SECOES, SECAO_DA_AULA } from '../content/oficial/apostila-texto.js';
 import { SECOES_COMPLEMENTAR } from '../content/complementar-texto.js';
@@ -255,7 +255,7 @@ function parte(s, origem) {
 
 /** #/apostila/:secao abre a aba já no assunto (seção, peça ou título) pedido. */
 export function apostilaView({ secao } = {}) {
-  const jump = id => () => { const alvo = document.getElementById(`apo-${id}`); alvo?.scrollIntoView({ behavior: 'smooth' }); alvo?.focus({ preventScroll: true }); };
+  const jump = id => () => { const alvo = document.getElementById(`apo-${id}`); irPara(alvo); alvo?.focus({ preventScroll: true }); };
   const liberadas = TODAS.filter(s => secaoApostilaLiberada(s.id));
   const lidasAgora = lidas();
   const nLidas = () => liberadas.filter(s => lidas().has(s.id)).length;
@@ -335,6 +335,6 @@ export function apostilaView({ secao } = {}) {
     });
   });
   // depois que o roteador volta ao topo, rola até o assunto pedido
-  if (secao) setTimeout(() => page.querySelector(`#apo-${CSS.escape(secao)}`)?.scrollIntoView({ behavior: 'instant' }), 0);
+  if (secao) setTimeout(() => irPara(page.querySelector(`#apo-${CSS.escape(secao)}`)), 0);
   return page;
 }

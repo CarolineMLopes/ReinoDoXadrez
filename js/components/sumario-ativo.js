@@ -1,3 +1,22 @@
+/**
+ * Leva até a seção e corrige por alguns quadros: as seções fora da tela têm altura estimada
+ * (content-visibility, em teacher.css) e, ao serem desenhadas, empurram o alvo. Salto direto,
+ * sem animação longa, para sempre parar no título certo.
+ */
+export function irPara(alvo) {
+  if (!alvo) return;
+  // repete até o título ficar parado no mesmo lugar por 4 quadros seguidos (no máximo ~1 s)
+  let n = 0, parado = 0, antes = null;
+  const passo = () => {
+    const agora = Math.round(alvo.getBoundingClientRect().top);
+    if (agora === antes) parado++; else { parado = 0; alvo.scrollIntoView({ behavior: 'instant' }); }
+    antes = Math.round(alvo.getBoundingClientRect().top);
+    if (parado < 4 && n++ < 60) requestAnimationFrame(passo);
+  };
+  alvo.scrollIntoView({ behavior: 'instant' });
+  requestAnimationFrame(passo);
+}
+
 // Sumário que acompanha a leitura (Apostila e Material de apoio): marca com aria-current
 // o botão do assunto que está na tela. Os botões levam data-alvo com o id da seção.
 export function sumarioAtivo(root) {

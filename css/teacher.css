@@ -200,6 +200,9 @@
 .a-tag button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; border-radius: 50%; }
 /* ---------- Material de apoio ao professor ---------- */
 .ap > section { display: grid; gap: 14px; max-width: 860px; padding-top: 34px; scroll-margin-top: calc(var(--topbar-h) + 16px); }
+/* Apostila e Material de apoio são longos (dezenas de seções, figuras e tabelas): o navegador só desenha
+   as seções que estão perto da tela. Abre na hora até em computador fraco; a rolagem e o sumário seguem iguais. */
+.ap > section[id] { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 .ap h2 { font-size: 1.7rem; color: var(--petrol-700); border-bottom: 3px solid var(--petrol-500); padding-bottom: 6px; }
 .ap h3 { font-size: 1.25rem; color: var(--petrol-500); margin-top: 8px; }
 .ap h4 { font-size: 1.08rem; }
