@@ -25,16 +25,18 @@ insert into public.aulas (id, categoria, ordem, titulo) values
 ('e2-material', 'em2', 7, 'Vantagem no tabuleiro'),
 ('e2-ganho', 'em2', 8, 'Ganho de material'),
 ('e1-notacao', 'em2', 9, 'Notação algébrica'),
-('e2-centro', 'comp', 1, 'A importância do centro'),
-('e2-mate1', 'comp', 2, 'Tática: mate em 1'),
-('e2-mate2', 'comp', 3, 'Tática: mate em 2'),
-('e2-taticas', 'comp', 4, 'Garfo, espeto e cravada'),
-('e1-abertura', 'comp', 5, 'Abertura Ruy Lopes'),
-('e2-inglesa', 'comp', 6, 'Abertura Inglesa'),
-('e2-italiana', 'comp', 7, 'Abertura Italiana'),
-('e2-siciliana', 'comp', 8, 'Abertura Siciliana'),
-('e2-final-peoes', 'comp', 9, 'Final de peões'),
-('e2-relogio', 'comp', 10, 'O relógio de xadrez')
+('e2-coordenadas', 'comp', 1, 'Coordenadas do tabuleiro'),
+('e2-historia', 'comp', 2, 'História do xadrez'),
+('e2-centro', 'comp', 3, 'A importância do centro'),
+('e2-mate1', 'comp', 4, 'Tática: mate em 1'),
+('e2-mate2', 'comp', 5, 'Tática: mate em 2'),
+('e2-taticas', 'comp', 6, 'Garfo, espeto e cravada'),
+('e1-abertura', 'comp', 7, 'Abertura Ruy Lopes'),
+('e2-inglesa', 'comp', 8, 'Abertura Inglesa'),
+('e2-italiana', 'comp', 9, 'Abertura Italiana'),
+('e2-siciliana', 'comp', 10, 'Defesa Siciliana'),
+('e2-final-peoes', 'comp', 11, 'Final de peões'),
+('e2-relogio', 'comp', 12, 'O relógio de xadrez')
 on conflict (id) do update set categoria = excluded.categoria, ordem = excluded.ordem, titulo = excluded.titulo;
 
 -- Aulas antigas (e a antiga aula de Revisão): só saem se nenhuma turma as marcou.

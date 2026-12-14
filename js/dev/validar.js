@@ -38,7 +38,7 @@ function reachable(step) {
   return -1;
 }
 
-export function validar() {
+export async function validar() {
   const problems = [];
   const notes = [];
   let steps = 0;
@@ -115,5 +115,12 @@ export function validar() {
     total: new Set(levels.flatMap(l => l.aulas.map(a => a.id))).size,
   };
   for (const [k, v] of Object.entries(conta)) if (NUMEROS[k] !== v) problems.push(`numeros.js: ${k} diz ${NUMEROS[k]}, mas o conteúdo tem ${v}`);
+  // toda aula que a turma pode marcar precisa estar no catálogo do banco (supabase/02-aulas.sql),
+  // senão o banco recusa a marcação ("Não foi possível salvar")
+  try {
+    const sql = await fetch('/supabase/02-aulas.sql').then(r => r.ok ? r.text() : Promise.reject());
+    for (const id of new Set(levels.flatMap(l => l.aulas.map(a => a.id))))
+      if (!sql.includes(`('${id}',`)) problems.push(`supabase/02-aulas.sql: falta a aula ${id} (a turma não consegue marcá-la)`);
+  } catch { notes.push('supabase/02-aulas.sql não foi lido; catálogo do banco não conferido'); }
   return { steps, problems, notes };
 }

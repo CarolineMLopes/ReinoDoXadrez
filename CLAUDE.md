@@ -10,7 +10,7 @@ Sempre que um conteúdo sobre um assunto for **modificado, adicionado ou removid
 - **Apostila:** `js/content/oficial/apostila-texto.js`; a parte Complementar está em `js/content/apostila/novos.js` e `avancado.js`.
 - **Também conferir:** o curso "Aprenda a ensinar" (`js/content/ensinar/`), se o assunto aparecer lá.
 - A apostila básica de 10 páginas é a fonte oficial; o que for além dela fica em "Complementar". Na apostila, as caixas são só "Atenção:" e "Dica:".
-- Depois de mudar o conteúdo, rodar o validador (`(await import('/js/dev/validar.js')).validar()` no navegador) e esperar 0 problemas.
+- Depois de mudar o conteúdo, rodar o validador (`await (await import('/js/dev/validar.js')).validar()` no navegador) e esperar 0 problemas.
 - No resumo final, dizer o que mudou em cada lugar (aula e apostila).
 
 ## 2. Aulas visuais e didáticas para crianças

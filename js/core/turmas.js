@@ -4,6 +4,7 @@
 import { LEVELS, SKILLS, TONES, askable } from '../gerador/conteudos.js';
 import { db } from './supa.js';
 import { toast } from '../components/ui.js';
+import { rerender } from '../router.js';
 
 const OLD_KEY = 'reino-xadrez-turmas'; // turmas da versão sem login, guardadas neste navegador
 let data = { turmas: [] };
@@ -28,9 +29,12 @@ const rowOf = (t, e) => ({ turma_id: t.id, aluno: e.who ? Number(e.who) : null, 
 /** Grava no banco; se falhar, avisa e recarrega o que está salvo. */
 function save(promise, ok) {
   return promise.then(r => { if (ok) toast(ok); return r; }).catch(async e => {
-    toast(`Não foi possível salvar: ${e.message}`);
+    // aula nova que ainda não está no catálogo do banco: rodar supabase/02-aulas.sql no Supabase
+    toast(/aulas_dadas_aula_id_fkey/.test(e.message)
+      ? 'Esta aula ainda não pode ser marcada: a lista de aulas do banco precisa ser atualizada (supabase/02-aulas.sql).'
+      : `Não foi possível salvar: ${e.message}`);
     await turmas.load().catch(() => {});
-    window.dispatchEvent(new Event('hashchange'));
+    rerender({ manter: true }); // mostra o que ficou salvo, sem levar a página de volta ao topo
     throw e;
   });
 }
