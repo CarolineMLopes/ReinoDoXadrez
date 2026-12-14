@@ -153,15 +153,16 @@ export function turmaView({ turma: id }) {
   };
   const student = h('input', { maxlength: 18, autocomplete: 'off', placeholder: 'Apelido' });
 
-  const marcar = (ids, on) => { turmas.setAllTaught(t, ids, on); rerender(); };
+  // marcar aulas redesenha a página no mesmo lugar: a rolagem não volta ao topo
+  const marcar = (ids, on) => { turmas.setAllTaught(t, ids, on); rerender({ manter: true }); };
   // montada com os componentes do design system (css/ds.css)
-  const tools = ids => h('div', { class: 'toolbar' },
-    h('button', { class: 'btn plain small', type: 'button', disabled: ids.every(x => t.taught.includes(x)), onclick: () => marcar(ids, true) }, icon('check'), 'Selecionar tudo'),
-    h('button', { class: 'btn plain small', type: 'button', disabled: !ids.some(x => t.taught.includes(x)), onclick: () => marcar(ids, false) }, icon('close'), 'Desmarcar tudo'),
+  const tools = (ids, nome) => h('div', { class: 'toolbar' },
+    h('button', { class: 'btn plain small', type: 'button', 'data-foco': `${nome}-tudo`, disabled: ids.every(x => t.taught.includes(x)), onclick: () => marcar(ids, true) }, icon('check'), 'Selecionar tudo'),
+    h('button', { class: 'btn plain small', type: 'button', 'data-foco': `${nome}-nada`, disabled: !ids.some(x => t.taught.includes(x)), onclick: () => marcar(ids, false) }, icon('close'), 'Desmarcar tudo'),
     h('span', { class: 'toolbar-count' }, `${ids.filter(x => t.taught.includes(x)).length} de ${ids.length} marcadas`));
   const check = (a, label, extra) => h('div', { class: 'check-card' },
     h('label', {},
-      h('input', { type: 'checkbox', checked: t.taught.includes(a.id), onchange: e => { turmas.setTaught(t, a.id, e.target.checked); rerender(); } }),
+      h('input', { type: 'checkbox', 'data-foco': `aula-${a.id}`, checked: t.taught.includes(a.id), onchange: e => { turmas.setTaught(t, a.id, e.target.checked); rerender({ manter: true }); } }),
       h('span', {}, label)),
     extra);
   const panel = (title, sub, ...body) => h('section', { class: 'panel' },
@@ -203,12 +204,12 @@ export function turmaView({ turma: id }) {
 
     panel('Aulas dadas',
       t.year === 'em2' ? 'Os Intermediários vão do xeque e xeque-mate até a notação algébrica. Escolha por onde a turma começa: “Marcar até aqui” marca a aula e todas as anteriores.' : 'Marque as aulas que a turma já teve. As atividades usam só o que foi marcado.',
-      tools(aulas.map(a => a.id)),
+      tools(aulas.map(a => a.id), 'aulas'),
       h('div', { class: 'grid-auto check-grid' }, aulas.map((a, i) => check(a, `Aula ${aulaNumero(a.id)}: ${a.title}`,
-        i > 0 && aulas.slice(0, i + 1).some(x => !t.taught.includes(x.id)) && h('button', { class: 'link-btn', type: 'button', onclick: () => marcar(aulas.slice(0, i + 1).map(x => x.id), true) }, 'Marcar até aqui'))))),
+        i > 0 && aulas.slice(0, i + 1).some(x => !t.taught.includes(x.id)) && h('button', { class: 'link-btn', type: 'button', 'data-foco': `aula-${a.id}`, onclick: () => marcar(aulas.slice(0, i + 1).map(x => x.id), true) }, 'Marcar até aqui'))))),
 
     panel('Complementar', 'Marque as aulas complementares que a turma já teve para que entrem nas atividades.',
-      tools(complementares.map(a => a.id)),
+      tools(complementares.map(a => a.id), 'compl'),
       h('div', { class: 'grid-auto check-grid' }, complementares.map(a => check(a, a.title)))),
 
     h('div', {},
