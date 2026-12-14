@@ -154,7 +154,8 @@ export function turmaView({ turma: id }) {
   const student = h('input', { maxlength: 18, autocomplete: 'off', placeholder: 'Apelido' });
 
   // marcar aulas redesenha a página no mesmo lugar: a rolagem não volta ao topo
-  const marcar = (ids, on) => { turmas.setAllTaught(t, ids, on); rerender({ manter: true }); };
+  // o aviso de erro já aparece no toast (turmas.js); o catch só evita o erro solto no console
+  const marcar = (ids, on) => { turmas.setAllTaught(t, ids, on).catch(() => {}); rerender({ manter: true }); };
   // montada com os componentes do design system (css/ds.css)
   const tools = (ids, nome) => h('div', { class: 'toolbar' },
     h('button', { class: 'btn plain small', type: 'button', 'data-foco': `${nome}-tudo`, disabled: ids.every(x => t.taught.includes(x)), onclick: () => marcar(ids, true) }, icon('check'), 'Selecionar tudo'),
@@ -162,7 +163,7 @@ export function turmaView({ turma: id }) {
     h('span', { class: 'toolbar-count' }, `${ids.filter(x => t.taught.includes(x)).length} de ${ids.length} marcadas`));
   const check = (a, label, extra) => h('div', { class: 'check-card' },
     h('label', {},
-      h('input', { type: 'checkbox', 'data-foco': `aula-${a.id}`, checked: t.taught.includes(a.id), onchange: e => { turmas.setTaught(t, a.id, e.target.checked); rerender({ manter: true }); } }),
+      h('input', { type: 'checkbox', 'data-foco': `aula-${a.id}`, checked: t.taught.includes(a.id), onchange: e => { turmas.setTaught(t, a.id, e.target.checked).catch(() => {}); rerender({ manter: true }); } }),
       h('span', {}, label)),
     extra);
   const panel = (title, sub, ...body) => h('section', { class: 'panel' },
