@@ -1,8 +1,8 @@
 // Aba Turmas: turmas, geração, acompanhamento e provas.
 import { h, icon } from '../core/dom.js';
 import { levels, complementares, aulaNumero, aulasDaTurma } from '../content/levels.js';
-import { turmas, summary } from '../core/turmas.js';
-import { LEVELS, askable, skillsOf, SKILLS } from '../gerador/conteudos.js';
+import { turmas, summary, MIN } from '../core/turmas.js';
+import { LEVELS, askable, aguardando, SKILLS } from '../gerador/conteudos.js';
 import { buildSet } from '../gerador/montar.js';
 import { openDialog, toast } from '../components/ui.js';
 import { go, rerender } from '../router.js';
@@ -101,7 +101,7 @@ export function turmaView({ turma: id }) {
   const aulas = aulasDaTurma(t.year);
   const s = summary(t);
   const { list } = askable(t.year, t.taught);
-  const waiting = [...new Set(t.taught.flatMap(skillsOf))].filter(x => !list.includes(x));
+  const aviso = aguardando(t.year, t.taught);
 
   // quem responde: a turma toda, um aluno ou alguns alunos escolhidos (opcional)
   const who = h('select', { onchange: () => { box.hidden = who.value !== ALGUNS; } },
@@ -201,7 +201,7 @@ export function turmaView({ turma: id }) {
         h('label', { class: 'field' }, 'Quem responde', who), h('label', { class: 'field' }, 'Tamanho', size),
         h('button', { class: 'btn', type: 'button', onclick: make }, icon('target'), 'Fazer na tela')),
       list.length > 0 && box,
-      waiting.length > 0 && h('p', { class: 'muted small' }, `Ainda não entram, porque dependem de aulas não marcadas: ${waiting.map(w => SKILLS[w]).join(', ')}.`)),
+      aviso && h('p', { class: 'muted small' }, aviso)),
 
     panel('Aulas dadas',
       t.year === 'em2' ? 'Os Intermediários vão do xeque e xeque-mate até a notação algébrica. Escolha por onde a turma começa: “Marcar até aqui” marca a aula e todas as anteriores.' : 'Marque as aulas que a turma já teve. As atividades usam só o que foi marcado.',
@@ -250,7 +250,7 @@ export function acompanhamentoView({ turma: id }) {
         ? h('div', { class: 'grid-auto', style: '--min: 260px; --gap: var(--sp-2)' }, s.review.map(r => h('div', { class: 'card' },
           h('div', { class: 'cluster between' }, h('strong', {}, r.name), h('span', { class: 'badge warn' }, percent(r.pct))),
           pctMeter(r.pct), h('span', { class: 'muted small' }, `${r.total} respostas`))))
-        : h('div', { class: s.total ? 'callout ok' : 'callout plain' }, h('p', {}, s.total ? 'Nenhum conteúdo abaixo de 70% nas últimas respostas.' : 'Ainda não há respostas registradas.')),
+        : h('div', { class: s.total ? 'callout ok' : 'callout plain' }, h('p', {}, s.total ? `Nenhum conteúdo abaixo de 70% nas últimas respostas (conta a partir de ${MIN} respostas no conteúdo).` : 'Ainda não há respostas registradas.')),
       s.unseen.length > 0 && h('p', { class: 'muted small' }, `Ensinados, mas ainda sem exercícios: ${s.unseen.map(u => u.name).join(', ')}.`)),
 
     panel('Por conteúdo', null,
@@ -280,7 +280,7 @@ function visaoGeral(t, s, panel) {
     return h('li', { class: `${dada ? 'dada' : ''} ${a === proxima ? 'proxima' : ''}`, title: `Aula ${aulaNumero(a.id)}: ${a.title}${dada ? ' (dada)' : ''}` },
       dada ? icon('check') : String(aulaNumero(a.id)));
   }));
-  const fracos = s.skills.filter(k => k.total >= 2 && k.pct !== null).sort((a, b) => a.pct - b.pct).slice(0, 3);
+  const fracos = s.skills.filter(k => k.total >= MIN && k.pct !== null).sort((a, b) => a.pct - b.pct).slice(0, 3);
 
   // provas: média de cada prova e, por tema, a média das provas que tiveram aquele tema
   const provasBox = h('div', {}, h('p', { class: 'muted small', role: 'status' }, h('span', { class: 'spinner' }), ' Carregando provas…'));
@@ -314,7 +314,7 @@ function visaoGeral(t, s, panel) {
       h('div', {}, h('h3', { class: 'visao-sub' }, 'Conteúdos mais fracos nas atividades'),
         fracos.length
           ? h('ul', { class: 'visao-lista' }, fracos.map(k => h('li', {}, h('span', {}, k.name, h('small', { class: 'muted' }, ` · ${k.total} respostas`)), pctMeter(k.pct))))
-          : h('p', { class: 'muted small' }, 'Ainda não há respostas suficientes (pelo menos 2 por conteúdo).')),
+          : h('p', { class: 'muted small' }, `Ainda não há respostas suficientes (pelo menos ${MIN} por conteúdo).`)),
       h('div', {}, h('h3', { class: 'visao-sub' }, 'Provas'), provasBox)));
 }
 /** Nota de 0 a 10 com a mesma barra colorida do aproveitamento. */

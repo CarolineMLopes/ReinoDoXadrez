@@ -132,6 +132,9 @@ export function iniciarArea({ main, top, foot }) {
     hush();
     // impressão só nos Planos de aula, nos Materiais didáticos, na folha de anotação e nas provas; nas outras telas o CSS bloqueia
     document.body.classList.toggle('pode-imprimir', Boolean(print));
+    // a escolha "prova" ou "gabarito" de uma impressão não passa para a próxima tela
+    // (alguns navegadores, como o Safari do iPad, nem sempre avisam que a impressão acabou)
+    delete document.body.dataset.print;
     // visual sóbrio para o professor; a projeção escolhe o visual da idade da turma
     if (!bare) document.documentElement.dataset.band = 's';
     document.body.classList.toggle('has-nav', !bare);

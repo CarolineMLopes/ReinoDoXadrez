@@ -24,7 +24,7 @@
 .card-link:hover::before, .card-link:focus-visible::before { transform: scaleX(1); }
 
 /* Link "Voltar" com ícone na mesma linha */
-.auth-back { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.auth-back { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 44px; }
 
 /* ================= Componentes globais na direção "Sala de projeção" ================= */
 

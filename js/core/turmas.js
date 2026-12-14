@@ -183,7 +183,7 @@ export const turmas = {
 };
 
 export const MASTER = .7;      // aproveitamento que indica domínio
-const MIN = 3;                 // respostas mínimas para tirar conclusão
+export const MIN = 3;          // respostas mínimas para tirar conclusão (usado também no Acompanhamento)
 
 const pct = list => (list.length ? list.filter(l => l.ok).length / list.length : null);
 

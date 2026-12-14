@@ -71,6 +71,19 @@ export const LEVELS = ['Fácil', 'Médio', 'Difícil'];
 export function taughtSkills(aulaIds) { return [...new Set(aulaIds.flatMap(skillsOf))]; }
 
 /** Conteúdos que podem ser cobrados, dado o que foi ensinado e o que a opção pressupõe. */
+/**
+ * Aviso dos conteúdos ensinados que ainda não entram nas atividades, dizendo o que falta marcar.
+ * Ex.: "Abertura (falta a aula de Roque)". Vazio quando tudo o que foi ensinado já entra.
+ */
+export function aguardando(yearId, aulaIds) {
+  const { known, list } = askable(yearId, aulaIds);
+  const itens = taughtSkills(aulaIds).filter(s => !list.includes(s)).map(s => {
+    const falta = (NEEDS[s] ?? []).filter(n => !known.has(n)).map(n => SKILLS[n]);
+    return falta.length ? `${SKILLS[s]} (falta a aula de ${falta.join(', ')})` : SKILLS[s];
+  });
+  return itens.length ? `Ainda não entram nas atividades: ${itens.join('; ')}.` : '';
+}
+
 export function askable(yearId, aulaIds) {
   const taught = taughtSkills(aulaIds);
   const known = new Set([...taught, ...(PRIOR[yearId] ?? [])]);

@@ -4,7 +4,7 @@ import { h, icon } from '../core/dom.js';
 import { levels } from '../content/levels.js';
 import { turmas, reviewResults, summary } from '../core/turmas.js';
 import { themePicker } from '../components/temas.js';
-import { askable, skillsOf, SKILLS } from '../gerador/conteudos.js';
+import { askable, aguardando, SKILLS } from '../gerador/conteudos.js';
 import { buildReview, REVIEW_SIZES } from '../gerador/montar.js';
 import { toast } from '../components/ui.js';
 import { go } from '../router.js';
@@ -19,7 +19,7 @@ export function revisaoView({ turma: id }) {
   if (!t) return null;
   const y = levels.find(l => l.id === t.year);
   const { list } = askable(t.year, t.taught);
-  const waiting = [...new Set(t.taught.flatMap(skillsOf))].filter(s => !list.includes(s));
+  const aviso = aguardando(t.year, t.taught);
   const missing = y.aulas.filter(a => !t.taught.includes(a.id)).length;
 
   const who = h('select', {}, h('option', { value: '' }, 'A turma toda'), t.students.map(a => h('option', { value: a.id }, a.name)));
@@ -67,9 +67,9 @@ export function revisaoView({ turma: id }) {
     list.length
       ? panel('Montar a revisão', 'Ninguém mexe no tabuleiro. Leia a pergunta e marque a letra que o aluno falou; vale a primeira resposta.',
         picker.el,
-        (missing > 0 || waiting.length > 0) && h('div', { class: 'callout tip' },
+        (missing > 0 || aviso) && h('div', { class: 'callout tip' },
           missing > 0 && h('p', {}, `${missing === 1 ? 'Uma aula da categoria ainda não está marcada como dada' : `${missing} aulas da categoria ainda não estão marcadas como dadas`}. Se a turma já teve, marque na página da turma.`),
-          waiting.length > 0 && h('p', {}, `Ainda não entram, porque dependem de aulas não marcadas: ${waiting.map(w => SKILLS[w]).join(', ')}.`)),
+          aviso && h('p', {}, aviso)),
         h('div', { class: 'panel-foot' },
           h('label', { class: 'field' }, 'Quem responde', who), h('label', { class: 'field' }, 'Tamanho', size),
           h('button', { class: 'btn', type: 'button', onclick: make }, icon('screen'), 'Perguntar aos alunos')))

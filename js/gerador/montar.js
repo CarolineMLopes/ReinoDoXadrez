@@ -18,19 +18,20 @@ const ASK_WHY = {
 };
 const LEAD = { k: ['Vamos brincar!', 'Agora pense um pouquinho!', 'Desafio de campeão!'], p: ['', '', 'Desafio!'] };
 
-function dress(ex, tone, level) {
+// tela: o aluno só toca no tabuleiro ou na alternativa, então não há onde "justificar" nem "apresentar o cálculo"
+function dress(ex, tone, level, tela = false) {
   const lead = LEAD[tone]?.[level];
-  const tail = ASK_WHY[tone][level];
+  const tail = tela ? '' : ASK_WHY[tone][level];
   return { ...ex, text: [lead, ex.text, tail].filter(Boolean).join(' ') };
 }
 
 const keyOf = ex => `${ex.title}|${ex.fen ?? ''}|${ex.text}|${ex.key}`;
 
 /** Um exercício de um conteúdo e nível; null se o sorteio não encontrou posição válida. */
-export function generate(skill, level, { rng, tone, known }) {
+export function generate(skill, level, { rng, tone, known, tela = false }) {
   const types = new Set(Object.keys(PIECE_SKILL).filter(t => known.has(PIECE_SKILL[t])));
   const ex = GENERATORS[skill][level]({ rng, tone, known, types });
-  return ex && { ...dress(ex, tone, level), skill, level };
+  return ex && { ...dress(ex, tone, level, tela), skill, level };
 }
 
 /** Quantos de cada nível. Só há mais difíceis quando a turma já mostrou domínio. */
@@ -71,7 +72,8 @@ export function buildSet(turma, { who = null, focus = 'auto', size = 8, seed = D
   const log = who ? turma.log.filter(l => l.who === who) : turma.log;
   const stats = new Map(list.map(s => [s, skillStats(log, s)]));
   const rng = makeRng(seed);
-  const env = { rng, tone: TONES[turma.year], known };
+  // "Fazer na tela": respondido tocando na tela
+  const env = { rng, tone: TONES[turma.year], known, tela: true };
   const lesson = skillsOf(focus).filter(s => list.includes(s));
   const weak = list.filter(s => stats.get(s).review);
   const main = lesson.length ? lesson : focus === 'revisao' && weak.length ? weak : list;

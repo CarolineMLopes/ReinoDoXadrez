@@ -52,7 +52,11 @@ const voltar = () => {
   return t ? voltarTurma(t) : h('a', { class: 'back no-print', href: `#/${BASE}` }, icon('back'), 'Ferramentas do professor');
 };
 const cabeca = (titulo, texto) => h('header', { class: 'page-header no-print' }, h('div', {}, h('h1', {}, titulo), h('p', {}, texto)));
-const imprimir = () => h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, icon('print'), 'Imprimir ou salvar em PDF');
+// só abre a impressão quando já há folha pronta; sem isso sairia uma página em branco
+const imprimir = (vazio = 'Gere a folha antes de imprimir.') => h('button', { class: 'btn', type: 'button', onclick: () => {
+  if (!document.querySelector('main .mat-doc .mat-sheet')) return toast(vazio);
+  window.print();
+} }, icon('print'), 'Imprimir ou salvar em PDF');
 
 // ---------- painel das ferramentas ----------
 // Em grupos, pelo que o professor quer fazer. Os Planos de aula e os Materiais didáticos ficam
@@ -290,7 +294,7 @@ export function bancoView() {
         h('label', { class: 'field' }, 'Título do caderno', titulo),
         h('div', { class: 'mat-opcoes-acao' }, contagem,
           h('button', { class: 'btn plain small', type: 'button', onclick: () => { caderno.clear(); salvar(); listar(); doc.replaceChildren(); } }, icon('close'), 'Esvaziar'),
-          h('button', { class: 'btn plain', type: 'button', onclick: montar }, icon('doc'), 'Montar o caderno'), imprimir()))),
+          h('button', { class: 'btn plain', type: 'button', onclick: montar }, icon('doc'), 'Montar o caderno'), imprimir('Escolha as questões e toque em “Montar o caderno” antes de imprimir.')))),
     doc);
 }
 
@@ -360,7 +364,7 @@ export function sequenciaView() {
       h('label', { class: 'field' }, 'Pular estas datas', pular),
       h('div', { class: 'mat-opcoes-in' },
         h('div', { class: 'check-card' }, h('label', {}, todas, h('span', {}, h('strong', {}, 'Incluir as aulas já dadas'), h('small', {}, 'Sem marcar, entram só as que faltam.')))),
-        h('div', { class: 'mat-opcoes-acao' }, imprimir()))),
+        h('div', { class: 'mat-opcoes-acao' }, imprimir('Escolha a turma (ou a categoria) antes de imprimir a sequência.')))),
     doc);
 }
 

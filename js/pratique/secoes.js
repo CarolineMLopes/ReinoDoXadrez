@@ -72,7 +72,7 @@ export function montar(secao, { comp = false } = {}) {
     else {
       const f = rng.pick(geradores);
       const nivel = rng.pick(f.n);
-      try { ex = generate(f.s, nivel, { rng, tone: 't', known: TODOS }); } catch { ex = null; }
+      try { ex = generate(f.s, nivel, { rng, tone: 't', known: TODOS, tela: true }); } catch { ex = null; }
       if (ex) ex = { ...ex, comp: f.comp };
     }
     if (!ex) continue;
