@@ -221,6 +221,36 @@
 .ap > .callout, .ap > .no-print > .callout { margin-top: 14px; }
 .ap-callout h4 { margin: 0; }
 .apo-fig img, .apo .diagram svg { pointer-events: none; }
+/* Aba Apostila: tipografia de leitura. Texto corrido para o professor ler em qualquer tela:
+   letra de 17 a 19 px, entrelinha 1,7, linha de cerca de 70 a 75 letras (60ch) e subtítulos colados ao texto que abrem. */
+.apo { --apo-texto: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); --apo-medida: 60ch; }
+.apo section[id] { gap: 0; }
+.apo section[id] > * + * { margin-top: var(--sp-4); }
+.apo section[id] > p + p { margin-top: .9em; }
+.apo section[id] > p, .apo section[id] > ul, .apo section[id] > ol, .apo .apo-nota p, .apo .apo-aula li { font-size: var(--apo-texto); line-height: 1.7; }
+.apo p, .apo li { max-width: var(--apo-medida); overflow-wrap: break-word; }
+.apo .t-bullets, .apo .apo-ol { gap: .6em; }
+.apo .t-bullets li { padding-left: 1.5em; }
+.apo .t-bullets li::before { top: calc(.85em - 4px); left: 3px; width: 8px; height: 8px; }
+.apo .apo-ol { padding-left: 1.7em; }
+.apo .apo-ol li { padding-left: .2em; }
+.apo .apo-ol li::marker { color: var(--color-primary); font-weight: var(--fw-bold); }
+/* subtítulos: mais espaço acima do que abaixo, para ficarem junto do texto que abrem */
+.apo section[id] > h4 { margin: 2.2em 0 0; font-family: var(--font-title); font-size: clamp(1.2rem, 1.1rem + .4vw, 1.4rem); line-height: 1.3; color: var(--color-primary); text-wrap: balance; }
+.apo section[id] > h4 + * { margin-top: .6em; }
+/* título da seção: um traço só (o do cabeçalho) e tamanho que acompanha a tela */
+.apo .apo-sec-head h2 { padding-bottom: 0; border-bottom: 0; font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem); }
+.apo section[id] > .apo-sec-head + * { margin-top: var(--sp-5); }
+.apo .apo-nota { padding: var(--sp-4) var(--sp-5); }
+.apo td, .apo th { font-size: 1rem; line-height: 1.55; }
+.apo figcaption { font-size: .98rem; line-height: 1.5; }
+.apo .apo-head p, .apo > .callout p { font-size: var(--apo-texto); line-height: 1.65; }
+.apo .apo-sec-head .apo-pag { font-family: var(--font-ui); font-size: .95rem; }
+@media (max-width: 560px) {
+  .apo .apo-nota { padding: var(--sp-3) var(--sp-4); column-gap: var(--sp-2); }
+  .apo .apo-nota-ic { width: 26px; height: 26px; }
+  .apo section[id] > h4 { margin-top: 1.8em; }
+}
 /* Impressão liberada só na folha de anotação e nas provas (body.pode-imprimir, ver app.js). */
 @media print {
   body:not(.pode-imprimir) * { visibility: hidden !important; }
