@@ -8,6 +8,7 @@ import { pieceEl } from '../components/pieces.js';
 import { NUMEROS } from '../content/numeros.js';
 import { siteFooter } from './rodape.js';
 import { mailtoContato } from '../core/contato.js';
+import { abrirContato } from './contato.js';
 import { PLANOS, textoAnual, COMPARACAO, exclusivosCompleto } from '../core/planos-dados.js';
 
 // contato para pacotes de escolas e projetos (aparece abaixo da tabela de planos)
@@ -232,9 +233,12 @@ export function landingView({ onLogin }) {
           h('button', { class: 'btn', type: 'button', onclick: cadastro() }, 'Começar grátis', icon('next')),
           h('button', { class: 'btn plain on-dark', type: 'button', onclick: () => onLogin('entrar') }, 'Já tenho conta')))),
 
-    siteFooter({ links: SECOES.map(([id, , label]) => [label, irPara(id)]), onLogin }));
+    siteFooter({ links: SECOES.map(([id, , label]) => [label, irPara(id)]), onLogin, onContato: abrirContato }));
 
-  const root = h('div', { class: 'landing-page' }, bar, page);
+  // contato: fica no canto enquanto a pessoa percorre a página e abre o formulário de mensagem
+  const contato = h('button', { class: 'contato-flutuante', type: 'button', 'aria-haspopup': 'dialog', onclick: abrirContato },
+    icon('mail'), h('span', { class: 'contato-flutuante-txt' }, 'Contato'));
+  const root = h('div', { class: 'landing-page' }, bar, page, contato);
   revelarAoRolar(root);
   return root;
 }

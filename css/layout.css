@@ -83,14 +83,11 @@
 .to-top.on { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { background: var(--petrol-900); }
 .to-top .icon { width: 26px; height: 26px; transform: rotate(-90deg); }
-/* Contato por e-mail: no canto em todas as páginas (dentro e fora da conta), menos na projeção (tela "bare") e na impressão.
-   O "voltar ao topo" sobe para ficar logo acima dele. */
-.contato-flutuante { position: fixed; right: 18px; bottom: 22px; z-index: 41; display: none; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--color-highlight); color: var(--color-primary); font: 700 1rem/1 var(--font-ui); text-decoration: none; box-shadow: 0 8px 22px rgb(0 0 0 / .22); transition: transform .2s var(--ease, ease), box-shadow .2s; animation: contato-entra .5s .6s both; }
-body.has-nav .contato-flutuante, body.fora .contato-flutuante { display: inline-flex; }
+/* Contato: só na página inicial, no canto da tela; abre o formulário de mensagem (js/views/contato.js). */
+.contato-flutuante { position: fixed; right: 18px; bottom: 22px; z-index: 41; display: inline-flex; align-items: center; border: 0; cursor: pointer; gap: 10px; min-height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--color-highlight); color: var(--color-primary); font: 700 1rem/1 var(--font-ui); text-decoration: none; box-shadow: 0 8px 22px rgb(0 0 0 / .22); transition: transform .2s var(--ease, ease), box-shadow .2s; animation: contato-entra .5s .6s both; }
 .contato-flutuante .icon { width: 24px; height: 24px; flex: none; }
 .contato-flutuante:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgb(0 0 0 / .28); }
 .contato-flutuante:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
-body.has-nav .to-top { bottom: 86px; }
 @keyframes contato-entra { from { opacity: 0; transform: translateY(14px); } }
 /* no celular, só o ícone: não cobre o conteúdo */
 @media (max-width: 640px) {
@@ -98,6 +95,15 @@ body.has-nav .to-top { bottom: 86px; }
   .contato-flutuante-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media print { .to-top, .contato-flutuante { display: none !important; } }
+.contato-form { width: min(520px, 100%); }
+.contato-form textarea { min-height: 140px; resize: vertical; }
+.contato-para { display: flex; align-items: center; gap: var(--sp-2); margin: 0; padding: 10px 14px; border-radius: var(--radius-sm, 8px); background: var(--color-highlight-wash); color: var(--color-primary); font-weight: 600; overflow-wrap: anywhere; }
+.contato-para .icon { width: 20px; height: 20px; flex: none; }
+.contato-robo { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.contato-ok { display: grid; place-items: center; width: 64px; height: 64px; margin-inline: auto; border-radius: 50%; background: var(--color-highlight-wash); color: var(--color-primary); }
+.contato-ok .icon { width: 32px; height: 32px; }
+.contato-form:has(.contato-ok) { text-align: center; }
+.contato-form:has(.contato-ok) .dialog-actions { justify-content: center; }
 
 /* ---------- Banco de exercícios ---------- */
 .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; padding: 8px 12px 8px 4px; border-radius: 10px; }
@@ -148,3 +154,4 @@ body.has-nav .to-top { bottom: 86px; }
 }
 /* rótulos longos do menu (ex.: "Área do professor" em negrito) quebram em duas linhas, sem vazar da caixa */
 .nav a { white-space: normal; text-align: center; line-height: 1.15; }
+.landing-page .footer-base { padding-bottom: calc(var(--sp-5) + 64px); } /* espaço para o botão de contato no canto */

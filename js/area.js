@@ -138,7 +138,6 @@ export function iniciarArea({ main, top, foot }) {
     // visual sóbrio para o professor; a projeção escolhe o visual da idade da turma
     if (!bare) document.documentElement.dataset.band = 's';
     document.body.classList.toggle('has-nav', !bare);
-    document.body.classList.remove('fora');
     top.replaceChildren(...(bare ? [] : [renderHeader(path)]));
     foot.replaceChildren(...(bare ? [] : [siteFooter({ onFeedback: openFeedback })]));
   });
