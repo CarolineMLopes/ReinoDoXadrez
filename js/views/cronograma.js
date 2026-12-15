@@ -1,10 +1,10 @@
 // Planos de aula › Período: o professor escolhe semestral ou anual, os dias de aula e as férias,
-// e as aulas da lista viram um cronograma com datas. Cada aula pode ter vários encontros (Encontros por
-// aula), de uma turma ou o padrão do professor. Datas e férias ficam salvas neste aparelho.
+// e as aulas da lista viram um cronograma com datas. Depois de cada aula vêm os encontros de prática e
+// revisão que o professor escolheu (por turma, ou o padrão). Datas e férias ficam salvas neste aparelho.
 import { h, icon } from '../core/dom.js';
 import { store } from '../core/store.js';
 import { turmas } from '../core/turmas.js';
-import { encontrosDe, expandir } from '../core/encontros.js';
+import { praticasDe, expandir } from '../core/encontros.js';
 import { encontrosEditor } from '../components/encontros.js';
 import { findAula, aulaNumero } from '../content/levels.js';
 import { PERIODOS, DIAS_SEMANA, inicioSugerido, fimSugerido, datasDeAula, distribuir, paraData, feriasValidas } from '../planos/cronograma.js';
@@ -64,10 +64,10 @@ export function cronogramaPainel(aulas, { faixa, min }) {
   // turma: de onde vêm os encontros por aula (sem turma, o padrão do professor)
   const lista_turmas = turmas.loaded ? turmas.all() : [];
   let turmaId = lista_turmas.some(t => t.id === store.settings.planoTurma) ? store.settings.planoTurma : '';
-  let mapa = encontrosDe(turmaId || null);
+  let mapa = praticasDe(turmaId || null);
   const caixaEditor = h('div', {});
   const montarEditor = () => {
-    mapa = encontrosDe(turmaId || null);
+    mapa = praticasDe(turmaId || null);
     caixaEditor.replaceChildren(encontrosEditor({ aulas, turmaId: turmaId || null, nomeTurma: turmas.get(turmaId)?.name ?? '', aoMudar: m => { mapa = m; desenhar(); } }));
   };
   const selTurma = h('select', { onchange: e => { turmaId = e.target.value; salvar('planoTurma', turmaId); montarEditor(); desenhar(); } },
@@ -121,7 +121,9 @@ export function cronogramaPainel(aulas, { faixa, min }) {
     const { datas, pausas, puladas } = datasDeAula(c);
     const itens = expandir(aulas, mapa);
     const { encontros, fora } = distribuir(datas, itens);
-    const revisoes = encontros.filter(e => e.revisao !== undefined).length;
+    const revisoes = encontros.filter(e => e.item?.tipo === 'pratica').length;
+    const aulasNoPeriodo = encontros.filter(e => e.item?.tipo === 'aula').length;
+    const livres = encontros.filter(e => e.livre).length;
     const semFerias = !feriasValidas(c.ferias).length;
 
     // agrupa por mês; as férias entram como faixa no mês em que começam
@@ -142,30 +144,36 @@ export function cronogramaPainel(aulas, { faixa, min }) {
           h('span', {}, h('strong', {}, item.nome || 'Sem aula'), ` · ${curta(item.de)} a ${curta(item.ate)}`));
       }
       const dia = h('span', { class: 'crono-data' }, h('b', {}, fmt(item.data, { day: '2-digit' })), h('i', {}, fmt(item.data, { weekday: 'short' }).replace('.', '')));
-      if (item.item) {
-        const { aula, parte, de } = item.item;
-        return h('li', { class: `crono-item${de > 1 ? ' serie' : ''}` }, dia,
-          h('a', { class: 'crono-aula', href: `#/planos/${aula}/${faixa}/${min}` }, h('strong', {}, tituloDe(aula)),
-            h('small', {}, de > 1 ? h('span', { class: 'crono-parte' }, `Encontro ${parte} de ${de}`) : null, de > 1 ? ' · ' : null, 'Abrir o plano')),
+      if (item.item?.tipo === 'aula') {
+        const { aula } = item.item;
+        return h('li', { class: 'crono-item' }, dia,
+          h('a', { class: 'crono-aula', href: `#/planos/${aula}/${faixa}/${min}` }, h('strong', {}, tituloDe(aula)), h('small', {}, 'Abrir o plano')),
           icon('next'));
       }
-      return h('li', { class: 'crono-item revisao' }, dia,
-        h('span', { class: 'crono-aula' }, h('strong', {}, 'Prática e revisão'),
-          h('small', {}, item.revisao ? `Partidas em dupla e revisão de ${tituloDe(item.revisao.aula).replace(/^Aula \d+: /, '')}` : 'Partidas em dupla')));
+      if (item.item) {
+        const { aula, parte, de } = item.item;
+        return h('li', { class: 'crono-item revisao' }, dia,
+          h('span', { class: 'crono-aula' }, h('strong', {}, 'Prática e revisão', de > 1 ? h('span', { class: 'crono-parte' }, ` · ${parte} de ${de}`) : null),
+            h('small', {}, `Partidas em dupla e revisão de ${tituloDe(aula).replace(/^Aula \d+: /, '')}`)));
+      }
+      return h('li', { class: 'crono-item livre' }, dia,
+        h('span', { class: 'crono-aula' }, h('strong', {}, 'Data livre'), h('small', {}, 'Para prática, torneio da turma ou reposição')));
     };
 
     trocar(resultado,
       h('ul', { class: 'crono-numeros' },
         h('li', {}, h('strong', {}, String(datas.length)), 'datas de aula'),
-        h('li', {}, h('strong', {}, String(Math.min(itens.length, datas.length))), `de ${itens.length} encontros`),
+        h('li', {}, h('strong', {}, String(aulasNoPeriodo)), `de ${aulas.length} aulas`),
         h('li', {}, h('strong', {}, String(revisoes)), revisoes === 1 ? 'prática e revisão' : 'práticas e revisões'),
         h('li', {}, h('strong', {}, String(puladas)), puladas === 1 ? 'dia nas férias' : 'dias nas férias')),
       semFerias ? h('p', { class: 'callout tip crono-aviso' }, h('strong', {}, 'Quando são as férias? '),
         'Informe as férias e os recessos para o cronograma pular esses dias.') : null,
+      livres ? h('p', { class: 'callout plain' }, h('strong', {}, `Sobram ${livres} ${livres === 1 ? 'data livre' : 'datas livres'} no fim. `),
+        'Se quiser, acrescente práticas e revisões depois das aulas.') : null,
       datas.length ? null : h('p', { class: 'callout plain' }, 'Nenhuma data de aula: confira o início, o fim e os dias da semana.'),
       fora.length ? h('div', { class: 'callout danger' }, h('strong', {}, `Faltam ${fora.length} ${fora.length === 1 ? 'data' : 'datas'}. `),
-        'Ficam para o próximo período (ou diminua os encontros, ou aumente os dias de aula): ',
-        [...new Set(fora.map(x => x.aula))].map(id => { const n = fora.filter(x => x.aula === id).length; return `${tituloDe(id)}${n > 1 ? ` (${n} encontros)` : ''}`; }).join('; '), '.') : null,
+        'Ficam para o próximo período (ou diminua as práticas, ou aumente os dias de aula): ',
+        [...new Set(fora.map(x => x.aula))].map(id => { const so = fora.filter(x => x.aula === id); const pr = so.filter(x => x.tipo === 'pratica').length; return so.some(x => x.tipo === 'aula') ? tituloDe(id) : `${pr} ${pr === 1 ? 'prática' : 'práticas'} de ${tituloDe(id).replace(/^Aula \d+: /, '')}`; }).join('; '), '.') : null,
       !ordenados.length ? null : h('ol', { class: 'crono-meses' }, ordenados.map(([mes, itens]) => h('li', { class: 'crono-mes' },
         h('h3', {}, fmt(`${mes}-01`, { month: 'long' }), h('small', {}, fmt(`${mes}-01`, { year: 'numeric' }))),
         h('ol', { class: 'crono-lista' }, itens.map(linha))))));
@@ -181,11 +189,11 @@ export function cronogramaPainel(aulas, { faixa, min }) {
     h('div', { class: 'section-head cluster between' },
       h('div', {}, h('p', { class: 'hero-eyebrow crono-eyebrow' }, `Período ${periodo.label.toLowerCase()}`),
         h('h2', {}, 'Cronograma das aulas'),
-        h('p', {}, `As aulas da lista pelas datas, de ${curta(c.inicio)} a ${curta(c.fim)}, com os encontros que você escolher para cada uma. Sobrando datas, entram encontros de prática e revisão.`)),
+        h('p', {}, `As aulas da lista pelas datas, de ${curta(c.inicio)} a ${curta(c.fim)}, cada uma seguida das práticas e revisões que você escolher.`)),
       h('button', { class: 'btn small no-print', type: 'button', onclick: imprimir }, icon('print'), 'Imprimir cronograma')),
     h('div', { class: 'crono-grade' },
       h('div', { class: 'crono-ajustes stack no-print' },
-        lista_turmas.length ? h('label', { class: 'field' }, 'Turma', selTurma, h('small', { class: 'muted' }, 'Os encontros por aula ficam salvos em cada turma.')) : null,
+        lista_turmas.length ? h('label', { class: 'field' }, 'Turma', selTurma, h('small', { class: 'muted' }, 'As práticas e revisões ficam salvas em cada turma.')) : null,
         h('div', { class: 'crono-datas' }, h('label', { class: 'field' }, 'Início', inicio), h('label', { class: 'field' }, 'Fim', fim)),
         h('fieldset', { class: 'crono-bloco' }, h('legend', {}, 'Dias de aula'), h('p', { class: 'muted small' }, 'Em que dias da semana a turma tem aula?'), dias),
         h('fieldset', { class: 'crono-bloco' }, h('legend', {}, 'Férias e recessos'),

@@ -1,10 +1,11 @@
--- Reino do Xadrez: quantos encontros cada aula tem em cada turma (Cronograma e Sequência didática).
--- Ex.: { "e1-tabuleiro": 1, "e1-peao": 5, "e1-torre": 4 }. Aula fora da lista = 1 encontro; 0 = pular a aula.
+-- Reino do Xadrez: quantos encontros de prática e revisão vêm depois de cada aula, em cada turma
+-- (Cronograma das aulas e Sequência didática). Ex.: { "e1-peao": 4, "e1-ptorre": 3 }.
+-- Aula fora da lista = nenhuma prática depois dela; a aula em si é sempre um encontro.
 -- Rode este arquivo inteiro uma vez no SQL Editor do Supabase (depois do 10-feedback-central.sql).
 -- Pode rodar de novo: nada é apagado. A política turmas_dono (o dono faz tudo) já cobre a coluna nova.
 
-alter table public.turmas add column if not exists encontros jsonb not null default '{}'::jsonb;
+alter table public.turmas add column if not exists praticas jsonb not null default '{}'::jsonb;
 
-alter table public.turmas drop constraint if exists turmas_encontros_check;
-alter table public.turmas add constraint turmas_encontros_check
-  check (jsonb_typeof(encontros) = 'object' and pg_column_size(encontros) <= 8000);
+alter table public.turmas drop constraint if exists turmas_praticas_check;
+alter table public.turmas add constraint turmas_praticas_check
+  check (jsonb_typeof(praticas) = 'object' and pg_column_size(praticas) <= 8000);

@@ -16,7 +16,7 @@ import { rotaAnterior } from '../router.js';
 import { pctMeter } from './atividades.js';
 import { folha, gabarito, questoes, respostas, sanPt } from '../materiais/papel.js';
 import { Chess } from '../../vendor/chess.js';
-import { encontrosDe, vezes } from '../core/encontros.js';
+import { praticasDe, praticas } from '../core/encontros.js';
 import { encontrosEditor } from '../components/encontros.js';
 import { temaLiberado, temPlano, etiquetaPlano, licaoJogarLiberada } from '../core/planos.js';
 
@@ -336,12 +336,13 @@ export function sequenciaView() {
       chaveEnc = chave;
       caixaEnc.replaceChildren(aulas.length ? encontrosEditor({ aulas: aulas.map(a => a.id), turmaId: alvo, nomeTurma: t?.name ?? '', aoMudar: montar }) : '');
     }
-    const mapa = encontrosDe(alvo);
+    const mapa = praticasDe(alvo);
     const pulos = new Set(c.pular.split('\n').map(s => s.trim()).filter(Boolean).map(s => s.split('/').slice(0, 2).map(x => x.padStart(2, '0')).join('/')));
     const itens = [];
     aulas.forEach((a, i) => {
-      const n = vezes(mapa, a.id);
-      for (let k = 1; k <= n; k++) itens.push({ aula: a, parte: k, de: n });
+      itens.push({ aula: a });
+      const n = praticas(mapa, a.id); // práticas e revisões escolhidas para depois desta aula
+      for (let k = 1; k <= n; k++) itens.push({ pratica: a, parte: k, de: n });
       if (c.revisao && (i + 1) % c.revisao === 0 && i < aulas.length - 1) itens.push({ revisao: true });
     });
     const d = new Date(`${c.inicio}T12:00:00`);
@@ -359,8 +360,12 @@ export function sequenciaView() {
         h('thead', {}, h('tr', {}, ['Nº', 'Data', 'Aula', 'Objetivos'].map(x => h('th', {}, x)))),
         h('tbody', {}, linhas.map((l, i) => h('tr', {},
           h('td', {}, String(i + 1)), h('td', {}, dataBr(l.data)),
-          h('td', {}, l.revisao ? h('strong', {}, 'Revisão e atividade') : [`${aulaNumero(l.aula.id) ? `Aula ${aulaNumero(l.aula.id)}: ` : ''}${l.aula.title}`, l.de > 1 ? h('small', { class: 'seq-parte' }, `Encontro ${l.parte} de ${l.de}`) : null]),
-          h('td', {}, l.revisao ? 'Retomar as aulas anteriores com uma atividade (aba Turmas) ou uma folha do Gerador de exercícios.' : `${l.parte > 1 ? 'Continuação, com mais prática: ' : ''}${(findAula(l.aula.id)?.aula.goals ?? []).join('. ')}`)))))));
+          h('td', {}, l.revisao ? h('strong', {}, 'Revisão e atividade')
+            : l.pratica ? [h('strong', {}, 'Prática e revisão'), h('small', { class: 'seq-parte' }, `${l.pratica.title}${l.de > 1 ? ` · ${l.parte} de ${l.de}` : ''}`)]
+              : `${aulaNumero(l.aula.id) ? `Aula ${aulaNumero(l.aula.id)}: ` : ''}${l.aula.title}`),
+          h('td', {}, l.revisao ? 'Retomar as aulas anteriores com uma atividade (aba Turmas) ou uma folha do Gerador de exercícios.'
+            : l.pratica ? `Partidas em dupla e exercícios de ${l.pratica.title.toLowerCase()}, retomando o que a turma aprendeu.`
+              : (findAula(l.aula.id)?.aula.goals ?? []).join('. '))))))));
     if (!linhas.length) doc.replaceChildren(h('div', { class: 'callout ok no-print' }, h('p', {}, 'Esta turma já teve todas as aulas. Marque “Incluir as aulas já dadas” para ver a sequência completa.')));
   }
   [turma, inicio, todas, revisao, ...dias].forEach(el => el.addEventListener('change', montar));
@@ -369,7 +374,7 @@ export function sequenciaView() {
 
   return h('div', { class: 'wrap enter stack mat-page' },
     voltar(),
-    cabeca('Sequência didática', 'As aulas da turma distribuídas pelas datas, na ordem da apostila, com os objetivos de cada uma. Escolha quantos encontros dá de cada aula: fica salvo na turma. Sem turma, sai a categoria inteira.'),
+    cabeca('Sequência didática', 'As aulas da turma distribuídas pelas datas, na ordem da apostila, com os objetivos de cada uma. Depois de cada aula, escolha quantos encontros de prática e revisão quer: fica salvo na turma. Sem turma, sai a categoria inteira.'),
     h('section', { class: 'panel no-print stack' },
       h('div', { class: 'grid-auto', style: '--min: 220px; --gap: var(--sp-3)' },
         h('label', { class: 'field' }, 'Turma', turma), h('label', { class: 'field' }, 'Primeira aula em', inicio), h('label', { class: 'field' }, 'Revisões', revisao)),

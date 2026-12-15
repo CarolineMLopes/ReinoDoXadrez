@@ -1490,14 +1490,21 @@ a.crono-aula::after { content: ""; position: absolute; inset: 0; }
 .enc-corpo { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
 .enc-corpo > p { margin: 0; }
 .enc-barra { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; background: var(--color-line); }
-.enc-seg { min-width: 3px; background: var(--color-primary); transition: flex-grow var(--dur-base, .25s) ease, background var(--dur-fast); }
-.enc-seg:nth-child(even) { background: color-mix(in srgb, var(--color-primary) 62%, #fff); }
-.enc-seg.vivo, .enc-seg.foco { background: var(--color-highlight); }
+.enc-seg { display: flex; gap: 1px; min-width: 4px; transition: flex-grow var(--dur-base, .25s) ease, opacity var(--dur-fast); }
+.enc-seg i { display: block; flex: 1 1 0; }
+.enc-seg-aula { background: var(--color-primary); }
+.enc-seg-pratica { background: var(--color-highlight); }
+.enc-barra:has(.foco) .enc-seg:not(.foco) { opacity: .35; }
+.enc-seg.vivo .enc-seg-pratica { background: var(--color-highlight-soft); }
+.enc-legenda { display: flex; gap: var(--sp-4); margin: 0; font: var(--fw-semibold) .78rem var(--font-ui); color: var(--color-ink-soft); }
+.enc-legenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.l-aula::before { background: var(--color-primary); }
+.l-pratica::before { background: var(--color-highlight); }
+.enc-conta { font: var(--fw-semibold) .8rem var(--font-ui); color: rgb(255 255 255 / .78); }
 .enc-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
 .enc-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; padding: 6px 6px 6px var(--sp-3); border-radius: 10px; border: 1px solid transparent; transition: background var(--dur-fast), border-color var(--dur-fast); }
 .enc-item:hover, .enc-item:focus-within { background: var(--color-surface-alt); border-color: var(--color-line); }
 .enc-item.mudada { box-shadow: inset 3px 0 0 var(--color-highlight); }
-.enc-item.pulada .enc-aula { opacity: .5; text-decoration: line-through; text-decoration-color: var(--color-ink-soft); }
 .enc-aula { display: grid; gap: 1px; min-width: 0; }
 .enc-aula small { font: var(--fw-bold) .68rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-soft); }
 .enc-aula strong { font: var(--fw-semibold) .95rem/1.25 var(--font-ui); color: var(--color-ink); overflow-wrap: anywhere; }
@@ -1510,13 +1517,16 @@ a.crono-aula::after { content: ""; position: absolute; inset: 0; }
 .enc-num { font: 700 1.35rem/1 var(--font-title); color: var(--color-primary); font-variant-numeric: tabular-nums; }
 .enc-num.pulso { animation: enc-pulso .28s ease; }
 .enc-unid { font: var(--fw-bold) .58rem var(--font-ui); text-transform: uppercase; letter-spacing: .06em; color: var(--color-ink-soft); margin-top: 2px; }
-.enc-item.pulada .enc-num { color: var(--color-ink-soft); }
 .enc-rodape { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); flex-wrap: wrap; }
 .enc-estado { font: var(--fw-semibold) var(--fs-sm) var(--font-ui); color: var(--color-ink-soft); min-height: 1em; }
 @keyframes enc-pulso { 40% { transform: scale(1.25); color: var(--color-highlight); } }
 @media (prefers-reduced-motion: reduce) { .enc-num.pulso { animation: none; } .enc-seg { transition: none; } }
-.crono-parte { font-weight: var(--fw-bold); color: var(--color-primary); }
-.crono-item.serie .crono-data { box-shadow: inset 0 -3px 0 var(--color-highlight); }
+.crono-parte { font-weight: var(--fw-semibold); color: var(--color-ink-soft); }
+.enc-item:not(.mudada) .enc-num { color: var(--color-ink-soft); }
+.crono-item.livre { background: transparent; border-style: dotted; }
+.crono-item.livre .crono-data { background: var(--color-surface-alt); color: var(--color-ink-soft); }
+.crono-item.livre .crono-data b { color: var(--color-ink-soft); }
+.crono-item.livre .crono-aula strong { color: var(--color-ink-soft); }
 .seq-enc:has(> div:empty) { display: none; }
 .seq-parte { display: block; margin-top: 2px; font-weight: 700; font-size: .8em; color: var(--color-ink-soft); }
 @media (min-width: 900px) { .seq-enc .enc-lista { grid-template-columns: 1fr 1fr; column-gap: var(--sp-4); max-height: none; } }
