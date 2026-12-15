@@ -8,7 +8,7 @@ import { openDialog, toast } from '../components/ui.js';
 import { go, rerender } from '../router.js';
 import { setActivity } from './fazer.js';
 import { conta } from '../core/conta.js';
-import { serieSelect, serieName } from '../core/series.js';
+import { serieCampos, serieName } from '../core/series.js';
 import { themePicker } from '../components/temas.js';
 import { provas as provasDb } from '../core/provas.js';
 import { sequenciaDaTurma } from './ferramentas.js';
@@ -29,12 +29,14 @@ const alunosInput = (value = 25) => h('input', { type: 'number', min: 0, max: 80
 
 export function turmasView() {
   const name = h('input', { name: 'name', required: true, maxlength: 40, autocomplete: 'off', placeholder: 'Ex.: 3º A, manhã' });
-  const serie = serieSelect();
   const alunos = alunosInput();
   const year = h('select', {}, levels.filter(l => !l.complementar).map(l => h('option', { value: l.id }, l.title)));
+  // turma mista: o nível escolhido já sugere a categoria das aulas (Iniciantes ou Intermediários)
+  const serie = serieCampos('', { aoMudar: nivel => { year.value = nivel === 'iniciante' ? 'em1' : 'em2'; } });
   const create = e => {
     e.preventDefault();
-    if (!name.value.trim() || !serie.value) return toast('Preencha o nome e a série da turma.');
+    if (!name.value.trim()) { name.focus(); return toast('Preencha o nome da turma.'); }
+    if (!serie.value) { serie.focar(); return toast(serie.mista ? 'Escolha o nível da turma mista.' : 'Escolha a série da turma.'); }
     const n = Number(alunos.value);
     if (!Number.isInteger(n) || n < 0 || n > 80) return toast('A quantidade de alunos vai de 0 a 80.');
     go(`atividades/${turmas.add(name.value.trim(), year.value, { serie: serie.value, alunos: n }).id}`);
@@ -87,7 +89,8 @@ export function turmasView() {
       h('form', { class: 'stack', onsubmit: create },
         h('div', { class: 'grid-auto', style: '--min: 220px; --gap: var(--sp-3) var(--sp-4)' },
           h('label', { class: 'field' }, 'Nome da turma', name),
-          h('label', { class: 'field' }, 'Série', serie),
+          h('label', { class: 'field' }, 'Série', serie.select),
+          serie.nivelBox, // logo abaixo da série; em telas largas, numa linha própria depois dos campos
           h('label', { class: 'field' }, 'Quantidade de alunos', alunos),
           h('label', { class: 'field' }, 'Categoria das aulas', year)),
         h('div', { class: 'cluster end' }, h('button', { class: 'btn', type: 'submit' }, icon('plus'), 'Criar turma')))));
@@ -338,12 +341,13 @@ export function table(head, rows) {
 
 function editTurma(t) {
   const name = h('input', { required: true, maxlength: 40, value: t.name, autocomplete: 'off' });
-  const serie = serieSelect(t.serie);
+  const serie = serieCampos(t.serie);
   const alunos = alunosInput(t.alunos);
   openDialog(close => h('form', { class: 'dialog-body auth-form', onsubmit: e => {
     e.preventDefault();
     const n = Number(alunos.value);
-    if (!name.value.trim() || !serie.value) return toast('Preencha o nome e a série.');
+    if (!name.value.trim()) { name.focus(); return toast('Preencha o nome da turma.'); }
+    if (!serie.value) { serie.focar(); return toast(serie.mista ? 'Escolha o nível da turma mista.' : 'Escolha a série da turma.'); }
     if (!Number.isInteger(n) || n < 0 || n > 80) return toast('A quantidade de alunos vai de 0 a 80.');
     const save = () => { close(); turmas.update(t, { name: name.value.trim(), serie: serie.value, alunos: n }).finally(rerender); rerender(); };
     if (n < t.alunos && t.log.some(l => l.who && Number(l.who) > n)) {
@@ -352,6 +356,6 @@ function editTurma(t) {
     save();
   } },
   h('h2', {}, 'Editar turma'),
-  h('label', { class: 'field' }, 'Nome da turma', name), h('label', { class: 'field' }, 'Série', serie), h('label', { class: 'field' }, 'Quantidade de alunos', alunos),
+  h('label', { class: 'field' }, 'Nome da turma', name), h('label', { class: 'field' }, 'Série', serie.select), serie.nivelBox, h('label', { class: 'field' }, 'Quantidade de alunos', alunos),
   h('div', { class: 'dialog-actions' }, h('button', { class: 'btn plain small', type: 'button', onclick: close }, 'Cancelar'), h('button', { class: 'btn small', type: 'submit' }, 'Salvar'))));
 }

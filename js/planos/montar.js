@@ -31,9 +31,9 @@ export const FAIXAS_PLANO = [
   { id: '6-em', label: '6º ano ao Ensino Médio', idade: '11 a 17 anos', adapta: [['ano5', '6º ao 9º ano'], ['em', 'Ensino Médio']], aulas: rec('6-em'), grandes: true, adulto: true,
     estilo: 'Trabalhe com método: lances candidatos, resposta do adversário e avaliação, com a notação nas respostas. No Ensino Médio, vá direto à regra e aos casos-limite, exija cálculo e registro e use partidas reais como exemplo.' },
 ];
-// endereços e escolhas salvos antes da junção das duas faixas continuam valendo
-const ANTIGAS = { '6-9': '6-em', em: '6-em' };
-export const faixaPorId = id => FAIXAS_PLANO.find(f => f.id === (ANTIGAS[id] ?? id));
+// endereços e escolhas salvos antes da junção das duas faixas continuam valendo; "mista" sozinha abre em Iniciantes
+const ANTIGAS = { '6-9': '6-em', em: '6-em', mista: 'mista-iniciante' };
+export const faixaPorId = id => [...FAIXAS_PLANO, ...MISTAS].find(f => f.id === (ANTIGAS[id] ?? id));
 
 // Nível: Iniciante = aulas 1 a 9 da apostila; Intermediário = aulas 10 a 18 e o Complementar para
 // Iniciantes; Avançado = o Complementar para Intermediários (táticas, aberturas e relógio).
@@ -48,6 +48,15 @@ export const nivelDe = id => (em1.includes(id) ? 'iniciante' : AVANCADO.includes
 
 /** Todas as aulas, na ordem do site (apostila e depois Complementar). */
 const TODAS = levels.flatMap(l => l.aulas.map(a => a.id)).filter((id, i, all) => all.indexOf(id) === i);
+/**
+ * Turma mista (idades diferentes): em vez da idade, o nível organiza as aulas. Cada nível é uma
+ * "faixa" com as aulas daquele nível e a adaptação para os menores e para os maiores.
+ */
+export const MISTAS = NIVEIS.map(n => ({
+  id: `mista-${n.id}`, mista: true, nivel: n.id, label: 'Turma mista', idade: { iniciante: 'Iniciantes', intermediario: 'Intermediário', avancado: 'Avançado' }[n.id],
+  adapta: [['ano2', 'os menores'], ['ano5', 'os maiores']], aulas: TODAS.filter(id => nivelDe(id) === n.id),
+  estilo: 'Alunos de idades diferentes no mesmo nível. Explique para todos com a linguagem dos menores e dê aos maiores um desafio a mais. Nas partidas, forme duplas de idade parecida e, de vez em quando, um maior como tutor de um menor. Na ficha, leia as perguntas em voz alta para quem ainda não lê.',
+}));
 /** Aulas com plano para a faixa, na ordem do site. */
 export const aulasDaFaixa = faixaId => TODAS.filter(id => faixaPorId(faixaId).aulas.includes(id));
 
@@ -241,7 +250,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
   const proxAula = prox && findAula(prox).aula;
   const continuidade = [];
   if (proxAula) continuidade.push({ texto: `Próxima aula: ${aulaNumero(prox) ? `Aula ${aulaNumero(prox)}: ` : ''}${proxAula.title}.`, href: `#/planos/${prox}/${faixa.id}/${min}` });
-  else continuidade.push({ texto: `Esta é a última aula recomendada para ${faixa.label}. Retome as aulas em que a turma teve mais dificuldade.` });
+  else continuidade.push({ texto: `Esta é a última aula recomendada para ${faixa.mista ? `a turma mista (${faixa.idade})` : faixa.label}. Retome as aulas em que a turma teve mais dificuldade.` });
   continuidade.push({ texto: `Retome a brincadeira “${jogo[0].replace(/[?!.]$/, '')}” no começo da próxima aula, por 5 minutos.` });
   if (!faixa.grandes) continuidade.push({ texto: `Se a turma ainda tiver dificuldade: ${minusculo(aula.young)}` });
   else continuidade.push({ texto: `Para a turma que já domina: ${minusculo(aula.old)}` });

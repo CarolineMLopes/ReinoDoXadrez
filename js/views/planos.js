@@ -5,7 +5,7 @@ import { pieceEl } from '../components/pieces.js';
 import { store } from '../core/store.js';
 import { rerender, go } from '../router.js';
 import { findAula, aulaNumero } from '../content/levels.js';
-import { DURACOES, FAIXAS_PLANO, NIVEIS, faixaPorId, nivelDe, aulasDaFaixa, montarPlano } from '../planos/montar.js';
+import { DURACOES, FAIXAS_PLANO, MISTAS, NIVEIS, faixaPorId, nivelDe, aulasDaFaixa, montarPlano } from '../planos/montar.js';
 import { rodapeFolha } from '../materiais/papel.js';
 
 const filtro = () => ({
@@ -15,17 +15,19 @@ const filtro = () => ({
 });
 const escolher = (k, v) => { store.setSetting(k, v); rerender(); };
 
-const grupo = (titulo, itens, atual, chave) => h('div', { class: 'stack sm' },
+const grupo = (titulo, itens, atual, chave, extra = {}) => h('div', { class: `stack sm${extra.classe ? ` ${extra.classe}` : ''}` },
   h('h2', { class: 'group-title' }, titulo),
-  h('div', { class: 'pick-group', role: 'group', 'aria-label': titulo }, itens.map(([v, forte, fraco]) => h('button', {
-    type: 'button', class: 'pick', 'aria-pressed': String(atual === v), onclick: () => escolher(chave, v),
+  extra.texto && h('p', { class: 'muted small' }, extra.texto),
+  h('div', { class: 'pick-group', role: 'group', 'aria-label': titulo }, itens.map(([v, forte, fraco, classe]) => h('button', {
+    type: 'button', class: `pick${classe ? ` ${classe}` : ''}`, 'aria-pressed': String(atual === v), onclick: () => escolher(chave, v),
   }, h('strong', {}, forte), fraco && h('small', {}, fraco)))));
 
 export function planosView() {
   const f = filtro();
   const faixa = faixaPorId(f.faixa);
   const ids = aulasDaFaixa(f.faixa);
-  const porNivel = NIVEIS.filter(n => f.nivel === 'todos' || n.id === f.nivel)
+  // turma mista: o nível já vem da segunda escolha (Iniciantes, Intermediário ou Avançado)
+  const porNivel = NIVEIS.filter(n => (faixa.mista ? n.id === faixa.nivel : f.nivel === 'todos' || n.id === f.nivel))
     .map(n => [n, ids.filter(id => nivelDe(id) === n.id)]);
   const total = porNivel.reduce((s, [, l]) => s + l.length, 0);
 
@@ -54,13 +56,16 @@ export function planosView() {
       h('div', { class: 'hero-pieces', 'aria-hidden': 'true' }, ['wB', 'wK', 'wN', 'wQ', 'wP'].map(pieceEl))),
     h('section', { class: 'panel stack plano-filtros' },
       grupo('Duração', DURACOES.map(m => [m, `${m} minutos`]), f.min, 'planoMin'),
-      grupo('Faixa etária', FAIXAS_PLANO.map(x => [x.id, x.label, x.idade]), f.faixa, 'planoFaixa'),
-      grupo('Nível', [['todos', 'Todos'], ...NIVEIS.map(n => [n.id, n.label])], f.nivel, 'planoNivel')),
+      grupo('Faixa etária', [...FAIXAS_PLANO.map(x => [x.id, x.label, x.idade]), ['mista', 'Turma mista', 'Idades diferentes', 'pick-mista']], faixa.mista ? 'mista' : f.faixa, 'planoFaixa'),
+      faixa.mista
+        ? grupo('Nível da turma mista', MISTAS.map(x => [x.id, x.idade, NIVEIS.find(n => n.id === x.nivel).resumo]), f.faixa, 'planoFaixa',
+          { classe: 'plano-mista', texto: 'Na turma mista, o nível organiza as aulas. Cada plano traz a adaptação para os menores e para os maiores.' })
+        : grupo('Nível', [['todos', 'Todos'], ...NIVEIS.map(n => [n.id, n.label])], f.nivel, 'planoNivel')),
     h('p', { class: 'callout plain' }, h('strong', {}, `${faixa.label} (${faixa.idade}): `), faixa.estilo),
     h('p', { class: 'callout tip' }, h('strong', {}, 'Dica: '), 'todas as aulas são dadas à mesa, com tabuleiro e peças, o que já treina a turma para torneios. Os ', h('a', { href: '#/materiais' }, 'materiais didáticos'), ' são um auxílio opcional, para usar se quiser.'),
     h('section', { class: 'panel stack' },
       h('div', { class: 'section-head' }, h('h2', {}, `${total} ${total === 1 ? 'plano' : 'planos'} de ${f.min} minutos`),
-        h('p', {}, `Aulas recomendadas para ${faixa.label}, na ordem em que devem ser dadas.`)),
+        h('p', {}, faixa.mista ? `Aulas do nível ${faixa.idade} para a turma mista, na ordem em que devem ser dadas.` : `Aulas recomendadas para ${faixa.label}, na ordem em que devem ser dadas.`)),
       porNivel.map(([n, lista]) => h('section', { class: 'stack sm' },
         h('h3', { class: 'group-title' }, n.label, h('small', { class: 'plano-resumo' }, n.resumo)),
         lista.length
@@ -80,10 +85,10 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
   if (!p) return null;
   // com adolescentes, a frase da aula é uma ideia-chave, não um bordão para repetir
   const rotuloFrase = p.faixa.adulto ? 'Ideia-chave' : 'Diga';
-  const faixas = FAIXAS_PLANO.filter(x => x.aulas.includes(id));
+  const faixas = [...FAIXAS_PLANO, ...MISTAS].filter(x => x.aulas.includes(id));
   const trocar = (fx, m) => go(`planos/${id}/${fx}/${m}`);
   const selFaixa = h('select', { onchange: e => trocar(e.target.value, p.min) },
-    faixas.map(x => h('option', { value: x.id, selected: x.id === p.faixa.id }, `${x.label} (${x.idade})`)));
+    faixas.map(x => h('option', { value: x.id, selected: x.id === p.faixa.id }, x.mista ? `Turma mista · ${x.idade}` : `${x.label} (${x.idade})`)));
   const selMin = h('select', { onchange: e => trocar(p.faixa.id, e.target.value) },
     DURACOES.map(m => h('option', { value: m, selected: m === p.min }, `${m} minutos`)));
 
@@ -92,7 +97,7 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
     h('header', { class: 'page-header' }, h('div', {},
       h('p', { class: 'learn-eyebrow' }, `Plano de aula · ${p.nivel.label}`),
       h('h1', {}, p.titulo),
-      h('p', {}, `${p.faixa.label}, ${p.min} minutos. Baseado na apostila “Aprendendo a jogar Xadrez – Básico para professores”.`))),
+      h('p', {}, `${p.faixa.mista ? `Turma mista · ${p.faixa.idade}` : p.faixa.label}, ${p.min} minutos. Baseado na apostila “Aprendendo a jogar Xadrez – Básico para professores”.`))),
     h('section', { class: 'panel no-print plano-opcoes' },
       h('label', { class: 'field field-inline' }, 'Faixa etária', selFaixa),
       h('label', { class: 'field field-inline' }, 'Duração', selMin),
@@ -103,7 +108,7 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
 
     h('dl', { class: 'plano-info' },
       h('div', {}, h('dt', {}, 'Tema'), h('dd', {}, p.tema), p.assunto && h('small', {}, p.assunto)),
-      h('div', {}, h('dt', {}, 'Faixa etária'), h('dd', {}, p.faixa.label), h('small', {}, p.faixa.idade)),
+      h('div', {}, h('dt', {}, 'Faixa etária'), h('dd', {}, p.faixa.label), h('small', {}, p.faixa.mista ? `Idades diferentes · ${p.faixa.idade}` : p.faixa.idade)),
       h('div', {}, h('dt', {}, 'Duração'), h('dd', {}, `${p.min} minutos`), h('small', {}, `${p.fases.length} etapas`)),
       h('div', {}, h('dt', {}, 'Nível'), h('dd', {}, p.nivel.label), h('small', {}, p.nivel.resumo))),
 

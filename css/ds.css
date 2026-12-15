@@ -1369,3 +1369,18 @@ dialog.fbc-drawer::backdrop { background: rgb(3 31 20 / .45); backdrop-filter: b
   .fbc-hbars li { grid-template-columns: minmax(80px, 38%) minmax(0, 1fr) 30px; }
   .fbc-vbar-rot { font-size: .62rem; }
 }
+
+/* ===== Turma mista (idades diferentes): a segunda escolha, o nível, aparece ligada à primeira ===== */
+.serie-nivel, .plano-mista { position: relative; display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px); border: 0; border-radius: var(--radius-md); background: linear-gradient(90deg, var(--color-highlight-wash), transparent 85%); animation: mista-abre .4s var(--ease-out); }
+.serie-nivel { grid-column: 1 / -1; }
+@media (min-width: 900px) { .grid-auto > .serie-nivel { order: 9; } }
+.serie-nivel::before, .plano-mista::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; background: var(--color-highlight); }
+.serie-nivel[hidden] { display: none; }
+.serie-nivel legend { float: left; width: 100%; padding: 0; font: 700 1.2rem/1.2 var(--font-title); color: var(--color-primary); }
+.serie-nivel legend + * { clear: both; }
+.serie-nivel p, .plano-mista > p { margin: 0; }
+.serie-nivel .pick-group .pick { flex: 1 1 180px; }
+.pick-mista { border-style: dashed; border-color: var(--color-accent); }
+.pick-mista[aria-pressed="true"] { border-style: solid; }
+@keyframes mista-abre { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .serie-nivel, .plano-mista { animation: none; } }
