@@ -1,6 +1,6 @@
 // Editor "Prática e revisão": cada aula é um encontro; o professor escolhe quantos encontros de
 // prática e revisão vêm depois dela. A barra mostra o período: aula (verde) e práticas (dourado).
-// Usado no Cronograma (Planos de aula) e na Sequência didática (Ferramentas).
+// Usado no Cronograma das aulas (Planos de aula).
 import { h, icon } from '../core/dom.js';
 import { findAula, aulaNumero } from '../content/levels.js';
 import { praticasDe, salvarPraticas, praticas, MAX_PRATICAS } from '../core/encontros.js';

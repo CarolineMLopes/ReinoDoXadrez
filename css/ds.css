@@ -1452,11 +1452,15 @@ a.crono-aula::after { content: ""; position: absolute; inset: 0; }
 @keyframes crono-entra { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .crono-ferias-linha { animation: none; } .crono-item { transition: none; } }
 @media (max-width: 560px) { .crono-item > .icon { display: none; } .crono-item { grid-template-columns: 52px minmax(0, 1fr); } }
+/* Impressão do cronograma: só a folha (tabela Nº, data, aula, objetivos), como a antiga Sequência didática */
+@media screen { .crono-folha { display: none; } }
 @media print {
-  body.so-cronograma .wrap > :not(.cronograma), body.so-cronograma .site-header, body.so-cronograma header.top, body.so-cronograma .no-print { display: none !important; }
-  body.so-cronograma .crono-grade { display: block; }
-  .crono-item, .crono-pausa { break-inside: avoid; }
-  .crono-mes { break-inside: avoid-page; }
+  body:not(.so-cronograma) .crono-folha { display: none; }
+  body.so-cronograma .wrap > :not(.cronograma), body.so-cronograma .cronograma > :not(.crono-folha) { display: none !important; }
+  body.so-cronograma .cronograma { padding: 0; border: 0; box-shadow: none; background: none; overflow: visible; }
+  body.so-cronograma .cronograma::before { display: none; }
+  .crono-f-pausa td { background: #f3ead2; font-style: italic; }
+  .seq-table tr { break-inside: avoid; }
 }
 @media (max-width: 560px) {
   .crono-ferias-linha { grid-template-columns: minmax(0, 1fr) auto; }
@@ -1527,9 +1531,7 @@ a.crono-aula::after { content: ""; position: absolute; inset: 0; }
 .crono-item.livre .crono-data { background: var(--color-surface-alt); color: var(--color-ink-soft); }
 .crono-item.livre .crono-data b { color: var(--color-ink-soft); }
 .crono-item.livre .crono-aula strong { color: var(--color-ink-soft); }
-.seq-enc:has(> div:empty) { display: none; }
 .seq-parte { display: block; margin-top: 2px; font-weight: 700; font-size: .8em; color: var(--color-ink-soft); }
-@media (min-width: 900px) { .seq-enc .enc-lista { grid-template-columns: 1fr 1fr; column-gap: var(--sp-4); max-height: none; } }
 /* coluna estreita (celular): a aula em cima, o + e − embaixo, à direita */
 .enc { container-type: inline-size; }
 @container (max-width: 400px) {

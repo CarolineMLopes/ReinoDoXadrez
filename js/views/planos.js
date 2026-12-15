@@ -73,7 +73,7 @@ export function planosView() {
       periodoEscolha(grupo)),
     h('p', { class: 'callout plain' }, h('strong', {}, `${faixa.label} (${faixa.idade}): `), faixa.estilo),
     h('p', { class: 'callout tip' }, h('strong', {}, 'Dica: '), 'todas as aulas são dadas à mesa, com tabuleiro e peças, o que já treina a turma para torneios. Os ', h('a', { href: '#/materiais' }, 'materiais didáticos'), ' são um auxílio opcional, para usar se quiser.'),
-    cronogramaPainel(daLista, { faixa: f.faixa, min: f.min }),
+    cronogramaPainel(daLista, { faixa: f.faixa, min: f.min, rotulo: [faixa.mista ? `Turma mista · ${faixa.idade}` : `${faixa.label} (${faixa.idade})`, faixa.mista ? null : (f.nivel === 'todos' ? 'todos os níveis' : NIVEIS.find(n => n.id === f.nivel)?.label), `${f.min} minutos`].filter(Boolean).join(' · ') }),
     h('section', { class: 'panel stack' },
       h('div', { class: 'section-head' }, h('h2', {}, `${total} ${total === 1 ? 'plano' : 'planos'} de ${f.min} minutos`),
         h('p', {}, faixa.mista ? `Aulas do nível ${faixa.idade} para a turma mista, na ordem em que devem ser dadas.` : `Aulas recomendadas para ${faixa.label}, na ordem em que devem ser dadas.`)),

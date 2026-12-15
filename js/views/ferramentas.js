@@ -16,8 +16,7 @@ import { rotaAnterior } from '../router.js';
 import { pctMeter } from './atividades.js';
 import { folha, gabarito, questoes, respostas, sanPt } from '../materiais/papel.js';
 import { Chess } from '../../vendor/chess.js';
-import { praticasDe, praticas } from '../core/encontros.js';
-import { encontrosEditor } from '../components/encontros.js';
+import { abrirCronograma } from './cronograma.js';
 import { temaLiberado, temPlano, etiquetaPlano, licaoJogarLiberada } from '../core/planos.js';
 
 const BASE = 'atividades/ferramentas';
@@ -31,8 +30,6 @@ const temasCompl = () => COMPL_TODOS.filter(temaLiberado);
 const KEY = 'reino-xadrez-ferramentas';
 const ler = () => { try { return { caderno: [], seq: {}, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { caderno: [], seq: {} }; } };
 const gravar = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* modo privado */ } };
-/** Deixa a turma escolhida na Sequência didática (atalho da página da turma). */
-export function sequenciaDaTurma(id) { const p = ler(); p.seq = { ...p.seq, turma: id }; gravar(p); }
 // ---------- voltar para a turma de onde o professor veio ----------
 // As ferramentas são abertas pela página da turma: o "Voltar" leva de volta a ela.
 const ORIGEM = 'reino-xadrez-ferramentas-turma';
@@ -62,10 +59,10 @@ const imprimir = (vazio = 'Gere a folha antes de imprimir.') => h('button', { cl
 
 // ---------- painel das ferramentas ----------
 // Em grupos, pelo que o professor quer fazer. Os Planos de aula e os Materiais didáticos ficam
-// só na Área do professor; aqui o Planejamento leva à Sequência, e as avaliações ao Banco e ao Gerador.
+// só na Área do professor; aqui o Planejamento leva ao Cronograma das aulas (nos Planos de aula), e as avaliações ao Banco e ao Gerador.
 const GRUPOS_FERRAMENTAS = [
   ['Planejar e montar atividades', 'O calendário da turma e as folhas para imprimir, com gabarito.', [
-    ['Sequência didática', 'map', 'Distribua as aulas da turma pelas datas do calendário, com os objetivos de cada uma, e imprima o planejamento.', `#/${BASE}/sequencia`, 'completo'],
+    ['Cronograma das aulas', 'calendar', 'Distribua as aulas da turma pelas datas do semestre ou do ano, sem as férias, com as práticas e revisões, e imprima o planejamento.', '#/planos', 'completo', () => abrirCronograma()],
     ['Gerador de exercícios', 'plus', 'Monte uma folha de exercícios com os temas e o nível que quiser, com gabarito.', `#/${BASE}/exercicios`],
     ['Banco de questões', 'book', 'Procure questões por tema e nível, escolha as que quiser e imprima um caderno.', `#/${BASE}/banco`],
   ]],
@@ -76,8 +73,8 @@ const GRUPOS_FERRAMENTAS = [
   ]],
 ];
 
-const cartaoFerramenta = ([t, ic, txt, href, min]) =>
-  h('a', { class: 'card card-link area-card', href },
+const cartaoFerramenta = ([t, ic, txt, href, min, onclick]) =>
+  h('a', { class: 'card card-link area-card', href, onclick },
     h('span', { class: 'area-ic', 'aria-hidden': 'true' }, icon(ic)), h('h3', {}, t), h('p', { class: 'muted' }, txt),
     min && !temPlano(min) && h('span', { class: 'cluster' }, etiquetaPlano(min)),
     h('span', { class: 'card-go' }, 'Abrir', icon('next')));
@@ -115,7 +112,7 @@ export function organizadorView() {
         h('a', { class: 'tool', href: `#/atividades/${t.id}` }, icon('target'), 'Gerar atividade'),
         h('a', { class: 'tool', href: `#/atividades/${t.id}/provas` }, icon('print'), 'Provas'),
         h('a', { class: 'tool', href: `#/atividades/${t.id}/acompanhamento` }, icon('chart'), 'Acompanhar'),
-        h('a', { class: 'tool', href: `#/${BASE}/sequencia`, onclick: () => { const p = ler(); p.seq.turma = t.id; gravar(p); } }, icon('map'), 'Sequência')),
+        h('a', { class: 'tool', href: '#/planos', onclick: () => abrirCronograma(t) }, icon('calendar'), 'Cronograma')),
     ];
   };
   return h('div', { class: 'wrap enter stack' },
@@ -300,98 +297,10 @@ export function bancoView() {
     doc);
 }
 
-// ---------- sequência didática ----------
-const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-const dataBr = d => d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
-export function sequenciaView() {
-  const p = ler();
-  const cfg = { turma: '', inicio: new Date().toLocaleDateString('sv-SE'), dias: [2], todas: false, revisao: 0, pular: '', ...p.seq };
-  const lista = turmas.all();
-  const turma = h('select', {}, h('option', { value: '' }, 'Escolha a turma…'),
-    lista.map(t => h('option', { value: t.id, selected: t.id === cfg.turma }, t.name)),
-    h('optgroup', { label: 'Sem turma (categoria inteira)' }, levels.filter(l => !l.complementar).map(l => h('option', { value: `cat:${l.id}`, selected: cfg.turma === `cat:${l.id}` }, l.title))));
-  const inicio = h('input', { type: 'date', value: cfg.inicio });
-  const dias = DIAS.map((d, i) => h('input', { type: 'checkbox', value: i, checked: cfg.dias.includes(i) }));
-  const todas = h('input', { type: 'checkbox', checked: cfg.todas });
-  const revisao = h('select', {}, [[0, 'Sem aulas de revisão'], [3, 'Revisão a cada 3 aulas'], [4, 'Revisão a cada 4 aulas'], [5, 'Revisão a cada 5 aulas']].map(([v, t]) => h('option', { value: v, selected: Number(cfg.revisao) === v }, t)));
-  const pular = h('textarea', { rows: 3, placeholder: 'Feriados e dias sem aula, um por linha (ex.: 15/11)', value: cfg.pular });
-  pular.value = cfg.pular;
-  const doc = h('div', { class: 'mat-doc' });
-  // Encontros por aula: refeito só quando muda a turma ou a lista de aulas (não a cada clique no +)
-  const caixaEnc = h('div', { class: 'no-print' });
-  let chaveEnc = '';
-
-  function montar() {
-    const c = { turma: turma.value, inicio: inicio.value, dias: dias.filter(d => d.checked).map(d => Number(d.value)), todas: todas.checked, revisao: Number(revisao.value), pular: pular.value };
-    p.seq = c; gravar(p);
-    if (!c.turma) { caixaEnc.replaceChildren(); chaveEnc = ''; }
-    if (!c.turma) return doc.replaceChildren(h('div', { class: 'callout plain no-print' }, h('p', {}, 'Escolha a turma (ou a categoria) para montar a sequência.')));
-    if (!c.dias.length || !c.inicio) return doc.replaceChildren(h('div', { class: 'callout plain no-print' }, h('p', {}, 'Marque os dias da semana das aulas e a data de início.')));
-    const t = c.turma.startsWith('cat:') ? null : turmas.get(c.turma);
-    const cat = t ? t.year : c.turma.slice(4);
-    const aulas = aulasDaTurma(cat).filter(a => c.todas || !t || !t.taught.includes(a.id));
-    const alvo = t ? t.id : null; // sem turma: o padrão do professor
-    const chave = `${c.turma}|${aulas.map(a => a.id).join(',')}`;
-    if (chave !== chaveEnc) {
-      chaveEnc = chave;
-      caixaEnc.replaceChildren(aulas.length ? encontrosEditor({ aulas: aulas.map(a => a.id), turmaId: alvo, nomeTurma: t?.name ?? '', aoMudar: montar }) : '');
-    }
-    const mapa = praticasDe(alvo);
-    const pulos = new Set(c.pular.split('\n').map(s => s.trim()).filter(Boolean).map(s => s.split('/').slice(0, 2).map(x => x.padStart(2, '0')).join('/')));
-    const itens = [];
-    aulas.forEach((a, i) => {
-      itens.push({ aula: a });
-      const n = praticas(mapa, a.id); // práticas e revisões escolhidas para depois desta aula
-      for (let k = 1; k <= n; k++) itens.push({ pratica: a, parte: k, de: n });
-      if (c.revisao && (i + 1) % c.revisao === 0 && i < aulas.length - 1) itens.push({ revisao: true });
-    });
-    const d = new Date(`${c.inicio}T12:00:00`);
-    const linhas = [];
-    for (const it of itens) {
-      let guarda = 0;
-      while ((!c.dias.includes(d.getDay()) || pulos.has(d.toLocaleDateString('pt-BR').slice(0, 5))) && guarda++ < 400) d.setDate(d.getDate() + 1);
-      linhas.push({ ...it, data: new Date(d) });
-      d.setDate(d.getDate() + 1);
-    }
-    const nome = t ? t.name : levels.find(l => l.id === cat)?.title;
-    const fim = linhas.at(-1)?.data;
-    doc.replaceChildren(folha({ titulo: `Sequência didática: ${nome}`, sub: `${linhas.length} encontros, de ${linhas[0] ? dataBr(linhas[0].data) : '—'} a ${fim ? dataBr(fim) : '—'} (${c.dias.map(i => DIAS[i]).join(', ')}).`, aluno: false, tipo: 'professor' },
-      h('table', { class: 'mat-table seq-table' },
-        h('thead', {}, h('tr', {}, ['Nº', 'Data', 'Aula', 'Objetivos'].map(x => h('th', {}, x)))),
-        h('tbody', {}, linhas.map((l, i) => h('tr', {},
-          h('td', {}, String(i + 1)), h('td', {}, dataBr(l.data)),
-          h('td', {}, l.revisao ? h('strong', {}, 'Revisão e atividade')
-            : l.pratica ? [h('strong', {}, 'Prática e revisão'), h('small', { class: 'seq-parte' }, `${l.pratica.title}${l.de > 1 ? ` · ${l.parte} de ${l.de}` : ''}`)]
-              : `${aulaNumero(l.aula.id) ? `Aula ${aulaNumero(l.aula.id)}: ` : ''}${l.aula.title}`),
-          h('td', {}, l.revisao ? 'Retomar as aulas anteriores com uma atividade (aba Turmas) ou uma folha do Gerador de exercícios.'
-            : l.pratica ? `Partidas em dupla e exercícios de ${l.pratica.title.toLowerCase()}, retomando o que a turma aprendeu.`
-              : (findAula(l.aula.id)?.aula.goals ?? []).join('. '))))))));
-    if (!linhas.length) doc.replaceChildren(h('div', { class: 'callout ok no-print' }, h('p', {}, 'Esta turma já teve todas as aulas. Marque “Incluir as aulas já dadas” para ver a sequência completa.')));
-  }
-  [turma, inicio, todas, revisao, ...dias].forEach(el => el.addEventListener('change', montar));
-  pular.addEventListener('input', montar);
-  montar();
-
-  return h('div', { class: 'wrap enter stack mat-page' },
-    voltar(),
-    cabeca('Sequência didática', 'As aulas da turma distribuídas pelas datas, na ordem da apostila, com os objetivos de cada uma. Depois de cada aula, escolha quantos encontros de prática e revisão quer: fica salvo na turma. Sem turma, sai a categoria inteira.'),
-    h('section', { class: 'panel no-print stack' },
-      h('div', { class: 'grid-auto', style: '--min: 220px; --gap: var(--sp-3)' },
-        h('label', { class: 'field' }, 'Turma', turma), h('label', { class: 'field' }, 'Primeira aula em', inicio), h('label', { class: 'field' }, 'Revisões', revisao)),
-      h('fieldset', { class: 'tp' }, h('legend', {}, 'Dias das aulas'),
-        h('div', { class: 'cluster' }, dias.map((d, i) => h('label', { class: 'choice' }, d, h('span', {}, DIAS[i]))))),
-      h('label', { class: 'field' }, 'Pular estas datas', pular),
-      h('div', { class: 'mat-opcoes-in' },
-        h('div', { class: 'check-card' }, h('label', {}, todas, h('span', {}, h('strong', {}, 'Incluir as aulas já dadas'), h('small', {}, 'Sem marcar, entram só as que faltam.')))),
-        h('div', { class: 'mat-opcoes-acao' }, imprimir('Escolha a turma (ou a categoria) antes de imprimir a sequência.')))),
-    h('section', { class: 'panel no-print seq-enc' }, caixaEnc),
-    doc);
-}
-
 // ---------- exportação em PDF ----------
 export function pdfView() {
   const itens = [
-    ['Gerador de exercícios', `#/${BASE}/exercicios`], ['Banco de questões', `#/${BASE}/banco`], ['Sequência didática', `#/${BASE}/sequencia`], ['Campeonato da sala', `#/${BASE}/campeonato`],
+    ['Gerador de exercícios', `#/${BASE}/exercicios`], ['Banco de questões', `#/${BASE}/banco`], ['Cronograma das aulas', '#/planos'], ['Campeonato da sala', `#/${BASE}/campeonato`],
     ['Planos de aula', '#/planos'], ['Materiais didáticos', '#/materiais'], ['Provas da turma (no Organizador)', `#/${BASE}/turmas`], ['Folha de anotação de partidas', '#/atividades/anotacao'],
   ];
   return h('div', { class: 'wrap enter stack' },

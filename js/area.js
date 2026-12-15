@@ -17,7 +17,8 @@ import { apoioView } from './views/apoio.js';
 import { freeBoardView } from './views/freeboard.js';
 import { turmasView, turmaView, acompanhamentoView } from './views/atividades.js';
 import { fazerView } from './views/fazer.js';
-import { ferramentasView, organizadorView, geradorView, bancoView, sequenciaView, pdfView } from './views/ferramentas.js';
+import { ferramentasView, organizadorView, geradorView, bancoView, pdfView } from './views/ferramentas.js';
+import { abrirCronograma } from './views/cronograma.js';
 import { campeonatoView } from './views/campeonato.js';
 import { alunosView } from './views/alunos.js';
 import { revisaoView } from './views/revisao.js';
@@ -45,7 +46,7 @@ const routes = [
   ['apostila/:secao', apostilaView],
   // Área do professor: Planos de aula, Aprenda a Jogar, Aprenda a Ensinar e Materiais didáticos
   ['professor', professorView],
-  ['planos', planosView],
+  ['planos', planosView, { print: true }], // imprime o cronograma
   ['planos/:aula/:faixa/:min', planoView, { print: true }],
   ['aprenda', aprendaView],
   ['aprenda/:licao', licaoView],
@@ -77,7 +78,8 @@ const routes = [
   ['atividades/ferramentas/turmas', organizadorView],
   ['atividades/ferramentas/exercicios', geradorView, { print: true }],
   ['atividades/ferramentas/banco', bancoView, { print: true }],
-  ['atividades/ferramentas/sequencia', sequenciaView, { print: true }],
+  // a Sequência didática virou o Cronograma das aulas (Planos de aula): o endereço antigo leva até ele
+  ['atividades/ferramentas/sequencia', () => { abrirCronograma(); location.replace('#/planos'); return document.createElement('div'); }],
   ['atividades/ferramentas/campeonato', campeonatoView, { print: true }],
   ['atividades/ferramentas/pdf', pdfView],
   ['atividades/:turma', turmaView],
@@ -105,7 +107,6 @@ const EXIGE = {
   planos: ['completo', 'Planos de aula'],
   'planos/:aula/:faixa/:min': ['completo', 'Planos de aula'],
   'atividades/ferramentas/turmas': ['completo', 'Organizador de turmas'],
-  'atividades/ferramentas/sequencia': ['completo', 'Planejamento de aulas'],
   'atividades/ferramentas/campeonato': ['completo', 'Campeonato da sala'],
   'tabuleiro/aberturas': ['essencial', 'Treino de aberturas'],
   'tabuleiro/aberturas/:abertura': ['essencial', 'Treino de aberturas'],

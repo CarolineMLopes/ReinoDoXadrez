@@ -6,12 +6,29 @@ import { store } from '../core/store.js';
 import { turmas } from '../core/turmas.js';
 import { praticasDe, expandir } from '../core/encontros.js';
 import { encontrosEditor } from '../components/encontros.js';
+import { nivelDaTurma } from '../core/series.js';
+import { folha } from '../materiais/papel.js';
 import { findAula, aulaNumero } from '../content/levels.js';
 import { PERIODOS, DIAS_SEMANA, inicioSugerido, fimSugerido, datasDeAula, distribuir, paraData, feriasValidas } from '../planos/cronograma.js';
 
 const fmt = (iso, opcoes) => paraData(iso).toLocaleDateString('pt-BR', opcoes);
 const curta = iso => fmt(iso, { day: 'numeric', month: 'short' }).replace('.', '');
 const tituloDe = id => { const n = aulaNumero(id); const t = findAula(id)?.aula.title ?? id; return n ? `Aula ${n}: ${t}` : t; };
+
+/**
+ * Abre o Cronograma (Planos de aula) já com a turma: o nível dela e as práticas dela. Sem período
+ * escolhido, começa no anual. Usado pela página da turma, pelas Ferramentas e pelo endereço antigo
+ * da Sequência didática, que virou este cronograma.
+ */
+export function abrirCronograma(t = null) {
+  if (!PERIODOS.some(p => p.id === store.settings.planoPeriodo)) store.setSetting('planoPeriodo', 'anual');
+  if (!t) return;
+  store.setSetting('planoTurma', t.id);
+  const nivel = nivelDaTurma(t);
+  if (!nivel) return;
+  if (String(store.settings.planoFaixa ?? '').startsWith('mista')) store.setSetting('planoFaixa', `mista-${nivel}`);
+  else store.setSetting('planoNivel', nivel);
+}
 
 /** Configuração salva do período (com valores sugeridos na primeira vez). */
 function config() {
@@ -53,7 +70,7 @@ export function periodoEscolha(grupo) {
 }
 
 /** Painel do cronograma: datas, dias de aula, férias e as aulas distribuídas. */
-export function cronogramaPainel(aulas, { faixa, min }) {
+export function cronogramaPainel(aulas, { faixa, min, rotulo = '' }) {
   const c = config();
   if (!c.periodo) return null;
   const periodo = PERIODOS.find(p => p.id === c.periodo);
@@ -61,6 +78,7 @@ export function cronogramaPainel(aulas, { faixa, min }) {
   if (store.settings.planoPeriodoFim !== c.periodo) { c.fim = fimSugerido(c.periodo, c.inicio); salvar('planoFim', c.fim); salvar('planoPeriodoFim', c.periodo); }
 
   const resultado = h('div', { class: 'crono-resultado', 'aria-live': 'polite' });
+  const folhaBox = h('div', { class: 'mat-doc crono-folha' }); // só aparece na impressão
   // turma: de onde vêm os encontros por aula (sem turma, o padrão do professor)
   const lista_turmas = turmas.loaded ? turmas.all() : [];
   let turmaId = lista_turmas.some(t => t.id === store.settings.planoTurma) ? store.settings.planoTurma : '';
@@ -177,12 +195,44 @@ export function cronogramaPainel(aulas, { faixa, min }) {
       !ordenados.length ? null : h('ol', { class: 'crono-meses' }, ordenados.map(([mes, itens]) => h('li', { class: 'crono-mes' },
         h('h3', {}, fmt(`${mes}-01`, { month: 'long' }), h('small', {}, fmt(`${mes}-01`, { year: 'numeric' }))),
         h('ol', { class: 'crono-lista' }, itens.map(linha))))));
+    montarFolha(encontros, pausas, datas);
+  }
+
+  // Folha para imprimir: a mesma tabela da antiga Sequência didática (Nº, data, aula, objetivos),
+  // com as férias no meio das datas
+  function montarFolha(encontros, pausas, datas) {
+    const dataBr = iso => fmt(iso, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+    const nomeTurma = turmas.get(turmaId)?.name;
+    const linhasF = [...encontros.map(e => ({ ...e, ordem: e.data })), ...pausas.map(p => ({ pausa: p, ordem: p.de < c.inicio ? c.inicio : p.de }))]
+      .sort((a, b) => a.ordem.localeCompare(b.ordem) || (a.pausa ? -1 : 1));
+    let n = 0;
+    const objetivos = id => (findAula(id)?.aula.goals ?? []).join('. ');
+    const nomeAula = id => tituloDe(id);
+    const tr = l => {
+      if (l.pausa) return h('tr', { class: 'crono-f-pausa' }, h('td', { colspan: 4 }, h('strong', {}, l.pausa.nome || 'Sem aula'), ` · sem aula de ${dataBr(l.pausa.de)} a ${dataBr(l.pausa.ate)}`));
+      n++;
+      const it = l.item;
+      const [aula, obj] = it?.tipo === 'aula' ? [nomeAula(it.aula), objetivos(it.aula)]
+        : it ? [[h('strong', {}, 'Prática e revisão'), h('small', { class: 'seq-parte' }, `${nomeAula(it.aula).replace(/^Aula \d+: /, '')}${it.de > 1 ? ` · ${it.parte} de ${it.de}` : ''}`)], `Partidas em dupla e exercícios de ${nomeAula(it.aula).replace(/^Aula \d+: /, '').toLowerCase()}, retomando o que a turma aprendeu.`]
+          : [h('strong', {}, 'Data livre'), 'Prática, torneio da turma ou reposição.'];
+      return h('tr', {}, h('td', {}, String(n)), h('td', {}, dataBr(l.data)), h('td', {}, aula), h('td', {}, obj));
+    };
+    const dias = DIAS_SEMANA.filter(([d]) => c.dias.includes(d)).map(([, curto]) => curto).join(', ');
+    folhaBox.replaceChildren(datas.length ? folha({
+      titulo: `Cronograma das aulas${nomeTurma ? `: ${nomeTurma}` : ''}`,
+      sub: `${datas.length} encontros, de ${dataBr(datas[0])} a ${dataBr(datas.at(-1))} (${dias}). ${rotulo}`.trim(),
+      aluno: false, tipo: 'professor',
+    }, h('table', { class: 'mat-table seq-table' },
+      h('thead', {}, h('tr', {}, ['Nº', 'Data', 'Aula', 'Objetivos'].map(x => h('th', {}, x)))),
+      h('tbody', {}, linhasF.map(tr)))) : '');
   }
 
   desenharFerias();
   montarEditor();
   desenhar();
   const imprimir = () => { document.body.classList.add('so-cronograma'); window.print(); };
+  // alguns navegadores não avisam o fim da impressão: tira a marca na próxima vez que a página aparecer
+  setTimeout(() => addEventListener('focus', () => document.body.classList.remove('so-cronograma'), { once: true }), 0);
   addEventListener('afterprint', () => document.body.classList.remove('so-cronograma'), { once: true });
 
   return h('section', { class: 'panel stack cronograma' },
@@ -199,5 +249,6 @@ export function cronogramaPainel(aulas, { faixa, min }) {
         h('fieldset', { class: 'crono-bloco' }, h('legend', {}, 'Férias e recessos'),
           h('p', { class: 'muted small' }, 'Quais dias não há aula? O cronograma pula essas datas.'), lista, sugeridas),
         caixaEditor),
-      resultado));
+      resultado),
+    folhaBox);
 }

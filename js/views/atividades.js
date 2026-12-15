@@ -11,7 +11,7 @@ import { conta } from '../core/conta.js';
 import { serieCampos, serieName, nivelDaTurma, nivelNome } from '../core/series.js';
 import { themePicker } from '../components/temas.js';
 import { provas as provasDb } from '../core/provas.js';
-import { sequenciaDaTurma } from './ferramentas.js';
+import { abrirCronograma } from './cronograma.js';
 
 const yearOf = t => levels.find(l => l.id === t.year);
 const ALGUNS = 'alguns';
@@ -189,12 +189,12 @@ export function turmaView({ turma: id }) {
     h('section', { class: 'panel ferramentas-faixa' },
       h('div', { class: 'cluster between' },
         h('div', { class: 'stack sm' }, h('h2', {}, 'Ferramentas do professor'),
-          h('p', { class: 'muted' }, 'Folhas de exercícios, banco de questões, sequência didática desta turma, planos de aula, avaliações, certificados e PDF.')),
+          h('p', { class: 'muted' }, 'Folhas de exercícios, banco de questões, cronograma das aulas desta turma, planos de aula, avaliações, certificados e PDF.')),
         h('a', { class: 'btn', href: '#/atividades/ferramentas' }, icon('gear'), 'Abrir as ferramentas')),
       h('div', { class: 'cluster', style: '--gap: var(--sp-2)' },
         h('a', { class: 'tool', href: '#/atividades/ferramentas/exercicios' }, icon('plus'), 'Gerador de exercícios'),
         h('a', { class: 'tool', href: '#/atividades/ferramentas/banco' }, icon('book'), 'Banco de questões'),
-        h('a', { class: 'tool', href: '#/atividades/ferramentas/sequencia', onclick: () => sequenciaDaTurma(t.id) }, icon('map'), 'Sequência didática'),
+        h('a', { class: 'tool', href: '#/planos', onclick: () => abrirCronograma(t) }, icon('calendar'), 'Cronograma das aulas'),
         h('a', { class: 'tool', href: '#/atividades/ferramentas/turmas' }, icon('users'), 'Organizador de turmas'))),
 
     panel('Gerar atividade', list.length ? 'Escolha os temas, quem responde e quantos exercícios.' : 'Marque abaixo as aulas que a turma já teve.',
