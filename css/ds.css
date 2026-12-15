@@ -1388,3 +1388,12 @@ dialog.fbc-drawer::backdrop { background: rgb(3 31 20 / .45); backdrop-filter: b
 .pick-mista[aria-pressed="true"] { border-style: solid; }
 @keyframes mista-abre { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .serie-nivel, .plano-nivel { animation: none; } }
+
+/* Cartão de nível: nome e origem das aulas à esquerda, o número de aulas em destaque à direita */
+.pick.pick-nivel { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: var(--sp-3); align-items: center; }
+.pick-nivel > strong, .pick-nivel > small { grid-column: 1; }
+.pick-nivel .nivel-num { grid-column: 2; grid-row: 1 / span 2; display: grid; justify-items: center; line-height: 1; }
+.pick-nivel .nivel-num b { font: 700 2.1rem/1 var(--font-title); color: var(--color-primary); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; }
+.pick-nivel .nivel-num i { margin-top: 3px; font: var(--fw-bold) .68rem/1 var(--font-ui); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-soft); }
+.pick-nivel[aria-pressed="true"] .nivel-num b { color: var(--color-highlight); }
+.pick-nivel[aria-pressed="true"] .nivel-num i { color: rgb(255 255 255 / .8); }

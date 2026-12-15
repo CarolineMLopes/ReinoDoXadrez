@@ -1,5 +1,6 @@
 // Séries das turmas, por etapa de ensino, e a turma mista (idades diferentes), que guarda o nível.
 import { h } from './dom.js';
+import { levels } from '../content/levels.js';
 
 export const ETAPAS = [
   ['Ensino Fundamental I', [['ef1-1', '1º ano'], ['ef1-2', '2º ano'], ['ef1-3', '3º ano'], ['ef1-4', '4º ano'], ['ef1-5', '5º ano']]],
@@ -11,12 +12,28 @@ export const ETAPAS = [
 export const MISTA = 'mista';
 /**
  * Nível da turma (o mesmo dos Planos de aula): vale para toda série, inclusive a turma mista.
- * O Avançado volta quando os conteúdos dele estiverem prontos: ['avancado', 'Avançado', 'Táticas, aberturas e relógio'].
+ * Cada nível soma as aulas da apostila e as do grupo dele na parte Complementar.
  */
+const comp = i => levels.find(l => l.complementar).grupos[i].aulas.length;
+const da = id => levels.find(l => l.id === id).aulas.length;
 export const NIVEIS_TURMA = [
-  ['iniciante', 'Iniciantes', 'Aulas 1 a 9'],
-  ['intermediario', 'Intermediário', 'Aulas 10 a 18'],
+  ['iniciante', 'Iniciantes', { apostila: da('em1'), complementar: comp(0) }],
+  ['intermediario', 'Intermediário', { apostila: da('em2'), complementar: comp(1) }],
 ];
+
+/** Conteúdo de um cartão de nível: nome, de onde vêm as aulas e o número de aulas em destaque. */
+export function cartaoNivel(rotulo, { apostila, complementar }) {
+  const total = apostila + complementar;
+  const origem = total
+    ? [apostila && `${apostila} da apostila`, complementar && `${complementar} do Complementar`].filter(Boolean).join(' + ')
+    : 'Sem aulas para esta faixa';
+  return [
+    h('strong', {}, rotulo),
+    h('small', {}, origem),
+    h('span', { class: 'nivel-num', 'aria-label': `${total} aula${total === 1 ? '' : 's'}` },
+      h('b', { 'aria-hidden': 'true' }, String(total)), h('i', { 'aria-hidden': 'true' }, total === 1 ? 'aula' : 'aulas')),
+  ];
+}
 /** Categoria das aulas que o nível usa: Iniciantes = em1; os outros = em2. */
 export const categoriaDoNivel = nivel => (nivel === 'iniciante' ? 'em1' : 'em2');
 
@@ -65,10 +82,10 @@ export function serieSelect(value = '', { required = true } = {}) {
 export function serieCampos(value = '', { categoria = '' } = {}) {
   let { nivel } = partesSerie(value, categoria);
   const select = serieSelect(value);
-  const botoes = NIVEIS_TURMA.map(([id, rotulo, resumo]) => h('button', {
-    type: 'button', class: 'pick', 'aria-pressed': String(id === nivel),
+  const botoes = NIVEIS_TURMA.map(([id, rotulo, contagem]) => h('button', {
+    type: 'button', class: 'pick pick-nivel', 'aria-pressed': String(id === nivel),
     onclick: () => { nivel = id; botoes.forEach((b, i) => b.setAttribute('aria-pressed', String(NIVEIS_TURMA[i][0] === id))); },
-  }, h('strong', {}, rotulo), h('small', {}, resumo)));
+  }, cartaoNivel(rotulo, contagem)));
   const texto = h('p', { class: 'muted small' });
   const explica = () => {
     texto.textContent = select.value === MISTA

@@ -35,19 +35,28 @@ export const FAIXAS_PLANO = [
 const ANTIGAS = { '6-9': '6-em', em: '6-em', mista: 'mista-iniciante' };
 export const faixaPorId = id => [...FAIXAS_PLANO, ...MISTAS].find(f => f.id === (ANTIGAS[id] ?? id));
 
-// Nível: Iniciante = aulas 1 a 9 da apostila; Intermediário = aulas 10 a 18 e o Complementar para
-// Iniciantes. O nível Avançado (o Complementar para Intermediários: táticas, aberturas e relógio)
-// fica fora até os conteúdos dele ficarem prontos: as aulas dele não aparecem nos Planos de aula.
-// Para trazê-lo de volta, acrescente { id: 'avancado', label: 'Avançado', resumo: '…' } em NIVEIS
-// e ['avancado', 'Avançado', '…'] em NIVEIS_TURMA (js/core/series.js).
-const AVANCADO = ['e2-taticas', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-relogio'];
+// Nível: Iniciante = aulas 1 a 9 da apostila + o Complementar para Iniciantes;
+// Intermediário = aulas 10 a 18 + o Complementar para Intermediários (os grupos da parte Complementar).
+// O relógio está nos dois grupos do Complementar, então entra nos dois níveis.
+const idsDe = levelId => levels.find(l => l.id === levelId).aulas.map(a => a.id);
+const grupoComp = i => levels.find(l => l.complementar).grupos[i].aulas;
 export const NIVEIS = [
-  { id: 'iniciante', label: 'Iniciante', resumo: 'Do tabuleiro à promoção do peão.' },
-  { id: 'intermediario', label: 'Intermediário', resumo: 'Mates básicos, regras especiais, material, notação, centro e primeiras táticas.' },
-];
-const nivelOferecido = id => NIVEIS.some(n => n.id === nivelDe(id));
-const em1 = levels.find(l => l.id === 'em1').aulas.map(a => a.id);
-export const nivelDe = id => (em1.includes(id) ? 'iniciante' : AVANCADO.includes(id) ? 'avancado' : 'intermediario');
+  { id: 'iniciante', label: 'Iniciante', resumo: 'Do tabuleiro à promoção do peão, e o Complementar para Iniciantes.',
+    apostila: idsDe('em1'), complementar: grupoComp(0) },
+  { id: 'intermediario', label: 'Intermediário', resumo: 'Dos mates básicos ao ganho de material, e o Complementar para Intermediários.',
+    apostila: idsDe('em2'), complementar: grupoComp(1) },
+].map(n => ({ ...n, aulas: [...n.apostila, ...n.complementar] }));
+/** Os níveis de uma aula (o relógio é dos dois). */
+export const niveisDe = id => NIVEIS.filter(n => n.aulas.includes(id)).map(n => n.id);
+export const nivelDe = id => niveisDe(id)[0] ?? null;
+const nivelOferecido = id => niveisDe(id).length > 0;
+/** Quantas aulas o nível tem numa lista (da apostila e do Complementar). */
+export function contarNivel(nivelId, ids) {
+  const n = NIVEIS.find(x => x.id === nivelId);
+  const apostila = ids.filter(id => n.apostila.includes(id)).length;
+  const complementar = ids.filter(id => n.complementar.includes(id)).length;
+  return { total: apostila + complementar, apostila, complementar };
+}
 
 /** Todas as aulas, na ordem do site (apostila e depois Complementar). */
 const TODAS = levels.flatMap(l => l.aulas.map(a => a.id)).filter((id, i, all) => all.indexOf(id) === i);
@@ -56,8 +65,8 @@ const TODAS = levels.flatMap(l => l.aulas.map(a => a.id)).filter((id, i, all) =>
  * "faixa" com as aulas daquele nível e a adaptação para os menores e para os maiores.
  */
 export const MISTAS = NIVEIS.map(n => ({
-  id: `mista-${n.id}`, mista: true, nivel: n.id, label: 'Turma mista', idade: { iniciante: 'Iniciantes', intermediario: 'Intermediário', avancado: 'Avançado' }[n.id],
-  adapta: [['ano2', 'os menores'], ['ano5', 'os maiores']], aulas: TODAS.filter(id => nivelDe(id) === n.id),
+  id: `mista-${n.id}`, mista: true, nivel: n.id, label: 'Turma mista', idade: { iniciante: 'Iniciantes', intermediario: 'Intermediário' }[n.id],
+  adapta: [['ano2', 'os menores'], ['ano5', 'os maiores']], aulas: TODAS.filter(id => n.aulas.includes(id)),
   estilo: 'Alunos de idades diferentes no mesmo nível. Explique para todos com a linguagem dos menores e dê aos maiores um desafio a mais. Nas partidas, forme duplas de idade parecida e, de vez em quando, um maior como tutor de um menor. Na ficha, leia as perguntas em voz alta para quem ainda não lê.',
 }));
 /** Aulas com plano para a faixa, na ordem do site. */
@@ -268,7 +277,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
     titulo: numero ? `Aula ${numero}: ${aula.title}` : aula.title,
     tema: aula.title,
     assunto: [skills.map(s => SKILLS[s]).filter(Boolean).join(', ')].filter(a => a && a !== aula.title)[0] ?? '',
-    nivel: NIVEIS.find(n => n.id === nivelDe(aulaId)),
+    nivel: NIVEIS.find(n => n.id === (faixa.mista ? faixa.nivel : nivelDe(aulaId))),
     faixa, min, curta,
     objetivos: aula.goals,
     materiais: { mesa, apoio, didaticos },

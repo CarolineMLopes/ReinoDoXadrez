@@ -5,12 +5,9 @@ import { pieceEl } from '../components/pieces.js';
 import { store } from '../core/store.js';
 import { rerender, go } from '../router.js';
 import { findAula, aulaNumero } from '../content/levels.js';
-import { DURACOES, FAIXAS_PLANO, MISTAS, NIVEIS, faixaPorId, nivelDe, aulasDaFaixa, montarPlano } from '../planos/montar.js';
+import { DURACOES, FAIXAS_PLANO, MISTAS, NIVEIS, faixaPorId, niveisDe, contarNivel, aulasDaFaixa, montarPlano } from '../planos/montar.js';
 import { rodapeFolha } from '../materiais/papel.js';
-import { NIVEIS_TURMA } from '../core/series.js';
-
-// o nível com o mesmo texto curto da tela de Turmas
-const resumoNivel = id => NIVEIS_TURMA.find(([n]) => n === id)[2];
+import { cartaoNivel } from '../core/series.js';
 
 const filtro = () => ({
   min: DURACOES.includes(store.settings.planoMin) ? store.settings.planoMin : 50,
@@ -19,12 +16,13 @@ const filtro = () => ({
 });
 const escolher = (k, v) => { store.setSetting(k, v); rerender(); };
 
+// itens: [valor, título, texto miúdo, classe] ou [valor, conteúdo pronto (array), , classe]
 const grupo = (titulo, itens, atual, chave, extra = {}) => h('div', { class: `stack sm${extra.classe ? ` ${extra.classe}` : ''}` },
   h('h2', { class: 'group-title' }, titulo),
   extra.texto && h('p', { class: 'muted small' }, extra.texto),
   h('div', { class: 'pick-group', role: 'group', 'aria-label': titulo }, itens.map(([v, forte, fraco, classe]) => h('button', {
     type: 'button', class: `pick${classe ? ` ${classe}` : ''}`, 'aria-pressed': String(atual === v), onclick: () => escolher(chave, v),
-  }, h('strong', {}, forte), fraco && h('small', {}, fraco)))));
+  }, Array.isArray(forte) ? forte : [h('strong', {}, forte), fraco && h('small', {}, fraco)]))));
 
 export function planosView() {
   const f = filtro();
@@ -32,8 +30,8 @@ export function planosView() {
   const ids = aulasDaFaixa(f.faixa);
   // turma mista: o nível já vem da segunda escolha (Iniciantes ou Intermediário)
   const porNivel = NIVEIS.filter(n => (faixa.mista ? n.id === faixa.nivel : f.nivel === 'todos' || n.id === f.nivel))
-    .map(n => [n, ids.filter(id => nivelDe(id) === n.id)]);
-  const total = porNivel.reduce((s, [, l]) => s + l.length, 0);
+    .map(n => [n, ids.filter(id => niveisDe(id).includes(n.id))]);
+  const total = new Set(porNivel.flatMap(([, l]) => l)).size; // o relógio é dos dois níveis: conta uma vez
 
   const linha = id => {
     const { aula } = findAula(id);
@@ -63,10 +61,12 @@ export function planosView() {
       grupo('Faixa etária', [...FAIXAS_PLANO.map(x => [x.id, x.label, x.idade]), ['mista', 'Turma mista', 'Idades diferentes', 'pick-mista']], faixa.mista ? 'mista' : f.faixa, 'planoFaixa'),
       // o nível aparece igual em todas as faixas, logo abaixo delas; na turma mista ele é obrigatório
       faixa.mista
-        ? grupo('Nível da turma', MISTAS.map(x => [x.id, x.idade, resumoNivel(x.nivel)]), f.faixa, 'planoFaixa',
+        ? grupo('Nível da turma', MISTAS.map(x => [x.id, cartaoNivel(x.idade, contarNivel(x.nivel, aulasDaFaixa(x.id))), '', 'pick-nivel']), f.faixa, 'planoFaixa',
           { classe: 'plano-nivel', texto: 'Na turma mista, o nível organiza as aulas. Cada plano traz a adaptação para os menores e para os maiores.' })
-        : grupo('Nível da turma', [['todos', 'Todos os níveis', 'Todas as aulas da faixa'], ...MISTAS.map(x => [x.nivel, x.idade, resumoNivel(x.nivel)])], f.nivel, 'planoNivel',
-          { classe: 'plano-nivel', texto: `Em que ponto a turma está? Mostre só as aulas desse nível para ${faixa.label}.` })),
+        : grupo('Nível da turma', [
+          ['todos', cartaoNivel('Todos os níveis', { apostila: ids.filter(id => NIVEIS.some(n => n.apostila.includes(id))).length, complementar: ids.filter(id => !NIVEIS.some(n => n.apostila.includes(id))).length }), '', 'pick-nivel'],
+          ...MISTAS.map(x => [x.nivel, cartaoNivel(x.idade, contarNivel(x.nivel, ids)), '', 'pick-nivel'])], f.nivel, 'planoNivel',
+          { classe: 'plano-nivel', texto: `Em que ponto a turma está? Os números contam as aulas de cada nível para ${faixa.label}.` })),
     h('p', { class: 'callout plain' }, h('strong', {}, `${faixa.label} (${faixa.idade}): `), faixa.estilo),
     h('p', { class: 'callout tip' }, h('strong', {}, 'Dica: '), 'todas as aulas são dadas à mesa, com tabuleiro e peças, o que já treina a turma para torneios. Os ', h('a', { href: '#/materiais' }, 'materiais didáticos'), ' são um auxílio opcional, para usar se quiser.'),
     h('section', { class: 'panel stack' },
