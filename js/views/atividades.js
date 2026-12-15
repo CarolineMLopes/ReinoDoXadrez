@@ -8,7 +8,7 @@ import { openDialog, toast } from '../components/ui.js';
 import { go, rerender } from '../router.js';
 import { setActivity } from './fazer.js';
 import { conta } from '../core/conta.js';
-import { serieCampos, serieName } from '../core/series.js';
+import { serieCampos, serieName, nivelDaTurma, nivelNome } from '../core/series.js';
 import { themePicker } from '../components/temas.js';
 import { provas as provasDb } from '../core/provas.js';
 import { sequenciaDaTurma } from './ferramentas.js';
@@ -30,16 +30,16 @@ const alunosInput = (value = 25) => h('input', { type: 'number', min: 0, max: 80
 export function turmasView() {
   const name = h('input', { name: 'name', required: true, maxlength: 40, autocomplete: 'off', placeholder: 'Ex.: 3º A, manhã' });
   const alunos = alunosInput();
-  const year = h('select', {}, levels.filter(l => !l.complementar).map(l => h('option', { value: l.id }, l.title)));
-  // turma mista: o nível escolhido já sugere a categoria das aulas (Iniciantes ou Intermediários)
-  const serie = serieCampos('', { aoMudar: nivel => { year.value = nivel === 'iniciante' ? 'em1' : 'em2'; } });
+  // o nível (Iniciantes, Intermediário ou Avançado) define a categoria das aulas da turma
+  const serie = serieCampos();
   const create = e => {
     e.preventDefault();
     if (!name.value.trim()) { name.focus(); return toast('Preencha o nome da turma.'); }
-    if (!serie.value) { serie.focar(); return toast(serie.mista ? 'Escolha o nível da turma mista.' : 'Escolha a série da turma.'); }
+    const falta = serie.falta();
+    if (falta) return toast(falta);
     const n = Number(alunos.value);
     if (!Number.isInteger(n) || n < 0 || n > 80) return toast('A quantidade de alunos vai de 0 a 80.');
-    go(`atividades/${turmas.add(name.value.trim(), year.value, { serie: serie.value, alunos: n }).id}`);
+    go(`atividades/${turmas.add(name.value.trim(), serie.categoria, { serie: serie.value, alunos: n }).id}`);
   };
   const local = turmas.localOnes();
   const importBtn = h('button', { class: 'btn plain', type: 'button', onclick: async () => {
@@ -59,7 +59,7 @@ export function turmasView() {
     const todas = aulasDaTurma(t.year);
     const dadas = todas.filter(a => t.taught.includes(a.id)).length;
     return h('a', { class: 'card card-link', href: `#/atividades/${t.id}` },
-      h('div', { class: 'cluster between' }, h('h3', {}, t.name), h('span', { class: 'tag' }, yearOf(t).title)),
+      h('div', { class: 'cluster between' }, h('h3', {}, t.name), h('span', { class: 'tag' }, nivelNome(nivelDaTurma(t)) || yearOf(t).title)),
       h('p', { class: 'muted small' }, [serieName(t.serie), `${t.alunos} alunos`].filter(Boolean).join(' · ')),
       h('div', { class: 'meter' },
         h('div', { class: 'cluster between small' }, h('span', {}, 'Aulas dadas'), h('strong', { class: 'num' }, `${dadas} de ${todas.length}`)),
@@ -87,12 +87,11 @@ export function turmasView() {
       h('div', { class: 'section-head' }, h('h2', {}, 'Nova turma'),
         h('p', {}, 'Turmas e resultados ficam salvos na sua conta. Os alunos são numerados (Aluno 1, Aluno 2…); se quiser, cadastre os nomes depois em “Alunos”, na página da turma.')),
       h('form', { class: 'stack', onsubmit: create },
-        h('div', { class: 'grid-auto', style: '--min: 220px; --gap: var(--sp-3) var(--sp-4)' },
+        h('div', { class: 'grid-auto fit', style: '--min: 220px; --gap: var(--sp-3) var(--sp-4)' },
           h('label', { class: 'field' }, 'Nome da turma', name),
           h('label', { class: 'field' }, 'Série', serie.select),
           serie.nivelBox, // logo abaixo da série; em telas largas, numa linha própria depois dos campos
-          h('label', { class: 'field' }, 'Quantidade de alunos', alunos),
-          h('label', { class: 'field' }, 'Categoria das aulas', year)),
+          h('label', { class: 'field' }, 'Quantidade de alunos', alunos)),
         h('div', { class: 'cluster end' }, h('button', { class: 'btn', type: 'submit' }, icon('plus'), 'Criar turma')))));
 }
 const importedKey = () => `reino-xadrez-importado-${conta.profile?.id}`;
@@ -175,7 +174,7 @@ export function turmaView({ turma: id }) {
   return h('div', { class: 'wrap enter stack' },
     h('a', { class: 'back', href: '#/atividades' }, icon('back'), 'Todas as turmas'),
     h('div', { class: 'page-header' },
-      h('div', {}, h('h1', {}, t.name), h('p', {}, [serieName(t.serie), `${t.alunos} alunos`, `${y.title} (${y.ages})`].filter(Boolean).join(' · '))),
+      h('div', {}, h('h1', {}, t.name), h('p', {}, [serieName(t.serie), `${t.alunos} alunos`, `Nível: ${nivelNome(nivelDaTurma(t)) || y.title}`].filter(Boolean).join(' · '))),
       h('button', { class: 'btn plain small', type: 'button', onclick: () => editTurma(t) }, icon('gear'), 'Editar turma')),
     h('div', { class: 'stats five' },
       stat('Atividades', s.sets), stat('Acertos', s.ok), stat('Erros', s.wrong), stat('Aproveitamento', percent(s.pct)), stat('Nível alcançado', s.reached < 0 ? '—' : LEVELS[s.reached])),
@@ -341,15 +340,16 @@ export function table(head, rows) {
 
 function editTurma(t) {
   const name = h('input', { required: true, maxlength: 40, value: t.name, autocomplete: 'off' });
-  const serie = serieCampos(t.serie);
+  const serie = serieCampos(t.serie, { categoria: t.year });
   const alunos = alunosInput(t.alunos);
   openDialog(close => h('form', { class: 'dialog-body auth-form', onsubmit: e => {
     e.preventDefault();
     const n = Number(alunos.value);
     if (!name.value.trim()) { name.focus(); return toast('Preencha o nome da turma.'); }
-    if (!serie.value) { serie.focar(); return toast(serie.mista ? 'Escolha o nível da turma mista.' : 'Escolha a série da turma.'); }
+    const falta = serie.falta();
+    if (falta) return toast(falta);
     if (!Number.isInteger(n) || n < 0 || n > 80) return toast('A quantidade de alunos vai de 0 a 80.');
-    const save = () => { close(); turmas.update(t, { name: name.value.trim(), serie: serie.value, alunos: n }).finally(rerender); rerender(); };
+    const save = () => { close(); turmas.update(t, { name: name.value.trim(), serie: serie.value, alunos: n, year: serie.categoria }).finally(rerender); rerender(); };
     if (n < t.alunos && t.log.some(l => l.who && Number(l.who) > n)) {
       return ask({ title: 'Diminuir a turma?', text: `Os resultados dos alunos ${n + 1} a ${t.alunos} serão apagados e não dá para recuperar.`, yes: 'Diminuir', onYes: save });
     }

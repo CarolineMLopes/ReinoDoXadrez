@@ -74,13 +74,13 @@ export const turmas = {
     save(db.insert('turmas', { id: t.id, nome: name, categoria: year, serie: serie || null, alunos }), 'Turma criada.');
     return t;
   },
-  /** Muda nome, série ou quantidade de alunos. */
-  update(t, { name = t.name, serie = t.serie, alunos = t.alunos }) {
+  /** Muda nome, série (com o nível), categoria das aulas ou quantidade de alunos. */
+  update(t, { name = t.name, serie = t.serie, alunos = t.alunos, year = t.year }) {
     const removed = alunos < t.alunos;
     const cutNames = removed && t.nomes.length > alunos;
-    Object.assign(t, { name, serie, alunos });
+    Object.assign(t, { name, serie, alunos, year });
     if (cutNames) t.nomes = t.nomes.slice(0, alunos);
-    const jobs = [db.update('turmas', { id: `eq.${t.id}` }, { nome: name, serie: serie || null, alunos, ...(cutNames && { nomes: t.nomes }) })];
+    const jobs = [db.update('turmas', { id: `eq.${t.id}` }, { nome: name, serie: serie || null, alunos, categoria: year, ...(cutNames && { nomes: t.nomes }) })];
     if (removed) { // respostas de alunos que deixaram de existir
       t.log = t.log.filter(l => !l.who || Number(l.who) <= alunos);
       jobs.push(db.remove('respostas', { turma_id: `eq.${t.id}`, aluno: `gt.${alunos}` }));

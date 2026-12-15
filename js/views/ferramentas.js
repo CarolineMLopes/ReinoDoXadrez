@@ -10,7 +10,7 @@ import { generate } from '../gerador/montar.js';
 import { makeRng, hash } from '../gerador/sorteio.js';
 import { LICOES } from '../content/aprenda/index.js';
 import { themePicker } from '../components/temas.js';
-import { serieName } from '../core/series.js';
+import { serieName, nivelDaTurma, nivelNome } from '../core/series.js';
 import { toast } from '../components/ui.js';
 import { rotaAnterior } from '../router.js';
 import { pctMeter } from './atividades.js';
@@ -104,7 +104,7 @@ export function organizadorView() {
     const s = summary(t);
     return [
       h('a', { href: `#/atividades/${t.id}` }, h('strong', {}, t.name)),
-      [levels.find(l => l.id === t.year)?.title, serieName(t.serie)].filter(Boolean).join(' · '),
+      [nivelNome(nivelDaTurma(t)) || levels.find(l => l.id === t.year)?.title, serieName(t.serie)].filter(Boolean).join(' · '),
       String(t.alunos),
       h('span', { class: 'org-dadas' }, h('strong', { class: 'num' }, `${dadas} de ${aulas.length}`), pctMeter(aulas.length ? dadas / aulas.length : null)),
       prox ? `Aula ${aulaNumero(prox.id)}: ${prox.title}` : 'Todas dadas',
