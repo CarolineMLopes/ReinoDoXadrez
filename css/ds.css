@@ -111,6 +111,14 @@
 .names-grid .field > span { font-size: var(--fs-xs); color: var(--color-ink-soft); font-weight: var(--fw-semibold); }
 .participants { padding: var(--sp-3) var(--sp-4); background: var(--color-bg); border: var(--bw) solid var(--color-line); border-radius: var(--radius-sm); }
 .fb-msg { display: block; min-width: 220px; max-width: 420px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb-acoes { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.fb-quem { display: grid; gap: 2px; white-space: nowrap; }
+.fb-msg small { display: block; }
+.fb-tipo { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: var(--color-primary); margin-bottom: 2px; }
+.fb-msg small.muted { margin-top: 4px; white-space: normal; }
+.fb-acoes .btn { white-space: nowrap; }
+.panel > .segmented { margin-bottom: var(--sp-3); }
+tr.fb-saindo { opacity: 0; transform: translateX(12px); transition: opacity .25s ease, transform .25s ease; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .toolbar-count { color: var(--color-ink-soft); font-size: var(--fs-sm); margin-left: var(--sp-1); }
 .link-btn.danger { color: var(--color-danger); display: inline-flex; align-items: center; gap: 6px; }
@@ -1138,3 +1146,14 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .plan-exclusivos li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-highlight); font-weight: var(--fw-semibold); color: var(--color-primary); }
 .plan-exclusivo { padding: 3px 8px; border-radius: 4px; background: var(--color-primary); color: var(--color-highlight); font: var(--fw-bold) .7rem var(--font-ui); text-transform: uppercase; letter-spacing: .1em; }
 .plan-anual .plan-economia { white-space: nowrap; }
+
+/* feedback no celular: cada mensagem vira um cartão, com os botões sempre à vista */
+@media (max-width: 640px) {
+  .fb-lista .table-scroll { overflow: visible; }
+  .fb-lista thead { display: none; }
+  .fb-lista table, .fb-lista tbody, .fb-lista tr, .fb-lista td { display: block; width: 100%; }
+  .fb-lista tr { padding: var(--sp-3) 0; border-bottom: 1px solid var(--color-border, rgba(0,0,0,.1)); }
+  .fb-lista td { padding: 4px var(--sp-3); border: 0; }
+  .fb-lista .fb-quem { display: flex; gap: var(--sp-2); align-items: baseline; flex-wrap: wrap; }
+  .fb-lista .fb-msg { min-width: 0; max-width: none; }
+}

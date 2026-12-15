@@ -63,21 +63,75 @@ export function openFeedback() {
   envios));
 }
 
-/** Painel do administrador com tudo o que foi enviado. */
+/** E-mail de resposta a uma dúvida, aberto no programa de e-mail da professora, já com a dúvida citada. */
+const respostaMailto = r => {
+  const assunto = 'Re: sua dúvida no Reino do Xadrez';
+  const corpo = `Olá${r.user_name ? `, ${r.user_name}` : ''}!\n\n\n\n---\nSua dúvida, enviada em ${data(r.criado_em)}:\n${r.mensagem}`;
+  return `mailto:${r.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+};
+
+/**
+ * Painel do administrador com tudo o que foi enviado.
+ * "Resolvido" tira a mensagem da lista (fica guardada em "Resolvidas", de onde pode ser reaberta);
+ * nas dúvidas, "Responder" abre um e-mail para a conta que perguntou.
+ */
 export function feedbackPanel(table) {
-  const body = h('div', {}, h('p', { class: 'muted', role: 'status' }, h('span', { class: 'spinner' }), ' Carregando…'));
+  let ver = 'abertas';
+  let linhas = [];
+  const body = h('div', { class: 'fb-lista' }, h('p', { class: 'muted', role: 'status' }, h('span', { class: 'spinner' }), ' Carregando…'));
   const sub = h('p', {}, 'Mensagens enviadas pelos professores no botão Feedback da barra superior.');
-  const carregar = () => feedback.all().then(rows => {
-    const novos = rows.filter(r => r.situacao === 'novo').length;
-    sub.textContent = rows.length ? `${rows.length} mensage${rows.length > 1 ? 'ns' : 'm'}${novos ? `, ${novos} nova${novos > 1 ? 's' : ''}` : ''}. Mude a situação conforme for resolvendo.` : 'Mensagens enviadas pelos professores no botão Feedback da barra superior.';
-    body.replaceChildren(rows.length ? table(['Data', 'Quem', 'Tipo', 'Mensagem', 'Página', 'Situação'], rows.map(r => {
-      const sel = h('select', { 'aria-label': 'Situação', onchange: async e => {
-        sel.disabled = true;
-        try { await feedback.setSituacao(r.id, e.target.value); toast('Situação atualizada.'); carregar(); } catch (err) { toast(err.message); sel.disabled = false; }
-      } }, Object.entries(SITUACOES).map(([v, l]) => h('option', { value: v, selected: v === r.situacao }, l)));
-      return [data(r.criado_em), r.user_name ?? '—', TIPOS[r.tipo] ?? r.tipo, h('span', { class: 'fb-msg' }, r.mensagem), h('code', { class: 'small' }, r.pagina ?? ''), sel];
-    })) : h('div', { class: 'callout plain' }, h('p', {}, 'Nenhuma mensagem ainda.')));
-  }, e => body.replaceChildren(h('div', { class: 'callout danger' }, h('p', {}, e.message))));
-  carregar();
-  return h('section', { class: 'panel' }, h('div', { class: 'section-head' }, h('h2', {}, 'Feedback e problemas'), sub), body);
+  const filtro = h('div', { class: 'segmented', role: 'group', 'aria-label': 'Mostrar' });
+
+  const mudar = async (r, situacao, btn, linha) => {
+    btn.disabled = true;
+    try {
+      await feedback.setSituacao(r.id, situacao);
+      r.situacao = situacao;
+      toast(situacao === 'resolvido' ? 'Marcado como resolvido.' : 'Mensagem reaberta.');
+      const tr = linha?.closest('tr');
+      if (tr && !matchMedia('(prefers-reduced-motion: reduce)').matches) { tr.classList.add('fb-saindo'); setTimeout(desenhar, 260); } else desenhar();
+    } catch (err) { toast(err.message); btn.disabled = false; }
+  };
+
+  const acoes = r => {
+    const box = h('span', { class: 'fb-acoes' });
+    if (r.situacao === 'resolvido') {
+      const b = h('button', { class: 'btn plain small', type: 'button', onclick: () => mudar(r, 'novo', b, box) }, 'Reabrir');
+      box.append(b);
+      return box;
+    }
+    if (r.tipo === 'duvida') {
+      box.append(r.email
+        ? h('a', { class: 'btn small', href: respostaMailto(r), title: `Responder para ${r.email}`, onclick: () => {
+            if (r.situacao === 'novo') feedback.setSituacao(r.id, 'visto').then(() => { r.situacao = 'visto'; desenhar(); }, () => {});
+          } }, icon('mail'), 'Responder')
+        : h('small', { class: 'muted' }, 'Sem e-mail'));
+    }
+    const ok = h('button', { class: 'btn plain small', type: 'button', onclick: () => mudar(r, 'resolvido', ok, box) }, icon('check'), 'Resolvido');
+    box.append(ok);
+    return box;
+  };
+
+  const desenhar = () => {
+    const abertas = linhas.filter(r => r.situacao !== 'resolvido');
+    const resolvidas = linhas.filter(r => r.situacao === 'resolvido');
+    const novos = abertas.filter(r => r.situacao === 'novo').length;
+    sub.textContent = abertas.length
+      ? `${abertas.length} mensage${abertas.length > 1 ? 'ns' : 'm'} em aberto${novos ? `, ${novos} nova${novos > 1 ? 's' : ''}` : ''}. Marque "Resolvido" para tirar da lista.`
+      : 'Nada em aberto. As mensagens novas aparecem aqui.';
+    filtro.replaceChildren(...[['abertas', `Em aberto (${abertas.length})`], ['resolvidas', `Resolvidas (${resolvidas.length})`]].map(([id, label]) =>
+      h('button', { type: 'button', 'aria-pressed': String(id === ver), onclick: () => { ver = id; desenhar(); } }, label)));
+    const lista = ver === 'abertas' ? abertas : resolvidas;
+    body.replaceChildren(lista.length
+      ? table(['Quem', 'Mensagem', 'Situação', 'Ações'], lista.map(r => [
+          h('span', { class: 'fb-quem' }, h('strong', {}, r.user_name ?? '—'), h('small', { class: 'muted' }, data(r.criado_em))),
+          h('span', { class: 'fb-msg' }, h('small', { class: 'fb-tipo' }, TIPOS[r.tipo] ?? r.tipo), r.mensagem,
+            r.pagina && h('small', { class: 'muted' }, 'Página: ', h('code', {}, r.pagina))),
+          situacaoBadge(r.situacao), acoes(r)]))
+      : h('div', { class: 'callout plain' }, h('p', {}, ver === 'abertas' ? 'Nenhuma mensagem em aberto.' : 'Nenhuma mensagem resolvida ainda.')));
+  };
+
+  feedback.all().then(rows => { linhas = rows; desenhar(); },
+    e => body.replaceChildren(h('div', { class: 'callout danger' }, h('p', {}, e.message))));
+  return h('section', { class: 'panel' }, h('div', { class: 'section-head' }, h('h2', {}, 'Feedback e problemas'), sub), filtro, body);
 }
