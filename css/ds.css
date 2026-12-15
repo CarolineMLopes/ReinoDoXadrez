@@ -1541,3 +1541,7 @@ a.crono-aula::after { content: ""; position: absolute; inset: 0; }
   .enc-corpo { padding: var(--sp-3); }
 }
 @media (max-width: 560px) { .crono-ajustes { padding: var(--sp-3); } }
+/* folha do cronograma: aula em negrito (nº, data e nome); prática e revisão em texto normal */
+.crono-folha .crono-f-aula td:nth-child(-n+3) { font-weight: 700; color: var(--color-ink); }
+.crono-folha .crono-f-pratica td { font-weight: 400; }
+.crono-folha .crono-f-pratica .seq-parte { font-weight: 400; }

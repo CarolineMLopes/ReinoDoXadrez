@@ -213,9 +213,10 @@ export function cronogramaPainel(aulas, { faixa, min, rotulo = '' }) {
       n++;
       const it = l.item;
       const [aula, obj] = it?.tipo === 'aula' ? [nomeAula(it.aula), objetivos(it.aula)]
-        : it ? [[h('strong', {}, 'Prática e revisão'), h('small', { class: 'seq-parte' }, `${nomeAula(it.aula).replace(/^Aula \d+: /, '')}${it.de > 1 ? ` · ${it.parte} de ${it.de}` : ''}`)], `Partidas em dupla e exercícios de ${nomeAula(it.aula).replace(/^Aula \d+: /, '').toLowerCase()}, retomando o que a turma aprendeu.`]
-          : [h('strong', {}, 'Data livre'), 'Prática, torneio da turma ou reposição.'];
-      return h('tr', {}, h('td', {}, String(n)), h('td', {}, dataBr(l.data)), h('td', {}, aula), h('td', {}, obj));
+        : it ? [['Prática e revisão', h('small', { class: 'seq-parte' }, `${nomeAula(it.aula).replace(/^Aula \d+: /, '')}${it.de > 1 ? ` · ${it.parte} de ${it.de}` : ''}`)], `Partidas em dupla e exercícios de ${nomeAula(it.aula).replace(/^Aula \d+: /, '').toLowerCase()}, retomando o que a turma aprendeu.`]
+          : ['Data livre', 'Prática, torneio da turma ou reposição.'];
+      // na folha, as aulas em negrito; práticas, revisões e datas livres em texto normal
+      return h('tr', { class: it?.tipo === 'aula' ? 'crono-f-aula' : 'crono-f-pratica' }, h('td', {}, String(n)), h('td', {}, dataBr(l.data)), h('td', {}, aula), h('td', {}, obj));
     };
     const dias = DIAS_SEMANA.filter(([d]) => c.dias.includes(d)).map(([, curto]) => curto).join(', ');
     folhaBox.replaceChildren(datas.length ? folha({
