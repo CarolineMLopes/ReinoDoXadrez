@@ -83,7 +83,21 @@
 .to-top.on { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { background: var(--petrol-900); }
 .to-top .icon { width: 26px; height: 26px; transform: rotate(-90deg); }
-@media print { .to-top { display: none !important; } }
+/* Contato por e-mail: no canto em todas as páginas (dentro e fora da conta), menos na projeção (tela "bare") e na impressão.
+   O "voltar ao topo" sobe para ficar logo acima dele. */
+.contato-flutuante { position: fixed; right: 18px; bottom: 22px; z-index: 41; display: none; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--color-highlight); color: var(--color-primary); font: 700 1rem/1 var(--font-ui); text-decoration: none; box-shadow: 0 8px 22px rgb(0 0 0 / .22); transition: transform .2s var(--ease, ease), box-shadow .2s; animation: contato-entra .5s .6s both; }
+body.has-nav .contato-flutuante, body.fora .contato-flutuante { display: inline-flex; }
+.contato-flutuante .icon { width: 24px; height: 24px; flex: none; }
+.contato-flutuante:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgb(0 0 0 / .28); }
+.contato-flutuante:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+body.has-nav .to-top { bottom: 86px; }
+@keyframes contato-entra { from { opacity: 0; transform: translateY(14px); } }
+/* no celular, só o ícone: não cobre o conteúdo */
+@media (max-width: 640px) {
+  .contato-flutuante { width: 52px; padding: 0; justify-content: center; }
+  .contato-flutuante-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media print { .to-top, .contato-flutuante { display: none !important; } }
 
 /* ---------- Banco de exercícios ---------- */
 .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; padding: 8px 12px 8px 4px; border-radius: 10px; }

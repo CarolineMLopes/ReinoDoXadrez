@@ -8,6 +8,7 @@ import { guardarSite } from './core/offline.js';
 import { conta } from './core/conta.js';
 import { toast } from './components/ui.js';
 import { h, icon } from './core/dom.js';
+import { CONTATO_EMAIL, mailtoContato } from './core/contato.js';
 
 const top = document.getElementById('topo');
 const main = document.getElementById('conteudo');
@@ -18,6 +19,7 @@ let routing = false;
 function outside(el) {
   setRouting(false);
   document.body.classList.remove('has-nav');
+  document.body.classList.add('fora');
   document.documentElement.dataset.band = 's';
   top.replaceChildren();
   foot.replaceChildren();
@@ -68,7 +70,10 @@ export async function signOut() {
 
 // Botão de voltar ao topo: aparece em todas as abas depois de rolar um pouco a página.
 const toTop = h('button', { class: 'to-top', type: 'button', 'aria-label': 'Voltar ao topo', title: 'Voltar ao topo', onclick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }, icon('next'));
-document.body.append(toTop);
+// Contato por e-mail: fica no canto da tela em todas as páginas (menos na projeção e na impressão).
+const contato = h('a', { class: 'contato-flutuante', href: mailtoContato(), 'aria-label': `Entrar em contato por e-mail: ${CONTATO_EMAIL}`, title: `Escreva para ${CONTATO_EMAIL}` },
+  icon('mail'), h('span', { class: 'contato-flutuante-txt' }, 'Contato'));
+document.body.append(contato, toTop);
 const paintTop = () => toTop.classList.toggle('on', document.body.classList.contains('has-nav') && window.scrollY > 300);
 window.addEventListener('scroll', paintTop, { passive: true });
 window.addEventListener('hashchange', () => setTimeout(paintTop, 50));

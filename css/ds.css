@@ -344,13 +344,15 @@ a.list-main:hover strong { text-decoration: underline; }
 .footer-col ul { display: grid; gap: var(--sp-2); }
 .footer-col a { text-decoration: none; color: rgb(255 255 255 / .88); }
 .footer-col a:hover { color: var(--color-highlight); text-decoration: underline; }
+.footer-email { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; overflow-wrap: anywhere; color: var(--color-highlight) !important; font-weight: 600; }
+.footer-email .icon { width: 20px; height: 20px; flex: none; }
 /* no toque (celular e tablet), cada link do rodapé tem altura de dedo: 44 px */
 @media (pointer: coarse), (max-width: 640px) {
   .footer-col ul { gap: 0; }
   .footer-col a, .plan-escola a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 .footer-contact .btn { justify-self: start; }
-.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-5); width: min(1280px, 100%); margin-inline: auto; padding: var(--sp-4) 24px var(--sp-5); border-top: 1px solid rgb(255 255 255 / .14); font-size: var(--fs-xs); color: rgb(255 255 255 / .65); }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-5); width: min(1280px, 100%); margin-inline: auto; padding: var(--sp-4) 24px calc(var(--sp-5) + 64px); /* espaço para o botão de contato no canto */ border-top: 1px solid rgb(255 255 255 / .14); font-size: var(--fs-xs); color: rgb(255 255 255 / .65); }
 body:not(.has-nav) #rodape:empty { display: none; }
 @media (max-width: 1060px) {
   .site-footer-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
