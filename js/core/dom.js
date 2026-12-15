@@ -46,6 +46,8 @@ const PATHS = {
   menu: 'M4 6h16M4 12h16M4 18h16',
   chat: 'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',
   mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  search: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M20 20l-4.8-4.8',
+  alert: 'M12 3.5 22 20.5H2zM12 10v4.5M12 17.2v.3',
   back: 'M15 5l-7 7 7 7',
   undo: 'M9 7L4 12l5 5M4 12h10a6 6 0 010 12',
   reset: 'M4 12a8 8 0 108-8 8 8 0 00-6 3M6 2v5h5',

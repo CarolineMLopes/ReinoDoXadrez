@@ -4,7 +4,7 @@ import { openDialog, toast } from '../components/ui.js';
 import { conta } from '../core/conta.js';
 import { auth } from '../core/supa.js';
 import { go } from '../router.js';
-import { openFeedback, contarNovas } from './feedback.js';
+import { openFeedback, contarNovas, feedbackConfig } from './feedback.js';
 import { planoAtual, planoPorId } from '../core/planos.js';
 
 const LINKS = [
@@ -34,7 +34,7 @@ export function renderHeader(path) {
   const papel = conta.isAdmin ? 'Administrador' : 'Professor';
   // administrador: número de mensagens novas na aba Feedback
   const novasBadge = conta.isAdmin ? h('span', { class: 'nav-count', hidden: true }) : null;
-  if (novasBadge) contarNovas().then(n => { novasBadge.hidden = !n; novasBadge.textContent = n > 99 ? '99+' : String(n); novasBadge.setAttribute('aria-label', `${n} nova${n > 1 ? 's' : ''}`); }, () => {});
+  if (novasBadge) contarNovas().then(n => { novasBadge.hidden = !n || !feedbackConfig().contadorMenu; novasBadge.textContent = n > 99 ? '99+' : String(n); novasBadge.setAttribute('aria-label', `${n} nova${n > 1 ? 's' : ''}`); }, () => {});
   const toggle = h('button', { class: 'menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'menu-principal', 'aria-label': 'Abrir o menu' }, icon('menu'));
   const bar = h('header', { class: 'topnav' }, h('div', { class: 'topnav-in' },
     marca('brand'),
