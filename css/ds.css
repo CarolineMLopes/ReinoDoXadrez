@@ -1379,10 +1379,10 @@ dialog.fbc-drawer::backdrop { background: rgb(3 31 20 / .45); backdrop-filter: b
 .serie-nivel legend { float: left; width: 100%; padding: 0; font: 700 1.2rem/1.2 var(--font-title); color: var(--color-primary); }
 .serie-nivel legend + * { clear: both; }
 .serie-nivel p, .plano-nivel > p { margin: 0; }
-.serie-nivel .pick-group, .plano-nivel .pick-group { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); align-items: stretch; }
-.plano-nivel .pick-group:has(> :nth-child(4)) { --cols: 4; }
-@media (max-width: 760px) { .plano-nivel .pick-group:has(> :nth-child(4)) { --cols: 2; } }
-@media (max-width: 560px) { .serie-nivel .pick-group, .plano-nivel .pick-group:has(> :nth-child(4)) { --cols: 1; } }
+/* uma coluna por opção (2 ou 3), lado a lado; no celular, uma embaixo da outra */
+.serie-nivel .pick-group, .plano-nivel .pick-group { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); align-items: stretch; max-width: calc(var(--cols, 2) * 300px); }
+.serie-nivel .pick-group:has(> :nth-child(3)), .plano-nivel .pick-group:has(> :nth-child(3)) { --cols: 3; }
+@media (max-width: 560px) { .serie-nivel .pick-group, .plano-nivel .pick-group { grid-template-columns: minmax(0, 1fr); } }
 .serie-nivel .pick, .plano-nivel .pick { align-content: start; min-width: 0; }
 .pick-mista { border-style: dashed; border-color: var(--color-accent); }
 .pick-mista[aria-pressed="true"] { border-style: solid; }

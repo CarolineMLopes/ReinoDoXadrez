@@ -36,13 +36,16 @@ const ANTIGAS = { '6-9': '6-em', em: '6-em', mista: 'mista-iniciante' };
 export const faixaPorId = id => [...FAIXAS_PLANO, ...MISTAS].find(f => f.id === (ANTIGAS[id] ?? id));
 
 // Nível: Iniciante = aulas 1 a 9 da apostila; Intermediário = aulas 10 a 18 e o Complementar para
-// Iniciantes; Avançado = o Complementar para Intermediários (táticas, aberturas e relógio).
+// Iniciantes. O nível Avançado (o Complementar para Intermediários: táticas, aberturas e relógio)
+// fica fora até os conteúdos dele ficarem prontos: as aulas dele não aparecem nos Planos de aula.
+// Para trazê-lo de volta, acrescente { id: 'avancado', label: 'Avançado', resumo: '…' } em NIVEIS
+// e ['avancado', 'Avançado', '…'] em NIVEIS_TURMA (js/core/series.js).
 const AVANCADO = ['e2-taticas', 'e2-inglesa', 'e2-italiana', 'e2-siciliana', 'e2-relogio'];
 export const NIVEIS = [
   { id: 'iniciante', label: 'Iniciante', resumo: 'Do tabuleiro à promoção do peão.' },
   { id: 'intermediario', label: 'Intermediário', resumo: 'Mates básicos, regras especiais, material, notação, centro e primeiras táticas.' },
-  { id: 'avancado', label: 'Avançado', resumo: 'Garfo, espeto e cravada, aberturas e relógio.' },
 ];
+const nivelOferecido = id => NIVEIS.some(n => n.id === nivelDe(id));
 const em1 = levels.find(l => l.id === 'em1').aulas.map(a => a.id);
 export const nivelDe = id => (em1.includes(id) ? 'iniciante' : AVANCADO.includes(id) ? 'avancado' : 'intermediario');
 
@@ -58,7 +61,7 @@ export const MISTAS = NIVEIS.map(n => ({
   estilo: 'Alunos de idades diferentes no mesmo nível. Explique para todos com a linguagem dos menores e dê aos maiores um desafio a mais. Nas partidas, forme duplas de idade parecida e, de vez em quando, um maior como tutor de um menor. Na ficha, leia as perguntas em voz alta para quem ainda não lê.',
 }));
 /** Aulas com plano para a faixa, na ordem do site. */
-export const aulasDaFaixa = faixaId => TODAS.filter(id => faixaPorId(faixaId).aulas.includes(id));
+export const aulasDaFaixa = faixaId => TODAS.filter(id => faixaPorId(faixaId).aulas.includes(id) && nivelOferecido(id));
 
 // Materiais que combinam com cada tipo de conteúdo (Materiais didáticos)
 const MATERIAL_DE = {
@@ -141,7 +144,7 @@ export function montarPlano(aulaId, faixaId, minutos) {
   const achada = findAula(aulaId);
   const faixa = faixaPorId(faixaId);
   const min = Number(minutos);
-  if (!achada || !faixa || !DURACOES.includes(min) || !faixa.aulas.includes(aulaId)) return null;
+  if (!achada || !faixa || !DURACOES.includes(min) || !aulasDaFaixa(faixa.id).includes(aulaId)) return null;
   const { aula } = achada;
   const numero = aulaNumero(aulaId);
   const skills = skillsOf(aulaId);

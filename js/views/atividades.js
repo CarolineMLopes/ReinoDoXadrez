@@ -30,7 +30,7 @@ const alunosInput = (value = 25) => h('input', { type: 'number', min: 0, max: 80
 export function turmasView() {
   const name = h('input', { name: 'name', required: true, maxlength: 40, autocomplete: 'off', placeholder: 'Ex.: 3º A, manhã' });
   const alunos = alunosInput();
-  // o nível (Iniciantes, Intermediário ou Avançado) define a categoria das aulas da turma
+  // o nível (Iniciantes ou Intermediário) define a categoria das aulas da turma
   const serie = serieCampos();
   const create = e => {
     e.preventDefault();

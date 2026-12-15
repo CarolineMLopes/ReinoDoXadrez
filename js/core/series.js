@@ -9,17 +9,19 @@ export const ETAPAS = [
 
 /** Turma mista: alunos de idades diferentes, numa série própria. */
 export const MISTA = 'mista';
-/** Nível da turma (o mesmo dos Planos de aula): vale para toda série, inclusive a turma mista. */
+/**
+ * Nível da turma (o mesmo dos Planos de aula): vale para toda série, inclusive a turma mista.
+ * O Avançado volta quando os conteúdos dele estiverem prontos: ['avancado', 'Avançado', 'Táticas, aberturas e relógio'].
+ */
 export const NIVEIS_TURMA = [
   ['iniciante', 'Iniciantes', 'Aulas 1 a 9'],
   ['intermediario', 'Intermediário', 'Aulas 10 a 18'],
-  ['avancado', 'Avançado', 'Táticas, aberturas e relógio'],
 ];
-/** Categoria das aulas que o nível usa: Iniciantes = em1; Intermediário e Avançado = em2. */
+/** Categoria das aulas que o nível usa: Iniciantes = em1; os outros = em2. */
 export const categoriaDoNivel = nivel => (nivel === 'iniciante' ? 'em1' : 'em2');
 
 /**
- * A série guardada traz o nível depois de ":" ('ef1-3:avancado', 'mista:iniciante').
+ * A série guardada traz o nível depois de ":" ('ef1-3:intermediario', 'mista:iniciante').
  * Turmas antigas não têm o nível: ele sai da categoria (em1 = Iniciantes, em2 = Intermediário).
  */
 export function partesSerie(code = '', categoria = '') {
@@ -29,7 +31,7 @@ export function partesSerie(code = '', categoria = '') {
   return { serie: serie ?? '', nivel: valido ? nivel : categoria ? (categoria === 'em1' ? 'iniciante' : 'intermediario') : '' };
 }
 export const juntarSerie = (serie, nivel) => (serie && nivel ? `${serie}:${nivel}` : '');
-/** Nome do nível: "Iniciantes", "Intermediário" ou "Avançado". */
+/** Nome do nível: "Iniciantes" ou "Intermediário". */
 export const nivelNome = id => NIVEIS_TURMA.find(([n]) => n === id)?.[1] ?? '';
 /** Nível de uma turma (com o mesmo jeito de ler as antigas). */
 export const nivelDaTurma = t => partesSerie(t?.serie, t?.year).nivel;
@@ -56,9 +58,9 @@ export function serieSelect(value = '', { required = true } = {}) {
 }
 
 /**
- * Série e nível da turma: a lista de séries e, logo abaixo, a escolha do nível (Iniciantes,
- * Intermediário ou Avançado), que vale para qualquer série e define as aulas da turma.
- * `value` devolve 'ef1-3:avancado' (vazio enquanto falta escolher); `categoria` devolve em1 ou em2.
+ * Série e nível da turma: a lista de séries e, logo abaixo, a escolha do nível (Iniciantes ou
+ * Intermediário), que vale para qualquer série e define as aulas da turma.
+ * `value` devolve 'ef1-3:intermediario' (vazio enquanto falta escolher); `categoria` devolve em1 ou em2.
  */
 export function serieCampos(value = '', { categoria = '' } = {}) {
   let { nivel } = partesSerie(value, categoria);

@@ -30,7 +30,7 @@ export function planosView() {
   const f = filtro();
   const faixa = faixaPorId(f.faixa);
   const ids = aulasDaFaixa(f.faixa);
-  // turma mista: o nível já vem da segunda escolha (Iniciantes, Intermediário ou Avançado)
+  // turma mista: o nível já vem da segunda escolha (Iniciantes ou Intermediário)
   const porNivel = NIVEIS.filter(n => (faixa.mista ? n.id === faixa.nivel : f.nivel === 'todos' || n.id === f.nivel))
     .map(n => [n, ids.filter(id => nivelDe(id) === n.id)]);
   const total = porNivel.reduce((s, [, l]) => s + l.length, 0);
