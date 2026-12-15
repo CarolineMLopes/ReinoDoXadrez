@@ -4,7 +4,7 @@ import { openDialog, toast } from '../components/ui.js';
 import { conta } from '../core/conta.js';
 import { auth } from '../core/supa.js';
 import { go } from '../router.js';
-import { openFeedback } from './feedback.js';
+import { openFeedback, contarNovas } from './feedback.js';
 import { planoAtual, planoPorId } from '../core/planos.js';
 
 const LINKS = [
@@ -32,11 +32,14 @@ export function renderHeader(path) {
   const here = path.startsWith('aulas') ? '' : AREA.includes(raiz) ? 'professor' : raiz === 'xeque-mate' ? 'pratique' : raiz;
   const nome = conta.profile?.username ?? '';
   const papel = conta.isAdmin ? 'Administrador' : 'Professor';
+  // administrador: número de mensagens novas na aba Feedback
+  const novasBadge = conta.isAdmin ? h('span', { class: 'nav-count', hidden: true }) : null;
+  if (novasBadge) contarNovas().then(n => { novasBadge.hidden = !n; novasBadge.textContent = n > 99 ? '99+' : String(n); novasBadge.setAttribute('aria-label', `${n} nova${n > 1 ? 's' : ''}`); }, () => {});
   const toggle = h('button', { class: 'menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'menu-principal', 'aria-label': 'Abrir o menu' }, icon('menu'));
   const bar = h('header', { class: 'topnav' }, h('div', { class: 'topnav-in' },
     marca('brand'),
-    h('nav', { class: 'nav', id: 'menu-principal', 'aria-label': 'Principal' }, LINKS.map(([href, ic, label]) =>
-      h('a', { href: `#/${href}`, 'aria-current': here === href ? 'page' : null }, icon(ic), h('span', {}, label))),
+    h('nav', { class: 'nav', id: 'menu-principal', 'aria-label': 'Principal' }, (conta.isAdmin ? [...LINKS, ['feedback', 'chat', 'Feedback']] : LINKS).map(([href, ic, label]) =>
+      h('a', { href: `#/${href}`, 'aria-current': here === href ? 'page' : null }, icon(ic), h('span', {}, label), href === 'feedback' && novasBadge)),
       // no celular: atalhos que na barra ficam à direita
       h('div', { class: 'nav-extra' },
         h('button', { type: 'button', onclick: () => { abrir(false); openFeedback(); } }, icon('chat'), h('span', {}, 'Feedback e problemas')),

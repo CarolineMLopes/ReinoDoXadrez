@@ -6,7 +6,7 @@ import { db } from '../core/supa.js';
 import { conta } from '../core/conta.js';
 import { openDialog, toast } from '../components/ui.js';
 import { table } from './atividades.js';
-import { feedbackPanel } from './feedback.js';
+import { go } from '../router.js';
 import { PLANOS } from '../core/planos.js';
 
 const date = d => (d ? new Date(d).toLocaleDateString('pt-BR') : '—');
@@ -94,12 +94,13 @@ export function adminView() {
   return h('div', { class: 'wrap enter stack admin' },
     h('div', { class: 'page-header' },
       h('div', {}, h('h1', {}, 'Professores'), h('p', {}, 'Contas cadastradas no site. Os dados de cada professor continuam visíveis só para ele.')),
-      h('button', { class: 'btn plain small', type: 'button', onclick: load }, icon('repeat'), 'Atualizar')),
+      h('div', { class: 'cluster' },
+        h('button', { class: 'btn plain small', type: 'button', onclick: () => go('feedback') }, icon('chat'), 'Feedback'),
+        h('button', { class: 'btn plain small', type: 'button', onclick: load }, icon('repeat'), 'Atualizar'))),
     stats,
     h('section', { class: 'panel' },
       h('div', { class: 'section-head' }, h('h2', {}, 'Contas'), contagem),
       h('label', { class: 'field field-inline' }, 'Buscar', filter),
       list),
-    teste,
-    feedbackPanel(table));
+    teste);
 }

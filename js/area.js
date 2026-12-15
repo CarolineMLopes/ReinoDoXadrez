@@ -24,6 +24,8 @@ import { revisaoView } from './views/revisao.js';
 import { lancarView } from './views/lancar.js';
 import { provasView, novaProvaView, provaEditView } from './views/provas.js';
 import { adminView } from './views/admin.js';
+import { conta } from './core/conta.js';
+import { feedbackView } from './views/feedback.js';
 import { anotacaoView } from './views/anotacao.js';
 import { xequeMateView } from './views/xequemate.js';
 import { pratiqueView, praticaView } from './views/pratique.js';
@@ -93,6 +95,7 @@ const routes = [
   ['projetar/:year/:mod/:lesson', presentView, { bare: true }],
   ['projetar/aprenda/:licao', projetarLicaoView, { bare: true }],
   ['admin', adminView],
+  ['feedback', () => feedbackView({ isAdmin: conta.isAdmin })],
   // catálogo do design system (fora do menu)
   ['design', designView],
 ];
