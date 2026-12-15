@@ -8,6 +8,7 @@ import { findAula, aulaNumero } from '../content/levels.js';
 import { DURACOES, FAIXAS_PLANO, MISTAS, NIVEIS, faixaPorId, niveisDe, contarNivel, aulasDaFaixa, montarPlano } from '../planos/montar.js';
 import { rodapeFolha } from '../materiais/papel.js';
 import { cartaoNivel } from '../core/series.js';
+import { periodoEscolha, cronogramaPainel } from './cronograma.js';
 
 const filtro = () => ({
   min: DURACOES.includes(store.settings.planoMin) ? store.settings.planoMin : 50,
@@ -31,7 +32,9 @@ export function planosView() {
   // turma mista: o nível já vem da segunda escolha (Iniciantes ou Intermediário)
   const porNivel = NIVEIS.filter(n => (faixa.mista ? n.id === faixa.nivel : f.nivel === 'todos' || n.id === f.nivel))
     .map(n => [n, ids.filter(id => niveisDe(id).includes(n.id))]);
-  const total = new Set(porNivel.flatMap(([, l]) => l)).size; // o relógio é dos dois níveis: conta uma vez
+  // na ordem do site e sem repetir (o relógio é dos dois níveis: conta uma vez)
+  const daLista = ids.filter(id => porNivel.some(([, l]) => l.includes(id)));
+  const total = daLista.length;
 
   const linha = id => {
     const { aula } = findAula(id);
@@ -50,7 +53,7 @@ export function planosView() {
       h('div', { class: 'hero-text' },
         h('p', { class: 'hero-eyebrow' }, 'Para usar em sala'),
         h('h1', {}, 'Planos de ', h('span', {}, 'aula')),
-        h('p', {}, 'Escolha a duração, a faixa etária e o nível. Cada plano traz tema, objetivos, materiais, o passo a passo da aula com os minutos, a atividade prática, a avaliação e o que fazer depois.'),
+        h('p', {}, 'Escolha a duração, a faixa etária, o nível e o período. Cada plano traz tema, objetivos, materiais, o passo a passo da aula com os minutos, a atividade prática, a avaliação e o que fazer depois.'),
         h('ul', { class: 'hero-facts' },
           h('li', {}, h('strong', {}, DURACOES.length), 'durações'),
           h('li', {}, h('strong', {}, FAIXAS_PLANO.length), 'faixas etárias'),
@@ -66,9 +69,11 @@ export function planosView() {
         : grupo('Nível da turma', [
           ['todos', cartaoNivel('Todos os níveis', { apostila: ids.filter(id => NIVEIS.some(n => n.apostila.includes(id))).length, complementar: ids.filter(id => !NIVEIS.some(n => n.apostila.includes(id))).length }), '', 'pick-nivel'],
           ...MISTAS.map(x => [x.nivel, cartaoNivel(x.idade, contarNivel(x.nivel, ids)), '', 'pick-nivel'])], f.nivel, 'planoNivel',
-          { classe: 'plano-nivel', texto: `Em que ponto a turma está? Os números contam as aulas de cada nível para ${faixa.label}.` })),
+          { classe: 'plano-nivel', texto: `Em que ponto a turma está? Os números contam as aulas de cada nível para ${faixa.label}.` }),
+      periodoEscolha(grupo)),
     h('p', { class: 'callout plain' }, h('strong', {}, `${faixa.label} (${faixa.idade}): `), faixa.estilo),
     h('p', { class: 'callout tip' }, h('strong', {}, 'Dica: '), 'todas as aulas são dadas à mesa, com tabuleiro e peças, o que já treina a turma para torneios. Os ', h('a', { href: '#/materiais' }, 'materiais didáticos'), ' são um auxílio opcional, para usar se quiser.'),
+    cronogramaPainel(daLista, { faixa: f.faixa, min: f.min }),
     h('section', { class: 'panel stack' },
       h('div', { class: 'section-head' }, h('h2', {}, `${total} ${total === 1 ? 'plano' : 'planos'} de ${f.min} minutos`),
         h('p', {}, faixa.mista ? `Aulas do nível ${faixa.idade} para a turma mista, na ordem em que devem ser dadas.` : `Aulas recomendadas para ${faixa.label}, na ordem em que devem ser dadas.`)),

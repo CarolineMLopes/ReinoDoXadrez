@@ -1397,3 +1397,79 @@ dialog.fbc-drawer::backdrop { background: rgb(3 31 20 / .45); backdrop-filter: b
 .pick-nivel .nivel-num i { margin-top: 3px; font: var(--fw-bold) .68rem/1 var(--font-ui); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-soft); }
 .pick-nivel[aria-pressed="true"] .nivel-num b { color: var(--color-highlight); }
 .pick-nivel[aria-pressed="true"] .nivel-num i { color: rgb(255 255 255 / .8); }
+
+/* Planos › Período: cronograma das aulas pelas datas, sem as férias */
+.cronograma { position: relative; overflow: hidden; }
+.cronograma::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--color-primary), var(--color-highlight)); }
+.crono-eyebrow { margin: 0; }
+.crono-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+@media (min-width: 980px) { .crono-grade { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); } .crono-ajustes { position: sticky; top: calc(var(--header-h, 72px) + var(--sp-4)); } }
+.crono-ajustes { padding: var(--sp-4); border-radius: var(--radius-lg, 16px); background: var(--color-surface-alt); border: var(--border); }
+.crono-datas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.crono-datas input, .crono-ferias input { min-height: 44px; width: 100%; min-width: 0; }
+.crono-bloco { border: 0; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+.crono-bloco legend { font: 700 1.05rem/1.2 var(--font-title); color: var(--color-primary); padding: 0; }
+.crono-bloco > p { margin: 0; }
+.crono-dias { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.crono-dia { min-height: 44px; border-radius: 12px; border: 1px solid var(--color-line-strong); background: var(--color-surface); color: var(--color-ink); font: var(--fw-bold) .9rem var(--font-ui); cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-fast); }
+.crono-dia:hover { border-color: var(--color-primary); }
+.crono-dia[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; box-shadow: inset 0 -3px 0 var(--color-highlight); }
+.crono-ferias { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.crono-ferias-linha { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--sp-2); align-items: end; padding: var(--sp-3); border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-line); animation: crono-entra var(--dur-base, .25s) ease both; }
+.crono-ferias-linha > .field:first-child { grid-column: 1 / -1; }
+.crono-ferias-linha.invalida { border-color: var(--coral); }
+.crono-remover { grid-column: 3; grid-row: 2; width: 44px; height: 44px; }
+.crono-sugestoes { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.crono-sug-rot { font: var(--fw-semibold) var(--fs-sm) var(--font-ui); color: var(--color-ink-soft); }
+.crono-sugestoes .fbc-chip .icon { width: 16px; height: 16px; }
+.crono-resultado { display: grid; gap: var(--sp-4); min-width: 0; }
+.crono-numeros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.crono-numeros li { display: grid; gap: 2px; padding: var(--sp-3); border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-line); font: var(--fw-semibold) .8rem/1.2 var(--font-ui); color: var(--color-ink-soft); }
+.crono-numeros strong { font: 700 1.9rem/1 var(--font-title); color: var(--color-primary); font-variant-numeric: lining-nums tabular-nums; }
+.crono-numeros li:first-child { background: var(--color-primary); border-color: var(--color-primary); color: rgb(255 255 255 / .82); }
+.crono-numeros li:first-child strong { color: var(--color-highlight); }
+@media (max-width: 640px) { .crono-numeros { grid-template-columns: 1fr 1fr; } }
+.crono-aviso, .crono-resultado > .callout { margin: 0; }
+.crono-meses { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); }
+.crono-mes h3 { display: flex; align-items: baseline; gap: var(--sp-2); margin: 0 0 var(--sp-2); font: 700 1.35rem/1.1 var(--font-title); color: var(--color-primary); text-transform: capitalize; border-bottom: 2px solid var(--color-highlight-wash); padding-bottom: var(--sp-2); }
+.crono-mes h3 small { font: var(--fw-semibold) .85rem var(--font-ui); color: var(--color-ink-soft); }
+.crono-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.crono-item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 6px var(--sp-3) 6px 6px; border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-line); transition: border-color var(--dur-fast), transform var(--dur-fast); }
+.crono-item:has(a:hover) { border-color: var(--color-primary); transform: translateX(2px); }
+.crono-item > .icon { color: var(--color-ink-soft); }
+.crono-data { display: grid; justify-items: center; align-content: center; min-height: 52px; border-radius: 9px; background: var(--color-primary); color: #fff; line-height: 1; }
+.crono-data b { font: 700 1.3rem/1 var(--font-title); color: var(--color-highlight); font-variant-numeric: tabular-nums; }
+.crono-data i { font: var(--fw-bold) .68rem var(--font-ui); font-style: normal; text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+.crono-aula { display: grid; gap: 2px; min-width: 0; color: var(--color-ink); text-decoration: none; min-height: 44px; align-content: center; }
+a.crono-aula::after { content: ""; position: absolute; inset: 0; }
+.crono-item { position: relative; }
+.crono-aula strong { font: var(--fw-semibold) 1rem/1.25 var(--font-ui); }
+.crono-aula small { color: var(--color-ink-soft); font-size: .85rem; }
+.crono-item.revisao { background: transparent; border-style: dashed; }
+.crono-item.revisao .crono-data { background: var(--color-highlight-wash); color: var(--color-primary); }
+.crono-item.revisao .crono-data b { color: var(--color-primary); }
+.crono-pausa { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: 12px; background: repeating-linear-gradient(135deg, var(--color-highlight-wash) 0 10px, transparent 10px 20px); border: 1px solid var(--color-highlight-soft); color: var(--color-primary); font: var(--fw-semibold) .92rem var(--font-ui); }
+@keyframes crono-entra { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .crono-ferias-linha { animation: none; } .crono-item { transition: none; } }
+@media (max-width: 560px) { .crono-item > .icon { display: none; } .crono-item { grid-template-columns: 52px minmax(0, 1fr); } }
+@media print {
+  body.so-cronograma .wrap > :not(.cronograma), body.so-cronograma .site-header, body.so-cronograma header.top, body.so-cronograma .no-print { display: none !important; }
+  body.so-cronograma .crono-grade { display: block; }
+  .crono-item, .crono-pausa { break-inside: avoid; }
+  .crono-mes { break-inside: avoid-page; }
+}
+@media (max-width: 560px) {
+  .crono-ferias-linha { grid-template-columns: minmax(0, 1fr) auto; }
+  .crono-ferias-linha > .field:first-child { grid-column: 1; grid-row: 1; }
+  .crono-ferias-linha > .field:nth-child(2), .crono-ferias-linha > .field:nth-child(3) { grid-column: 1 / -1; }
+  .crono-remover { grid-column: 2; grid-row: 1; align-self: end; }
+  .crono-dias { gap: 4px; }
+}
+/* na coluna estreita do computador, as férias ficam empilhadas como no celular */
+.crono-ajustes { container-type: inline-size; }
+@container (max-width: 420px) {
+  .crono-ferias-linha { grid-template-columns: minmax(0, 1fr) auto; }
+  .crono-ferias-linha > .field:first-child { grid-column: 1; grid-row: 1; }
+  .crono-ferias-linha > .field:nth-child(2), .crono-ferias-linha > .field:nth-child(3) { grid-column: 1 / -1; }
+  .crono-remover { grid-column: 2; grid-row: 1; align-self: end; }
+}

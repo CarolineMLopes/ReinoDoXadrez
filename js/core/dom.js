@@ -71,6 +71,7 @@ const PATHS = {
   cpu: 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4',
   prev: 'M15 5l-7 7 7 7',
   stop: 'M6 6h12v12H6z',
+  calendar: 'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',
 };
 
 /** Nomes de todos os ícones (catálogo #/design). */
