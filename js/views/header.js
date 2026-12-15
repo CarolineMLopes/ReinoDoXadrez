@@ -32,20 +32,27 @@ export function renderHeader(path) {
   const here = path.startsWith('aulas') ? '' : AREA.includes(raiz) ? 'professor' : raiz === 'xeque-mate' ? 'pratique' : raiz;
   const nome = conta.profile?.username ?? '';
   const papel = conta.isAdmin ? 'Administrador' : 'Professor';
-  // administrador: número de mensagens novas na aba Feedback
-  const novasBadge = conta.isAdmin ? h('span', { class: 'nav-count', hidden: true }) : null;
-  if (novasBadge) contarNovas().then(n => { novasBadge.hidden = !n || !feedbackConfig().contadorMenu; novasBadge.textContent = n > 99 ? '99+' : String(n); novasBadge.setAttribute('aria-label', `${n} nova${n > 1 ? 's' : ''}`); }, () => {});
+  // administrador: o ícone de feedback abre a central de feedback, com o número de mensagens novas
+  const adm = conta.isAdmin;
+  const contador = () => h('span', { class: 'fb-count', hidden: true });
+  const badges = adm ? [contador(), contador()] : [];
+  if (adm) contarNovas().then(n => badges.forEach(b => { b.hidden = !n || !feedbackConfig().contadorMenu; b.textContent = n > 99 ? '99+' : String(n); b.setAttribute('aria-label', `${n} nova${n > 1 ? 's' : ''}`); }), () => {});
+  const naCentral = raiz === 'feedback';
   const toggle = h('button', { class: 'menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'menu-principal', 'aria-label': 'Abrir o menu' }, icon('menu'));
   const bar = h('header', { class: 'topnav' }, h('div', { class: 'topnav-in' },
     marca('brand'),
-    h('nav', { class: 'nav', id: 'menu-principal', 'aria-label': 'Principal' }, (conta.isAdmin ? [...LINKS, ['feedback', 'chat', 'Feedback']] : LINKS).map(([href, ic, label]) =>
-      h('a', { href: `#/${href}`, 'aria-current': here === href ? 'page' : null }, icon(ic), h('span', {}, label), href === 'feedback' && novasBadge)),
+    h('nav', { class: 'nav', id: 'menu-principal', 'aria-label': 'Principal' }, LINKS.map(([href, ic, label]) =>
+      h('a', { href: `#/${href}`, 'aria-current': here === href ? 'page' : null }, icon(ic), h('span', {}, label))),
       // no celular: atalhos que na barra ficam à direita
       h('div', { class: 'nav-extra' },
-        h('button', { type: 'button', onclick: () => { abrir(false); openFeedback(); } }, icon('chat'), h('span', {}, 'Feedback e problemas')),
+        adm
+          ? h('a', { href: '#/feedback', 'aria-current': naCentral ? 'page' : null, onclick: () => abrir(false) }, icon('chat'), h('span', {}, 'Central de feedback'), badges[1])
+          : h('button', { type: 'button', onclick: () => { abrir(false); openFeedback(); } }, icon('chat'), h('span', {}, 'Feedback e problemas')),
         h('button', { type: 'button', onclick: () => { abrir(false); openSettings(); } }, icon('gear'), h('span', {}, 'Ajustes')))),
     h('div', { class: 'top-side' },
-      h('button', { class: 'icon-btn fb-btn', type: 'button', 'aria-label': 'Enviar feedback ou relatar problema', title: 'Feedback e problemas', onclick: openFeedback }, icon('chat')),
+      adm
+        ? h('a', { class: 'icon-btn fb-btn fb-central', href: '#/feedback', 'aria-label': 'Central de feedback', title: 'Central de feedback', 'aria-current': naCentral ? 'page' : null }, icon('chat'), badges[0])
+        : h('button', { class: 'icon-btn fb-btn', type: 'button', 'aria-label': 'Enviar feedback ou relatar problema', title: 'Feedback e problemas', onclick: openFeedback }, icon('chat')),
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Ajustes', title: 'Ajustes', onclick: openSettings }, icon('gear')),
       h('button', { class: 'user-chip', type: 'button', 'aria-label': `Conta: ${nome}`, 'aria-haspopup': 'dialog', onclick: openAccount },
         h('span', { class: 'avatar', 'aria-hidden': 'true' }, nome.slice(0, 1).toUpperCase() || icon('user')),

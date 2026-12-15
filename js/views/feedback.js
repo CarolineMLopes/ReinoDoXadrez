@@ -72,7 +72,7 @@ export const contarNovas = () => (novasCache && Date.now() - novasCache.em < 600
 export function mostrarNovas(n) {
   novasCache = { n, em: Date.now() };
   const ver = feedbackConfig().contadorMenu;
-  document.querySelectorAll('.nav-count').forEach(b => { b.hidden = !n || !ver; b.textContent = n > 99 ? '99+' : String(n); b.setAttribute('aria-label', `${n} nova${n > 1 ? 's' : ''}`); });
+  document.querySelectorAll('.fb-count').forEach(b => { b.hidden = !n || !ver; b.textContent = n > 99 ? '99+' : String(n); b.setAttribute('aria-label', `${n} nova${n > 1 ? 's' : ''}`); });
 }
 
 // ---------- configurações da central de feedback (ficam neste aparelho) ----------

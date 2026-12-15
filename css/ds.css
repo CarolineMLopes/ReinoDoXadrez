@@ -1139,11 +1139,14 @@ body:not(.has-nav) #rodape:empty { display: none; }
 .plan-anual .plan-economia { white-space: nowrap; }
 
 
-/* ===== Aba Feedback (administrador): número de novos no menu ===== */
-.nav a { position: relative; }
-.nav-count { position: absolute; top: 4px; right: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-highlight); color: var(--color-primary); font: var(--fw-bold) .75rem/22px var(--font-ui); text-align: center; box-shadow: 0 0 0 2px var(--color-primary); }
-.nav a[aria-current] .nav-count { background: var(--color-primary); color: #fff; box-shadow: 0 0 0 2px var(--color-highlight); }
-@media (max-width: 760px) { .nav-count { position: static; margin-left: auto; } }
+/* ===== Administrador: o ícone de feedback leva à central e mostra quantas mensagens novas chegaram ===== */
+.fb-central { position: relative; text-decoration: none; }
+.fb-central[aria-current] { background: var(--color-highlight); color: var(--color-primary); }
+.fb-count { position: absolute; top: -2px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--color-highlight); color: var(--color-primary); font: var(--fw-bold) .7rem/20px var(--font-ui); text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--green-900); pointer-events: none; animation: fbc-acende .3s ease; }
+.fb-central[aria-current] .fb-count { background: var(--color-primary); color: #fff; box-shadow: 0 0 0 2px var(--color-highlight); }
+.nav-extra .fb-count { position: static; margin-left: auto; box-shadow: none; }
+/* no celular o ícone do administrador continua na barra (o do professor vai para o menu) */
+@media (max-width: 560px) { .top-side .fb-btn.fb-central { display: grid; } }
 
 /* ===== Central de feedback (administrador) — js/views/feedback-central.js =====
    Barra lateral verde-escura fixa, KPIs com numerais em Lora, triagem em chips,
