@@ -17,7 +17,7 @@ const numbered = (n, nomes = []) => Array.from({ length: n }, (_, i) => {
   return { id: String(i + 1), name: nome || `Aluno ${i + 1}`, nome, num: i + 1 };
 });
 function shape(row) {
-  const t = { id: row.id, name: row.nome, year: row.categoria, serie: row.serie ?? '', alunos: row.alunos, nomes: row.nomes ?? [], created: row.criada_em, taught: [], log: [], sheets: [] };
+  const t = { id: row.id, name: row.nome, year: row.categoria, serie: row.serie ?? '', alunos: row.alunos, nomes: row.nomes ?? [], encontros: row.encontros ?? null, created: row.criada_em, taught: [], log: [], sheets: [] };
   Object.defineProperty(t, 'students', { get: () => numbered(t.alunos, t.nomes), enumerable: false });
   return t;
 }

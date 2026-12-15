@@ -53,18 +53,26 @@ export function datasDeAula({ inicio, fim, dias = [], ferias = [] }) {
 }
 
 /**
- * Distribui as aulas pelas datas, na ordem. Sobrando datas, as aulas ficam espaçadas por igual e os
- * encontros entre elas viram "Prática e revisão" da última aula dada; faltando, as últimas aulas ficam de fora.
+ * Distribui os encontros pelas datas, na ordem. Cada item é um encontro (uma aula pode ter vários,
+ * ver js/core/encontros.js); os encontros da mesma aula ficam seguidos. Sobrando datas, elas viram
+ * "Prática e revisão" repartidas por igual depois de cada aula; faltando, os últimos ficam de fora.
  */
-export function distribuir(datas, aulas) {
+export function distribuir(datas, itens) {
   const n = datas.length;
-  const usadas = aulas.slice(0, n);
-  const posicao = new Map(usadas.map((id, i) => [Math.floor((i * n) / usadas.length), id]));
-  let ultima = null;
-  const encontros = datas.map((data, i) => {
-    const aula = posicao.get(i);
-    if (aula) { ultima = aula; return { data, aula }; }
-    return { data, revisao: ultima };
+  const usados = itens.slice(0, n);
+  // blocos: os encontros seguidos de uma mesma aula
+  const blocos = [];
+  for (const it of usados) {
+    const ult = blocos.at(-1);
+    if (ult && ult[0].aula === (it.aula ?? it) && it.parte > 1) ult.push(it); else blocos.push([it]);
+  }
+  const livres = n - usados.length;
+  const sequencia = [];
+  blocos.forEach((b, i) => {
+    sequencia.push(...b.map(item => ({ item })));
+    const extras = Math.floor(((i + 1) * livres) / blocos.length) - Math.floor((i * livres) / blocos.length);
+    for (let k = 0; k < extras; k++) sequencia.push({ revisao: b.at(-1) });
   });
-  return { encontros, fora: aulas.slice(n) };
+  if (!blocos.length) for (let k = 0; k < n; k++) sequencia.push({ revisao: null });
+  return { encontros: datas.map((data, i) => ({ data, ...sequencia[i] })), fora: itens.slice(n) };
 }

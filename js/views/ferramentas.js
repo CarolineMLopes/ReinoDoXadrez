@@ -16,6 +16,8 @@ import { rotaAnterior } from '../router.js';
 import { pctMeter } from './atividades.js';
 import { folha, gabarito, questoes, respostas, sanPt } from '../materiais/papel.js';
 import { Chess } from '../../vendor/chess.js';
+import { encontrosDe, vezes } from '../core/encontros.js';
+import { encontrosEditor } from '../components/encontros.js';
 import { temaLiberado, temPlano, etiquetaPlano, licaoJogarLiberada } from '../core/planos.js';
 
 const BASE = 'atividades/ferramentas';
@@ -315,19 +317,31 @@ export function sequenciaView() {
   const pular = h('textarea', { rows: 3, placeholder: 'Feriados e dias sem aula, um por linha (ex.: 15/11)', value: cfg.pular });
   pular.value = cfg.pular;
   const doc = h('div', { class: 'mat-doc' });
+  // Encontros por aula: refeito só quando muda a turma ou a lista de aulas (não a cada clique no +)
+  const caixaEnc = h('div', { class: 'no-print' });
+  let chaveEnc = '';
 
   function montar() {
     const c = { turma: turma.value, inicio: inicio.value, dias: dias.filter(d => d.checked).map(d => Number(d.value)), todas: todas.checked, revisao: Number(revisao.value), pular: pular.value };
     p.seq = c; gravar(p);
+    if (!c.turma) { caixaEnc.replaceChildren(); chaveEnc = ''; }
     if (!c.turma) return doc.replaceChildren(h('div', { class: 'callout plain no-print' }, h('p', {}, 'Escolha a turma (ou a categoria) para montar a sequência.')));
     if (!c.dias.length || !c.inicio) return doc.replaceChildren(h('div', { class: 'callout plain no-print' }, h('p', {}, 'Marque os dias da semana das aulas e a data de início.')));
     const t = c.turma.startsWith('cat:') ? null : turmas.get(c.turma);
     const cat = t ? t.year : c.turma.slice(4);
     const aulas = aulasDaTurma(cat).filter(a => c.todas || !t || !t.taught.includes(a.id));
+    const alvo = t ? t.id : null; // sem turma: o padrão do professor
+    const chave = `${c.turma}|${aulas.map(a => a.id).join(',')}`;
+    if (chave !== chaveEnc) {
+      chaveEnc = chave;
+      caixaEnc.replaceChildren(aulas.length ? encontrosEditor({ aulas: aulas.map(a => a.id), turmaId: alvo, nomeTurma: t?.name ?? '', aoMudar: montar }) : '');
+    }
+    const mapa = encontrosDe(alvo);
     const pulos = new Set(c.pular.split('\n').map(s => s.trim()).filter(Boolean).map(s => s.split('/').slice(0, 2).map(x => x.padStart(2, '0')).join('/')));
     const itens = [];
     aulas.forEach((a, i) => {
-      itens.push({ aula: a });
+      const n = vezes(mapa, a.id);
+      for (let k = 1; k <= n; k++) itens.push({ aula: a, parte: k, de: n });
       if (c.revisao && (i + 1) % c.revisao === 0 && i < aulas.length - 1) itens.push({ revisao: true });
     });
     const d = new Date(`${c.inicio}T12:00:00`);
@@ -345,8 +359,8 @@ export function sequenciaView() {
         h('thead', {}, h('tr', {}, ['Nº', 'Data', 'Aula', 'Objetivos'].map(x => h('th', {}, x)))),
         h('tbody', {}, linhas.map((l, i) => h('tr', {},
           h('td', {}, String(i + 1)), h('td', {}, dataBr(l.data)),
-          h('td', {}, l.revisao ? h('strong', {}, 'Revisão e atividade') : `Aula ${aulaNumero(l.aula.id) ?? ''}: ${l.aula.title}`),
-          h('td', {}, l.revisao ? 'Retomar as aulas anteriores com uma atividade (aba Turmas) ou uma folha do Gerador de exercícios.' : (findAula(l.aula.id)?.aula.goals ?? []).join('. '))))))));
+          h('td', {}, l.revisao ? h('strong', {}, 'Revisão e atividade') : [`${aulaNumero(l.aula.id) ? `Aula ${aulaNumero(l.aula.id)}: ` : ''}${l.aula.title}`, l.de > 1 ? h('small', { class: 'seq-parte' }, `Encontro ${l.parte} de ${l.de}`) : null]),
+          h('td', {}, l.revisao ? 'Retomar as aulas anteriores com uma atividade (aba Turmas) ou uma folha do Gerador de exercícios.' : `${l.parte > 1 ? 'Continuação, com mais prática: ' : ''}${(findAula(l.aula.id)?.aula.goals ?? []).join('. ')}`)))))));
     if (!linhas.length) doc.replaceChildren(h('div', { class: 'callout ok no-print' }, h('p', {}, 'Esta turma já teve todas as aulas. Marque “Incluir as aulas já dadas” para ver a sequência completa.')));
   }
   [turma, inicio, todas, revisao, ...dias].forEach(el => el.addEventListener('change', montar));
@@ -355,7 +369,7 @@ export function sequenciaView() {
 
   return h('div', { class: 'wrap enter stack mat-page' },
     voltar(),
-    cabeca('Sequência didática', 'As aulas da turma distribuídas pelas datas, na ordem da apostila, com os objetivos de cada uma. Sem turma, sai a categoria inteira.'),
+    cabeca('Sequência didática', 'As aulas da turma distribuídas pelas datas, na ordem da apostila, com os objetivos de cada uma. Escolha quantos encontros dá de cada aula: fica salvo na turma. Sem turma, sai a categoria inteira.'),
     h('section', { class: 'panel no-print stack' },
       h('div', { class: 'grid-auto', style: '--min: 220px; --gap: var(--sp-3)' },
         h('label', { class: 'field' }, 'Turma', turma), h('label', { class: 'field' }, 'Primeira aula em', inicio), h('label', { class: 'field' }, 'Revisões', revisao)),
@@ -365,6 +379,7 @@ export function sequenciaView() {
       h('div', { class: 'mat-opcoes-in' },
         h('div', { class: 'check-card' }, h('label', {}, todas, h('span', {}, h('strong', {}, 'Incluir as aulas já dadas'), h('small', {}, 'Sem marcar, entram só as que faltam.')))),
         h('div', { class: 'mat-opcoes-acao' }, imprimir('Escolha a turma (ou a categoria) antes de imprimir a sequência.')))),
+    h('section', { class: 'panel no-print seq-enc' }, caixaEnc),
     doc);
 }
 
