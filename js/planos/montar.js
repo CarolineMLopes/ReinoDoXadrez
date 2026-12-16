@@ -69,6 +69,8 @@ export const MISTAS = NIVEIS.map(n => ({
   adapta: [['ano2', 'os menores'], ['ano5', 'os maiores']], aulas: TODAS.filter(id => n.aulas.includes(id)),
   estilo: 'Alunos de idades diferentes no mesmo nível. Explique para todos com a linguagem dos menores e dê aos maiores um desafio a mais. Nas partidas, forme duplas de idade parecida e, de vez em quando, um maior como tutor de um menor. Na ficha, leia as perguntas em voz alta para quem ainda não lê.',
 }));
+/** Todas as aulas com plano (dos níveis oferecidos), na ordem do site: as "outras matérias" que o professor pode trazer. */
+export const aulasOferecidas = () => TODAS.filter(nivelOferecido);
 /** Aulas com plano para a faixa, na ordem do site. */
 export const aulasDaFaixa = faixaId => TODAS.filter(id => faixaPorId(faixaId).aulas.includes(id) && nivelOferecido(id));
 
@@ -153,7 +155,8 @@ export function montarPlano(aulaId, faixaId, minutos) {
   const achada = findAula(aulaId);
   const faixa = faixaPorId(faixaId);
   const min = Number(minutos);
-  if (!achada || !faixa || !DURACOES.includes(min) || !aulasDaFaixa(faixa.id).includes(aulaId)) return null;
+  if (!achada || !faixa || !DURACOES.includes(min) || !nivelOferecido(aulaId)) return null;
+  // aula fora da recomendação da faixa: o professor a trouxe de outro ano (Matérias, nos Planos de aula)
   const { aula } = achada;
   const numero = aulaNumero(aulaId);
   const skills = skillsOf(aulaId);

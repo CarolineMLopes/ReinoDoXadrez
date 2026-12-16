@@ -1545,3 +1545,38 @@ a.crono-aula::after { content: ""; position: absolute; inset: 0; }
 .crono-folha .crono-f-aula td:nth-child(-n+3) { font-weight: 700; color: var(--color-ink); }
 .crono-folha .crono-f-pratica td { font-weight: 400; }
 .crono-folha .crono-f-pratica .seq-parte { font-weight: 400; }
+
+/* Planos › Matérias deste ano: escolher o que vai dar (leve: chips claros, contador e barra fina) */
+.materias { gap: var(--sp-3); }
+.mat-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); }
+.mat-cab p { margin: 4px 0 0; max-width: 60ch; }
+.mat-conta { display: flex; align-items: baseline; gap: 6px; flex: none; line-height: 1; }
+.mat-conta strong { font: 700 2.4rem/1 var(--font-title); color: var(--color-primary); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; }
+.mat-conta span { font: var(--fw-semibold) .9rem var(--font-ui); color: var(--color-ink-soft); }
+.mat-barra { height: 3px; border-radius: 3px; background: var(--color-line); overflow: hidden; }
+.mat-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-highlight)); transition: width var(--dur-base, .25s) ease; }
+.mat-grupo { display: grid; gap: var(--sp-2); }
+.mat-nivel { margin: var(--sp-2) 0 0; font: var(--fw-bold) .72rem var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-soft); }
+.mat-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mat-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 5px; border-radius: 999px; border: 1px dashed var(--color-line-strong); background: transparent; color: var(--color-ink-soft); font: var(--fw-medium, 500) .92rem/1.2 var(--font-ui); cursor: pointer; text-align: left; transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast); }
+.mat-chip:hover { border-color: var(--color-primary); color: var(--color-ink); }
+.mat-chip:active { transform: scale(.97); }
+.mat-chip:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
+.mat-chip-n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: none; background: var(--color-line); color: var(--color-ink-soft); font: 700 .85rem/1 var(--font-title); transition: background var(--dur-fast), color var(--dur-fast); }
+.mat-chip.on { border-style: solid; border-color: var(--color-line); background: var(--color-surface); color: var(--color-ink); box-shadow: 0 1px 0 rgb(0 0 0 / .03); }
+.mat-chip.on .mat-chip-n { background: var(--color-primary); color: var(--color-highlight); }
+.mat-chip:not(.on):not(.add) .mat-chip-t { text-decoration: line-through; text-decoration-color: var(--color-line-strong); }
+.mat-chip.trazida { border-color: var(--color-highlight-soft); background: var(--color-highlight-wash); }
+.mat-chip-tag { font: var(--fw-bold) .62rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--color-primary); padding: 2px 6px; border-radius: 6px; background: rgb(255 255 255 / .7); }
+.mat-chip.add { border-style: dashed; }
+.mat-chip.add .icon { width: 16px; height: 16px; color: var(--color-primary); }
+.mat-acoes { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.mat-trazer { border-top: 1px solid var(--color-line); padding-top: var(--sp-3); }
+.mat-trazer > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font: var(--fw-semibold) .95rem var(--font-ui); color: var(--color-primary); }
+.mat-trazer > summary::-webkit-details-marker { display: none; }
+.mat-trazer > summary small { color: var(--color-ink-soft); font-weight: 400; }
+.mat-trazer[open] > summary .icon { transform: rotate(45deg); }
+.mat-trazer > summary .icon { transition: transform var(--dur-fast); }
+.mat-trazer > p { margin: 0 0 var(--sp-2); }
+@media (max-width: 560px) { .mat-cab { align-items: flex-start; } .mat-conta strong { font-size: 1.9rem; } .mat-chip { font-size: .88rem; } }
+@media (prefers-reduced-motion: reduce) { .mat-chip, .mat-barra i, .mat-trazer > summary .icon { transition: none; } }

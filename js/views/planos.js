@@ -9,6 +9,7 @@ import { DURACOES, FAIXAS_PLANO, MISTAS, NIVEIS, faixaPorId, niveisDe, contarNiv
 import { rodapeFolha } from '../materiais/papel.js';
 import { cartaoNivel } from '../core/series.js';
 import { periodoEscolha, cronogramaPainel } from './cronograma.js';
+import { materiasDa, materiasPainel } from './materias.js';
 
 const filtro = () => ({
   min: DURACOES.includes(store.settings.planoMin) ? store.settings.planoMin : 50,
@@ -28,12 +29,15 @@ const grupo = (titulo, itens, atual, chave, extra = {}) => h('div', { class: `st
 export function planosView() {
   const f = filtro();
   const faixa = faixaPorId(f.faixa);
-  const ids = aulasDaFaixa(f.faixa);
+  // aulas da faixa (recomendadas + trazidas de outro ano) e as que o professor vai dar (Matérias deste ano)
+  const mats = materiasDa(f.faixa);
+  const ids = mats.todas;
   // turma mista: o nível já vem da segunda escolha (Iniciantes ou Intermediário)
   const porNivel = NIVEIS.filter(n => (faixa.mista ? n.id === faixa.nivel : f.nivel === 'todos' || n.id === f.nivel))
-    .map(n => [n, ids.filter(id => niveisDe(id).includes(n.id))]);
+    .map(n => [n, mats.escolhidas.filter(id => niveisDe(id).includes(n.id))]);
+  const noNivel = id => (faixa.mista ? niveisDe(id).includes(faixa.nivel) : f.nivel === 'todos' || niveisDe(id).includes(f.nivel));
   // na ordem do site e sem repetir (o relógio é dos dois níveis: conta uma vez)
-  const daLista = ids.filter(id => porNivel.some(([, l]) => l.includes(id)));
+  const daLista = mats.escolhidas.filter(id => porNivel.some(([, l]) => l.includes(id)));
   const total = daLista.length;
 
   const linha = id => {
@@ -73,6 +77,7 @@ export function planosView() {
       periodoEscolha(grupo)),
     h('p', { class: 'callout plain' }, h('strong', {}, `${faixa.label} (${faixa.idade}): `), faixa.estilo),
     h('p', { class: 'callout tip' }, h('strong', {}, 'Dica: '), 'todas as aulas são dadas à mesa, com tabuleiro e peças, o que já treina a turma para torneios. Os ', h('a', { href: '#/materiais' }, 'materiais didáticos'), ' são um auxílio opcional, para usar se quiser.'),
+    materiasPainel(f.faixa, { noNivel, rotulo: faixa.mista ? '' : faixa.label }),
     cronogramaPainel(daLista, { faixa: f.faixa, min: f.min, rotulo: [faixa.mista ? `Turma mista · ${faixa.idade}` : `${faixa.label} (${faixa.idade})`, faixa.mista ? null : (f.nivel === 'todos' ? 'todos os níveis' : NIVEIS.find(n => n.id === f.nivel)?.label), `${f.min} minutos`].filter(Boolean).join(' · ') }),
     h('section', { class: 'panel stack' },
       h('div', { class: 'section-head' }, h('h2', {}, `${total} ${total === 1 ? 'plano' : 'planos'} de ${f.min} minutos`),
@@ -81,7 +86,9 @@ export function planosView() {
         h('h3', { class: 'group-title' }, n.label, h('small', { class: 'plano-resumo' }, n.resumo)),
         lista.length
           ? h('ul', { class: 'list' }, lista.map(linha))
-          : h('p', { class: 'callout plain' }, `O nível ${n.label} não é recomendado para ${faixa.label}. Escolha outra faixa ou outro nível.`)))));
+          : h('p', { class: 'callout plain' }, ids.some(id => niveisDe(id).includes(n.id))
+            ? `Nenhuma matéria do nível ${n.label} marcada em “Matérias deste ano”.`
+            : `O nível ${n.label} não é recomendado para ${faixa.label}. Escolha outra faixa ou outro nível.`)))));
 }
 
 const secao = (titulo, ic, ...corpo) => h('section', { class: 'panel stack plano-secao' },
@@ -96,7 +103,8 @@ export function planoView({ aula: id, faixa: faixaId, min }) {
   if (!p) return null;
   // com adolescentes, a frase da aula é uma ideia-chave, não um bordão para repetir
   const rotuloFrase = p.faixa.adulto ? 'Ideia-chave' : 'Diga';
-  const faixas = [...FAIXAS_PLANO, ...MISTAS].filter(x => x.aulas.includes(id));
+  // inclui a faixa atual mesmo quando a aula foi trazida de outro ano (Matérias deste ano)
+  const faixas = [...FAIXAS_PLANO, ...MISTAS].filter(x => x.aulas.includes(id) || x.id === p.faixa.id);
   const trocar = (fx, m) => go(`planos/${id}/${fx}/${m}`);
   const selFaixa = h('select', { onchange: e => trocar(e.target.value, p.min) },
     faixas.map(x => h('option', { value: x.id, selected: x.id === p.faixa.id }, x.mista ? `Turma mista · ${x.idade}` : `${x.label} (${x.idade})`)));
